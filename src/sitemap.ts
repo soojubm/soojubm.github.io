@@ -132,14 +132,14 @@ export const SITEMAP: SitemapNode[] = [
   },
   {
     type: 'group',
-    id: 'navigations',
-    title: 'Navigations',
+    id: 'navigation',
+    title: 'Navigation',
     icon: ICON_NAMES.MENU,
     items: [
       { id: 'tab-list', name: 'Tab List' },
       { id: 'top-bar', name: 'Top Bar' },
       { id: 'bottom-bar', name: 'Bottom Bar' },
-      { id: 'breadcrumb', name: 'Breadcrumb', badge: '' },
+      { id: 'breadcrumb', name: 'Breadcrumb' },
       { id: 'step', name: 'Step' },
     ],
   },
@@ -159,8 +159,8 @@ export const SITEMAP: SitemapNode[] = [
   },
   {
     type: 'group',
-    id: 'feedbacks',
-    title: 'Feedbacks',
+    id: 'feedback',
+    title: 'Feedback',
     icon: ICON_NAMES.NOTIFICATION,
     items: [
       { id: 'notice', name: 'Notice' },
@@ -174,10 +174,10 @@ export const SITEMAP: SitemapNode[] = [
     title: 'Pages',
     icon: ICON_NAMES.DOCUMENT,
     items: [
-      { id: 'profile', name: 'User Profile', badge: '🔥' },
+      { id: 'profile', name: 'User Profile' },
       { id: 'setting', name: 'Setting', hideNavbar: true },
-      { id: 'class', name: 'Product 3 - Class' },
-      { id: 'cake', name: 'Movie Detail', hideSidebar: true },
+      { id: 'class', name: 'Class' },
+      { id: 'movie-detail', name: 'Movie Detail', hideSidebar: true },
       { id: 'chat', name: 'Chat' },
       { id: 'dashboard', name: 'Dashboard' },
       { id: 'product', name: 'Product' },
