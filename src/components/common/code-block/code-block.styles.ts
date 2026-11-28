@@ -1,7 +1,7 @@
 import { css } from 'lit'
 
-import { codeTextStyles } from '@/components/common/text/semantics/code.styles'
 import { surfaceBaseStyles } from '@/components/common/surface/surface.styles'
+import { codeTextStyles } from '@/components/common/text/semantics/code.styles'
 
 export const codeBlockStyles = css`
   :host {

@@ -55,8 +55,9 @@ export class Notice extends LitElement {
   }
 
   private renderActions() {
-    if (!this.primaryAction && !this.secondaryAction && !this.dismissSubscription.subscribed)
-      return nothing
+    const hasActions =
+      this.primaryAction || this.secondaryAction || this.dismissSubscription.subscribed
+    if (!hasActions) return nothing
 
     return html`
       <div class="notice-actions">

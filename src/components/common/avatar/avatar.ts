@@ -3,11 +3,11 @@ import { customElement, property } from 'lit/decorators.js'
 
 import '@/components/common/icon/icon'
 import type { IconSize } from '@/components/common/icon/icon.styles'
+import type { ComponentVariant } from '@/stylesheets/shared.types'
 
 import { avatarStyles } from '@/components/common/avatar/avatar.styles'
 import { ICON_NAMES, type IconName } from '@/components/common/icon/icon-names'
 import { resetStyles } from '@/stylesheets/shared.styles'
-import type { ComponentVariant } from '@/stylesheets/shared.types'
 
 export const AVATAR_VARIANTS = [
   'primary',

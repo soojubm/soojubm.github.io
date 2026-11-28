@@ -48,7 +48,6 @@ export class Tabs extends LitElement {
     this.syncPanels()
     emit(this, 'change', { value: this.value })
   }
-
   private handleSlotChange = () => {
     this.syncPanels()
   }

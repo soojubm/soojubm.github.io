@@ -1,8 +1,9 @@
 import { LitElement, css, html, nothing } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
-import type { ActionConfig } from '@/types'
 
 import type { ButtonVariant } from '@/components/common/button/button'
+import type { ActionConfig } from '@/types'
+
 import '@/components/common/text/semantics/text-block'
 
 @customElement('fff-hero-section')

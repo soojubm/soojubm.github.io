@@ -14,7 +14,6 @@ export class Scroll extends LitElement {
   @property({ type: String, reflect: true }) direction: FlexDirection = 'row'
   @property({ type: String, reflect: true }) gap?: Space
   @property({ type: Boolean, reflect: true, attribute: 'hide-scrollbar' }) hideScrollbar = false
-
   // 좁은 화면은 터치 스와이프로 넘기므로 prev·next 버튼을 렌더하지 않는다.
   private compactQuery = new MediaQueryController(this, MEDIA_QUERY.compact)
 

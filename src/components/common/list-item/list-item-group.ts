@@ -1,8 +1,9 @@
 import { LitElement, css, html, unsafeCSS } from 'lit'
 import { customElement, property, queryAssignedElements } from 'lit/decorators.js'
 
-import { spaces } from '@/stylesheets/shared.styles'
 import type { Space } from '@/stylesheets/shared.types'
+
+import { spaces } from '@/stylesheets/shared.styles'
 import { buildAttributeRules, type AttributeTokens } from '@/utils'
 
 export type ListItemGroupRole = 'list' | 'group'

@@ -1,7 +1,6 @@
 import { LitElement, html, nothing } from 'lit'
 import { property } from 'lit/decorators.js'
 
-import { ICON_NAMES } from '@/components/common'
 import '@/components/common'
 import { type Constructor } from '@/utils'
 

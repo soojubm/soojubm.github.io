@@ -14,7 +14,6 @@ export class ContentSectionList extends LitElement {
       gap: var(--space-subsection);
     }
   `
-
   @property({ type: String, reflect: true }) size?: 'small'
 
   render() {

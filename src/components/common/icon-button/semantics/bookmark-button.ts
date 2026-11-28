@@ -1,9 +1,9 @@
 import { LitElement, css, html } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
-import { withTogglePressed } from '@/components/common/button/button.utils'
 import type { TooltipPlacement } from '@/components/overlay/tooltip/tooltip'
 
+import { withTogglePressed } from '@/components/common/button/button.utils'
 import { ICON_NAMES } from '@/components/common/icon/icon-names'
 import {
   iconButtonSelectedStyles,

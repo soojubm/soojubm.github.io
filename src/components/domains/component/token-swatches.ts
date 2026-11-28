@@ -1,8 +1,9 @@
 import { LitElement, css, html, nothing, unsafeCSS } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
-import { spaceTokens } from '@/stylesheets/shared.styles'
 import type { Space } from '@/stylesheets/shared.types'
+
+import { spaceTokens } from '@/stylesheets/shared.styles'
 import { buildAttributeRules } from '@/utils'
 import '@/components/common'
 

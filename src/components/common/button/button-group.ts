@@ -1,8 +1,9 @@
 import { LitElement, css, html, unsafeCSS, type PropertyValues } from 'lit'
 import { customElement, property, query } from 'lit/decorators.js'
 
-import { justifyContentTokens } from '@/stylesheets/shared.styles'
 import type { JustifyContent, FlexDirection } from '@/stylesheets/shared.types'
+
+import { justifyContentTokens } from '@/stylesheets/shared.styles'
 import { buildAttributeRules } from '@/utils'
 
 @customElement('fff-button-group')
@@ -45,8 +46,7 @@ export class ButtonGroup extends LitElement {
 
   // 늘어난 호스트 폭을 안쪽 버튼이 채우도록 자식 버튼에 full-width를 맞춘다.
   private syncFullWidth() {
-    for (const child of this.slotElement.assignedElements()) {
-      child.toggleAttribute('full-width', this.stretch)
-    }
+    const children = this.slotElement.assignedElements()
+    children.forEach(child => child.toggleAttribute('full-width', this.stretch))
   }
 }

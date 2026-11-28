@@ -3,6 +3,7 @@ import { customElement, property } from 'lit/decorators.js'
 
 import type { IconName } from '@/components/common/icon/icon-names'
 import type { TooltipPlacement } from '@/components/overlay/tooltip/tooltip'
+import type { ComponentSize, ComponentVariant } from '@/stylesheets/shared.types'
 import type { AriaBoolean, AriaHasPopup, AriaIdRef } from '@/types'
 
 import {
@@ -11,7 +12,6 @@ import {
 } from '@/components/common/icon-button/icon-button.styles'
 import { renderIconButton } from '@/components/common/icon-button/icon-button.utils'
 import { resetStyles } from '@/stylesheets/shared.styles'
-import type { ComponentSize, ComponentVariant } from '@/stylesheets/shared.types'
 
 export type IconButtonVariant = Exclude<ComponentVariant, 'danger'>
 export type IconButtonSize = Extract<ComponentSize, 'small' | 'medium'>

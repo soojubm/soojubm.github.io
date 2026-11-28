@@ -4,7 +4,6 @@ import type { ComponentPropItemData } from '@/components/domains/component'
 
 import '@/components/domains/component/component-notice'
 import '@/components/domains/faq'
-import { code, componentPropsOf } from '@/components/domains/component'
 import buttonStylesSource from '@/components/common/button/button.styles.ts?raw'
 import dotStylesSource from '@/components/common/dot/dot.styles.ts?raw'
 import iconButtonStylesSource from '@/components/common/icon-button/icon-button.styles.ts?raw'
@@ -13,6 +12,7 @@ import listItemStylesSource from '@/components/common/list-item/list-item.styles
 import menuItemStylesSource from '@/components/common/menu-item/menu-item.styles.ts?raw'
 import surfaceStylesSource from '@/components/common/surface/surface.styles.ts?raw'
 import tagStylesSource from '@/components/common/tag/tag.styles.ts?raw'
+import { componentPropsOf } from '@/components/domains/component'
 import { renderPage } from '@/components/layouts/base-layouts'
 import overlayStylesSource from '@/components/overlay/overlay.styles.ts?raw'
 

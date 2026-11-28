@@ -2,7 +2,6 @@ import { LitElement, css, html } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
 import { ICON_NAMES, type IconName } from '@/components/common'
-
 import '@/components/common'
 import {
   surfaceBaseStyles,

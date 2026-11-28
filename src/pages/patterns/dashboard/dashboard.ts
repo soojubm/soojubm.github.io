@@ -1,9 +1,6 @@
 import { html } from 'lit'
 
-import type { ComponentUsageItem } from '@/components/domains/component/component-usage'
-
 import { ICON_NAMES } from '@/components/common'
-import '@/components/domains/component/component-usage'
 import { renderPage } from '@/components/layouts/base-layouts'
 import { CATEGORIES, type CategoryKey } from '@/pages/mocks'
 
@@ -90,30 +87,6 @@ const trendTones = {
   down: 'blue',
 } as const
 
-/** 파생이 많은 상위 계열. 전체 17개 계열 중 여덟을 추린다. */
-const semanticsCounts = [
-  { label: 'icon-button', count: 13 },
-  { label: 'input', count: 10 },
-  { label: 'text', count: 8 },
-  { label: 'menu-item', count: 7 },
-  { label: 'button', count: 6 },
-  { label: 'tag', count: 5 },
-  { label: 'toggle-button', count: 3 },
-  { label: 'spinner', count: 3 },
-]
-
-const toShares = (counts: { label: string; count: number }[]) => {
-  const max = Math.max(...counts.map(({ count }) => count))
-
-  return counts.map(({ label, count }) => ({
-    label,
-    share: Math.round((count / max) * 100),
-    value: String(count),
-  }))
-}
-
-const semanticsShares = toShares(semanticsCounts)
-
 const systemStatCards: StatCard[] = systemStats.map(
   ({ icon, label, value, change, trend, summary, caption }) => ({
     icon,
@@ -143,8 +116,6 @@ const adSpendItems = categoryAdSpends.map(({ category, share, value }) => ({
   share,
   value,
 }))
-
-const toPages = (ids: string[]) => ids.map(id => ({ href: `./${id}.html`, label: id }))
 
 const main = html`
   <fff-main>

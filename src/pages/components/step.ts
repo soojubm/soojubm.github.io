@@ -1,10 +1,10 @@
 import { html } from 'lit'
 
-import type { StepItemData } from '@/components/indicators/step/step'
 import type {
   ComponentPropItemData,
   ComponentRelatedItemData,
 } from '@/components/domains/component'
+import type { StepItemData } from '@/components/indicators/step/step'
 
 import { componentPropsOf } from '@/components/domains/component'
 import { renderPage } from '@/components/layouts/base-layouts'

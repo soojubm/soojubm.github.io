@@ -1,4 +1,4 @@
-import { LitElement, html, nothing, type CSSResultOrNative } from 'lit'
+import { LitElement, html, type CSSResultOrNative } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
 import { componentTokensStyles } from '@/components/domains/component/component.styles'

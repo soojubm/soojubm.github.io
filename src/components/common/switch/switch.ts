@@ -15,6 +15,7 @@ export class Switch extends LitElement {
   private inputId = uniqueId('switch')
 
   render() {
+    /* eslint-disable lit-a11y/role-has-required-aria-attrs -- 네이티브 checkbox의 checked가 switch 상태를 전달한다 */
     return html`
       <div>
         <input
@@ -29,6 +30,7 @@ export class Switch extends LitElement {
         <label for=${this.inputId}><slot></slot></label>
       </div>
     `
+    /* eslint-enable lit-a11y/role-has-required-aria-attrs */
   }
 
   private handleInputChange(event: Event) {

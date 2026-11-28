@@ -33,7 +33,7 @@ const main = html`
           .avatar=${{ src: '/src/images/soojubm.png' }}
           tag-label="접속 중"
         ></fff-user-snippet>
-  
+
         <fff-button-group>
           <fff-follow-button></fff-follow-button>
           <fff-button variant="secondary">메시지</fff-button>
@@ -44,16 +44,19 @@ const main = html`
         ></fff-read-more-paragraph>
         <fff-keyword-tag-group .keywords=${TOPICS}></fff-keyword-tag-group>
         <fff-flex direction="column" gap="1">
-          <fff-meta-item-group layout="inline" .items=${[
-            { label: '팔로워', value: '621.1K' },
-            { label: '팔로우 중', value: '1,284' },
-          ]}></fff-meta-item-group>
+          <fff-meta-item-group
+            layout="inline"
+            .items=${[
+              { label: '팔로워', value: '621.1K' },
+              { label: '팔로우 중', value: '1,284' },
+            ]}
+          ></fff-meta-item-group>
           <fff-avatar-group
             .avatars=${followerAvatars}
             label="Followed by 수줍이 외 3명"
           ></fff-avatar-group>
         </fff-flex>
-      </fff-flex direction="column" gap="2">
+      </fff-flex>
       <fff-separator level="element"></fff-separator>
       <fff-social-links
         compact
@@ -65,10 +68,15 @@ const main = html`
 
     <section class="profile-body">
       <fff-flex direction="column" gap="3">
-        <fff-tab-list value="projects" variant="pill" search-param="tab" .tabs=${[
-          { value: 'projects', label: '프로젝트' },
-          { value: 'second', label: '아티클' },
-        ]}></fff-tab-list>
+        <fff-tab-list
+          value="projects"
+          variant="pill"
+          search-param="tab"
+          .tabs=${[
+            { value: 'projects', label: '프로젝트' },
+            { value: 'second', label: '아티클' },
+          ]}
+        ></fff-tab-list>
 
         <fff-flex justify-content="space-between" gap="2">
           <fff-view-mode-switcher></fff-view-mode-switcher>

@@ -64,7 +64,7 @@ const main = html`
       <fff-text-block
         level="3"
         heading="접근성"
-        description="내부에서 <hr>를 렌더하므로 화면 낭독기가 주제가 바뀌는 그 위치에서 '구분선'이라고 알립니다. 레이블은 선과 별개의 일반 텍스트로 읽히므로, '또는'처럼 앞뒤 맥락을 이어 주는 말만 둡니다."
+        description="내부에서 &lt;hr&gt;를 렌더하므로 화면 낭독기가 주제가 바뀌는 그 위치에서 '구분선'이라고 알립니다. 레이블은 선과 별개의 일반 텍스트로 읽히므로, '또는'처럼 앞뒤 맥락을 이어 주는 말만 둡니다."
       ></fff-text-block>
     </fff-component-guide>
 

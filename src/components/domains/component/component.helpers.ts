@@ -1,4 +1,4 @@
-import { html, type TemplateResult } from 'lit'
+import { html } from 'lit'
 
 import type { ComponentPropItemData } from '@/components/domains/component/component-props'
 import type { OptionItem } from '@/types'

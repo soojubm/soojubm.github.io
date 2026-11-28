@@ -1,8 +1,9 @@
 import { LitElement, css, html, unsafeCSS } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
-import { spaceTokens } from '@/stylesheets/shared.styles'
 import type { Space } from '@/stylesheets/shared.types'
+
+import { spaceTokens } from '@/stylesheets/shared.styles'
 import { buildAttributeRules } from '@/utils'
 
 type UiPlaceholderVariant = 'avatar' | 'heading' | 'text'
@@ -63,10 +64,8 @@ export class UiPlaceholder extends LitElement {
       background: var(--ui-placeholder-background-color);
     }
   `
-
   /** 박스 모양. 아바타 원, 제목 줄, 본문 줄 중 하나이며 없으면 기본 박스다. */
   @property({ type: String, reflect: true }) variant?: UiPlaceholderVariant
-
   /** 박스 대신 그릴 간격 단계. 레이아웃 컴포넌트의 gap과 같은 단계를 쓴다. */
   @property({ type: String, reflect: true }) space?: Space
 

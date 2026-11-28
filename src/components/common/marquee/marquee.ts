@@ -3,10 +3,11 @@ import { customElement, property, query, state } from 'lit/decorators.js'
 import { repeat } from 'lit/directives/repeat.js'
 import { styleMap } from 'lit/directives/style-map.js'
 
+import type { Space } from '@/stylesheets/shared.types'
+
 import { ResizeController } from '@/controllers/resize-controller'
 import { ScheduleController } from '@/controllers/schedule-controller'
 import { spaceTokens } from '@/stylesheets/shared.styles'
-import type { Space } from '@/stylesheets/shared.types'
 import { buildAttributeRules } from '@/utils'
 
 type MarqueeDirection = 'left' | 'right'

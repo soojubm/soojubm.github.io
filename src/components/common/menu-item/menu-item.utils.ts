@@ -71,7 +71,7 @@ export function renderMenuItemCheckedRow(
   { role, control, activate }: MenuItemCheckedRowOptions,
 ) {
   // 행이 상호작용을 소유하므로 내부 컨트롤은 시각 표시 전용(inert)이다.
-  // eslint-disable-next-line lit/binding-positions, lit/no-invalid-html -- lit/static-html의 태그 자리 바인딩이라 정상이다.
+
   const trailing = staticHtml`<${control} slot="trailing" inert aria-hidden="true" .checked=${props.checked} ?disabled=${props.disabled}></${control}>`
 
   return html`

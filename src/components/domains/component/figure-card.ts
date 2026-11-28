@@ -34,7 +34,6 @@ export class FigureCard extends LitElement {
       gap: var(--space-2);
     }
   `
-
   @property({ type: String }) description = ''
   @property({ type: String }) height?: string
 

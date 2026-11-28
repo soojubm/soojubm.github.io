@@ -1,8 +1,8 @@
-import { css, unsafeCSS } from 'lit'
+import { css } from 'lit'
 
 import { surfaceBaseStyles, surfaceBleedStyles } from '@/components/common/surface/surface.styles'
 import { MEDIA } from '@/constants'
-import { buildAttributeRules, type AttributeTokens } from '@/utils'
+import { type AttributeTokens } from '@/utils'
 
 export const exampleWidthTokens: AttributeTokens<'narrow'> = {
   narrow: { '--component-content-max-width': 'var(--layout-width-narrow)' },

@@ -22,7 +22,6 @@ export class TokenItem extends LitElement {
   @property({ type: String }) element = ''
   /** `element`의 variant·size처럼 값을 바꾸는 속성과 그 값. */
   @property({ attribute: false }) state: Record<string, string> = {}
-
   @internalState() private value = ''
 
   // 값을 먼저 읽어 두어야 render가 순수하게 유지되고, 이전 값과 비교해 바뀐 칸을 가려낼 수 있다. 테마 변경도 이 경로로 다시 읽는다.

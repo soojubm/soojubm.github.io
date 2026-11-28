@@ -3,6 +3,7 @@ import { customElement, property } from 'lit/decorators.js'
 import { ifDefined } from 'lit/directives/if-defined.js'
 
 import type { IconName } from '@/components/common/icon/icon-names'
+import type { ComponentSize, ComponentVariant } from '@/stylesheets/shared.types'
 import type { AriaBoolean, AriaCurrent, AriaHasPopup, AriaIdRef } from '@/types'
 
 import { buttonBaseStyles, buttonVariantStyles } from '@/components/common/button/button.styles'
@@ -10,7 +11,6 @@ import '@/components/common/dot/semantics/current-indicator'
 import { dotBelowStyles } from '@/components/common/dot/dot.styles'
 import '@/components/common/icon'
 import { resetStyles } from '@/stylesheets/shared.styles'
-import type { ComponentSize, ComponentVariant } from '@/stylesheets/shared.types'
 
 export type ButtonVariant = Exclude<ComponentVariant, 'ghost' | 'danger'>
 export type ButtonSize = Extract<ComponentSize, 'medium' | 'large'>

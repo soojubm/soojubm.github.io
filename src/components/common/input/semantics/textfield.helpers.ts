@@ -72,17 +72,18 @@ export type FieldValidator = (value: string) => string | undefined
 const getFieldError = (value: string, rules: FieldRules) => {
   if (!value) return rules.required ? '필수 입력 항목입니다.' : ''
 
-  if (rules.type === 'email' && !EMAIL_PATTERN.test(value))
-    return '올바른 이메일 형식으로 입력하세요.'
+  const isInvalidEmail = rules.type === 'email' && !EMAIL_PATTERN.test(value)
+  if (isInvalidEmail) return '올바른 이메일 형식으로 입력하세요.'
   if (rules.type === 'url' && !isUrl(value)) return '올바른 URL 형식으로 입력하세요.'
-  if (rules.minLength !== undefined && value.length < rules.minLength) {
-    return `${rules.minLength}자 이상 입력하세요.`
-  }
-  if (rules.maxLength !== undefined && value.length > rules.maxLength) {
-    return `${rules.maxLength}자 이하로 입력하세요.`
-  }
-  if (rules.pattern && !matchesPattern(value, rules.pattern))
-    return '요구하는 형식에 맞게 입력하세요.'
+
+  const isTooShort = rules.minLength !== undefined && value.length < rules.minLength
+  if (isTooShort) return `${rules.minLength}자 이상 입력하세요.`
+
+  const isTooLong = rules.maxLength !== undefined && value.length > rules.maxLength
+  if (isTooLong) return `${rules.maxLength}자 이하로 입력하세요.`
+
+  const isPatternMismatch = rules.pattern && !matchesPattern(value, rules.pattern)
+  if (isPatternMismatch) return '요구하는 형식에 맞게 입력하세요.'
 
   if (rules.min !== undefined || rules.max !== undefined) {
     const numeric = Number(value)

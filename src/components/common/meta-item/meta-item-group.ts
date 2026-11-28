@@ -2,7 +2,6 @@ import { LitElement, css, html } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
 import type { MetaItemData, MetaItemLayout } from '@/components/common/meta-item/meta-item'
-
 import type { FlexDirection } from '@/stylesheets/shared.types'
 
 @customElement('fff-meta-item-group')
