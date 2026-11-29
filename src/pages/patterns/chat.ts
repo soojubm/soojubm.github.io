@@ -128,10 +128,10 @@ const main = html`
                 메시지는 누가 보냈는지를 맡고, 버블은 말풍선 하나를 맡습니다. 같은 사람이 연속으로
                 보낸 글은 한 메시지 안에 버블을 여러 개 두면 됩니다.
               </fff-participant-chat-bubble>
-              <fff-participant-chat-bubble>
+              <!-- <fff-participant-chat-bubble>
                 TODO: 새 메시지가 붙을 때 바닥에 있으면 따라 내려가는 자동 스크롤. 위로 올려 둔
                 상태에서 새 메시지가 오면 알려주는 표시.
-              </fff-participant-chat-bubble>
+              </fff-participant-chat-bubble> -->
             </fff-participant-chat-message>
 
             <fff-my-chat-message>

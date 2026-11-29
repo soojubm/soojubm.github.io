@@ -50,8 +50,7 @@ const publishFilterOptions = [
 ]
 
 const guideTexts = [
-  'TODO 서버에서 offset을 0으로 줄 때도 있었고 1로 줄 때도 있다.',
-  'TODO 모든 행이 DOM에 존재하는 경우 aria-rowindex 불필요',
+  'aria-rowindex는 표의 일부 행만 그릴 때 씁니다. 화면 낭독기는 그려진 행만 세므로, 사용자가 전체에서 몇 번째 행을 듣고 있는지 aria-rowindex로 알려 줍니다.',
 ]
 
 const exampleCode = `<fff-table

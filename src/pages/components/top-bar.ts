@@ -89,7 +89,7 @@ const main = html`
       <fff-text-block
         level="3"
         heading="언제 사용하나요"
-        description="TODO Top Bar를 사용하는 상황 작성."
+        description="사용자가 목록이나 이전 단계에서 한 화면 깊이 들어왔을 때 씁니다. 화면 위를 덮는 작업 공간에서는 Top Bar 대신 Sheet의 제목 줄을 씁니다."
       ></fff-text-block>
     </fff-component-guide>
 

@@ -46,10 +46,6 @@ const componentFeatures: ComponentFeatureItem[] = [
     description:
       '설명이 필요 없는 플로우와 인터페이스를 우선하세요. 툴팁은 없을수록 좋으며, 접근성을 위한 최소한의 설명만 제공합니다. 작은 화면에서 바텀 시트나 팝오버로 제공하는 것이 좋다. 사용자가 반드시 숙지해야 하는 중요한 정보를 툴팁으로 제공하지 마세요.',
   },
-  {
-    heading: 'Contextual',
-    description: 'TODO',
-  },
 ]
 
 const defaultCode = `<fff-tooltip content="...">
@@ -150,8 +146,12 @@ const main = html`
 
     <fff-component-section
       heading="GuideTip"
-      description="TODO arrow tooltip, tourtip, coachmark, 로딩 시점에 이미 열려 있다. doorhanger/pointing arrow."
-    ></fff-component-section>
+      description="처음 보는 기능을 화살표로 가리키며, 화면이 열릴 때부터 떠 있는 안내입니다."
+    >
+      <fff-component-notice heading="GuideTip을 만든다">
+        코치마크·투어팁처럼 대상을 가리키는 화살표가 있는 안내는 아직 만들지 않았습니다.
+      </fff-component-notice>
+    </fff-component-section>
 
     <fff-component-related .items=${relatedComponents}></fff-component-related>
 

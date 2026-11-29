@@ -56,11 +56,12 @@ const main = html`
     <fff-component-tokens .elements=${['fff-bottom-bar']}></fff-component-tokens>
 
     <fff-component-guide>
-      <fff-text-block
-        level="3"
-        heading="아이폰 듀오 대응"
-        description="TODO 아이폰 듀오처럼 화면이 둘로 나뉘는 기기에서 Bottom Bar를 두는 방법 작성."
-      ></fff-text-block>
+      <fff-text-block level="3" heading="아이폰 듀오 대응">
+        <fff-component-notice heading="화면이 둘로 나뉘는 기기에서 Bottom Bar의 위치를 정한다">
+          아이폰 듀오처럼 바깥 화면과 펼친 안쪽 화면을 오가는 기기에서 Bottom Bar를 어디에 둘지 아직
+          정하지 않았습니다.
+        </fff-component-notice>
+      </fff-text-block>
     </fff-component-guide>
 
     <fff-component-related .items=${relatedComponents}></fff-component-related>

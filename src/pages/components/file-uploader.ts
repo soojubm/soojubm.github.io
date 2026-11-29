@@ -7,9 +7,9 @@ import type {
   ComponentRelatedItemData,
 } from '@/components/domains/component'
 
-import soojubmImage from '@/images/soojubm.png'
 import { componentPropsOf } from '@/components/domains/component'
 import { renderPage } from '@/components/layouts/base-layouts'
+import soojubmImage from '@/images/soojubm.png'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'button.html', label: 'Button' },
@@ -67,14 +67,6 @@ const main = html`
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
-    <fff-component-guide>
-      <fff-content-section
-        heading-level="3"
-        heading="이미지 업로드와 문서 업로드는 어떻게 다른가요?"
-        description="TODO"
-      ></fff-content-section>
-    </fff-component-guide>
-
     <fff-component-section
       heading="AttachmentItemList"
       description="미리보기가 의미 있는 이미지는 썸네일로, 그 외 파일은 유형과 크기로 표현합니다."
@@ -106,11 +98,13 @@ const main = html`
       </fff-attachment-item-list>
     </fff-component-section>
 
-    <fff-component-section heading="Drag and Drop Area" description="TODO">
-      <fff-paragraph color="light">
-        파일을 끌어다 놓아 첨부하는 영역입니다. 드래그하는 동안에는 놓을 수 있다는 상태를 보여
-        줍니다.
-      </fff-paragraph>
+    <fff-component-section
+      heading="Drag and Drop Area"
+      description="파일을 끌어다 놓아 첨부하는 영역입니다."
+    >
+      <fff-component-notice heading="끌어다 놓는 영역을 만든다">
+        아직 만들지 않았습니다. 드래그하는 동안에는 놓을 수 있다는 상태를 보여 줘야 합니다.
+      </fff-component-notice>
     </fff-component-section>
 
     <fff-component-related .items=${relatedComponents}></fff-component-related>

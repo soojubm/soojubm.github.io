@@ -256,8 +256,7 @@ const main = html`
 
     <fff-component-section
       heading="Text List"
-      description="TODO 텍스트 목록을 2 댑스(nested)로 제공하지 마세요. 중첩된 목록은 콘텐츠를 읽기 어렵게 하며 작은
-  화면에 적합하지 않다. 약관에서는 사용해야 할 수도."
+      description="목록은 한 단계로만 씁니다. 중첩된 목록은 내용을 읽기 어렵게 하고, 작은 화면에서는 들여쓴 만큼 글이 좁아집니다."
     >
       <div>
         <fff-text-list
@@ -285,6 +284,10 @@ const main = html`
           discount="30%"
         ></fff-product-price>
       </div>
+      <fff-component-notice heading="약관의 중첩 목록을 정한다">
+        약관은 조항 아래에 항과 호가 이어져 두 단계 목록이 필요할 수 있습니다. 약관에서 중첩을
+        허용할지 아직 정하지 않았습니다.
+      </fff-component-notice>
     </fff-component-section>
 
     <fff-component-section

@@ -9,7 +9,7 @@ import type {
 } from '@/components/domains/component'
 
 import { ICON_NAMES } from '@/components/common'
-import { componentPropsOf, subComponentPropsOf } from '@/components/domains/component'
+import { componentPropsOf } from '@/components/domains/component'
 import { renderPage } from '@/components/layouts/base-layouts'
 
 const relatedComponents: ComponentRelatedItemData[] = [
@@ -55,7 +55,7 @@ const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Feedback',
     description:
-      'TODO 물리적인 인터페이스의 출현만이 수행 결과의 피드백이 아닙니다. 예측할 수 있는 페이지 이동이나 페이지 새로고침, 정보 구조의 변화도 피드백으로 취급될 수 있습니다. (ex bad case: 인스타그램 앱에서 로그인되었다는 toast. 홈으로 이동과 피드 노출만으로 로그인 상태를 인지할수 있다.)',
+      '결과가 화면 변화로 드러나면 그 변화가 곧 피드백입니다. 로그인한 뒤 홈으로 이동해 피드가 보이면, 사용자는 따로 알리지 않아도 로그인됐다는 것을 압니다.',
   },
 ]
 
@@ -77,7 +77,7 @@ const chipNamingRows = html`
   <tr>
     <th scope="row">Input chip</th>
     <td colspan="2">Input chip</td>
-    <td>삭제 가능. TODO 필요하면 선택 또는 press 동작도 가질 수 있다.</td>
+    <td>삭제 가능. 필요하면 선택 또는 press 동작도 가질 수 있다.</td>
   </tr>
   <tr>
     <th scope="row">Suggestion chip</th>
@@ -206,7 +206,7 @@ const main = html`
         '항상 primary action에 먼저 포커스되어야 합니다.',
         '포커스 순서는 tabindex 대신 마크업 순서로 맞추고, 화면에 보이는 배치는 정렬 스타일링으로 따로 잡습니다.',
       ]}
-      description="버튼 그룹은 관련된 액션을 묶어 사용자가 선택할 수 있도록 합니다. TODO Reject-Approve Pattern, Confirmation Pattern"
+      description="버튼 그룹은 관련된 액션을 묶어 사용자가 선택할 수 있도록 합니다."
     >
       <fff-button-group aria-label="상품 정보 묶음">
         <fff-button variant="secondary">취소</fff-button>
