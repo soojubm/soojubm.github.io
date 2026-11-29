@@ -284,24 +284,46 @@ const main = html`
             heading="상호작용 단서"
             description="클릭 가능성은 형태로 드러냅니다. 이 단서는 장식이나 일반 강조로 쓰지 않습니다."
           >
-            <fff-grid columns="3">
-              <fff-surface variant="elevated">
-                <fff-paragraph>
-                  떠 있는 표면은 그 자체가 클릭 대상이거나 안에 클릭할 요소를 넣습니다. 표면 자체가
-                  대상이면 hover에서 한 단계 더 떠올라 이를 확인시킵니다.
-                </fff-paragraph>
-              </fff-surface>
-              <fff-surface variant="filled">
-                <fff-paragraph>
-                  채워진 배경은 안에 실행 가능한 액션이 있음을 나타냅니다.
-                </fff-paragraph>
-              </fff-surface>
-              <fff-surface variant="ghost">
-                <fff-paragraph>
-                  <fff-link href="#">브랜드 색 텍스트·아이콘</fff-link>
-                  은 이동하거나 실행하는 링크입니다.
-                </fff-paragraph>
-              </fff-surface>
+            <fff-grid columns="3" gap="6">
+              <fff-figure-card
+                description="떠 있는 표면은 그 자체가 클릭 대상이거나 안에 클릭할 요소를 넣습니다. 표면 자체가 대상이면 hover에서 한 단계 더 떠올라 이를 확인시킵니다."
+              >
+                <span class="cue-figure" slot="figure" data-cue="elevated"></span>
+                <fff-code-tag slot="tags">elevated</fff-code-tag>
+              </fff-figure-card>
+              <fff-figure-card
+                description="채워진 배경은 안에 실행 가능한 액션이 있음을 나타냅니다."
+              >
+                <span class="cue-figure" slot="figure" data-cue="filled">
+                  <span class="cue-action"></span>
+                </span>
+                <fff-code-tag slot="tags">filled</fff-code-tag>
+              </fff-figure-card>
+              <fff-figure-card
+                description="primary 색 텍스트는 이동하거나 실행하는 링크입니다. 다만 primary가 글자색(foreground)과 같은 값이라 색만으로는 일반 텍스트와 구분되지 않습니다."
+              >
+                <span class="cue-figure" slot="figure" data-cue="link">
+                  <fff-code-tag class="cue-badge" size="small" tone="orange">
+                    duplicated
+                  </fff-code-tag>
+                  <span class="cue-text">Text</span>
+                </span>
+                <fff-code-tag slot="tags">primary-color</fff-code-tag>
+              </fff-figure-card>
+              <fff-figure-card description="브랜드 색 아이콘은 이동하거나 실행하는 링크입니다.">
+                <span class="cue-figure" slot="figure" data-cue="link-icon">
+                  <fff-icon name=${ICON_NAMES.NEXT}></fff-icon>
+                </span>
+                <fff-code-tag slot="tags">icon</fff-code-tag>
+              </fff-figure-card>
+              <fff-figure-card
+                description="밑줄은 텍스트 링크(링크 스타일에 따라 마우스 오버 상태 또는 기본 상태)에만 사용되며 강조를 위한 수단으로 사용해서는 안 됩니다."
+              >
+                <span class="cue-figure" slot="figure" data-cue="underline">
+                  <span class="cue-text">Link</span>
+                </span>
+                <fff-code-tag slot="tags">underline</fff-code-tag>
+              </fff-figure-card>
             </fff-grid>
           </fff-content-section>
 
