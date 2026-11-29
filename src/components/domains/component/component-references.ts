@@ -63,7 +63,7 @@ export class ComponentReferences extends LitElement {
             <fff-separator></fff-separator>
           `
         : null}
-      ${group.map(item => this.renderLink(item))}
+      <fff-grid columns="4" gap="2">${group.map(item => this.renderLink(item))}</fff-grid>
     `
   }
 

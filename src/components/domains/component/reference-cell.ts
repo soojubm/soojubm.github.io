@@ -12,6 +12,10 @@ export class ReferenceCell extends LitElement {
     resetStyles,
     referenceCellStyles,
     css`
+      a {
+        text-transform: uppercase;
+      }
+
       .text {
         display: flex;
         flex-direction: column;

@@ -18,7 +18,6 @@ export const referenceCellStyles = css`
     color: var(--foreground-base-color);
     font-family: var(--font-family-code);
     font-size: var(--font-size-14);
-    text-transform: uppercase;
     transition: background-color var(--transition-duration) var(--transition-easing);
   }
 
