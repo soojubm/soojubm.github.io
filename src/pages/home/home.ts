@@ -2,12 +2,11 @@ import { html, nothing } from 'lit'
 import { styleMap } from 'lit/directives/style-map.js'
 
 import { ICON_NAMES, type IconName, type ToggleButtonGroup } from '@/components/common'
-
-import { type ComponentFeatureItem } from '@/components/domains/component'
 import '@/components/domains/component/reference-cell'
 import { renderPage } from '@/components/layouts/base-layouts'
-import referencesData from './references.json'
 import { SITEMAP } from '@/sitemap'
+
+import referencesData from './references.json'
 import './home.css'
 
 type ReferenceCategory = 'os' | 'general' | 'company'
@@ -255,50 +254,17 @@ const designSystemThoughts: Thought[] = [
   },
 ]
 
-// 임시 전시: MoreMenu·CommentItem 패턴을 React 컴포넌트로 옮긴 모습
-const reactMoreMenuCode = `const MENU_ACTIONS: MoreMenuAction[] = [
-  { value: 'edit', label: '수정' },
-  { value: 'delete', label: '삭제', destructive: true },
-]
-
-function CommentItem({ onEdit, onDelete, ...props }: CommentItemProps) {
-  const handleMenuAction = (value: string) => {
-    if (value === 'edit') onEdit?.()
-    if (value === 'delete') onDelete?.()
-  }
-
-  return <MoreMenu aria-label="댓글 메뉴" actions={MENU_ACTIONS} onAction={handleMenuAction} />
-}
-
-// 페이지
-<CommentItem onEdit={() => alert('수정 clicked')} onDelete={() => alert('삭제 clicked')} />`
-
-const features: ComponentFeatureItem[] = [
-  {
-    heading: '패턴에서 출발한다',
-    description:
-      '제품에 필요한 인터페이스 패턴을 먼저 정의한다. 추상적인 기반을 미리 구축하지 않는다.',
-  },
-  {
-    heading: '반복되는 부분을 추출한다',
-    description:
-      '여러 패턴에서 반복되는 구조와 동작을 재사용 가능한 컴포넌트와 공통 규약으로 만든다.',
-  },
-  {
-    heading: '필요에 따라 확장한다',
-    description: '실제 요구가 생기면 토큰, 컴포넌트, 레이아웃을 추가하거나 조정한다.',
-  },
-]
-
-// 쉼표 뒤에서 행갈이한다. 제목의 \n은 text-block이 줄바꿈으로 그린다.
-const heroHeading = 'Fewer decisions,\nfaster releases.'
+// fff-tagline은 늘 h1을 그린다. 홈은 태그라인을 여러 블록에 쓰므로 화면의 태그라인은 보조 기술에서 숨기고,
+// 읽는 제목은 문서 구조에 맞는 단계로 따로 둔다.
+const taglineHeading = 'Fewer decisions, Faster releases, Faster learning'
 
 const main = html`
   <fff-main class="home">
     <section class="tagline-section" style="margin-bottom:1rem;">
+      <h1 class="visually-hidden" lang="en">${taglineHeading}</h1>
       <span class="tagline-mark" aria-hidden="true"><span class="tagline-mark-text">fff</span></span>
       <div style="border-top:var(--home-border);padding:1rem 0;">
-        <fff-tagline>
+        <fff-tagline aria-hidden="true">
           <span data-reveal style=${styleMap({
             '--tagline-chars': String('Fewer decisions'.length),
           })}>
@@ -309,7 +275,7 @@ const main = html`
       <div
         style="border-top:var(--home-border);border-bottom:var(--home-border);text-align:right;padding:1rem 0;"
       >
-        <fff-tagline>
+        <fff-tagline aria-hidden="true">
           <span data-reveal style=${styleMap({
             '--tagline-chars': String('Faster releases'.length),
             '--tagline-delay': '1.9s',
@@ -333,7 +299,8 @@ const main = html`
         <div class="cycle">
           <div class="cycle-track">
             <div class="cycle-title">
-              <fff-tagline centered>Pattern-first</fff-tagline>
+              <h3 class="visually-hidden" lang="en">Pattern-first</h3>
+              <fff-tagline centered aria-hidden="true">Pattern-first</fff-tagline>
             </div>
             <div class="cycle-lane" data-lane="top" aria-hidden="true">
               <span class="cycle-arrow" data-direction="forward"></span>
@@ -381,24 +348,6 @@ const main = html`
         )}
       </div>
       </section>
-
-      <!-- <fff-flex direction="column" gap="section">
-<fff-flex direction="column" gap="8" align-items="center">
-  <fff-tagline centered multiline>${heroHeading}</fff-tagline>
-  <fff-flex direction="column" gap="3" align-items="center">
-    <fff-tag-group>
-      <fff-tag>목표</fff-tag>
-      <fff-code-tag>Release</fff-code-tag>
-      <fff-code-tag>Experiment</fff-code-tag>
-    </fff-tag-group>
-    <fff-text-block
-      centered
-      level="3"
-      heading="Fast release / Fast experiment"
-      description="제품을 완성하고 사용자에게 전달하는 시간, 가설을 검증하고 제품을 개선하는 주기 단축"
-    ></fff-text-block>
-  </fff-flex>
-</fff-flex> -->
 
       <fff-flex direction="column" gap="6" class="foundations">
         ${renderRepeatTitle('Foundations')}
@@ -489,29 +438,6 @@ const main = html`
           </div>
         </fff-surface>
       </div>
-
-      <!-- <fff-content-section heading="React로 옮긴 MoreMenu 패턴">
-        <fff-code-block language="typescript" .code=${reactMoreMenuCode}></fff-code-block>
-      </fff-content-section>
-
-      <fff-content-section heading="Event Notes" .texts=${[
-        '버블링은 이벤트가 낸 요소에서 끝나지 않고 부모, 그 부모, document까지 차례로 올라가는 것이다. 그래서 조상 어디에 리스너를 달아도 받을 수 있다.',
-        'toggle은 "이 요소가 열렸다/닫혔다"는 자기 상태 알림이라 버블링하지 않는다. 네이티브 details·popover의 toggle도 버블링하지 않는다.',
-        '같은 이름의 이벤트가 버블링하면 섞인다. 시트 안에 select를 두고 시트에 toggle 리스너를 달면, select 목록이 닫힐 때의 toggle이 시트까지 올라와 시트가 닫힌 것처럼 처리된다.',
-        'change·input은 네이티브처럼 버블링한다. 폼이나 그룹이 자식의 값 변경을 위에서 받아야 하기 때문이다. 기준은 같은 이름의 네이티브 이벤트와 같은 전파 방식이다.',
-        '받는 쪽에서 e.target === e.currentTarget로 거르는 건 보조책이다. 사용하는 쪽이 모두 챙겨야 하고, shadow DOM 경계를 넘으면 target이 컴포넌트로 바뀌어(retarget) 걸러지지 않는 경우가 있다. 전파 범위는 이벤트를 내는 컴포넌트가 정한다.',
-        '"닫아 달라"는 요청과 "닫혔다"는 알림을 이벤트 하나로 겸하지 않는다. 시트 헤더의 닫기 버튼은 시트의 close()를 직접 부르고, 시트는 닫힌 뒤 toggle로 알린다.',
-      ]}></fff-content-section> -->
-
-      <!-- <fff-content-section heading="Accessibility Notes" .texts=${[
-        'role="menu" 안에는 menuitem, menuitemcheckbox, menuitemradio와 이를 묶는 group, separator만 둘 수 있다.',
-        'menuitemradio는 menu·menubar(또는 그 안의 group) 안에서만 유효하다. menu가 아닌 곳(disclosure 패널 등)의 선택지는 radiogroup > radio로 둔다.',
-        '항목의 role은 겉모습이 아니라 놓인 부모로 정한다. 같은 모양의 행도 menu 안이면 menuitemradio, 밖이면 radio다.',
-        'menu는 선택 즉시 닫혀야 하는 개념이 아니다. APG 기준 Enter는 실행 후 닫고, Space는 menuitemcheckbox·menuitemradio의 상태만 바꾸고 연 채로 둔다.',
-        'disclosure는 aria-expanded로 영역을 여닫는 패턴일 뿐 위치를 정하지 않는다. 트리거에 앵커되어 뜨면 popover, 화면을 덮으면 sheet로 표면을 따로 고른다.',
-        'role="list" 안에는 listitem만 둘 수 있다. 그래서 목록 그룹 안에 제목을 넣으면 제목 요소로 읽히게 둘 수 없고, 화면에만 그린 뒤 같은 문구를 aria-label로 옮겨야 한다.',
-        '제목 달린 목록은 목록 그룹(fff-list-item-group)이 제목을 받지 않고, 쓰는 쪽이 fff-heading에 id를 주고 그룹에 aria-labelledby로 연결한다. 그룹이 제목을 받아 aria-label로 옮기면 그룹이 목록의 접근성 이름까지 정하게 되어 책임이 커지고, 쓰는 쪽이 준 aria-label과 충돌하며, heading prop이 aria-label의 별칭이 된다. 제목도 heading 요소가 아니게 되어 제목 단위로 건너뛰는 탐색을 잃는다.',
-      ]}></fff-content-section> -->
 
       <fff-flex direction="column" gap="6">
         ${renderRepeatTitle('References')}
