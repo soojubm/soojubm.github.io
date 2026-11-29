@@ -65,6 +65,25 @@
   background: var(--foreground-subtle-color);
 }
 
+.radius-nest {
+  --radius-nest-gap: calc(var(--border-radius-large) - var(--border-radius));
+
+  box-sizing: border-box;
+  width: calc(var(--size-80) * 2);
+  height: calc(var(--size-80) * 1.5);
+  padding: var(--radius-nest-gap);
+  border: var(--border);
+  border-radius: var(--border-radius-large);
+}
+
+.radius-nest-inner {
+  width: var(--size-80);
+  height: var(--size-32);
+  border: var(--border);
+  border-radius: var(--border-radius);
+  background: var(--background-subtle-color);
+}
+
 .motion-track {
   display: flex;
   align-items: center;

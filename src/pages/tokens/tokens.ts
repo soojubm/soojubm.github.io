@@ -771,6 +771,42 @@ const main = html`
             </fff-token-group>
           </fff-flex>
           <fff-separator></fff-separator>
+          <fff-content-section-list>
+            <fff-content-section
+              heading-level="3"
+              heading="Radius 사용"
+              .texts=${[
+                'border-radius-large는 섹션과 컨테이너처럼 다른 요소를 담는 큰 면에 쓴다.',
+                'border-radius는 기본 곡률이다. 컨테이너를 제외한 대부분의 요소에 쓴다.',
+              ]}
+            ></fff-content-section>
+
+            <fff-content-section
+              heading-level="3"
+              heading="Nested components"
+              description="컴포넌트 안에 컴포넌트를 둘 때는 바깥 곡률에서 둘 사이 간격을 뺀 값을 안쪽 곡률로 씁니다. 두 모서리의 간격이 일정해 어긋나 보이지 않습니다."
+            >
+              <fff-example-stage>
+                <fff-flex class="stage-content" direction="column" align-items="center" gap="4">
+                  <fff-flex align-items="center" gap="2" wrap="wrap">
+                    <fff-code-tag>border-radius-large</fff-code-tag>
+                    <fff-text>−</fff-text>
+                    <fff-code-tag>gap</fff-code-tag>
+                    <fff-text>=</fff-text>
+                    <fff-code-tag>border-radius</fff-code-tag>
+                  </fff-flex>
+                  <div
+                    class="radius-nest"
+                    role="img"
+                    aria-label="바깥 모서리에서 간격을 뺀 값이 안쪽 모서리가 되는 예"
+                  >
+                    <div class="radius-nest-inner"></div>
+                  </div>
+                </fff-flex>
+              </fff-example-stage>
+            </fff-content-section>
+          </fff-content-section-list>
+          <fff-separator></fff-separator>
           <fff-flex direction="column" gap="4">
             <fff-example-stage>
               <fff-token-swatches
