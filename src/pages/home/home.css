@@ -1,10 +1,10 @@
 /* fff 표식 전용. 세 f의 가로획이 하나로 이어지는 글꼴이라 홈에서만 불러온다. */
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&display=swap');
 
-/* 홈은 브랜드 페이지라 디자인 시스템의 --border를 따르지 않고, 페이지 안의 모든 선을 검정 하나로 맞춘다.
-   전역에 선언하지 않고 홈 본문(.home)에서만 정의한다. */
+/* 홈은 브랜드 페이지라 디자인 시스템의 --border를 따르지 않고, 페이지 안의 모든 선을 글자색 하나로 맞춘다.
+   글자색 토큰을 따르므로 어두운 테마에서도 선이 배경에 묻히지 않는다. 전역에 선언하지 않고 홈 본문(.home)에서만 정의한다. */
 .home {
-  --home-border: var(--border-width) solid #000;
+  --home-border: var(--border-width) solid var(--foreground-color);
 }
 
 /*
