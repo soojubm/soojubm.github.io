@@ -226,12 +226,11 @@ interface AppShellLayer {
 /** 앱 셸 예제를 층별로 떼어 낸 그림. 앞에 놓이는 층부터 나열한다. */
 const appShellLayers: AppShellLayer[] = [
   { token: 'toast', tone: 'pink', members: 'Overlay', shapes: ['overlay'] },
-  { token: 'chrome-top', tone: 'blue', members: 'Sidebar', shapes: ['sidebar'] },
   {
     token: 'chrome',
     tone: 'blue',
-    members: 'Top Bar · Bottom Bar',
-    shapes: ['topbar', 'bottombar'],
+    members: 'Top Bar · Bottom Bar · Sidebar',
+    shapes: ['topbar', 'bottombar', 'sidebar'],
   },
   { token: 'base', tone: 'default', members: 'Content', shapes: ['content'] },
 ]

@@ -298,6 +298,7 @@
 
 /* 축마다 category 배경색 하나씩 가진 원형 배지. 아바타 컴포넌트를 바꾸지 않고 이 페이지에서만 그린다. */
 .foundation-badge {
+  color: var(--gray800);
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -366,6 +367,7 @@
 }
 
 .cycle {
+  color: var(--gray800);
   --cycle-height: min(calc(var(--size-80) * 2), 25cqw);
   --cycle-radius: calc(var(--cycle-height) / 2);
 
@@ -420,6 +422,7 @@
 }
 
 .cycle-step {
+  color: var(--gray800);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -526,6 +529,7 @@
  * 강조에만 category 주황 면을 쓴다. 모션은 천천히 오가며, 움직임을 줄이면 멈춘 모습으로 보인다.
  */
 .figure {
+  color: var(--gray800);
   box-sizing: border-box;
   --figure-accent: var(--category-4-background-color);
   --figure-unit: calc(var(--size-16) * 0.5);

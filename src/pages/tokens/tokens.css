@@ -17,6 +17,54 @@
   border-radius: var(--border-radius);
 }
 
+.material-diagram {
+  --plane-size: var(--size-80);
+
+  position: relative;
+  width: 100%;
+  height: calc((var(--row-count) - 1) * var(--size-80) * 0.5 + var(--plane-size) * 0.75);
+}
+
+.material-diagram-row {
+  position: absolute;
+  top: calc(var(--layer-index) * var(--size-80) * 0.5);
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.material-diagram-plane {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--plane-size);
+  height: var(--plane-size);
+  margin: 0 calc(var(--size-80) * 0.3);
+  border: var(--border);
+  border-radius: var(--border-radius);
+  background: var(--background-color);
+  transform: rotateX(60deg) rotateZ(-45deg);
+}
+
+.material-diagram-bar {
+  position: absolute;
+  inset: 40% var(--space-2);
+  border-radius: var(--border-radius);
+  background: var(--foreground-subtle-color);
+}
+
+.material-diagram-pane {
+  position: absolute;
+  inset: 0 0 0 50%;
+}
+
+.material-diagram-leader {
+  flex: 0 0 var(--size-32);
+  height: var(--border-width);
+  background: var(--foreground-subtle-color);
+}
+
 .motion-track {
   display: flex;
   align-items: center;

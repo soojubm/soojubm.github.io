@@ -10,6 +10,7 @@ type ToneStyle = {
   border?: string
 }
 
+  textColor: 'var(--gray800)',
 const categoryTone = (token: number): ToneStyle => ({
   background: `var(--category-${token}-background-color)`,
   border: 'var(--border-transparent)',

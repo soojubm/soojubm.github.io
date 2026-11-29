@@ -56,6 +56,8 @@ const sectionPatterns = {
   zIndex: /^material-zindex-/,
   material: /^material-/,
   transition: /^transition-/,
+  // category 토큰이 참조하는 원시 색. 스테이지와 토큰 항목이 소개하므로 Palette에서 뺀다.
+  categoryPalette: /^(blue|green|pink|orange|cyan|yellow|red|purple)(100|900)$/,
   category: /^category-/,
   palette: /^(gray|green|red|yellow|orange|blue|black|white)\d+$/,
   background: /^background-/,
@@ -122,13 +124,12 @@ const renderColorTokens = (names: string[]) =>
     `,
   )
 
-/** 카테고리컬 컬러는 배경 위에 기본 foreground 텍스트를 올려 쓰므로 번호마다 한 스와치에 함께 칠한다. */
+/** 카테고리컬 컬러는 배경 위에 gray800 텍스트를 올려 쓰므로 번호마다 한 스와치에 함께 칠한다. */
 const categoryNumbers = [...new Set(sectionTokens('category').map(name => name.split('-')[1]))]
 
 const categorySwatches = (numbers: string[]) =>
   numbers.map(
-    number =>
-      `background: var(--category-${number}-background-color); color: var(--foreground-color)`,
+    number => `background: var(--category-${number}-background-color); color: var(--gray800)`,
   )
 
 const sizeSwatches = (tokens: string[]) =>
@@ -240,6 +241,57 @@ const materialSwatch = (tier: string, tokens: string[]) =>
     const token = `material-${tier}-${suffix}`
     return `${property}: var(--${tokens.includes(token) ? token : `material-base-${suffix}`})`
   }).join('; ')
+
+interface MaterialPrimitiveRow {
+  token: string
+  tone: TagTone
+  plane: string
+  pane: string
+}
+
+/** 원시 값마다 한 층씩 비스듬히 놓는다. 그림자는 판 전체에, blur·투명도는 막대 위 반쪽에 입혀 효과를 견준다. */
+const renderPrimitiveMaterialStage = () => {
+  const shadows = sectionTokens('shadow').map(token => ({
+    token,
+    tone: 'default' as TagTone,
+    plane: shadowSwatches([token])[0],
+    pane: '',
+  }))
+  const blurs = sectionTokens('blur').map(token => ({
+    token,
+    tone: 'blue' as TagTone,
+    plane: '',
+    pane: blurSwatches([token])[0],
+  }))
+  const opacities = sectionTokens('opacity').map(token => ({
+    token,
+    tone: 'pink' as TagTone,
+    plane: '',
+    pane: opacitySwatches([token])[0],
+  }))
+  const rows: MaterialPrimitiveRow[] = [...shadows, ...blurs, ...opacities]
+
+  return html`
+    <div class="material-diagram" style=${`--row-count: ${rows.length}`}>
+      ${rows.map(
+        ({ token, tone, plane, pane }, index) => html`
+          <div class="material-diagram-row" style=${`--layer-index: ${index}`}>
+            <div class="material-diagram-plane" style=${plane}>
+              ${pane
+                ? html`
+                    <span class="material-diagram-bar"></span>
+                    <span class="material-diagram-pane" style=${pane}></span>
+                  `
+                : ''}
+            </div>
+            <span class="material-diagram-leader" aria-hidden="true"></span>
+            <fff-code-tag size="small" tone=${tone}>${token}</fff-code-tag>
+          </div>
+        `,
+      )}
+    </div>
+  `
+}
 
 /** 티어 이름은 토큰 이름에서 뽑아 선언 순서대로 늘어놓는다. 티어가 늘면 스테이지도 따라 는다. */
 const renderMaterialStage = (tokens: string[]) =>
@@ -706,17 +758,7 @@ const main = html`
         heading="Material"
         description="표면이 뒤 배경에서 떠 보이는 정도와 겹칠 때의 순서를 정합니다. 사용하는 쪽은 그림자·blur·투명도를 색과 조합한 티어를 쓰고, 원시 값은 티어를 정의할 때만 씁니다. 티어가 정하지 않은 속성은 base를 따릅니다."
       >
-        <fff-example-stage striped>
-          <div class="material-stage">
-            <fff-token-swatches
-              .swatches=${[
-                ...shadowSwatches(sectionTokens('shadow')),
-                ...blurSwatches(sectionTokens('blur')),
-                ...opacitySwatches(sectionTokens('opacity')),
-              ]}
-            ></fff-token-swatches>
-          </div>
-        </fff-example-stage>
+        <fff-example-stage>${renderPrimitiveMaterialStage()}</fff-example-stage>
         <fff-token-group aria-label="재질 Primitive Token">
           ${renderTokenItems([
             ...sectionTokens('shadow'),

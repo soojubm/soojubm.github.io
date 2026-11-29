@@ -23,7 +23,7 @@ export const sidebarStyles = css`
     position: fixed;
     top: var(--navbar-height);
     bottom: 0;
-    z-index: var(--material-zindex-chrome-top);
+    z-index: var(--material-zindex-chrome);
   }
 
   /* 재질은 ::before 레이어가 소유한다. nav에 backdrop-filter를 두면 사용자 메뉴 popover의 blur가 죽는다 */

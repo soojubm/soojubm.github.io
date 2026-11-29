@@ -9,7 +9,7 @@
 
   position: fixed;
   top: 0;
-  z-index: var(--material-zindex-chrome-top);
+  z-index: var(--material-zindex-chrome);
 }
 
 /* 재질(배경+blur)은 자손이 아닌 ::before 형제 레이어가 소유한다.

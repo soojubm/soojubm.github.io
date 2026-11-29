@@ -206,10 +206,6 @@ const resultStates: StateCard[] = [
   },
 ]
 
-const renderSelector = (selector: string) => html`
-  <fff-code-tag>${selector}</fff-code-tag>
-`
-
 // 상태가 쓰는 토큰을 카드 안에 이름·값으로 보여 준다. 토큰이 없는 상태는 그리지 않는다.
 const renderStateTokens = (state: string, tokens: string[]) => {
   if (!tokens.length) return nothing
@@ -320,9 +316,9 @@ const main = html`
           <fff-content-section
             heading-level="3"
             heading="결과 상태 / 선택 상태"
-            description="UI 요소의 상호작용 결과 상태입니다. pressed·checked·selected·current는 같은 토큰을 씁니다."
+            description="UI 요소의 상호작용 결과 상태입니다."
           >
-            <fff-tag-group>${selectedKeys.map(renderSelector)}</fff-tag-group>
+            ${renderStateTokens('selected', selectedKeys)}
             <fff-grid columns="4" gap="6">${resultStates.map(renderStateCard)}</fff-grid>
           </fff-content-section>
 

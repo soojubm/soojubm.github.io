@@ -3,7 +3,7 @@ import { customElement, property } from 'lit/decorators.js'
 
 import type { Popover } from '@/components/overlay/popover/popover'
 
-import '@/components/common/icon/icon'
+import '@/components/common/avatar/avatar'
 import { ICON_NAMES } from '@/components/common/icon/icon-names'
 import '@/components/common/list-item/domain/user-item'
 import { listItemInteractiveStyles } from '@/components/common/list-item/list-item.styles'
@@ -46,7 +46,14 @@ export class SidebarUserMenu extends LitElement {
           description=${this.description}
           .avatar=${this.avatar}
         >
-          <fff-icon slot="trailing" name=${ICON_NAMES.MORE_ACTIONS} size="small"></fff-icon>
+          <fff-avatar
+            slot="trailing"
+            variant="tertiary"
+            size="32"
+            shape="circle"
+            icon=${ICON_NAMES.MORE_ACTIONS}
+            aria-hidden="true"
+          ></fff-avatar>
         </fff-user-item>
       </button>
       <fff-popover id=${this.menuId} placement="top-start">
