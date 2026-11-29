@@ -31,7 +31,10 @@ const tones = Object.keys(tagToneStyles)
 
 const toneCode = tones.map(tone => `<fff-tag tone="${tone}">${tone}</fff-tag>`).join('\n')
 
-const iconCode = `<fff-tag icon="check-circle">Tag</fff-tag>`
+const iconCode = `<fff-tag icon="checkmark-circle">Tag</fff-tag>`
+
+const doDontCode = `<fff-code-tag tone="green">Do</fff-code-tag>
+<fff-code-tag tone="red">Don't</fff-code-tag>`
 
 const main = html`
   <fff-main>
@@ -135,7 +138,7 @@ const main = html`
         <fff-status-tag variant="success">success</fff-status-tag>
         <fff-status-tag variant="warning">warning</fff-status-tag>
         <fff-status-tag variant="error">error</fff-status-tag>
-        <fff-status-tag variant="info">info</fff-status-tag>
+        <fff-status-tag variant="informative">informative</fff-status-tag>
       </fff-tag-group>
     </fff-component-section>
 
@@ -143,6 +146,11 @@ const main = html`
       heading="CodeTag"
       description="토큰·속성 이름처럼 코드로 읽어야 하는 조각을 태그로 보여 줍니다. 톤은 Tag와 같아, 이름의 자리마다 색을 나눠 칠할 수 있습니다. 문장 속 코드 조각은 fff-code를 씁니다."
     >
+      <fff-tag-group>
+        <fff-code-tag tone="green">Do</fff-code-tag>
+        <fff-code-tag tone="red">Don't</fff-code-tag>
+      </fff-tag-group>
+      <fff-component-code .code=${doDontCode}></fff-component-code>
       <fff-code-tag size="large" tone="pink">avatar.background-color</fff-code-tag>
       <fff-tag-group>
         <fff-code-tag>button</fff-code-tag>

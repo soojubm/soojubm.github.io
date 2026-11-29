@@ -1,7 +1,5 @@
 import { css, unsafeCSS } from 'lit'
 
-import type { StatusTone } from '@/components/common/icon/icon-names'
-
 import { buildAttributeRules } from '@/utils'
 
 type ToneStyle = {
@@ -10,9 +8,9 @@ type ToneStyle = {
   border?: string
 }
 
-  textColor: 'var(--gray800)',
 const categoryTone = (token: number): ToneStyle => ({
   background: `var(--category-${token}-background-color)`,
+  textColor: 'var(--gray800)',
   border: 'var(--border-transparent)',
 })
 
@@ -47,13 +45,13 @@ export type TagTone = keyof typeof tagToneStyles
  * --------------------------------------------------
  */
 
-export type StatusTagVariant = Extract<StatusTone, 'success' | 'warning' | 'error' | 'info'>
+export type StatusTagVariant = 'success' | 'warning' | 'error' | 'informative'
 
 export const statusToneMap = defineToneMap<Record<StatusTagVariant, TagTone>>({
   success: 'green',
   warning: 'yellow',
   error: 'red',
-  info: 'blue',
+  informative: 'blue',
 })
 
 /** 상태 톤(green·yellow·red·blue)은 의미를 전하는 색이라 category 색으로 쓰지 않는다. */
