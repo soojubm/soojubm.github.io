@@ -318,7 +318,7 @@
     color-mix(in srgb, var(--gray0) var(--opacity-50), transparent);
   --material-chrome-backdrop-filter: saturate(180%) blur(var(--blur-20));
   --material-chrome-border-radius: var(--border-radius-large);
-  --material-chrome-shadow: var(--shadow-12);
+  --material-chrome-shadow: var(--shadow-4);
 
   /* ===== material-overlay ===== */
   --material-overlay-background-color: color-mix(
