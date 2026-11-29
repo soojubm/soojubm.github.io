@@ -84,7 +84,7 @@ export class SocialLinks extends LitElement {
       <div role="listitem">
         <a href=${href} target="_blank" rel="noopener noreferrer">
           <fff-list-item label=${label} icon=${icon}>
-            <fff-icon slot="trailing" name=${ICON_NAMES.SHARE} size="small"></fff-icon>
+            <fff-icon slot="trailing" name=${ICON_NAMES.EXTERNAL_LINK} size="small"></fff-icon>
           </fff-list-item>
         </a>
       </div>

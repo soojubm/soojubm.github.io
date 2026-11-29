@@ -5,6 +5,7 @@ import { repeat } from 'lit/directives/repeat.js'
 import type { Scroll } from '@/components/common/scroll/scroll'
 
 import '@/components/common'
+import { ICON_NAMES } from '@/components/common/icon/icon-names'
 import '@/components/layouts/app-sidebar/sidebar-page-link'
 import '@/components/layouts/app-sidebar/sidebar-section'
 import '@/components/layouts/app-sidebar/sidebar-user-menu'
@@ -92,7 +93,7 @@ export class Sidebar extends withOpenState(LitElement) {
   }
   private renderItemLink = (item: SitemapItem) => html`
     <fff-sidebar-page-link
-      emoji="#"
+      icon=${ICON_NAMES.SIDEBAR_PAGE}
       href="${item.id}.html"
       label=${item.name}
       @click=${this.handlePageLinkClick}

@@ -35,6 +35,7 @@ export const ICON_CATALOG = {
     MENU: 'menu',
     PREVIOUS: 'arrow-left',
     NEXT: 'arrow-right',
+    SIDEBAR_PAGE: 'hash',
     SCROLL_TOP: 'arrow-up',
     SCROLL_BOTTOM: 'arrow-down',
   },
