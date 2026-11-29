@@ -17,6 +17,8 @@ export class Main extends LitElement {
       box-sizing: border-box;
       background-color: var(--background-color);
       position: relative;
+      /* 본문 바로가기로 이동했을 때 고정된 navbar가 본문 위쪽을 가리지 않게 한다. */
+      scroll-margin-top: var(--navbar-height);
       transition: padding-left var(--sidebar-transition-duration) var(--sidebar-transition-easing);
     }
 
@@ -93,6 +95,8 @@ export class Main extends LitElement {
   connectedCallback() {
     super.connectedCallback()
     this.setAttribute('role', 'main')
+    // index.html의 본문 바로가기 링크가 이 id로 이동한다.
+    if (!this.id) this.id = 'main'
   }
 
   render() {
