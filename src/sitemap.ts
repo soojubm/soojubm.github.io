@@ -194,7 +194,9 @@ export const SITEMAP: SitemapNode[] = [
 
 export const findSitemapItem = (id: string): SitemapItem | undefined => {
   for (const node of SITEMAP) {
-    const items = node.type === 'group' ? node.items : node.children ?? []
+    // children이 없는 standalone은 노드 자신이 페이지다.
+    const items =
+      node.type === 'group' ? node.items : node.children ?? [{ id: node.id, name: node.title }]
     const item = items.find(item => item.id === id)
     if (item) return item
   }
