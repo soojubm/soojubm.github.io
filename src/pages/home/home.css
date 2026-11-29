@@ -4,7 +4,7 @@
 /* 홈은 브랜드 페이지라 디자인 시스템의 --border를 따르지 않고, 페이지 안의 모든 선을 글자색 하나로 맞춘다.
    글자색 토큰을 따르므로 어두운 테마에서도 선이 배경에 묻히지 않는다. 전역에 선언하지 않고 홈 본문(.home)에서만 정의한다. */
 .home {
-  --home-border: var(--border-width) solid var(--foreground-color);
+  --home-border: var(--border-width) solid var(--foreground-base-color);
 }
 
 /*
@@ -26,7 +26,7 @@
   width: calc(var(--size-32) * 4);
   aspect-ratio: 1;
   border: var(--home-border);
-  background: var(--background-color);
+  background: var(--background-base-color);
   font-family: 'Space Grotesk', sans-serif;
   font-size: calc(var(--font-size-32) * 1.5);
   font-weight: var(--font-weight-normal);
@@ -138,7 +138,7 @@
   position: absolute;
   right: calc(50% + var(--ring-radius) * 0.7071 - var(--title-overlap));
   bottom: calc(50% + var(--ring-radius) * 0.7071 - var(--title-overlap));
-  background: var(--background-color);
+  background: var(--background-base-color);
 }
 
 /* 고리 위에 그려지도록 위치를 주되 바탕은 비워 고리가 그대로 보이게 하고, 좁은 폭에 모아 가운데 정렬한다. */
@@ -330,7 +330,7 @@
   margin: 0;
   padding: var(--space-4) var(--space-6);
   border: var(--home-border);
-  background: var(--background-color);
+  background: var(--background-base-color);
   font-family: var(--font-family-code);
   font-size: var(--font-size-32);
   font-weight: var(--font-weight-bold);
@@ -557,7 +557,7 @@
   width: var(--figure-unit);
   aspect-ratio: 1;
   border-radius: var(--border-radius-full);
-  background: var(--foreground-color);
+  background: var(--foreground-base-color);
   animation: figure-fade 6s ease-in-out infinite alternate;
 }
 

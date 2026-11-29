@@ -45,7 +45,7 @@
   padding: var(--space-2);
   border: var(--border);
   border-radius: var(--border-radius);
-  background: var(--background-color);
+  background: var(--background-base-color);
 }
 
 /* 배경 대비: 화면 전체가 페이지 배경이 되고, 본문 막대가 가운데에 놓인다. */
@@ -57,7 +57,7 @@
   width: 100%;
   min-height: calc(var(--size-80) * 1.4);
   border-radius: var(--border-radius-large);
-  background: var(--background-color);
+  background: var(--background-base-color);
 }
 
 .background-screen[data-subtle='true'] {
@@ -66,7 +66,7 @@
 
 .background-screen .width-bar {
   width: 60%;
-  background: var(--background-color);
+  background: var(--background-base-color);
 }
 
 .width-extent {
@@ -180,7 +180,7 @@
   margin: 0 calc(var(--size-80) * 0.4);
   border: var(--border);
   border-radius: var(--border-radius);
-  background: var(--background-color);
+  background: var(--background-base-color);
   box-shadow: var(--material-elevated-shadow);
   transform: rotateX(60deg) rotateZ(-45deg);
 }
@@ -262,7 +262,7 @@
 
 .overlay-panel {
   border: var(--border);
-  background: var(--background-color);
+  background: var(--background-base-color);
   box-shadow: var(--material-elevated-shadow);
 }
 

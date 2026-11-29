@@ -27,5 +27,5 @@
 /* 짙은 원 사이에 옅은 원을 섞어 명암에 리듬을 준다. */
 .likes-bubble:nth-child(3n) {
   background: var(--primary-subtle-color);
-  color: var(--foreground-color);
+  color: var(--foreground-base-color);
 }

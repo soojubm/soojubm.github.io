@@ -210,7 +210,7 @@ const main = html`
         </fff-flex>
       </fff-grid>
 
-      <fff-fixed-top style="top: var(--navbar-height); background: var(--background-color)">
+      <fff-fixed-top style="top: var(--navbar-height); background: var(--background-base-color)">
         <fff-toggle-button-group
           id="section-nav"
           value="detail"

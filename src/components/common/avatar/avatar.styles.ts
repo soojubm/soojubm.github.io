@@ -25,7 +25,7 @@ const avatarSizeTokens: AttributeTokens<Exclude<AvatarSize, '40'>> = {
 const avatarVariantTokens: AttributeTokens<AvatarVariant> = {
   primary: { border: 'var(--avatar-border)' },
   secondary: {
-    '--avatar-background-color': 'var(--background-color)',
+    '--avatar-background-color': 'var(--background-base-color)',
     '--avatar-border': 'var(--border)',
   },
   tertiary: {
@@ -40,7 +40,7 @@ export const avatarStyles = css`
     --avatar-width: var(--size-40);
     --avatar-height: var(--size-40);
     --avatar-background-color: var(--background-subtle-color);
-    --avatar-icon-color: var(--foreground-color);
+    --avatar-icon-color: var(--foreground-base-color);
     --avatar-border: var(--border-transparent);
     --avatar-border-radius: var(--border-radius);
     --avatar-font-size: var(--font-size-18);

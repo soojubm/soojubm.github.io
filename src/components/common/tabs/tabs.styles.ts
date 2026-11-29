@@ -14,7 +14,7 @@ export const tabsStyles = css`
     scrollbar-width: none;
 
     --tablist-indicator-background-color: var(--interaction-selected-foreground-color);
-    --tablist-border-color: var(--border-color);
+    --tablist-border-color: var(--border-base-color);
     --tablist-border-width: var(--border-width);
     --tablist-pill-indicator-background-color: var(--interaction-selected-background-color);
     --tablist-pill-border: var(--border-transparent);
@@ -89,6 +89,6 @@ export const tabsStyles = css`
   }
 
   :host([variant='text']) fff-tab[aria-selected='true'] {
-    --tab-text-color: var(--foreground-color);
+    --tab-text-color: var(--foreground-base-color);
   }
 `

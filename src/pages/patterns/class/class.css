@@ -1,14 +1,14 @@
 .class {
-  --border-color: var(--newneek-line-color);
-  --border: var(--border-width) solid var(--border-color);
-  --primary-color: var(--foreground-color);
+  --border-base-color: var(--newneek-line-color);
+  --border: var(--border-width) solid var(--border-base-color);
+  --primary-color: var(--foreground-base-color);
 
   display: flex;
   flex-direction: column;
   margin: 0 auto;
   /* 기울인 마감 스티커가 마지막 칸 밖으로 흘러도 가로 스크롤이 생기지 않게 한다. */
   overflow-x: clip;
-  color: var(--foreground-color);
+  color: var(--foreground-base-color);
 }
 
 /* 격자로 나뉘는 구획은 셀이 오른쪽·아래 경계만 그리고 컨테이너가 위·왼쪽을 맡는다.
@@ -110,7 +110,7 @@
 .class-intro-image {
   max-width: 480px;
   margin: var(--space-8) auto 0;
-  border: 2px solid var(--border-color);
+  border: 2px solid var(--border-base-color);
 }
 .class-intro-image figcaption {
   padding: var(--space-4);
@@ -198,6 +198,6 @@
   width: 100%;
   border-top: var(--border);
   &:hover {
-    background: var(--background-color);
+    background: var(--background-base-color);
   }
 }

@@ -16,8 +16,8 @@ export class PostPaywall extends LitElement {
       background: linear-gradient(
         to bottom,
         transparent,
-        color-mix(in srgb, var(--background-color) 75%, transparent),
-        var(--background-color)
+        color-mix(in srgb, var(--background-base-color) 75%, transparent),
+        var(--background-base-color)
       );
       position: absolute;
       left: 0;

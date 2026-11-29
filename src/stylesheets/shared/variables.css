@@ -101,13 +101,13 @@
   /* 채울 배경이 없는 클릭 가능한 떠 있는 표면은 hover에서 배경 대신 이 값만큼 떠오른다. */
   --interaction-hover-lift: translateY(-2px);
 
-  --background-color: var(--gray0);
+  --background-base-color: var(--gray0);
   --background-subtle-color: var(--gray100);
   --background-strong-color: var(--gray800);
 
-  --border-color: var(--gray200);
+  --border-base-color: var(--gray200);
 
-  --foreground-color: var(--gray800);
+  --foreground-base-color: var(--gray800);
   --foreground-subtle-color: var(--gray400);
   --foreground-on-strong-color: var(--gray0);
   --foreground-on-primary-color: var(--gray0);
@@ -134,7 +134,7 @@
   --space-1-minus: calc(var(--space-1) * -1);
 
   --border-width: 1px;
-  --border: var(--border-width) solid var(--border-color);
+  --border: var(--border-width) solid var(--border-base-color);
   --border-transparent: var(--border-width) solid transparent;
   --border-danger: var(--border-width) solid var(--border-danger-color);
   --border-selected: var(--border-width) solid var(--interaction-selected-border-color);
@@ -223,8 +223,8 @@
   --interaction-hover-background-color: var(--green-gray100);
   --background-subtle-color: var(--green-gray100);
   --background-strong-color: var(--green-gray800);
-  --border-color: var(--green-gray200);
-  --foreground-color: var(--green-gray800);
+  --border-base-color: var(--green-gray200);
+  --foreground-base-color: var(--green-gray800);
   --foreground-subtle-color: var(--green-gray400);
 }
 
@@ -232,7 +232,7 @@
   --foreground-warning-color: #fdba74;
   --foreground-danger-color: #fca5a5;
 
-  --foreground-color: #d3d4d5;
+  --foreground-base-color: #d3d4d5;
   --foreground-subtle-color: var(--gray400);
   --foreground-on-strong-color: var(--gray800);
   --foreground-on-primary-color: var(--gray800);
@@ -248,41 +248,41 @@
   --interaction-selected-border-color: var(--background-strong-color);
   --border-selected: var(--border-width) solid var(--interaction-selected-border-color);
 
-  --background-color: rgb(33, 33, 33);
+  --background-base-color: rgb(33, 33, 33);
   --background-subtle-color: #2b2b2b;
   --background-strong-color: var(--gray0);
 
-  --material-base-background-color: var(--background-color);
-  --material-chrome-background-color: var(--background-color);
+  --material-base-background-color: var(--background-base-color);
+  --material-chrome-background-color: var(--background-base-color);
   --material-chrome-border: var(--border);
-  --material-overlay-background-color: var(--background-color);
+  --material-overlay-background-color: var(--background-base-color);
   --material-overlay-border: var(--border);
 
   --interaction-hover-background-color: var(--background-subtle-color);
-  --interaction-active-shadow: 0 0 0 2px #c8f3fa, inset 0 0 0 2px var(--background-color);
+  --interaction-active-shadow: 0 0 0 2px #c8f3fa, inset 0 0 0 2px var(--background-base-color);
 
-  --border-color: var(--gray800);
+  --border-base-color: var(--gray800);
 
-  --border: var(--border-width) solid var(--border-color);
+  --border: var(--border-width) solid var(--border-base-color);
 }
 
 /* 그린은 어두운 배경에서도 보이므로 다크 테마의 블랙 뒤집기를 되돌리고, 배경·보더는 초록 틴트로 둔다. */
 :root.color-green [data-theme='dark'] {
-  --background-color: rgb(31, 35, 33);
+  --background-base-color: rgb(31, 35, 33);
   --background-subtle-color: #292f2c;
   --primary-color: var(--green800);
   --primary-subtle-color: var(--green-gray800);
   --foreground-on-primary-color: var(--gray0);
   --foreground-subtle-color: var(--green-gray400);
   --foreground-on-strong-color: var(--green-gray800);
-  --border-color: var(--green-gray800);
+  --border-base-color: var(--green-gray800);
 }
 
 :root [data-theme='brutal'] {
   --brutal-border-color: #000;
   --brutal-border: var(--border-width) solid var(--brutal-border-color);
 
-  --border-color: #000;
+  --border-base-color: #000;
   --border: var(--brutal-border);
   --border-transparent: var(--brutal-border);
   --material-chrome-border: var(--border);
@@ -304,9 +304,9 @@
   --layout-chrome-inset: var(--space-2);
   --navbar-height: calc(var(--size-32) + 1.5rem + var(--layout-chrome-inset) * 2);
   /* 유리 표면이 비쳐 보이도록 배경을 연한 회색으로 둔다 */
-  --background-color: color-mix(in srgb, var(--gray100) 30%, var(--gray0));
+  --background-base-color: color-mix(in srgb, var(--gray100) 30%, var(--gray0));
   --background-subtle-color: var(--gray100);
-  --material-base-background-color: var(--background-color);
+  --material-base-background-color: var(--background-base-color);
 
   /* ===== material-chrome ===== */
   --material-chrome-background-color: color-mix(

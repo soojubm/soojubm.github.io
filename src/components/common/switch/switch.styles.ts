@@ -10,7 +10,7 @@ export const switchStyles = css`
     --switch-background-color: var(--background-subtle-color);
     --switch-thumb-size: var(--switch-height);
     --switch-thumb-border: var(--border);
-    --switch-thumb-background-color: var(--background-color);
+    --switch-thumb-background-color: var(--background-base-color);
     display: block;
     height: var(--switch-height);
     position: relative;

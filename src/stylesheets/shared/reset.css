@@ -19,8 +19,8 @@ html.large-text {
 
 body {
   margin: 0;
-  background: var(--background-color);
-  color: var(--foreground-color);
+  background: var(--background-base-color);
+  color: var(--foreground-base-color);
   font-weight: var(--font-weight-normal);
   font-size: 0.875rem;
 }
@@ -100,7 +100,7 @@ select {
   background: none;
   border: none;
   font: inherit;
-  color: var(--foreground-color);
+  color: var(--foreground-base-color);
 }
 select:focus {
   border: 1px solid;
@@ -129,7 +129,7 @@ button:focus-visible {
 blockquote {
   padding: var(--space-4);
   border: var(--border);
-  border-left: 4px solid var(--border-color);
+  border-left: 4px solid var(--border-base-color);
   border-radius: var(--border-radius) 0 0 0;
   box-sizing: border-box;
 }

@@ -141,7 +141,7 @@ export const scrollbarStyles = css`
   }
   &::-webkit-scrollbar-thumb {
     margin: 0.125rem;
-    background: var(--border-color);
+    background: var(--border-base-color);
     border-radius: var(--border-radius);
   }
   &::-webkit-scrollbar-button {

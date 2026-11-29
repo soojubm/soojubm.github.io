@@ -21,7 +21,7 @@ const rootDeclarations = rootBlock().replace(/\/\*[\s\S]*?\*\//g, '')
 export const rootTokenNames = [...rootDeclarations.matchAll(/--([\w-]+):/g)].map(match => match[1])
 
 // `--x: var(--y)` 꼴 선언에서 한 단계 참조만 뽑는다. 값이 그 토큰 하나로만 이루어져야 하므로
-// `--border: var(--border-width) solid var(--border-color);`처럼 여러 값을 합성하는 선언은 걸리지 않는다.
+// `--border: var(--border-width) solid var(--border-base-color);`처럼 여러 값을 합성하는 선언은 걸리지 않는다.
 const directReferences = new Map(
   [...rootDeclarations.matchAll(/--([\w-]+):\s*var\(--([\w-]+)\)\s*;/g)].map(([, name, source]) => [
     name,

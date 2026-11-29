@@ -10,7 +10,7 @@ const codeTagSizeTokens: AttributeTokens<Exclude<CodeTagSize, 'medium'>> = {
   large: {
     '--tag-height': 'var(--size-32)',
     '--tag-padding-inline': 'var(--space-3)',
-    '--tag-text-size': 'var(--font-size-14)',
+    '--tag-font-size': 'var(--font-size-14)',
   },
 }
 

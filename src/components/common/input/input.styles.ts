@@ -93,7 +93,7 @@ export const inputBaseStyles = css`
     height: auto;
     min-height: var(--input-height);
     outline: none;
-    color: var(--foreground-color);
+    color: var(--foreground-base-color);
     padding: var(--input-padding-block) 0;
     box-sizing: border-box;
     resize: none;

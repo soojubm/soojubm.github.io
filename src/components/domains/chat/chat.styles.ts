@@ -73,7 +73,7 @@ export const myChatBubbleStyles = [
     :host([status='failed']) {
       --chat-bubble-background-color: var(--background-subtle-color);
       --chat-bubble-border: var(--border-danger);
-      --chat-bubble-text-color: var(--foreground-color);
+      --chat-bubble-text-color: var(--foreground-base-color);
     }
 
     .status {

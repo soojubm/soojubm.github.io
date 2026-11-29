@@ -38,7 +38,7 @@ export class Input extends LitElement {
         min-width: 0;
         height: 100%;
         outline: none;
-        color: var(--foreground-color);
+        color: var(--foreground-base-color);
 
         &:focus-visible {
           outline: 0;

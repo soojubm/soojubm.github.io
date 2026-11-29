@@ -17,7 +17,7 @@ export class Timeline extends LitElement {
     :host::before {
       content: '';
       width: var(--border-width);
-      background: var(--border-color);
+      background: var(--border-base-color);
       position: absolute;
       top: 0;
       bottom: 0;

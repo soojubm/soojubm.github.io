@@ -43,7 +43,7 @@
   margin: 0 calc(var(--size-80) * 0.3);
   border: var(--border);
   border-radius: var(--border-radius);
-  background: var(--background-color);
+  background: var(--background-base-color);
   transform: rotateX(60deg) rotateZ(-45deg);
 }
 
@@ -224,7 +224,7 @@ fff-example-stage:hover .motion-dot {
   height: auto;
   font-size: var(--font-size-14);
   font-weight: var(--font-weight-bold);
-  color: var(--foreground-color);
+  color: var(--foreground-base-color);
 }
 
 .kind-figure[data-tier='primitive'][data-kind='typography']::after {
@@ -234,7 +234,7 @@ fff-example-stage:hover .motion-dot {
 .kind-figure[data-tier='primitive'][data-kind='material']::before,
 .kind-figure[data-tier='primitive'][data-kind='material']::after {
   content: '';
-  background: var(--background-color);
+  background: var(--background-base-color);
   box-shadow: var(--shadow-12);
 }
 

@@ -37,9 +37,9 @@ export class ScrollHint extends LitElement {
       background: linear-gradient(
         var(--_gradient-direction),
         transparent 0%,
-        color-mix(in srgb, var(--background-color) 50%, transparent) 55%,
-        color-mix(in srgb, var(--background-color) 82%, transparent) 80%,
-        var(--background-color) 100%
+        color-mix(in srgb, var(--background-base-color) 50%, transparent) 55%,
+        color-mix(in srgb, var(--background-base-color) 82%, transparent) 80%,
+        var(--background-base-color) 100%
       );
     }
 

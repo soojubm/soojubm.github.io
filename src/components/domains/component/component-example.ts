@@ -19,7 +19,7 @@ export class ComponentExample extends LitElement {
       ${unsafeCSS(buildAttributeRules('width', exampleWidthTokens))}
 
       fff-example-stage {
-        border-left-color: var(--foreground-color);
+        border-left-color: var(--foreground-base-color);
       }
     `,
   ]

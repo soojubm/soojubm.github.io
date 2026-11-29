@@ -8,7 +8,7 @@ export const checkboxStyles = css`
     --checkbox-height: var(--size-16);
     --checkbox-border: var(--border);
     --checkbox-border-radius: var(--border-radius);
-    --checkbox-background-color: var(--background-color);
+    --checkbox-background-color: var(--background-base-color);
   }
 
   label {

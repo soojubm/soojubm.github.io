@@ -30,9 +30,9 @@ export const noticeStyles = css`
     --notice-padding: var(--space-3);
     --notice-border-radius: var(--border-radius);
     --notice-border: var(--border);
-    --notice-text-color: var(--foreground-color);
-    --notice-background-color: var(--background-color);
-    --notice-border-color: var(--border-color);
+    --notice-text-color: var(--foreground-base-color);
+    --notice-background-color: var(--background-base-color);
+    --notice-border-color: var(--border-base-color);
   }
 
   ${unsafeCSS(buildAttributeRules('variant', noticeVariantTokens))}

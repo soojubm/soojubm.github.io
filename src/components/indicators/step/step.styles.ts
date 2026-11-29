@@ -19,7 +19,7 @@ export const stepStyles = css`
     content: '';
     width: 100%;
     height: var(--border-width);
-    background: var(--border-color);
+    background: var(--border-base-color);
     position: absolute;
     top: calc(var(--marker-height) / 2);
     left: 0;
@@ -64,7 +64,7 @@ export const stepItemStyles = css`
   }
 
   :host([active]) .label {
-    color: var(--foreground-color);
+    color: var(--foreground-base-color);
   }
 
   /* 세로 단계는 마커 옆에 라벨을 두고, 딸린 내용은 라벨 아래 같은 열에서 이어진다. */

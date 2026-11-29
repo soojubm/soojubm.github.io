@@ -29,7 +29,7 @@ export class TokenSwatches extends LitElement {
       width: var(--size-48);
       height: var(--size-48);
       border-radius: var(--border-radius);
-      background: var(--background-color);
+      background: var(--background-base-color);
     }
 
     .column {

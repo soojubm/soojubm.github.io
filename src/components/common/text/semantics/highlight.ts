@@ -14,7 +14,7 @@ export class Highlight extends LitElement {
 
       mark {
         background: none;
-        color: var(--foreground-color);
+        color: var(--foreground-base-color);
         font-weight: var(--font-weight-bold);
       }
     `,

@@ -15,7 +15,7 @@ export const referenceCellStyles = css`
     gap: var(--space-2);
     min-height: var(--size-48);
     padding: var(--space-3) var(--space-6);
-    color: var(--foreground-color);
+    color: var(--foreground-base-color);
     font-family: var(--font-family-code);
     font-size: var(--font-size-14);
     text-transform: uppercase;

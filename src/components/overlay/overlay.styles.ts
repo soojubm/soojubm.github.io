@@ -82,7 +82,7 @@ export const overlaySurfaceStyles = css`
     border: var(--material-overlay-border);
     border-radius: var(--overlay-panel-border-radius);
     box-shadow: var(--material-overlay-shadow);
-    background: var(--background-color);
+    background: var(--background-base-color);
     box-sizing: border-box;
     overflow: hidden;
 

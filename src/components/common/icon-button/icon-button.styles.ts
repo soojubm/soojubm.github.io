@@ -21,7 +21,7 @@ const iconButtonVariantTokens: AttributeTokens<Exclude<IconButtonVariant, 'terti
   secondary: {
     '--icon-button-border-radius': 'var(--border-radius-full)',
     '--icon-button-border': 'var(--border)',
-    '--icon-button-background-color': 'var(--background-color)',
+    '--icon-button-background-color': 'var(--background-base-color)',
     '--icon-button-shadow': 'var(--material-elevated-shadow)',
   },
   ghost: {
@@ -48,8 +48,12 @@ export const iconButtonSecondarySkinStyles = css`
  * 아이콘 버튼은 아이콘 자체가 채워져 선택을 알리므로 색만 바꾼다.
  */
 export const iconButtonSelectedStyles = css`
+  :host {
+    --icon-button-pressed-text-color: var(--interaction-selected-foreground-color);
+  }
+
   button[aria-pressed='true'] {
-    --icon-button-text-color: var(--interaction-selected-foreground-color);
+    --icon-button-text-color: var(--icon-button-pressed-text-color);
   }
 `
 
@@ -62,7 +66,7 @@ export const iconButtonStyles = css`
     --icon-button-background-color: var(--background-subtle-color);
     --icon-button-border-radius: var(--border-radius);
     --icon-button-border: var(--border-transparent);
-    --icon-button-text-color: var(--foreground-color);
+    --icon-button-text-color: var(--foreground-base-color);
     --icon-button-shadow: none;
   }
 

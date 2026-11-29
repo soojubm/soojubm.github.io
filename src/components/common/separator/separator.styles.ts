@@ -4,7 +4,7 @@ export const separatorStyles = css`
   :host {
     --separator-margin: var(--space-3);
     --separator-border: var(--border);
-    --separator-foreground-background-color: var(--background-color);
+    --separator-foreground-background-color: var(--background-base-color);
 
     position: relative;
   }

@@ -39,7 +39,7 @@ export class UserAvatar extends LitElement {
 
     /* 원의 45° 지점에 점의 중심을 얹는다. 모서리에서 반지름의 29.3%가 그 지점이다. */
     fff-status-dot {
-      outline: calc(var(--border-width) * 2) solid var(--background-color);
+      outline: calc(var(--border-width) * 2) solid var(--background-base-color);
       position: absolute;
       inset-inline-end: calc(14.6% - var(--dot-width) / 2);
       inset-block-end: calc(14.6% - var(--dot-height) / 2);

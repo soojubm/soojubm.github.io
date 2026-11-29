@@ -36,7 +36,7 @@ export class CommentItem extends LitElement {
     slot[name='replies']::slotted(*) {
       margin: var(--space-4) 0 0;
       padding-left: var(--space-4);
-      box-shadow: inset 2px 0 0 var(--border-color);
+      box-shadow: inset 2px 0 0 var(--border-base-color);
       position: relative;
     }
   `

@@ -6,7 +6,7 @@
   max-width: 800px;
   padding-top: calc(var(--space-16) * 2);
   margin-top: 2.5rem;
-  border-top: 2px solid var(--foreground-color);
+  border-top: 2px solid var(--foreground-base-color);
   background: var(--newneek-color);
   position: relative;
 }
@@ -35,9 +35,9 @@
   gap: var(--space-2);
   width: 100%;
   padding: var(--space-2) 0;
-  border-top: 1px solid var(--foreground-color);
-  border-bottom: 2px solid var(--foreground-color);
-  background: var(--background-color);
+  border-top: 1px solid var(--foreground-base-color);
+  border-bottom: 2px solid var(--foreground-base-color);
+  background: var(--background-base-color);
   position: relative;
   z-index: var(--material-zindex-elevated);
 }
@@ -60,14 +60,14 @@
 }
 .today-poll fff-flex > div {
   min-width: 80px;
-  background: var(--background-color);
+  background: var(--background-base-color);
   text-align: center;
 }
 .today-poll fff-flex > div figure {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--foreground-color);
+  border: 2px solid var(--foreground-base-color);
   border-bottom-width: 1px;
 }
 .today-poll fff-flex > div figure span {
@@ -80,7 +80,7 @@
 .today-poll .label {
   display: block;
   padding: 0.25rem 0;
-  border: 2px solid var(--foreground-color);
+  border: 2px solid var(--foreground-base-color);
   border-top: 0;
   background: var(--background-subtle-color);
 }
@@ -89,7 +89,7 @@
   --zigzag-width: 24px;
   --zigzag-height: 12px;
   --zigzag-gap: 8px;
-  --zigzag-color: var(--border-color);
+  --zigzag-color: var(--border-base-color);
   position: relative;
   padding-bottom: calc(var(--zigzag-height) + var(--zigzag-gap));
 }

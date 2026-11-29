@@ -49,7 +49,7 @@ export class ColorToken extends LitElement {
 
       /* 카드 바탕과 같은 색은 면이 사라지므로 스와치에만 경계선을 두른다. */
       .swatch.blends-in {
-        box-shadow: inset 0 0 0 var(--border-width) var(--border-color);
+        box-shadow: inset 0 0 0 var(--border-width) var(--border-base-color);
       }
 
       /* 이 색을 물려받는 상태 역할 태그: 칩 위쪽에 두고 대비쌍을 아래로 민다. */
@@ -79,7 +79,7 @@ export class ColorToken extends LitElement {
       figcaption {
         margin-top: var(--space-2);
         font-family: var(--font-family-code);
-        color: var(--foreground-color);
+        color: var(--foreground-base-color);
       }
     `,
   ]

@@ -23,7 +23,7 @@ export class SearchResultItem extends LitElement {
       }
 
       fff-paragraph {
-        color: var(--foreground-color);
+        color: var(--foreground-base-color);
       }
     `,
   ]

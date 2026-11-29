@@ -9,7 +9,7 @@ export const radioStyles = css`
     --radio-height: var(--size-16);
     --radio-border: var(--border);
     --radio-border-radius: var(--border-radius-full);
-    --radio-background-color: var(--background-color);
+    --radio-background-color: var(--background-base-color);
   }
 
   label {
@@ -36,7 +36,7 @@ export const radioStyles = css`
     --radio-background-color: var(--interaction-selected-foreground-color);
     --radio-border: var(--border-selected);
     animation: radiomark var(--transition-duration) ease-out;
-    box-shadow: 0 0 0 calc(var(--radio-width) / 4) var(--background-color) inset;
+    box-shadow: 0 0 0 calc(var(--radio-width) / 4) var(--background-base-color) inset;
   }
 
   input:focus-visible + label > .indicator {
@@ -55,7 +55,7 @@ export const radioStyles = css`
   /* 선택하면 면 전체가 선택색으로 찼다가 안쪽 링이 자라 점으로 줄어든다. 끝 값은 선택된 규칙의 box-shadow를 그대로 쓴다. */
   @keyframes radiomark {
     from {
-      box-shadow: 0 0 0 0 var(--background-color) inset;
+      box-shadow: 0 0 0 0 var(--background-base-color) inset;
     }
   }
 
@@ -69,7 +69,7 @@ export const radioStyles = css`
 export const radioCardStyles = css`
   :host {
     display: block;
-    --radio-card-background-color: var(--background-color);
+    --radio-card-background-color: var(--background-base-color);
     --radio-card-border: var(--border);
   }
 

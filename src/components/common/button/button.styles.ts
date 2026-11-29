@@ -9,7 +9,7 @@ import { buildAttributeRules, buildDeclarations, type AttributeTokens } from '@/
 export const buttonInteractiveStyles = css`
   /* 눌림 상태는 자기 테두리 색을 지키므로 hover가 덮지 않는다. */
   &:hover:not(:disabled, [aria-pressed='true']) {
-    border-color: var(--border-color);
+    border-color: var(--border-base-color);
   }
 
   &:focus-visible {
@@ -37,9 +37,9 @@ export const buttonBaseStyles = css`
     --button-padding-inline: var(--space-3);
     --button-border-radius: var(--border-radius);
     --button-background-color: var(--background-subtle-color);
-    --button-text-size: inherit;
+    --button-font-size: inherit;
     --button-font-weight: var(--font-weight-normal);
-    --button-text-color: var(--foreground-color);
+    --button-text-color: var(--foreground-base-color);
   }
 
   ${unsafeCSS(buildAttributeRules('size', buttonSizeTokens))}
@@ -65,7 +65,7 @@ export const buttonBaseStyles = css`
     box-sizing: border-box;
 
     font-family: var(--font-family);
-    font-size: var(--button-text-size);
+    font-size: var(--button-font-size);
     font-weight: var(--button-font-weight);
     color: var(--button-text-color);
 
@@ -80,7 +80,7 @@ const buttonVariantTokens: AttributeTokens<ButtonVariant> = {
     '--button-text-color': 'var(--foreground-on-primary-color)',
   },
   secondary: {
-    '--button-text-color': 'var(--foreground-color)',
+    '--button-text-color': 'var(--foreground-base-color)',
   },
   tertiary: {
     '--button-background-color': 'transparent',
@@ -109,9 +109,15 @@ export const buttonVariantSkin = (variant: keyof typeof buttonVariantTokens) =>
 
 /** 누름 상태는 표준 aria-pressed로 표현하므로, 스킨도 해당 attribute selector를 단일 기준으로 둔다. */
 export const buttonSelectedStyles = css`
+  :host {
+    --button-pressed-background-color: var(--interaction-selected-background-color);
+    --button-pressed-text-color: var(--interaction-selected-foreground-color);
+    --button-pressed-border: var(--border-selected);
+  }
+
   button[aria-pressed='true'] {
-    --button-background-color: var(--interaction-selected-background-color);
-    --button-text-color: var(--interaction-selected-foreground-color);
-    --button-border: var(--border-selected);
+    --button-background-color: var(--button-pressed-background-color);
+    --button-text-color: var(--button-pressed-text-color);
+    --button-border: var(--button-pressed-border);
   }
 `

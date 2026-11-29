@@ -27,7 +27,7 @@ export class AvatarGroup extends LitElement {
 
     .avatars > * {
       margin-left: -6px;
-      outline: 4px solid var(--background-color);
+      outline: 4px solid var(--background-base-color);
     }
 
     .avatars > *:first-child {
@@ -37,7 +37,7 @@ export class AvatarGroup extends LitElement {
     .label {
       font-size: var(--font-size-14);
       line-height: var(--size-24);
-      color: var(--foreground-color);
+      color: var(--foreground-base-color);
     }
   `
   @property({ attribute: false }) avatars: AvatarItem[] = []

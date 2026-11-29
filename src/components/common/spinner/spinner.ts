@@ -22,7 +22,7 @@ export class Spinner extends LitElement {
     :host([variant='section']) {
       --spinner-width: var(--size-32);
       --spinner-height: var(--size-32);
-      --spinner-track-color: var(--border-color);
+      --spinner-track-color: var(--border-base-color);
       --spinner-indicator-color: var(--primary-color);
 
       flex-direction: column;

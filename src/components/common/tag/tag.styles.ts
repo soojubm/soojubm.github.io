@@ -22,10 +22,10 @@ const defineToneMap = <Map extends Record<string, TagTone>>(map: Map) => map
 
 export const tagToneStyles = {
   default: {
-    background: 'var(--background-color)',
+    background: 'var(--background-base-color)',
   },
   gold: {
-    background: 'color-mix(in srgb, var(--accent-color) 65%, var(--background-color))',
+    background: 'color-mix(in srgb, var(--accent-color) 65%, var(--background-base-color))',
     textColor: 'var(--gray800)',
     border: 'var(--border-transparent)',
   },
@@ -83,9 +83,9 @@ export const tagStyles = css`
     --tag-gap: var(--space-1);
     --tag-border: var(--border);
     --tag-border-radius: var(--border-radius);
-    --tag-background-color: var(--background-color);
-    --tag-text-color: var(--foreground-color);
-    --tag-text-size: var(--font-size-12);
+    --tag-background-color: var(--background-base-color);
+    --tag-text-color: var(--foreground-base-color);
+    --tag-font-size: var(--font-size-12);
 
     display: inline-flex;
     align-items: center;
@@ -101,7 +101,7 @@ export const tagStyles = css`
     background-color: var(--tag-background-color);
     color: var(--tag-text-color);
     white-space: nowrap;
-    font-size: var(--tag-text-size);
+    font-size: var(--tag-font-size);
     line-height: 1;
   }
 

@@ -18,7 +18,7 @@ export class ReadMoreButton extends LitElement {
         display: inline;
         border-radius: var(--border-radius);
         font-weight: var(--font-weight-bold);
-        color: var(--foreground-color);
+        color: var(--foreground-base-color);
 
         &:focus-visible {
           ${focusRingStyles};

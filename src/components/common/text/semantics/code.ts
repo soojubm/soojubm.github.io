@@ -22,7 +22,7 @@ export class Code extends LitElement {
         border: var(--border);
         border-radius: var(--border-radius);
         box-sizing: border-box;
-        background: var(--background-color);
+        background: var(--background-base-color);
         ${codeTextStyles};
         color: var(--foreground-danger-color);
       }

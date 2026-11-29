@@ -11,8 +11,8 @@
   width: var(--size-40);
   height: var(--size-40);
   border-radius: var(--border-radius);
-  background: var(--background-color);
-  box-shadow: inset 0 0 0 var(--border-width) var(--border-color);
+  background: var(--background-base-color);
+  box-shadow: inset 0 0 0 var(--border-width) var(--border-base-color);
 }
 
 /* 칸 바탕이 흰색이라 hover 배경 채움이 보이고, 떠오르는 lift도 함께 그린다. */
@@ -93,7 +93,7 @@
 }
 
 .cue-figure[data-cue='elevated']::before {
-  background: var(--background-color);
+  background: var(--background-base-color);
   box-shadow: var(--material-elevated-shadow);
   transform: var(--interaction-hover-lift);
 }

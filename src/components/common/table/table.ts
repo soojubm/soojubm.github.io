@@ -25,7 +25,7 @@ export class Table extends LitElement {
         --table-row-border: var(--border);
         --table-cell-padding: var(--space-2) 0;
         --table-cell-padding-inline: var(--space-2);
-        --table-cell-background-color: var(--background-color);
+        --table-cell-background-color: var(--background-base-color);
         --table-checkbox-column-width: var(--size-32);
 
         display: block;

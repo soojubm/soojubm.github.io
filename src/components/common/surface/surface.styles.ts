@@ -27,7 +27,7 @@ const surfaceVariants: Record<SurfaceVariant, Record<string, string>> = {
   },
   paper: {
     '--surface-border': 'var(--border-transparent)',
-    '--surface-background-color': 'var(--background-color)',
+    '--surface-background-color': 'var(--background-base-color)',
   },
   outlined: {},
   filled: surfaceFilledTokens,
@@ -62,7 +62,7 @@ export const surfaceBaseStyles = css`
   --surface-padding: var(--space-4);
   --surface-border: var(--border);
   --surface-border-radius: var(--border-radius);
-  --surface-background-color: var(--background-color);
+  --surface-background-color: var(--background-base-color);
   --surface-text-color: inherit;
   --surface-shadow: none;
 

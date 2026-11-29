@@ -55,7 +55,7 @@ export class BottomBar extends LitElement {
         min-width: var(--bottom-bar-item-min-width);
         padding-bottom: var(--space-1);
         border-radius: var(--border-radius);
-        color: var(--foreground-color);
+        color: var(--foreground-base-color);
         position: relative;
         z-index: var(--material-zindex-elevated);
       }
@@ -69,7 +69,7 @@ export class BottomBar extends LitElement {
       }
 
       fff-caption {
-        --foreground-subtle-color: var(--foreground-color);
+        --foreground-subtle-color: var(--foreground-base-color);
       }
 
       a[aria-current='page'] fff-avatar {

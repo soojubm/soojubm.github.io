@@ -5,6 +5,7 @@ import type { DotTone } from '@/components/common/dot/dot.styles'
 import type { TagTone } from '@/components/common/tag/tag.styles'
 import type { ComponentReferenceItemData } from '@/components/domains/component'
 
+import { code } from '@/components/domains/component'
 import { referencesOtherTokens, rootTokenNames } from '@/components/domains/component/token-values'
 import { WORD_CATEGORIES } from '@/components/domains/component/token.utils'
 import { renderPage } from '@/components/layouts/base-layouts'
@@ -173,14 +174,14 @@ const renderSpaceStage = (tokens: string[]) =>
  * 값에서 나오지 않는 설계 판단이라 여기서만 손으로 쓰고, 값과 명도 대비는 카드가 직접 잰다.
  */
 const backgroundPairs: Record<string, string[]> = {
-  'background-color': [
-    'foreground-color',
+  'background-base-color': [
+    'foreground-base-color',
     'foreground-subtle-color',
     'foreground-warning-color',
     'foreground-danger-color',
   ],
   'background-subtle-color': [
-    'foreground-color',
+    'foreground-base-color',
     'foreground-warning-color',
     'foreground-danger-color',
   ],
@@ -221,7 +222,8 @@ const blurSwatches = (tokens: string[]) =>
 
 const opacitySwatches = (tokens: string[]) =>
   tokens.map(
-    token => `background: color-mix(in srgb, var(--background-color) var(--${token}), transparent)`,
+    token =>
+      `background: color-mix(in srgb, var(--background-base-color) var(--${token}), transparent)`,
   )
 
 /**
@@ -312,7 +314,7 @@ const borderSwatches = (tokens: string[]) =>
   tokens.map(token => {
     const border =
       token === 'border-width'
-        ? `var(--border-width) solid var(--foreground-color)`
+        ? `var(--border-width) solid var(--foreground-base-color)`
         : `var(--${token})`
     return `border: ${border}; background: var(--background-subtle-color)`
   })
@@ -499,32 +501,53 @@ const namePartTones: Record<NamePart, TagTone> = {
   kind: 'green',
 }
 
-/** 세기·대비 표면과 상태 규칙마다 Semantic Token 이름의 각 자리에 실제로 쓰는 단어를 모두 늘어놓는다. */
+/** 세기·의미·대비 표면과 상태 규칙마다 Semantic Token 이름의 각 자리에 실제로 쓰는 단어를 모두 늘어놓는다. */
 const semanticNameAnatomies: NameSegment[][] = [
   [
     { texts: ['background', 'foreground', 'border'], part: 'target', label: '대상' },
     {
-      texts: ['subtle', 'strong', 'on-strong', 'on-primary', 'on-danger'],
+      texts: [
+        'base',
+        'subtle',
+        'strong',
+        'warning',
+        'danger',
+        'on-strong',
+        'on-primary',
+        'on-danger',
+      ],
       part: 'modifier',
-      label: '세기·대비 표면',
+      label: '세기·의미·대비 표면',
     },
     { texts: ['color'], part: 'kind', label: '값의 종류' },
   ],
   [
     { texts: ['interaction'], part: 'target', label: '대상' },
-    { texts: ['hover', 'active', 'focus', 'selected'], part: 'modifier', label: '상태' },
     {
-      texts: ['background-color', 'foreground-color', 'border-color', 'outline', 'shadow', 'lift'],
+      texts: ['hover', 'active', 'focus', 'selected', 'disabled'],
+      part: 'modifier',
+      label: '상태',
+    },
+    {
+      texts: [
+        'background-color',
+        'foreground-color',
+        'border-color',
+        'outline',
+        'shadow',
+        'opacity',
+        'lift',
+      ],
       part: 'kind',
       label: '값의 종류',
     },
   ],
 ]
 
-/** Component Token은 대상 자리에 컴포넌트명을 두고, 상태와 값의 종류에 쓰는 단어를 모두 늘어놓는다. */
+/** Component Token은 첫 자리에 컴포넌트명을 두고, 상태와 값의 종류에 쓰는 단어를 모두 늘어놓는다. */
 const componentNameAnatomy: NameSegment[] = [
   { texts: ['button'], part: 'name', label: '컴포넌트' },
-  { texts: [...componentStateWords], part: 'modifier', label: '상태' },
+  { texts: [...componentStateWords], part: 'modifier', label: '상태 (상태별 값이 있을 때)' },
   { texts: [...componentKindWords], part: 'kind', label: '값의 종류' },
 ]
 
@@ -594,9 +617,16 @@ const main = html`
           heading-level="3"
           heading="이름 규칙"
           .texts=${[
-            '기본값에는 base·default를 붙이지 않는다. base가 대상 이름인 material-base는 예외로 그대로 쓴다.',
-            '같은 값을 쓰더라도 역할이 다르면 이름을 나눈다. foreground-color와 background-strong-color는 라이트 테마에서 같은 gray800이지만, 다크 테마에서는 서로 다른 값으로 바뀐다.',
-            '강한 표면 위 글자색은 on- 뒤에 표면 이름을 붙인다. 테마가 표면 색을 바꿀 때 그 위 글자색도 같은 이름으로 함께 바꿀 수 있어, 테마마다 대비가 깨지지 않는다.',
+            html`
+              같은 값을 쓰더라도 역할이 다르면 이름을 나눈다. ${code('foreground-base-color')}와
+              ${code('background-strong-color')}는 라이트 테마에서 같은 ${code('gray800')}이지만, 한
+              이름으로 묶으면 다크 테마가 글자색과 표면색을 따로 정할 수 없다
+            `,
+            html`
+              기본 글자색으로는 대비가 부족한 표면 위 글자색은 ${code('on-')} 뒤에 그 표면 이름을
+              붙인다. 이름이 짝인 표면을 가리켜, 테마가 표면 색을 바꿀 때 함께 바꿀 글자색을 놓치지
+              않고 어느 테마에서도 대비가 깨지지 않는다
+            `,
           ]}
         >
           <fff-example-stage>

@@ -26,7 +26,7 @@ export class ColorChip extends withTogglePressed(LitElement) {
       /* radio처럼 안쪽에 배경색 링을 둘러 칠한 색과 선택 테두리 사이를 띄운다. */
       button[aria-pressed='true'] {
         border-color: var(--interaction-selected-border-color);
-        box-shadow: 0 0 0 calc(var(--size-32) / 16) var(--background-color) inset;
+        box-shadow: 0 0 0 calc(var(--size-32) / 16) var(--background-base-color) inset;
       }
     `,
   ]

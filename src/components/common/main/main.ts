@@ -15,7 +15,7 @@ export class Main extends LitElement {
       padding: var(--layout-main-space-top) var(--layout-padding-inline) calc(var(--space-4) * 6);
       padding-left: var(--main-padding-left);
       box-sizing: border-box;
-      background-color: var(--background-color);
+      background-color: var(--background-base-color);
       position: relative;
       /* 본문 바로가기로 이동했을 때 고정된 navbar가 본문 위쪽을 가리지 않게 한다. */
       scroll-margin-top: var(--navbar-height);
