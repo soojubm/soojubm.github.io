@@ -22,6 +22,9 @@ export const iconStyles = css`
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 1em;
+    height: 1em;
+    background-color: currentColor;
     font-size: 1rem;
   }
 

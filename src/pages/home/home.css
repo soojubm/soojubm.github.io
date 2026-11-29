@@ -521,11 +521,6 @@
   border-bottom: var(--home-border);
 }
 
-/* 셀 host의 display가 hidden 속성을 덮지 않도록 한다. */
-.reference-grid fff-reference-cell[hidden] {
-  display: none;
-}
-
 /*
  * 원칙마다 하나씩 그리는 선 그림. 검정 선(--home-border)과 코드체 페이지의 결을 따라 선 위주로만 그리고,
  * 강조에만 category 주황 면을 쓴다. 모션은 천천히 오가며, 움직임을 줄이면 멈춘 모습으로 보인다.

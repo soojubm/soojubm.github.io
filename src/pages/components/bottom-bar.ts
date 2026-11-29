@@ -32,9 +32,9 @@ const componentProps: ComponentPropItemData[] = [
 ]
 
 const navItems: BottomBarItem[] = [
-  { label: '홈', href: '#', icon: 'home-simple-door', active: true },
-  { label: '검색', href: '#', icon: 'search' },
-  { label: '설정', href: '#', icon: 'settings' },
+  { label: '홈', href: '#', icon: 'house', active: true },
+  { label: '검색', href: '#', icon: 'loop' },
+  { label: '설정', href: '#', icon: 'gear' },
 ]
 
 const exampleCode = `<fff-bottom-bar .items=\${navItems}></fff-bottom-bar>`

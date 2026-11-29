@@ -72,7 +72,7 @@ const sizeCode = `<fff-list-item-group>
 </fff-list-item-group>`
 
 const leadingCode = `<fff-list-item-group>
-  <fff-list-item icon="user" label="아이콘"></fff-list-item>
+  <fff-list-item icon="person" label="아이콘"></fff-list-item>
   <fff-list-item emoji="🦔" label="이모지"></fff-list-item>
   <fff-list-item .avatar=\${{ src: '...', shape: 'circle' }} label="아바타"></fff-list-item>
 </fff-list-item-group>

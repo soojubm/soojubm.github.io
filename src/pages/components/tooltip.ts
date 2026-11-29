@@ -49,13 +49,13 @@ const componentFeatures: ComponentFeatureItem[] = [
 ]
 
 const defaultCode = `<fff-tooltip content="...">
-  <fff-icon slot="trigger" name="help-circle" role="img" aria-label="해임건의 요건 도움말" tabindex="0"></fff-icon>
+  <fff-icon slot="trigger" name="question-circle" role="img" aria-label="해임건의 요건 도움말" tabindex="0"></fff-icon>
 </fff-tooltip>`
 
 const placementCode = `<fff-button-group>
-  <fff-icon-button icon="user" aria-label="좌측 정렬" tooltip-placement="bottom-start"></fff-icon-button>
-  <fff-icon-button icon="user" aria-label="가운데 정렬" tooltip-placement="bottom"></fff-icon-button>
-  <fff-icon-button icon="user" aria-label="우측 정렬" tooltip-placement="bottom-end"></fff-icon-button>
+  <fff-icon-button icon="person" aria-label="좌측 정렬" tooltip-placement="bottom-start"></fff-icon-button>
+  <fff-icon-button icon="person" aria-label="가운데 정렬" tooltip-placement="bottom"></fff-icon-button>
+  <fff-icon-button icon="person" aria-label="우측 정렬" tooltip-placement="bottom-end"></fff-icon-button>
 </fff-button-group>`
 
 const main = html`
@@ -83,7 +83,7 @@ const main = html`
           >
             <fff-icon
               slot="trigger"
-              name="help-circle"
+              name="question-circle"
               role="img"
               aria-label="해임건의 요건 도움말"
               tabindex="0"

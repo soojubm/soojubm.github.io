@@ -45,7 +45,7 @@ const labelCode = `<fff-textfield label="이메일" placeholder="name@example.co
 <fff-textfield label="이메일" description="..." placeholder="name@example.com"></fff-textfield>`
 
 const iconCode = `<fff-textfield placeholder="name@example.com">
-  <fff-icon slot="leading" name="mail"></fff-icon>
+  <fff-icon slot="leading" name="letter"></fff-icon>
 </fff-textfield>
 <fff-textfield type="date" placeholder="YYYY. MM. DD.">
   <fff-icon slot="trailing" name="calendar"></fff-icon>
@@ -219,7 +219,7 @@ const main = html`
     <fff-component-section heading="NewsletterField">
       <form>
         <fff-textfield type="email" placeholder="Enter Your Email..">
-          <fff-icon slot="leading" name="mail"></fff-icon>
+          <fff-icon slot="leading" name="letter"></fff-icon>
           <fff-button slot="trailing" type="submit" variant="primary" size="medium">
             뉴스레터 구독
           </fff-button>

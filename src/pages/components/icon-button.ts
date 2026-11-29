@@ -40,8 +40,8 @@ const variantCode = `<fff-button-group>
 </fff-button-group>`
 
 const sizeCode = `<fff-button-group>
-  <fff-icon-button icon="xmark" size="medium" aria-label="medium"></fff-icon-button>
-  <fff-icon-button icon="xmark" size="small" aria-label="small"></fff-icon-button>
+  <fff-icon-button icon="times" size="medium" aria-label="medium"></fff-icon-button>
+  <fff-icon-button icon="times" size="small" aria-label="small"></fff-icon-button>
 </fff-button-group>`
 
 const stateCode = `<fff-button-group>

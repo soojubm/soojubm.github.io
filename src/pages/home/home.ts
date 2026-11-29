@@ -21,13 +21,6 @@ interface Reference {
 // 레퍼런스는 references.json에서 읽고, 분류 순서 → 브랜드 → 페이지 순으로 정렬한다.
 const REFERENCE_CATEGORY_ORDER: ReferenceCategory[] = ['os', 'general', 'company']
 
-const REFERENCE_FILTER_OPTIONS = [
-  { value: 'all', label: 'All' },
-  { value: 'os', label: 'OS' },
-  { value: 'general', label: 'General' },
-  { value: 'company', label: 'Company' },
-]
-
 const sortedReferences = [...(referencesData as Reference[])].sort(
   (a, b) =>
     REFERENCE_CATEGORY_ORDER.indexOf(a.category) - REFERENCE_CATEGORY_ORDER.indexOf(b.category) ||
@@ -357,7 +350,11 @@ const main = html`
               <li class="foundation-row">
                 <div class="foundation-name">
                   <span class="foundation-badge" data-axis=${id}>
-                    <fff-icon name=${FOUNDATION_ICONS[id]} aria-hidden="true"></fff-icon>
+                    <fff-icon
+                      name=${FOUNDATION_ICONS[id]}
+                      size="large"
+                      aria-hidden="true"
+                    ></fff-icon>
                   </span>
                   <fff-heading level="3">${name}</fff-heading>
                 </div>
@@ -441,21 +438,10 @@ const main = html`
 
       <fff-flex direction="column" gap="6">
         ${renderRepeatTitle('References')}
-        <fff-toggle-button-group
-          class="js-reference-filter"
-          aria-label="Reference category"
-          value="all"
-          .options=${REFERENCE_FILTER_OPTIONS}
-        ></fff-toggle-button-group>
-        <div class="reference-grid js-reference-grid">
+        <div class="reference-grid">
           ${sortedReferences.map(
-            ({ category, href, brand, page }) => html`
-              <fff-reference-cell
-                data-category=${category}
-                href=${href}
-                brand=${brand}
-                page=${page}
-              ></fff-reference-cell>
+            ({ href, brand, page }) => html`
+              <fff-reference-cell href=${href} brand=${brand} page=${page}></fff-reference-cell>
             `,
           )}
         </div>
@@ -469,25 +455,8 @@ renderPage(main, {
   closeSidebar: true,
   initialize: () => {
     setupScrollSpySampler()
-    setupReferenceFilter()
   },
 })
-
-// 분류 버튼을 고르면 그 분류의 레퍼런스만 남기고, All이면 모두 보인다.
-function setupReferenceFilter() {
-  const filter = document.querySelector<ToggleButtonGroup>('.js-reference-filter')
-  const cells = Array.from(
-    document.querySelectorAll<HTMLElement>('.js-reference-grid fff-reference-cell'),
-  )
-  if (!filter || !cells.length) return
-
-  filter.addEventListener('change', event => {
-    const { value } = (event as CustomEvent<{ value: string }>).detail
-    cells.forEach(cell => {
-      cell.hidden = value !== 'all' && cell.dataset.category !== value
-    })
-  })
-}
 
 function setupScrollSpySampler() {
   const sampler = document.querySelector<HTMLElement>('.js-scroll-spy-sampler')

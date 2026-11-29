@@ -200,7 +200,7 @@ const main = html`
           >
             <fff-flex slot="figure" align-items="center" gap="1">
               <fff-icon-button
-                icon="fast-arrow-left"
+                icon="rewind"
                 variant="secondary"
                 aria-label="첫 페이지로 이동"
               ></fff-icon-button>
@@ -208,7 +208,7 @@ const main = html`
               <fff-text>7 / 50</fff-text>
               <fff-next-button aria-label="다음 페이지로 이동"></fff-next-button>
               <fff-icon-button
-                icon="fast-arrow-right"
+                icon="fast-forward"
                 variant="secondary"
                 aria-label="마지막 페이지로 이동"
               ></fff-icon-button>

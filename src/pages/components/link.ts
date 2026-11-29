@@ -43,7 +43,7 @@ const pagerCode = `<fff-pager
   .next=\${{ href: 'button.html', heading: 'Button', description: '다음 문서' }}
 ></fff-pager>`
 
-const linkPromptCode = `<fff-link-prompt icon="message" message="궁금증이 해결되지 않는다면?" link-label="지금 문의하기" href="#"></fff-link-prompt>`
+const linkPromptCode = `<fff-link-prompt icon="text-bubble" message="궁금증이 해결되지 않는다면?" link-label="지금 문의하기" href="#"></fff-link-prompt>`
 
 const readMoreParagraphCode = `<fff-read-more-paragraph max-length="120" content="긴 문단의 전체 내용"></fff-read-more-paragraph>
 <fff-keyword-tag-group .keywords=\${keywords}></fff-keyword-tag-group>`

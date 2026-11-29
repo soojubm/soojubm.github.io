@@ -40,7 +40,7 @@ const groupAvatars: AvatarItem[] = [
 ]
 
 const variantCode = AVATAR_VARIANTS.map(
-  variant => `<fff-avatar variant="${variant}" size="40" icon="profile-circle"></fff-avatar>`,
+  variant => `<fff-avatar variant="${variant}" size="40" icon="person-circle"></fff-avatar>`,
 ).join('\n')
 
 const sizeCode = [...AVATAR_SIZES]
@@ -50,7 +50,7 @@ const sizeCode = [...AVATAR_SIZES]
   .join('\n')
 
 const shapeCode = `<fff-avatar size="40" shape="circle" src="..."></fff-avatar>
-<fff-avatar size="40" icon="github"></fff-avatar>`
+<fff-avatar size="40" icon="simple-icons:github"></fff-avatar>`
 
 const fallbackCode = `<fff-avatar size="40"></fff-avatar>
 <fff-avatar size="40">MM</fff-avatar>

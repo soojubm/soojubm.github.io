@@ -116,8 +116,8 @@ const nameCards: {
         hidden-label
         value="grid"
         .options=${[
-          { value: 'grid', icon: 'view-grid', label: 'Grid view' },
-          { value: 'list', icon: 'table-rows', label: 'List view' },
+          { value: 'grid', icon: 'grid', label: 'Grid view' },
+          { value: 'list', icon: 'list', label: 'List view' },
         ]}
       ></fff-toggle-button-group>
     `,
@@ -552,8 +552,8 @@ const main = html`
                     '반복되는 항목은 서로 다른 아이콘으로 구분하고, 파괴적 항목은 실수를 막도록 드러냅니다.',
                   figure: html`
                     <fff-menu-item-group slot="figure" aria-label="계정 메뉴">
-                      <fff-menu-item-action icon="user" label="프로필"></fff-menu-item-action>
-                      <fff-menu-item-action icon="settings" label="설정"></fff-menu-item-action>
+                      <fff-menu-item-action icon="person" label="프로필"></fff-menu-item-action>
+                      <fff-menu-item-action icon="gear" label="설정"></fff-menu-item-action>
                       <fff-menu-item-action
                         icon="trash"
                         label="계정 삭제"
@@ -567,10 +567,10 @@ const main = html`
                     '항목마다 같은 아이콘을 달면 구분에 도움이 되지 않고 장식에 그칩니다.',
                   figure: html`
                     <fff-menu-item-group slot="figure" aria-label="계정 메뉴">
-                      <fff-menu-item-action icon="box-iso" label="프로필"></fff-menu-item-action>
-                      <fff-menu-item-action icon="box-iso" label="설정"></fff-menu-item-action>
+                      <fff-menu-item-action icon="gift" label="프로필"></fff-menu-item-action>
+                      <fff-menu-item-action icon="gift" label="설정"></fff-menu-item-action>
                       <fff-menu-item-action
-                        icon="box-iso"
+                        icon="gift"
                         label="계정 삭제"
                         destructive
                       ></fff-menu-item-action>
@@ -589,11 +589,7 @@ const main = html`
                 {
                   description: '검색은 돋보기처럼 누구나 아는 기호로 나타냅니다.',
                   figure: html`
-                    <fff-icon-button
-                      slot="figure"
-                      icon="search"
-                      aria-label="검색"
-                    ></fff-icon-button>
+                    <fff-icon-button slot="figure" icon="loop" aria-label="검색"></fff-icon-button>
                   `,
                 },
                 {
@@ -601,7 +597,7 @@ const main = html`
                   figure: html`
                     <fff-icon-button
                       slot="figure"
-                      icon="cube-scan"
+                      icon="eye-frame"
                       aria-label="검색"
                     ></fff-icon-button>
                   `,

@@ -44,8 +44,8 @@ const componentFeatures: ComponentFeatureItem[] = [
 ]
 
 const iconOnlyViewOptions: OptionItem[] = [
-  { value: 'grid', icon: 'view-grid', label: 'Grid view' },
-  { value: 'list', icon: 'table-rows', label: 'List view' },
+  { value: 'grid', icon: 'grid', label: 'Grid view' },
+  { value: 'list', icon: 'list', label: 'List view' },
 ]
 
 const labelOnlyViewOptions: OptionItem[] = [
@@ -54,8 +54,8 @@ const labelOnlyViewOptions: OptionItem[] = [
 ]
 
 const labeledIconViewOptions: OptionItem[] = [
-  { label: 'Grid', value: 'grid', icon: 'view-grid' },
-  { label: 'List', value: 'list', icon: 'table-rows' },
+  { label: 'Grid', value: 'grid', icon: 'grid' },
+  { label: 'List', value: 'list', icon: 'list' },
 ]
 
 const densityOptions: OptionItem[] = [
