@@ -7,7 +7,6 @@ import type { ComponentReferenceItemData } from '@/components/domains/component'
 
 import { code } from '@/components/domains/component'
 import { referencesOtherTokens, rootTokenNames } from '@/components/domains/component/token-values'
-import { WORD_CATEGORIES } from '@/components/domains/component/token.utils'
 import { renderPage } from '@/components/layouts/base-layouts'
 import './tokens.css'
 
@@ -326,27 +325,65 @@ const borderStyleTokens = sectionTokens('border').filter(name => name !== 'borde
 const radiusSwatches = (tokens: string[]) =>
   tokens.map(token => `border: var(--border); border-radius: var(--${token})`)
 
-interface EasingTrack {
+interface MotionTrack {
+  duration: string
   easing: string
-  label: string
 }
 
-const renderMotionStage = (tracks: EasingTrack[]) =>
-  tracks.map(
-    ({ easing, label }) => html`
+const renderMotionStage = (tracks: MotionTrack[]) =>
+  tracks.map(({ duration, easing }) => {
+    const style = `transition-duration: var(--${duration}); transition-timing-function: var(--${easing})`
+    return html`
       <fff-flex direction="column" gap="2">
         <div class="motion-track">
-          <div class="motion-dot" style="transition-timing-function: ${easing}"></div>
+          <div class="motion-dot" style=${style}></div>
         </div>
-        <fff-caption>${label}</fff-caption>
+        <fff-caption>${duration} · ${easing}</fff-caption>
       </fff-flex>
-    `,
-  )
+    `
+  })
 
-const motionTracks: EasingTrack[] = [
-  { easing: 'var(--transition-easing)', label: 'transition-easing' },
-  { easing: 'var(--transition-easing-open)', label: 'transition-easing-open' },
+const motionTracks: MotionTrack[] = [
+  { duration: 'transition-duration', easing: 'transition-easing' },
+  { duration: 'transition-duration-open', easing: 'transition-easing-open' },
 ]
+
+// 순서대로 나타나는 항목이 첫 항목 뒤에 늦게 시작하는 정도. 첫 항목은 delay 없이 시작한다.
+const loopingMotionColumns = [
+  { label: '컴포넌트', width: '160px' },
+  { label: 'duration', width: '100px' },
+  { label: 'easing', width: '100px' },
+  { label: 'delay', width: '260px' },
+]
+
+// 끝없이 반복되는 모션이 쓰는 값. 상태 전환이 아니라 transition 토큰을 쓰지 않는 값이 많아 메모로 남긴다.
+const loopingMotionRows = html`
+  <tr>
+    <th scope="row">spinner</th>
+    <td>0.8s</td>
+    <td>linear</td>
+    <td>없음</td>
+  </tr>
+  <tr>
+    <th scope="row">typing-indicator</th>
+    <td>0.6s</td>
+    <td>ease</td>
+    <td>transition-delay-first, transition-delay-second</td>
+  </tr>
+`
+
+const staggerDelays = [undefined, 'transition-delay-first', 'transition-delay-second']
+
+const renderStaggerStage = () =>
+  staggerDelays.map(delay => {
+    const style = delay ? `transition-delay: var(--${delay})` : ''
+    return html`
+      <fff-flex direction="column" gap="2">
+        <div class="stagger-item" style=${style}></div>
+        <fff-caption>${delay ?? 'delay 없음'}</fff-caption>
+      </fff-flex>
+    `
+  })
 
 /** 토큰이 놓이는 계층. 계층마다 한 색으로 칠해, 사슬이 달라도 같은 계층이 같은 자리에 있음을 보인다. */
 type TokenTier = 'component' | 'semantic' | 'primitive'
@@ -474,17 +511,6 @@ const renderTokenKind =
       </fff-figure-card>
     `
 
-type CategoryName = (typeof WORD_CATEGORIES)[number]['name']
-
-const categoryWords = (category: CategoryName): readonly string[] =>
-  WORD_CATEGORIES.find(({ name }) => name === category)?.words ?? []
-
-// Component Token 이름에 쓰는 상태 단어와 속성 단어. token.utils에서 읽어 컴포넌트 문서의 토큰 분류와 어긋나지 않게 한다.
-const componentStateWords = categoryWords('state')
-const componentKindWords = WORD_CATEGORIES.filter(({ name }) => name !== 'state').flatMap(
-  ({ words }) => words,
-)
-
 /** 토큰 이름 조각이 맡는 자리. 같은 자리는 같은 색으로 칠해, 줄이 달라도 대상과 값의 종류가 같은 위치에 있음을 보인다. */
 type NamePart = 'name' | 'target' | 'modifier' | 'kind'
 
@@ -501,54 +527,30 @@ const namePartTones: Record<NamePart, TagTone> = {
   kind: 'green',
 }
 
-/** 세기·의미·대비 표면과 상태 규칙마다 Semantic Token 이름의 각 자리에 실제로 쓰는 단어를 모두 늘어놓는다. */
+/** 이름 규칙마다 각 자리에 들어가는 단어의 예를 하나씩 보인다. */
 const semanticNameAnatomies: NameSegment[][] = [
   [
-    { texts: ['background', 'foreground', 'border'], part: 'target', label: '대상' },
-    {
-      texts: [
-        'base',
-        'subtle',
-        'strong',
-        'warning',
-        'danger',
-        'on-strong',
-        'on-primary',
-        'on-danger',
-      ],
-      part: 'modifier',
-      label: '세기·의미·대비 표면',
-    },
+    { texts: ['background'], part: 'target', label: '속성' },
+    { texts: ['strong'], part: 'modifier', label: '세기·의미' },
     { texts: ['color'], part: 'kind', label: '값의 종류' },
   ],
   [
-    { texts: ['interaction'], part: 'target', label: '대상' },
-    {
-      texts: ['hover', 'active', 'focus', 'selected', 'disabled'],
-      part: 'modifier',
-      label: '상태',
-    },
-    {
-      texts: [
-        'background-color',
-        'foreground-color',
-        'border-color',
-        'outline',
-        'shadow',
-        'opacity',
-        'lift',
-      ],
-      part: 'kind',
-      label: '값의 종류',
-    },
+    { texts: ['foreground'], part: 'target', label: '속성' },
+    { texts: ['on-strong'], part: 'modifier', label: '대비 표면' },
+    { texts: ['color'], part: 'kind', label: '값의 종류' },
+  ],
+  [
+    { texts: ['interaction'], part: 'name', label: '맥락' },
+    { texts: ['hover'], part: 'modifier', label: '상태' },
+    { texts: ['background-color'], part: 'kind', label: '값의 종류' },
   ],
 ]
 
-/** Component Token은 첫 자리에 컴포넌트명을 두고, 상태와 값의 종류에 쓰는 단어를 모두 늘어놓는다. */
+/** Component Token은 첫 자리에 컴포넌트명을 둔다. */
 const componentNameAnatomy: NameSegment[] = [
   { texts: ['button'], part: 'name', label: '컴포넌트' },
-  { texts: [...componentStateWords], part: 'modifier', label: '상태 (상태별 값이 있을 때)' },
-  { texts: [...componentKindWords], part: 'kind', label: '값의 종류' },
+  { texts: ['hover'], part: 'modifier', label: '상태' },
+  { texts: ['background-color'], part: 'kind', label: '값의 종류' },
 ]
 
 // 단어가 셋을 넘는 자리는 두 열로 접는다. 열 수를 정해 두어야 자리 폭이 단어 폭에 딱 맞고, 뒤의 '-'가 바로 붙는다.
@@ -613,28 +615,10 @@ const main = html`
           </fff-example-stage>
         </fff-content-section>
 
-        <fff-content-section
-          heading-level="3"
-          heading="이름 규칙"
-          .texts=${[
-            html`
-              같은 값을 쓰더라도 역할이 다르면 이름을 나눈다. ${code('foreground-base-color')}와
-              ${code('background-strong-color')}는 라이트 테마에서 같은 ${code('gray800')}이지만, 한
-              이름으로 묶으면 다크 테마가 글자색과 표면색을 따로 정할 수 없다
-            `,
-            html`
-              기본 글자색으로는 대비가 부족한 표면 위 글자색은 ${code('on-')} 뒤에 그 표면 이름을
-              붙인다. 이름이 짝인 표면을 가리켜, 테마가 표면 색을 바꿀 때 함께 바꿀 글자색을 놓치지
-              않고 어느 테마에서도 대비가 깨지지 않는다
-            `,
-          ]}
-        >
+        <fff-content-section heading-level="3" heading="이름 규칙">
           <fff-example-stage>
-            <fff-flex class="stage-content" direction="column">
-              <fff-flex direction="column" gap="6">
-                ${semanticNameAnatomies.map(renderNameAnatomy)}
-              </fff-flex>
-              <fff-separator></fff-separator>
+            <fff-flex class="stage-content" direction="column" gap="6">
+              ${semanticNameAnatomies.map(renderNameAnatomy)}
               ${renderNameAnatomy(componentNameAnatomy)}
             </fff-flex>
           </fff-example-stage>
@@ -756,38 +740,25 @@ const main = html`
         heading="Border"
         description="테두리는 표면의 경계를 긋고, 모서리 곡률은 표면의 위계를 구분합니다."
       >
-        <fff-flex direction="column">
+        <fff-text-list
+          .texts=${[
+            'border-radius-large는 섹션과 컨테이너처럼 다른 요소를 담는 큰 면에 쓴다.',
+            'border-radius는 기본 곡률이다. 컨테이너를 제외한 대부분의 요소에 쓴다.',
+          ]}
+        ></fff-text-list>
+        <fff-flex direction="column" gap="6">
           <fff-flex direction="column" gap="4">
             <fff-example-stage>
-              <fff-token-swatches
-                .swatches=${[
-                  ...borderSwatches(borderWidthTokens),
-                  ...radiusSwatches(sectionTokens('radius')),
-                ]}
-              ></fff-token-swatches>
-            </fff-example-stage>
-            <fff-token-group aria-label="border Primitive Token">
-              ${renderTokenItems([...borderWidthTokens, ...sectionTokens('radius')])}
-            </fff-token-group>
-          </fff-flex>
-          <fff-separator></fff-separator>
-          <fff-content-section-list>
-            <fff-content-section
-              heading-level="3"
-              heading="Radius 사용"
-              .texts=${[
-                'border-radius-large는 섹션과 컨테이너처럼 다른 요소를 담는 큰 면에 쓴다.',
-                'border-radius는 기본 곡률이다. 컨테이너를 제외한 대부분의 요소에 쓴다.',
-              ]}
-            ></fff-content-section>
-
-            <fff-content-section
-              heading-level="3"
-              heading="Nested components"
-              description="컴포넌트 안에 컴포넌트를 둘 때는 바깥 곡률에서 둘 사이 간격을 뺀 값을 안쪽 곡률로 씁니다. 두 모서리의 간격이 일정해 어긋나 보이지 않습니다."
-            >
-              <fff-example-stage>
-                <fff-flex class="stage-content" direction="column" align-items="center" gap="4">
+              <fff-flex class="stage-content" direction="column" gap="6">
+                <fff-token-swatches
+                  .swatches=${[
+                    ...borderSwatches(borderWidthTokens),
+                    ...radiusSwatches(sectionTokens('radius')),
+                  ]}
+                ></fff-token-swatches>
+                <fff-separator></fff-separator>
+                <fff-flex direction="column" align-items="center" gap="4">
+                  <fff-code-tag>Nested components</fff-code-tag>
                   <fff-flex align-items="center" gap="2" wrap="wrap">
                     <fff-code-tag>border-radius-large</fff-code-tag>
                     <fff-text>−</fff-text>
@@ -803,10 +774,12 @@ const main = html`
                     <div class="radius-nest-inner"></div>
                   </div>
                 </fff-flex>
-              </fff-example-stage>
-            </fff-content-section>
-          </fff-content-section-list>
-          <fff-separator></fff-separator>
+              </fff-flex>
+            </fff-example-stage>
+            <fff-token-group aria-label="border Primitive Token">
+              ${renderTokenItems([...borderWidthTokens, ...sectionTokens('radius')])}
+            </fff-token-group>
+          </fff-flex>
           <fff-flex direction="column" gap="4">
             <fff-example-stage>
               <fff-token-swatches
@@ -847,12 +820,20 @@ const main = html`
 
       <fff-token-section
         heading="Transition"
-        description="모든 모션은 기본 duration과 easing을 함께 씁니다. 열리는 모션은 더 길게 열고, 패널이 나타나는 transform만 살짝 튀는 open easing을 씁니다. 순차 등장은 delay로 시차를 둡니다. 스테이지에 포인터를 올리면 두 easing을 비교할 수 있습니다."
+        description="모든 모션은 기본 duration과 easing을 함께 씁니다. 열리는 모션은 더 길게 열고, 패널이 나타나는 transform만 살짝 튀는 open easing을 씁니다. 순차 등장은 delay로 시차를 둡니다. 스테이지에 포인터를 올리면 값마다 움직임이 어떻게 다른지 비교할 수 있습니다."
       >
         <fff-example-stage>
           <fff-flex direction="column" gap="4">${renderMotionStage(motionTracks)}</fff-flex>
         </fff-example-stage>
+        <fff-example-stage>
+          <fff-flex gap="6">${renderStaggerStage()}</fff-flex>
+        </fff-example-stage>
         <fff-token-group>${renderTokenItems(sectionTokens('transition'))}</fff-token-group>
+        <fff-table
+          caption="반복 모션이 쓰는 값"
+          .columns=${loopingMotionColumns}
+          .rows=${loopingMotionRows}
+        ></fff-table>
       </fff-token-section>
 
       <fff-component-references .items=${componentReferences}></fff-component-references>
