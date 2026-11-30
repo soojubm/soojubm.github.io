@@ -33,6 +33,12 @@ export class SocialLinks extends LitElement {
       }
     `,
     css`
+      [role='list'] {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+      }
+
       .compact {
         display: flex;
         gap: var(--space-2);

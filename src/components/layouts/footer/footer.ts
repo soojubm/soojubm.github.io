@@ -31,6 +31,7 @@ export class Footer extends LitElement {
             notion="https://soojubm.notion.site/UI-Designer-9c18f4dd39eb4181b9f9c2ee76896618"
             github="https://github.com/soojubm"
           ></fff-social-links>
+          <!--
           <div role="list" style="margin: var(--space-4) 0 0">
             <fff-button-group>
               <div role="listitem">
@@ -44,6 +45,7 @@ export class Footer extends LitElement {
               </div>
             </fff-button-group>
           </div>
+          -->
         </div>
 
         <dl class="footer-address-info">
