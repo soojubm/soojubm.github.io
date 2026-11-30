@@ -16,7 +16,6 @@ type OverlayInfo = {
   modal: boolean
   /** 표면이 role을 갖지 않으면 생략한다. */
   role?: string
-  layer: string
   focus: boolean
   close: string[]
 }
@@ -25,7 +24,6 @@ const anchoredOverlays: OverlayInfo[] = [
   {
     name: 'Popover',
     modal: false,
-    layer: 'popover',
     focus: true,
     close: ['outside click', 'ESC', 'close()'],
   },
@@ -33,7 +31,6 @@ const anchoredOverlays: OverlayInfo[] = [
     name: 'Select',
     modal: false,
     role: 'listbox',
-    layer: 'popover',
     focus: true,
     close: ['outside click', 'ESC', 'option select'],
   },
@@ -41,7 +38,6 @@ const anchoredOverlays: OverlayInfo[] = [
     name: 'Tooltip',
     modal: false,
     role: 'tooltip',
-    layer: 'tooltip',
     focus: false,
     close: ['pointer leave', 'focus out'],
   },
@@ -52,7 +48,6 @@ const viewportOverlays: OverlayInfo[] = [
     name: 'Dialog',
     modal: true,
     role: 'alertdialog',
-    layer: 'sheet',
     focus: true,
     close: ['ESC', 'close()'],
   },
@@ -60,7 +55,6 @@ const viewportOverlays: OverlayInfo[] = [
     name: 'Sheet',
     modal: true,
     role: 'dialog',
-    layer: 'sheet',
     focus: true,
     close: ['outside click', 'ESC', 'close button'],
   },
@@ -68,7 +62,6 @@ const viewportOverlays: OverlayInfo[] = [
     name: 'Toast',
     modal: false,
     role: 'status',
-    layer: 'toast',
     focus: false,
     close: ['timeout'],
   },
@@ -170,7 +163,6 @@ const renderOverlay = (overlay: OverlayInfo) =>
               <fff-code-tag>role="${overlay.role}"</fff-code-tag>
             `
           : ''}
-        <fff-code-tag>--material-zindex-${overlay.layer}</fff-code-tag>
         ${overlay.focus
           ? html`
               <fff-code-tag>focus move</fff-code-tag>
@@ -219,68 +211,18 @@ const renderLayerTier = ({ token, tone, role }: LayerTier, index: number) => htm
   </fff-flex>
 `
 
-type PlaneShape = 'content' | 'topbar' | 'sidebar' | 'bottombar' | 'overlay'
+const placementTypeCode = `type Side = 'top' | 'right' | 'bottom' | 'left'
+type Alignment = 'start' | 'end'
 
-interface AppShellLayer {
-  token: string
-  tone: TagTone
-  members: string
-  shapes: PlaneShape[]
-}
+// anchored overlay (popover · select · tooltip): \`\${Side}\` | \`\${Side}-\${Alignment}\`
+type AnchorPlacementType =
+  | 'top' | 'top-start' | 'top-end'
+  | 'right' | 'right-start' | 'right-end'
+  | 'bottom' | 'bottom-start' | 'bottom-end'
+  | 'left' | 'left-start' | 'left-end'
 
-/** 앱 셸 예제를 층별로 떼어 낸 그림. 앞에 놓이는 층부터 나열한다. */
-const appShellLayers: AppShellLayer[] = [
-  { token: 'toast', tone: 'pink', members: 'Overlay', shapes: ['overlay'] },
-  {
-    token: 'chrome',
-    tone: 'blue',
-    members: 'Top Bar · Bottom Bar · Sidebar',
-    shapes: ['topbar', 'bottombar', 'sidebar'],
-  },
-  { token: 'base', tone: 'default', members: 'Content', shapes: ['content'] },
-]
-
-/** 뒤 층부터 그려야 앞 층이 위에 겹친다. */
-const renderAppShellLayerDiagram = () => html`
-  <div
-    class="layer-diagram"
-    role="img"
-    aria-label="앱 셸의 층: ${appShellLayers
-      .map(({ token, members }) => `${members} ${token}`)
-      .join(', ')}"
-  >
-    ${[...appShellLayers].reverse().map(
-      ({ token, tone, members, shapes }) => html`
-        <div
-          class="layer-diagram-row"
-          style=${`--layer-index: ${appShellLayers.findIndex(layer => layer.token === token)}`}
-        >
-          <div class="layer-diagram-plane">
-            ${shapes.map(
-              shape => html`
-                <span class="layer-diagram-shape" data-shape=${shape}></span>
-              `,
-            )}
-          </div>
-          <span class="layer-diagram-leader" aria-hidden="true"></span>
-          <fff-flex direction="column" align-items="flex-start" gap="1">
-            <fff-code-tag size="large" tone=${tone}>${token}</fff-code-tag>
-            <fff-caption>${members}</fff-caption>
-          </fff-flex>
-        </div>
-      `,
-    )}
-  </div>
-`
-
-const placementTypeCode = `// popover · select
-type PopoverPlacement = 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'
-
-// tooltip: 트리거 아래에 뜨고 정렬만 고른다
-type TooltipPlacement = 'bottom' | 'bottom-start' | 'bottom-end'
-
-// sheet: 화면의 가장자리. dialog는 위치 값 없이 화면 가운데에 열린다.
-type SheetPlacement = 'top' | 'right' | 'bottom' | 'left'`
+// viewport overlay (sheet): 화면의 가장자리. dialog는 위치 값 없이 화면 가운데에 열린다.
+type ViewportPlacementType = Side`
 
 /** 간격 자리. 토큰을 알려 줄 자리에만 태그를 얹어, 태그가 간격의 한가운데에 걸치게 한다. */
 const renderSpacingGap = (level: 'section' | 'group' | 'element', token?: string) => html`
@@ -339,7 +281,7 @@ const renderProximityDiagram = () => html`
           gap: renderSpacingGap('section', '--space-section'),
         },
         {
-          label: '구분선',
+          label: '섹션',
           caption: '서로 독립됩니다',
           gap: html`
             <fff-separator level="section"></fff-separator>
@@ -641,15 +583,14 @@ const main = html`
                     간격은 부모 요소의 ${code('gap')}으로 둔다. 형제의
                     ${code('margin')}·${code('padding')}으로 두지 않는다
                   `,
+                  html`
+                    Figma 오토 레이아웃 참고:
+                    <fff-link href="https://help.figma.com/hc/en-us/articles/360040451373">
+                      Spacing between items
+                    </fff-link>
+                  `,
                 ]}
               ></fff-text-list>
-              <fff-component-notice heading="Figma 오토 레이아웃도 같은 방식이다">
-                항목 사이 간격을 항목이 아니라 부모 프레임의
-                <fff-link href="https://help.figma.com/hc/en-us/articles/360040451373">
-                  Spacing between items
-                </fff-link>
-                으로 정합니다.
-              </fff-component-notice>
             </fff-term-block>
 
             <fff-term-block
@@ -689,13 +630,17 @@ const main = html`
             </fff-component-notice>
           </fff-content-section>
 
-          <fff-content-section heading-level="3" heading="배치 값">
+          <fff-content-section
+            heading-level="3"
+            heading="Placement Type"
+            description="트리거 기준으로 놓이는 overlay는 변과 정렬을, 화면 기준으로 놓이는 overlay는 가장자리만 고릅니다. 같은 어휘를 쓰므로 overlay가 달라도 위치 값을 같은 방식으로 읽습니다."
+          >
             <fff-code-block language="typescript" .code=${placementTypeCode}></fff-code-block>
           </fff-content-section>
 
           <fff-text-block
             level="3"
-            heading="컨트롤러"
+            heading="Controller"
             description="열림 상태, 스크롤 잠금, portal 이동처럼 overlay가 공통으로 하는 동작은 컨트롤러가 맡고, overlay 컴포넌트는 이를 가져다 씁니다."
           >
             <fff-flex direction="column" gap="4">
@@ -732,14 +677,6 @@ const main = html`
                 <fff-caption>뒤</fff-caption>
               </fff-flex>
             </fff-example-stage>
-          </fff-content-section>
-
-          <fff-content-section
-            heading-level="3"
-            heading="앱 셸"
-            description="앱 셸 예제를 층별로 떼어 낸 그림입니다."
-          >
-            <fff-example-stage>${renderAppShellLayerDiagram()}</fff-example-stage>
           </fff-content-section>
         </fff-content-section-list>
       </fff-tab-panel>
