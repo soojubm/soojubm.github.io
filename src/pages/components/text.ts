@@ -290,18 +290,13 @@ const main = html`
       heading="Code"
       description="본문 속 컴포넌트 이름·속성·토큰처럼 코드로 읽어야 하는 짧은 조각입니다. 여러 줄 스니펫은 Code Block으로 보여줍니다."
     >
-      <fff-flex direction="column" gap="3">
-        <fff-paragraph>
-          열림 상태는
-          <fff-code>open</fff-code>
-          속성에 반영하고, 겹침 순서는
-          <fff-code>--material-zindex-popover</fff-code>
-          토큰으로 정합니다.
-        </fff-paragraph>
-        <fff-code-block
-          .code=${'<fff-paragraph>\n  <fff-code>open</fff-code> 속성에 반영합니다.\n</fff-paragraph>'}
-        ></fff-code-block>
-      </fff-flex>
+      <fff-paragraph>
+        열림 상태는
+        <fff-code>open</fff-code>
+        속성에 반영하고, 겹침 순서는
+        <fff-code>--material-zindex-popover</fff-code>
+        토큰으로 정합니다.
+      </fff-paragraph>
     </fff-component-section>
 
     <fff-component-related .items=${relatedComponents}></fff-component-related>

@@ -36,8 +36,7 @@ export class TextBlock extends LitElement {
     :host([centered]) fff-heading {
       text-align: center;
     }
-    /* 한 줄이 길어지면 읽기 어려워 모든 레벨의 설명 너비를 제한한다 */
-    header > fff-paragraph,
+    /* level 1 설명은 fff-paragraph가 size별로 너비를 정하므로, 그 외 레벨의 fff-text만 제한한다 */
     header > fff-text {
       max-width: 560px;
     }
