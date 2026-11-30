@@ -14,10 +14,9 @@ import { renderPage } from '@/components/layouts/base-layouts'
 type OverlayInfo = {
   name: string
   modal: boolean
-  /** 생략하면 'none'으로 보이고, null이면 role 태그를 그리지 않는다. */
-  role?: string | null
-  /** null이면 layer 태그를 그리지 않는다. */
-  layer: string | null
+  /** 표면이 role을 갖지 않으면 생략한다. */
+  role?: string
+  layer: string
   focus: boolean
   close: string[]
 }
@@ -42,9 +41,9 @@ const anchoredOverlays: OverlayInfo[] = [
     name: 'Tooltip',
     modal: false,
     role: 'tooltip',
-    layer: null,
+    layer: 'tooltip',
     focus: false,
-    close: ['pointer leave'],
+    close: ['pointer leave', 'focus out'],
   },
 ]
 
@@ -65,11 +64,10 @@ const viewportOverlays: OverlayInfo[] = [
     focus: true,
     close: ['outside click', 'ESC', 'close button'],
   },
-  { name: 'Backdrop', modal: true, role: null, layer: 'backdrop', focus: false, close: [] },
   {
     name: 'Toast',
     modal: false,
-    role: null,
+    role: 'status',
     layer: 'toast',
     focus: false,
     close: ['timeout'],
@@ -80,7 +78,7 @@ const viewportOverlays: OverlayInfo[] = [
 const renderAnchoredDiagram = () => html`
   <fff-figure-card
     class="overlay-figure-card"
-    description="트리거의 아래, 시작 가장자리에 맞춰 붙는다"
+    description="선호한 쪽에 공간이 모자라면 반대쪽으로 열려, 패널이 화면 밖으로 잘리지 않는다"
   >
     <div slot="figure" class="overlay-screen" data-kind="anchored">
       <span class="overlay-trigger"></span>
@@ -90,7 +88,7 @@ const renderAnchoredDiagram = () => html`
   </fff-figure-card>
 `
 
-/** viewport overlay가 화면 기준으로 놓이는 다섯 자리를 한 화면에서 차례로 옮겨 가며 보인다. */
+/** viewport overlay가 화면 기준으로 놓이는 다섯 자리를 한 화면에서 차례로 옮겨 가며 보이고, 지금 자리의 태그를 밝힌다. */
 const renderViewportDiagram = () => html`
   <fff-figure-card
     class="overlay-figure-card"
@@ -99,9 +97,11 @@ const renderViewportDiagram = () => html`
     <div slot="figure" class="overlay-screen" data-kind="viewport">
       <span class="overlay-panel"></span>
     </div>
-    ${['center', 'top', 'right', 'bottom', 'left'].map(
+    ${['bottom', 'top', 'left', 'right'].map(
       placement => html`
-        <fff-code-tag slot="tags">${placement}</fff-code-tag>
+        <fff-code-tag slot="tags" class="overlay-placement-tag" data-placement=${placement}>
+          ${placement}
+        </fff-code-tag>
       `,
     )}
   </fff-figure-card>
@@ -112,19 +112,19 @@ const renderModalContrast = () => html`
   <fff-grid columns="2" gap="4">
     <fff-figure-card
       class="overlay-figure-card"
-      description="뒤 화면은 흐리게 가리고 포커스와 스크롤을 막는다. 닫을 때 스크롤 위치를 되돌린다"
+      description="뒤 화면의 포커스와 스크롤을 막아 사용자가 overlay 안의 작업에만 머문다. 닫을 때 스크롤 위치를 되돌린다"
     >
       <div slot="figure" class="overlay-screen" data-kind="modal">
         <span class="overlay-panel"></span>
       </div>
-      <fff-code-tag slot="tags" tone="blue">Modal</fff-code-tag>
+      <fff-code-tag slot="tags" tone="orange">Modal</fff-code-tag>
       <fff-code-tag slot="tags">backdrop</fff-code-tag>
       <fff-code-tag slot="tags">inert</fff-code-tag>
       <fff-code-tag slot="tags">scroll lock</fff-code-tag>
     </fff-figure-card>
     <fff-figure-card
       class="overlay-figure-card"
-      description="Tab으로 나가면 닫고 포커스를 트리거로 되돌린다. 바깥을 눌러 닫을 때는 누른 곳의 포커스를 빼앗지 않는다"
+      description="뒤 화면과 계속 상호작용할 수 있다. 포커스를 받는 popover는 Tab으로 나가면 닫고 포커스를 트리거로 되돌리며, 바깥을 눌러 닫을 때는 누른 곳의 포커스를 빼앗지 않는다"
     >
       <div slot="figure" class="overlay-screen" data-kind="anchored">
         <span class="overlay-trigger"></span>
@@ -137,42 +137,46 @@ const renderModalContrast = () => html`
   </fff-grid>
 `
 
-const controllerNames = [
-  'DisclosureController',
-  'SheetController',
-  'AdaptiveOverlay',
-  'EscapeKeyController',
-  'OutsideClickController',
-  'PortalController',
-]
+const controllers = [
+  ['DisclosureController', '트리거를 눌러 표면을 열고 닫으며 aria-expanded를 맞춘다'],
+  [
+    'SheetController',
+    'viewport 기준 modal 표면의 스크롤 잠금·포커스 가두기·배경 클릭 닫기를 맡는다',
+  ],
+  ['AdaptiveOverlay', '넓은 화면에서는 popover로, 좁은 화면에서는 sheet로 목록을 연다'],
+  ['AnchorController', '트리거의 위치를 재어 popover와 tooltip이 트리거 옆에 붙게 한다'],
+  ['EscapeKeyController', 'ESC를 누르면 표면을 닫는다'],
+  ['OutsideClickController', '표면 바깥을 누르면 닫는다'],
+  ['ScrollLockController', 'modal이 열린 동안 뒤 화면의 스크롤을 잠그고 닫으면 위치를 되돌린다'],
+  [
+    'PortalController',
+    '표면을 문서 끝의 portal 컨테이너로 옮겨 다른 요소에 가려지거나 잘리지 않게 한다',
+  ],
+] as const
 
 /** overlay 하나의 이름과 분류 속성을 색으로 구분된 태그로 나열한다. */
 const renderOverlay = (overlay: OverlayInfo) =>
   html`
     <fff-flex direction="column" gap="2">
-      <fff-code-tag size="large" tone=${overlay.modal ? 'blue' : 'green'}>
+      <fff-code-tag size="large" tone=${overlay.modal ? 'orange' : 'green'}>
         ${overlay.name}
       </fff-code-tag>
       <fff-tag-group>
-        <fff-code-tag tone=${overlay.modal ? 'blue' : 'green'}>
+        <fff-code-tag tone=${overlay.modal ? 'orange' : 'green'}>
           ${overlay.modal ? 'Modal' : 'Non-modal'}
         </fff-code-tag>
-        ${overlay.role === null
-          ? ''
-          : html`
-              <fff-code-tag tone="purple">${overlay.role ?? 'none'}</fff-code-tag>
-            `}
-        ${overlay.layer === null
-          ? ''
-          : html`
-              <fff-code-tag tone="orange">${overlay.layer}</fff-code-tag>
-            `}
-        ${overlay.focus
+        ${overlay.role
           ? html`
-              <fff-code-tag tone="cyan">focus move</fff-code-tag>
+              <fff-code-tag>role="${overlay.role}"</fff-code-tag>
             `
           : ''}
-        ${(overlay.close.length ? overlay.close : ['none']).map(
+        <fff-code-tag>--material-zindex-${overlay.layer}</fff-code-tag>
+        ${overlay.focus
+          ? html`
+              <fff-code-tag>focus move</fff-code-tag>
+            `
+          : ''}
+        ${overlay.close.map(
           method => html`
             <fff-code-tag>${method}</fff-code-tag>
           `,
@@ -196,7 +200,8 @@ const layerTiers: LayerTier[] = [
     tone: 'orange',
     role: '트리거에 앵커된 표면. sheet 안에서 열려도 그 위에 보임',
   },
-  { token: 'sheet', tone: 'purple', role: 'viewport를 덮는 표면. backdrop·dialog 포함' },
+  { token: 'sheet', tone: 'purple', role: 'viewport를 덮는 표면. sheet·dialog' },
+  { token: 'backdrop', tone: 'orange', role: 'modal 표면 뒤 화면을 덮는 dim 레이어' },
   { token: 'chrome', tone: 'blue', role: '화면에 고정된 내비게이션·툴바' },
   { token: 'base · elevated', tone: 'default', role: '콘텐츠 안에서 형제보다 살짝 뜨는 로컬 정도' },
 ]
@@ -268,18 +273,14 @@ const renderAppShellLayerDiagram = () => html`
   </div>
 `
 
-const placementTypeCode = `type Side = 'top' | 'right' | 'bottom' | 'left'
-type Alignment = 'start' | 'end'
+const placementTypeCode = `// popover · select
+type PopoverPlacement = 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'
 
-// anchored overlay (popover · select · tooltip): \`\${Side}\` | \`\${Side}-\${Alignment}\`
-type AnchorPlacementType =
-  | 'top' | 'top-start' | 'top-end'
-  | 'right' | 'right-start' | 'right-end'
-  | 'bottom' | 'bottom-start' | 'bottom-end'
-  | 'left' | 'left-start' | 'left-end'
+// tooltip: 트리거 아래에 뜨고 정렬만 고른다
+type TooltipPlacement = 'bottom' | 'bottom-start' | 'bottom-end'
 
-// viewport overlay (sheet): 화면의 가장자리. dialog는 위치 값 없이 화면 가운데에 열린다.
-type ViewportPlacementType = Side`
+// sheet: 화면의 가장자리. dialog는 위치 값 없이 화면 가운데에 열린다.
+type SheetPlacement = 'top' | 'right' | 'bottom' | 'left'`
 
 /** 간격 자리. 토큰을 알려 줄 자리에만 태그를 얹어, 태그가 간격의 한가운데에 걸치게 한다. */
 const renderSpacingGap = (level: 'section' | 'group' | 'element', token?: string) => html`
@@ -667,7 +668,7 @@ const main = html`
 
       <fff-tab-panel value="overlay">
         <fff-content-section-list>
-          <fff-grid columns="2" gap="4">
+          <fff-grid columns="2" gap="section">
             <fff-content-section heading-level="3" heading="Anchored overlay">
               ${renderAnchoredDiagram()} ${anchoredOverlays.map(renderOverlay)}
             </fff-content-section>
@@ -678,13 +679,17 @@ const main = html`
 
           <fff-content-section
             heading-level="3"
-            heading="Modal × Non-Modal"
-            description="modal은 열린 동안 뒤의 화면을 막는 overlay입니다. 작업을 마치거나 취소해야 다음으로 넘어가는 흐름에 쓰며, 삭제 확인·중요 정보 입력·결제가 여기에 해당합니다."
+            heading="Modal × Non-modal"
+            description="modal은 열린 동안 뒤의 화면을 막는 overlay입니다. 작업을 마치거나 취소해야 다음으로 넘어가는 흐름에 씁니다."
           >
             ${renderModalContrast()}
+            <fff-component-notice heading="Select는 좁은 화면에서 modal로 열린다">
+              ${code('fff-select')}는 좁은 화면에서 popover 대신 sheet로 열려, 목록을 한 손으로 고를
+              수 있습니다. 넓은 화면에서는 Non-modal입니다.
+            </fff-component-notice>
           </fff-content-section>
 
-          <fff-content-section heading-level="3" heading="Placement Type">
+          <fff-content-section heading-level="3" heading="배치 값">
             <fff-code-block language="typescript" .code=${placementTypeCode}></fff-code-block>
           </fff-content-section>
 
@@ -693,13 +698,16 @@ const main = html`
             heading="컨트롤러"
             description="열림 상태, 스크롤 잠금, portal 이동처럼 overlay가 공통으로 하는 동작은 컨트롤러가 맡고, overlay 컴포넌트는 이를 가져다 씁니다."
           >
-            <fff-tag-group>
-              ${controllerNames.map(
-                name => html`
-                  <fff-code-tag>${name}</fff-code-tag>
+            <fff-flex direction="column" gap="4">
+              ${controllers.map(
+                ([name, description]) => html`
+                  <fff-flex direction="column" align-items="flex-start" gap="1">
+                    <fff-code-tag>${name}</fff-code-tag>
+                    <fff-paragraph>${description}</fff-paragraph>
+                  </fff-flex>
                 `,
               )}
-            </fff-tag-group>
+            </fff-flex>
           </fff-text-block>
         </fff-content-section-list>
       </fff-tab-panel>

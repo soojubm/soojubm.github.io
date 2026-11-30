@@ -303,12 +303,44 @@
   top: 25%;
   width: 50%;
   height: 50%;
-  animation: overlay-placement calc(var(--transition-duration-open) * 34) var(--transition-easing)
-    infinite;
+  animation: overlay-placement var(--overlay-placement-duration) var(--transition-easing) infinite;
+}
+
+/* 패널이 옮겨 가는 자리의 태그만 밝혀, 지금 어느 값을 보고 있는지 알린다. 카드를 가리키거나 포커스하면 멈춘다. */
+.overlay-figure-card {
+  --overlay-placement-duration: calc(var(--transition-duration-open) * 34);
+}
+
+.overlay-placement-tag {
+  animation: overlay-tag-inactive var(--overlay-placement-duration) linear infinite;
+}
+
+.overlay-placement-tag[data-placement='bottom'] {
+  animation-name: overlay-tag-bottom;
+}
+
+.overlay-placement-tag[data-placement='top'] {
+  animation-name: overlay-tag-top;
+}
+
+.overlay-placement-tag[data-placement='left'] {
+  animation-name: overlay-tag-left;
+}
+
+.overlay-placement-tag[data-placement='right'] {
+  animation-name: overlay-tag-right;
+}
+
+.overlay-figure-card:hover .overlay-panel,
+.overlay-figure-card:focus-within .overlay-panel,
+.overlay-figure-card:hover .overlay-placement-tag,
+.overlay-figure-card:focus-within .overlay-placement-tag {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .overlay-screen[data-kind='viewport'] .overlay-panel {
+  .overlay-screen[data-kind='viewport'] .overlay-panel,
+  .overlay-placement-tag {
     animation: none;
   }
 }
@@ -421,5 +453,96 @@
     top: 25%;
     width: 50%;
     height: 50%;
+  }
+}
+
+@keyframes overlay-tag-bottom {
+  0% {
+    opacity: 0.5;
+  }
+  14.90% {
+    opacity: 0.5;
+  }
+  15.00% {
+    opacity: 1;
+  }
+  22.22% {
+    opacity: 1;
+  }
+  22.32% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes overlay-tag-top {
+  0% {
+    opacity: 0.5;
+  }
+  37.12% {
+    opacity: 0.5;
+  }
+  37.22% {
+    opacity: 1;
+  }
+  44.44% {
+    opacity: 1;
+  }
+  44.54% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes overlay-tag-left {
+  0% {
+    opacity: 0.5;
+  }
+  59.34% {
+    opacity: 0.5;
+  }
+  59.44% {
+    opacity: 1;
+  }
+  66.67% {
+    opacity: 1;
+  }
+  66.77% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes overlay-tag-right {
+  0% {
+    opacity: 0.5;
+  }
+  81.57% {
+    opacity: 0.5;
+  }
+  81.67% {
+    opacity: 1;
+  }
+  88.89% {
+    opacity: 1;
+  }
+  88.99% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes overlay-tag-inactive {
+  0%,
+  100% {
+    opacity: 0.5;
   }
 }
