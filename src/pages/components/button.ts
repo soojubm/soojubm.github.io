@@ -192,12 +192,12 @@ const main = html`
         <fff-component-aka
           .items=${['Tag', 'Pill', 'Badge', 'Token', 'Label', 'Pick Button']}
         ></fff-component-aka>
-        <fff-text-list
-          .texts=${[
-            'disabled 버튼은 피한다. 불완전한 폼도 제출하게 두고 오류 메시지로 무엇이 잘못됐는지 알린다.',
-          ]}
-        ></fff-text-list>
       </fff-paragraph-group>
+      <fff-text-block
+        level="3"
+        heading="비활성화된 버튼을 두나요?"
+        description="두지 않습니다. 불완전한 폼도 제출하게 두고 오류 메시지로 무엇이 잘못됐는지 알립니다."
+      ></fff-text-block>
     </fff-component-guide>
 
     <fff-component-section
@@ -229,7 +229,7 @@ const main = html`
       heading="ShowMoreButton"
       full-width
       description=""
-      .checks=${['콘텐츠 목록의 너비와 대비되도록 강조하기 위해 full-width로 사용하지 마세요.']}
+      .checks=${['콘텐츠 목록의 너비와 대비되도록 강조하기 위해 full-width로 사용하지 않습니다.']}
     >
       <fff-grid columns="3">
         <fff-ui-placeholder></fff-ui-placeholder>

@@ -1,4 +1,4 @@
-import { LitElement, html, type CSSResultOrNative } from 'lit'
+import { LitElement, html, nothing, type CSSResultOrNative } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
 import { componentTokensStyles } from '@/components/domains/component/component.styles'
@@ -12,7 +12,7 @@ export class ComponentTokens extends LitElement {
   render() {
     return html`
       <section class="component-content-frame" style="margin-top: var(--space-4)">
-        <fff-flex wrap="wrap" gap="2">
+        <fff-flex direction="column" gap="4">
           ${this.renderNames()}
           <slot></slot>
         </fff-flex>
@@ -22,7 +22,9 @@ export class ComponentTokens extends LitElement {
 
   // elements가 없으면 슬롯의 토큰 카드가 이름을 대신 보여 주므로 목록을 그리지 않는다.
   private renderNames() {
-    return this.elements.flatMap(tagName =>
+    if (!this.elements.length) return nothing
+
+    const items = this.elements.flatMap(tagName =>
       hostTokenNames(tagName).map(
         name =>
           html`
@@ -30,6 +32,9 @@ export class ComponentTokens extends LitElement {
           `,
       ),
     )
+    return html`
+      <fff-token-group aria-label="토큰">${items}</fff-token-group>
+    `
   }
 }
 

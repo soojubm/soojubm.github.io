@@ -165,7 +165,7 @@ const main = html`
     <fff-component-props .props=${componentProps}></fff-component-props>
 
     <fff-component-tokens>
-      <fff-flex gap="2">
+      <fff-flex wrap="wrap" gap="4">
         <fff-toggle-button-group
           id="avatar-token-variant"
           aria-label="variant"
