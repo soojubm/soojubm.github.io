@@ -271,7 +271,7 @@ const main = html`
       </fff-grid>
 
       <!-- 마케팅 스토리: bleed 배경 + 특징 -->
-      <fff-surface variant="filled" band>
+      <fff-surface variant="filled" bleed="full">
         <fff-grid columns="1" gap="4">
           <fff-flex direction="column" align-items="center" gap="3">
             <fff-tag tone="purple">Why prebiotics?</fff-tag>

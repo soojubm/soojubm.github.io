@@ -95,6 +95,7 @@ export const componentTokensStyles = [
   componentContentFrameStyles,
   css`
     :host {
+      --component-content-max-width: none;
       display: block;
       margin-top: var(--space-4);
     }

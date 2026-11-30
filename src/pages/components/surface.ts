@@ -86,12 +86,11 @@ const radiusCode = `<fff-surface radius="default">
   <fff-text-block level="3" heading="large radius" description="..."></fff-text-block>
 </fff-surface>`
 
-const bleedCode = `<fff-surface variant="paper" radius="large" bleed>
-  <fff-text-block level="3" heading="bleed" description="..."></fff-text-block>
-</fff-surface>`
-
-const bandCode = `<fff-surface variant="filled" band>
-  <fff-text-block level="3" heading="band" description="..."></fff-text-block>
+const bleedCode = `<fff-surface variant="paper" radius="large" bleed="narrow">
+  <fff-text-block level="3" heading="narrow" description="..."></fff-text-block>
+</fff-surface>
+<fff-surface variant="filled" bleed="full">
+  <fff-text-block level="3" heading="full" description="..."></fff-text-block>
 </fff-surface>`
 
 const main = html`
@@ -124,7 +123,6 @@ const main = html`
           { value: 'variant', label: 'Variant' },
           { value: 'radius', label: 'Radius' },
           { value: 'bleed', label: 'Bleed' },
-          { value: 'band', label: 'Band' },
         ]}
       ></fff-tab-list>
       <fff-tab-panel value="variant">
@@ -185,27 +183,24 @@ const main = html`
       </fff-tab-panel>
       <fff-tab-panel value="bleed">
         <fff-component-example>
-          <fff-surface variant="paper" radius="large" bleed>
-            <fff-text-block
-              level="3"
-              heading="bleed"
-              description="화면이 좁아지면 면이 화면 가장자리까지 넓어진다."
-            ></fff-text-block>
-          </fff-surface>
+          <fff-flex direction="column" gap="3">
+            <fff-surface variant="paper" radius="large" bleed="narrow">
+              <fff-text-block
+                level="3"
+                heading="narrow"
+                description="화면이 좁아지면 면이 화면 가장자리까지 넓어진다."
+              ></fff-text-block>
+            </fff-surface>
+            <fff-surface variant="filled" bleed="full">
+              <fff-text-block
+                level="3"
+                heading="full"
+                description="면이 화면 좌우 끝까지 넓어지고 내용은 본문 칼럼에 남는다."
+              ></fff-text-block>
+            </fff-surface>
+          </fff-flex>
         </fff-component-example>
         <fff-component-code .code=${bleedCode}></fff-component-code>
-      </fff-tab-panel>
-      <fff-tab-panel value="band">
-        <fff-component-example>
-          <fff-surface variant="filled" band>
-            <fff-text-block
-              level="3"
-              heading="band"
-              description="면이 화면 좌우 끝까지 넓어지고 내용은 본문 칼럼에 남는다."
-            ></fff-text-block>
-          </fff-surface>
-        </fff-component-example>
-        <fff-component-code .code=${bandCode}></fff-component-code>
       </fff-tab-panel>
     </fff-flex>
 

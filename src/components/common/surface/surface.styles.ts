@@ -5,6 +5,7 @@ import { buildAttributeRules, type AttributeTokens } from '@/utils'
 
 export type SurfaceVariant = 'ghost' | 'paper' | 'outlined' | 'filled' | 'elevated'
 export type SurfaceRadius = 'default' | 'large'
+export type SurfaceBleed = 'narrow' | 'full'
 
 /**
  * variant별로 재정의하는 surface 컴포넌트 토큰. 이 오브젝트가 실제 :host([variant=...]) 규칙을
@@ -122,7 +123,7 @@ export const surfaceBleedStyles = css`
  */
 const surfaceBleedHostStyles = css`
   @media ${MEDIA.narrow} {
-    :host([bleed]) {
+    :host([bleed='narrow']) {
       ${surfaceBleedStyles}
       padding-inline: var(--layout-padding-inline);
     }
@@ -134,8 +135,8 @@ const surfaceBleedHostStyles = css`
  * 너비를 늘리지 않고 그림자와 clip-path로 면만 번지게 하므로 가로 스크롤이 생기지 않는다.
  * 위아래 여백은 구획 간격 토큰으로 정해지고, radius·테두리는 걷는다. variant가 정한 값을 덮어쓰므로 뒤에 둔다.
  */
-const surfaceBandStyles = css`
-  :host([band]) {
+const surfaceBleedFullStyles = css`
+  :host([bleed='full']) {
     --surface-padding: var(--space-section) 0;
     --surface-border: var(--border-transparent);
     --surface-border-radius: 0;
@@ -162,5 +163,5 @@ export const surfaceStyles = [
   surfaceRadiusStyles,
   surfaceVariantStyles,
   surfaceBleedHostStyles,
-  surfaceBandStyles,
+  surfaceBleedFullStyles,
 ]

@@ -43,7 +43,7 @@ const main = html`
           label="계정 정보"
           description="로그인에 사용하는 이메일과 비밀번호"
         ></fff-list-item>
-        <fff-surface variant="paper" radius="large" bleed>
+        <fff-surface variant="paper" radius="large" bleed="narrow">
           <fff-menu-item-group>
             <fff-menu-item-link
               icon=${ICON_NAMES.MAIL}
@@ -69,7 +69,7 @@ const main = html`
           label="프로필 정보"
           description="닉네임, 성별"
         ></fff-list-item>
-        <fff-surface variant="paper" radius="large" bleed>
+        <fff-surface variant="paper" radius="large" bleed="narrow">
           <fff-menu-item-group>
             <fff-menu-item-action
               icon=${ICON_NAMES.USER}
@@ -97,7 +97,7 @@ const main = html`
           label="서비스 설정"
           description="배송지, 관심분야, 뉴스레터"
         ></fff-list-item>
-        <fff-surface variant="paper" radius="large" bleed>
+        <fff-surface variant="paper" radius="large" bleed="narrow">
           <fff-setting-item
             label="배송지"
             description="배송지를 관리하고 기본 배송지를 설정하세요."
@@ -105,7 +105,7 @@ const main = html`
             <fff-button slot="action">배송지 관리</fff-button>
           </fff-setting-item>
         </fff-surface>
-        <fff-surface variant="paper" radius="large" bleed>
+        <fff-surface variant="paper" radius="large" bleed="narrow">
           <fff-flex direction="column" gap="2">
             <fff-menu-item-group size="large">
               <fff-menu-item-link
@@ -135,7 +135,7 @@ const main = html`
           label="알림"
           description="소식을 받는 방법"
         ></fff-list-item>
-        <fff-surface variant="paper" radius="large" bleed>
+        <fff-surface variant="paper" radius="large" bleed="narrow">
           <fff-menu-item-group>
             <fff-menu-item-switch
               icon=${ICON_NAMES.COMMENT}
@@ -166,7 +166,7 @@ const main = html`
           label="화면"
           description="테마, 언어"
         ></fff-list-item>
-        <fff-surface variant="paper" radius="large" bleed>
+        <fff-surface variant="paper" radius="large" bleed="narrow">
           <fff-setting-item
             .avatar=${{ variant: 'tertiary' }}
             icon=${ICON_NAMES.PALETTE}
@@ -175,7 +175,7 @@ const main = html`
             <fff-theme-selector slot="action"></fff-theme-selector>
           </fff-setting-item>
         </fff-surface>
-        <fff-surface variant="paper" radius="large" bleed>
+        <fff-surface variant="paper" radius="large" bleed="narrow">
           <fff-setting-item
             .avatar=${{ variant: 'tertiary' }}
             icon=${ICON_NAMES.WINDOW}
@@ -202,7 +202,7 @@ const main = html`
           label="소셜 네트워크로 로그인"
           description="연동한 소셜 계정으로 간편하게 로그인"
         ></fff-list-item>
-        <fff-surface variant="paper" radius="large" bleed>
+        <fff-surface variant="paper" radius="large" bleed="narrow">
           <fff-setting-item
             .avatar=${{ variant: 'tertiary' }}
             icon=${ICON_NAMES.GOOGLE}
@@ -213,7 +213,7 @@ const main = html`
             </fff-toggle-button>
           </fff-setting-item>
         </fff-surface>
-        <fff-surface variant="paper" radius="large" bleed>
+        <fff-surface variant="paper" radius="large" bleed="narrow">
           <fff-setting-item
             .avatar=${{ variant: 'tertiary' }}
             icon=${ICON_NAMES.APPLE}
@@ -236,7 +236,7 @@ const main = html`
           label="구독 정보"
           description="멤버십, 결제수단, 청구서 등"
         ></fff-list-item>
-        <fff-surface variant="paper" radius="large" bleed>
+        <fff-surface variant="paper" radius="large" bleed="narrow">
           <fff-flex direction="column">
             <fff-setting-item icon=${ICON_NAMES.CREDIT_CARD} label="Premium 개인">
               <fff-button slot="action">구독 관리</fff-button>
@@ -262,7 +262,7 @@ const main = html`
           label="정보·지원"
           description="약관과 도움말"
         ></fff-list-item>
-        <fff-surface variant="paper" radius="large" bleed>
+        <fff-surface variant="paper" radius="large" bleed="narrow">
           <fff-flex direction="column">
             <fff-menu-item-group>
               <fff-menu-item-link label="이용약관" href="#" target="_self"></fff-menu-item-link>
@@ -287,7 +287,7 @@ const main = html`
           label="계정 관리"
           description="로그아웃, 계정 비활성화"
         ></fff-list-item>
-        <fff-surface variant="paper" radius="large" bleed>
+        <fff-surface variant="paper" radius="large" bleed="narrow">
           <fff-setting-item
             label="계정 비활성화"
             description="계정을 영구 비활성화하는 페이지로 이동합니다."
