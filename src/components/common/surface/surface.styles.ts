@@ -43,6 +43,15 @@ export const surfaceFilledStyles = css`
   )}
 `
 
+/** ghost variant의 선언. variant 속성 없이 자기 요소에 직접 면을 쓰는 컴포넌트가 가져다 쓴다. */
+export const surfaceGhostStyles = css`
+  ${unsafeCSS(
+    Object.entries(surfaceVariants.ghost)
+      .map(([name, value]) => `${name}: ${value};`)
+      .join(' '),
+  )}
+`
+
 /** elevated variant의 선언. variant 속성 없이 자기 요소에 직접 면을 쓰는 컴포넌트가 가져다 쓴다. */
 export const surfaceElevatedStyles = css`
   ${unsafeCSS(

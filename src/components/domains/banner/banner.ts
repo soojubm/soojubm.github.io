@@ -1,7 +1,11 @@
 import { LitElement, css, html } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
-import { surfaceBaseStyles, surfaceFilledStyles } from '@/components/common/surface/surface.styles'
+import {
+  surfaceBaseStyles,
+  surfaceFilledStyles,
+  surfaceGhostStyles,
+} from '@/components/common/surface/surface.styles'
 import '@/components/common'
 
 @customElement('fff-banner')
@@ -21,8 +25,12 @@ export class Banner extends LitElement {
     :host([variant='primary']) {
       --surface-background-color: var(--primary-subtle-color);
     }
+
+    :host([variant='ghost']) {
+      ${surfaceGhostStyles};
+    }
   `
-  @property({ type: String, reflect: true }) variant?: 'primary'
+  @property({ type: String, reflect: true }) variant?: 'primary' | 'ghost'
   @property({ type: String }) heading = ''
   @property({ type: String }) description = ''
 
