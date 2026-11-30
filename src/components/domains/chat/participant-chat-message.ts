@@ -15,6 +15,8 @@ export class ParticipantChatMessage extends LitElement {
     }
 
     .body {
+      flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       gap: var(--space-1);

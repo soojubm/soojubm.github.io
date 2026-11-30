@@ -73,7 +73,7 @@ export const disclosurePanel = html`
               <fff-text weight="bold">더 보기</fff-text>
               <fff-text weight="bold">접기</fff-text>
             </fff-flex>
-            <fff-code-tag slot="tags" tone="blue">레이블</fff-code-tag>
+            <fff-code-tag slot="tags" tone="blue">text</fff-code-tag>
             <fff-code-tag slot="tags">fff-read-more-button</fff-code-tag>
           </fff-figure-card>
           <fff-figure-card
@@ -83,7 +83,7 @@ export const disclosurePanel = html`
               <fff-hamburger-button></fff-hamburger-button>
               <fff-more-button></fff-more-button>
             </fff-flex>
-            <fff-code-tag slot="tags" tone="blue">아이콘</fff-code-tag>
+            <fff-code-tag slot="tags" tone="blue">icon</fff-code-tag>
             <fff-code-tag slot="tags">fff-hamburger-button</fff-code-tag>
             <fff-code-tag slot="tags">fff-more-button</fff-code-tag>
           </fff-figure-card>

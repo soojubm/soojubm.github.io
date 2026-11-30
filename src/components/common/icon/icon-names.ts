@@ -58,6 +58,8 @@ export const ICON_CATALOG = {
     FAVORITE_SELECTED: 'star-filled',
     LIKE: 'heart',
     LIKE_SELECTED: 'heart-filled',
+    THUMBS_UP: 'thumbs-up',
+    THUMBS_DOWN: 'thumbs-down',
   },
 
   brand: {

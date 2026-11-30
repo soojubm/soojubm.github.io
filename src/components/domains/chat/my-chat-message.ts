@@ -56,7 +56,6 @@ export class MyChatMessage extends LitElement {
 
     return html`
       <fff-icon-button
-        size="small"
         variant="ghost"
         icon=${ICON_NAMES.RETRY}
         aria-label="재전송"
