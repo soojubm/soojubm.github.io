@@ -53,7 +53,7 @@ export const commercePanel = html`
       >
         <fff-flex direction="column" gap="2">
           <fff-tag-group>
-            <fff-code-tag tone="gold">탐색</fff-code-tag>
+            <fff-code-tag tone="purple">탐색</fff-code-tag>
             <fff-code-tag>fff-product-image</fff-code-tag>
             <fff-code-tag>fff-product-price</fff-code-tag>
             <fff-code-tag>fff-review-summary</fff-code-tag>
