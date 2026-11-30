@@ -33,9 +33,6 @@ const toneCode = tones.map(tone => `<fff-tag tone="${tone}">${tone}</fff-tag>`).
 
 const iconCode = `<fff-tag icon="checkmark-circle">Tag</fff-tag>`
 
-const doDontCode = `<fff-code-tag tone="green">Do</fff-code-tag>
-<fff-code-tag tone="red">Don't</fff-code-tag>`
-
 const main = html`
   <fff-main>
     <fff-page-header
@@ -116,13 +113,6 @@ const main = html`
       </fff-tag-group>
     </fff-component-section>
 
-    <fff-component-section
-      heading="NewTag"
-      description="방금 올라왔거나 추가된 항목임을 알리는 태그입니다. 제목 옆에 붙여 처음 보는 항목을 먼저 눈에 띄게 합니다."
-    >
-      <fff-new-tag></fff-new-tag>
-    </fff-component-section>
-
     <fff-component-section heading="CategoryTag" description="">
       <fff-tag-group>
         ${Object.values(CATEGORIES).map(
@@ -146,17 +136,18 @@ const main = html`
       heading="CodeTag"
       description="토큰·속성 이름처럼 코드로 읽어야 하는 조각을 태그로 보여 줍니다. 톤은 Tag와 같아, 이름의 자리마다 색을 나눠 칠할 수 있습니다. 문장 속 코드 조각은 fff-code를 씁니다."
     >
+      <fff-code-tag size="large">avatar.background-color</fff-code-tag>
+      <fff-separator></fff-separator>
+      <fff-tag-group>
+        <fff-code-tag>default</fff-code-tag>
+        <fff-code-tag tone="blue">blue</fff-code-tag>
+        <fff-code-tag tone="orange">orange</fff-code-tag>
+        <fff-code-tag tone="green">green</fff-code-tag>
+      </fff-tag-group>
+      <fff-separator></fff-separator>
       <fff-tag-group>
         <fff-code-tag tone="green">Do</fff-code-tag>
         <fff-code-tag tone="red">Don't</fff-code-tag>
-      </fff-tag-group>
-      <fff-component-code .code=${doDontCode}></fff-component-code>
-      <fff-code-tag size="large" tone="pink">avatar.background-color</fff-code-tag>
-      <fff-tag-group>
-        <fff-code-tag>button</fff-code-tag>
-        <fff-code-tag tone="blue">background</fff-code-tag>
-        <fff-code-tag tone="orange">subtle</fff-code-tag>
-        <fff-code-tag tone="green">color</fff-code-tag>
       </fff-tag-group>
     </fff-component-section>
 

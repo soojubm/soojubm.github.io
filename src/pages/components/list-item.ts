@@ -87,7 +87,7 @@ const trailingCode = `<fff-list-item-group>
     <fff-follow-button slot="trailing"></fff-follow-button>
   </fff-list-item>
   <fff-list-item icon="bell" label="알림">
-    <fff-new-tag slot="trailing"></fff-new-tag>
+    <fff-accent-tag slot="trailing">신규</fff-accent-tag>
   </fff-list-item>
 </fff-list-item-group>`
 
@@ -202,7 +202,7 @@ const main = html`
               <fff-follow-button slot="trailing"></fff-follow-button>
             </fff-list-item>
             <fff-list-item icon=${ICON_NAMES.NOTIFICATION} label="알림">
-              <fff-new-tag slot="trailing"></fff-new-tag>
+              <fff-accent-tag slot="trailing">신규</fff-accent-tag>
             </fff-list-item>
           </fff-list-item-group>
         </fff-component-example>
