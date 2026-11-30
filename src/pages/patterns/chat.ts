@@ -11,7 +11,7 @@ const main = html`
   <fff-main layout="chat" full-width>
     <fff-chat-room>
       <fff-chat-header>
-        <fff-top-bar heading="채팅"></fff-top-bar>
+        <fff-top-bar id="chat-top-bar" heading="채팅"></fff-top-bar>
       </fff-chat-header>
 
       <fff-chat-body>
@@ -57,12 +57,6 @@ const main = html`
                   heading="How Figma's Design System Scales"
                   description="Figma 팀이 토큰 구조를 어떻게 계층화했는지 설명하는 공식 블로그 포스트입니다."
                   icon=${ICON_NAMES.FIGMA}
-                ></fff-chat-source>
-                <fff-chat-source
-                  href="https://atlassian.design/foundations/design-tokens"
-                  heading="Design Tokens – Atlassian Design System"
-                  description="Atlassian이 글로벌·앨리어스·컴포넌트 토큰을 어떻게 분리했는지 다룹니다."
-                  icon=${ICON_NAMES.BOOK}
                 ></fff-chat-source>
                 <fff-chat-source
                   href="https://github.com/amzn/style-dictionary"
@@ -170,4 +164,11 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main, { closeSidebar: true })
+renderPage(main, {
+  closeSidebar: true,
+  initialize: () => {
+    document.getElementById('chat-top-bar')?.addEventListener('nav-click', () => {
+      history.back()
+    })
+  },
+})

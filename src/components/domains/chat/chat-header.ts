@@ -7,10 +7,9 @@ export class ChatHeader extends LitElement {
     :host {
       display: block;
       width: 100%;
-      max-width: min(var(--layout-width-small), calc(100% - 2 * var(--layout-padding-inline)));
       flex-shrink: 0;
-      margin: 0 auto;
       padding-block: var(--space-3);
+      padding-inline: var(--layout-padding-inline);
       box-sizing: border-box;
     }
 

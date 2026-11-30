@@ -28,16 +28,19 @@ export class ChatConfirmation extends LitElement {
 
   render() {
     return html`
-      <fff-notice description=${this.message}>
-        <slot></slot>
-        <fff-button-group>
-          <fff-button variant="secondary" size="medium" @click=${this.handleRejectClick}>
-            거부
-          </fff-button>
-          <fff-button variant="primary" size="medium" @click=${this.handleApproveClick}>
-            승인
-          </fff-button>
-        </fff-button-group>
+      <fff-notice>
+        <fff-flex direction="column" gap="3">
+          <fff-text size="14">${this.message}</fff-text>
+          <slot></slot>
+          <fff-button-group>
+            <fff-button variant="primary" size="medium" @click=${this.handleApproveClick}>
+              승인
+            </fff-button>
+            <fff-button variant="secondary" size="medium" @click=${this.handleRejectClick}>
+              거부
+            </fff-button>
+          </fff-button-group>
+        </fff-flex>
       </fff-notice>
     `
   }
