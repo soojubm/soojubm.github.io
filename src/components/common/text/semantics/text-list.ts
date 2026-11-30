@@ -13,6 +13,12 @@ export class TextList extends LitElement {
     resetStyles,
     textStyles,
     css`
+      /* text-block 설명과 같은 너비로 제한해 한 줄이 길어지지 않게 한다 */
+      :host {
+        display: block;
+        max-width: 560px;
+      }
+
       .list {
         display: flex;
         flex-direction: column;

@@ -23,7 +23,7 @@ export class Quotation extends LitElement {
       blockquote::before {
         content: '“';
         display: block;
-        margin-bottom: calc(var(--space-6) * -1);
+        margin-bottom: var(--space-1);
         font-size: var(--font-size-32);
         font-weight: var(--font-weight-bold);
         line-height: 1;

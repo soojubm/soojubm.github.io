@@ -36,9 +36,10 @@ export class TextBlock extends LitElement {
     :host([centered]) fff-heading {
       text-align: center;
     }
-    /* Level 1 전용 본문 최대 너비 제한 (가독성 최적화) */
-    :host([level='1']) fff-paragraph {
-      max-width: 720px;
+    /* 한 줄이 길어지면 읽기 어려워 모든 레벨의 설명 너비를 제한한다 */
+    header > fff-paragraph,
+    header > fff-text {
+      max-width: 560px;
     }
   `
   @property({ type: String }) heading = ''
