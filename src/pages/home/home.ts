@@ -106,7 +106,7 @@ const renderThoughtPoint = (point: ThoughtPoint) => {
               ${tags.map(
                 tag =>
                   html`
-                    <fff-code-tag>${tag}</fff-code-tag>
+                    <fff-code-tag style="border-color:#000">${tag}</fff-code-tag>
                   `,
               )}
             </fff-tag-group>
@@ -255,7 +255,7 @@ const main = html`
   <fff-main class="home">
     <section class="tagline-section" style="margin-bottom:1rem;">
       <h1 class="visually-hidden" lang="en">${taglineHeading}</h1>
-      <span class="tagline-mark" aria-hidden="true"><span class="tagline-mark-text">fff</span></span>
+      <!-- <span class="tagline-mark" aria-hidden="true"><span class="tagline-mark-text">fff</span></span> -->
       <div style="border-top:var(--home-border);padding:1rem 0;">
         <fff-tagline aria-hidden="true">
           <span data-reveal style=${styleMap({
@@ -288,7 +288,7 @@ const main = html`
       <section class="approach-section">
         ${renderRepeatTitle('Philosophy')}
       <fff-flex direction="column" gap="4" align-items="center" class="pattern-first">
-        <fff-code-tag size="large">Approach</fff-code-tag>
+        <!-- <fff-code-tag size="large">Approach</fff-code-tag> -->
         <div class="cycle">
           <div class="cycle-track">
             <div class="cycle-title">
@@ -325,9 +325,9 @@ const main = html`
 
       <div class="principle-list">
         ${designSystemThoughts.map(
-          ({ figure, label, heading, body, points }) => html`
+          ({ figure, heading, body, points }) => html`
             <section class="principle-row">
-              <fff-code-tag size="large" class="principle-label">${label}</fff-code-tag>
+              <!-- <fff-code-tag size="large" class="principle-label">Principle · Implementation 1 · Implementation 2</fff-code-tag> -->
               ${renderThoughtFigure(figure)}
               <fff-flex direction="column" gap="3">
                 <fff-heading level="2" class="design-title">${heading}</fff-heading>
@@ -387,7 +387,9 @@ const main = html`
           <fff-tag-group>
             ${TOKEN_KINDS.map(
               kind => html`
-                <fff-code-tag tone="blue" size="large">${kind}</fff-code-tag>
+                <fff-code-tag tone="blue" size="large" style="border-color:#000">
+                  ${kind}
+                </fff-code-tag>
               `,
             )}
           </fff-tag-group>
