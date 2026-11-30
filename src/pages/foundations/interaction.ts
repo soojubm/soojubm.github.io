@@ -63,36 +63,40 @@ type StateCard = {
   components?: string[]
 }
 
+const hoverPointer = html`
+  <fff-icon class="hover-pointer" name=${ICON_NAMES.MOUSE_BUTTON}></fff-icon>
+`
+
 /** 조작 상태마다 그 상태의 토큰을 입힌 도형과 이름·선택자·설명을 한 카드로 보여 준다. */
 const operationStates: StateCard[] = [
   {
     state: 'hover',
     selectors: [':hover'],
-    description: '포인터가 올라와 있다는 표시입니다.',
-    tokens: ['interaction-hover-background-color', 'interaction-hover-lift'],
+    figure: hoverPointer,
+    description: '포인터가 올라와 있음을 표시.',
+    tokens: ['interaction-hover-background-color', 'interaction-hover-translate-y'],
   },
   {
     state: 'focus',
-    selectors: [':focus-visible'],
+    selectors: [':focus', ':focus-visible'],
     tokens: ['interaction-focus-outline'],
-    description:
-      '키보드가 지금 이 요소에 있다는 표시입니다. 포인터로 누른 요소에는 링이 남지 않습니다.',
+    description: '키보드가 지금 이 요소에 있음을 표시. 포인터로 누른 요소에는 링이 남지 않습니다.',
   },
   {
     state: 'active',
     selectors: [':active'],
-    description: '지금 누르고 있다는 표시입니다.',
+    description: '지금 누르고 있음을 표시.',
     tokens: ['interaction-active-background-color', 'interaction-active-shadow'],
   },
   {
     state: 'disabled',
-    selectors: ['disabled'],
-    description: '지금은 조작을 받지 않는다는 표시입니다.',
+    selectors: ['disabled', ':disabled'],
+    description: '지금은 조작을 받지 않음을 표시.',
     tokens: ['interaction-disabled-opacity'],
   },
 ]
 
-const checkedIndicator = html`
+const selectedIndicator = html`
   <fff-selected-indicator selected></fff-selected-indicator>
 `
 
@@ -100,16 +104,33 @@ const currentIndicator = html`
   <fff-current-indicator></fff-current-indicator>
 `
 
+const dataIcon = (name: string) => html`
+  <fff-icon name=${name}></fff-icon>
+`
+
+const semanticFigure = (name: string, text: string) => html`
+  <fff-flex align="center" gap="1">
+    <fff-icon name=${name}></fff-icon>
+    <fff-text>${text}</fff-text>
+  </fff-flex>
+`
+
+const unimplementedBadge = html`
+  <fff-code-tag class="cue-badge" size="small" tone="orange">unimplemented</fff-code-tag>
+`
+
 const semanticStates: StateCard[] = [
   {
     state: 'warning',
     selectors: [],
     description: '진행 전에 사용자의 주의가 필요한 상태입니다.',
+    figure: semanticFigure(ICON_NAMES.WARNING, '주의'),
     tokens: ['foreground-warning-color'],
   },
   {
     state: 'error',
     selectors: ['aria-invalid'],
+    figure: semanticFigure(ICON_NAMES.ERROR, '위험'),
     description:
       '오류, 실패, 수정이 필요한 상태를 나타냅니다. 입력값이 유효하지 않으면 aria-invalid로 표시합니다.',
     tokens: ['foreground-danger-color'],
@@ -118,28 +139,25 @@ const semanticStates: StateCard[] = [
     state: 'success',
     selectors: [],
     aliases: ['info', 'done'],
+    figure: unimplementedBadge,
     description: '사용처가 없어 정의하지 않았습니다.',
     note: '성공은 작업이 성공적으로 완료되었음을, 안내는 참고 가능한 보조 정보를, 완료는 더 이상 진행할 것이 없음을 나타냅니다.',
     tokens: [],
   },
 ]
 
-const dataIcon = (name: string) => html`
-  <fff-icon name=${name}></fff-icon>
-`
-
 const dataStates: StateCard[] = [
   {
     state: 'idle',
     selectors: [],
-    description: '아직 아무 요청도 하지 않은 대기·초기 상태입니다.',
+    description: '아무 요청도 하지 않은 대기·초기 상태입니다.',
     figure: dataIcon(ICON_NAMES.IDLE),
     tokens: [],
   },
   {
     state: 'pending',
     selectors: [],
-    description: '데이터를 가져오는 중입니다. 진행 중임을 보여 줍니다.',
+    description: '데이터를 가져오는 중이며, 진행 중임을 보여 줍니다.',
     figure: dataIcon(ICON_NAMES.TIMER),
     components: ['fff-spinner'],
     tokens: [],
@@ -179,29 +197,32 @@ const resultStates: StateCard[] = [
   {
     state: 'pressed',
     selectors: ['aria-pressed'],
-    description: '그룹 없이 스스로 눌린 상태를 유지한다는 표시입니다.',
+    description:
+      '토글 버튼이 눌려 켜진 상태를 유지하고 있음을 표시. 단독 토글 버튼과 토글 버튼 그룹의 각 버튼에 모두 쓰입니다.',
     tokens: [],
   },
   {
     state: 'checked',
     selectors: ['aria-checked', 'checked'],
-    description: '컨트롤의 on/off 값이 켜져 있다는 표시입니다.',
-    figure: checkedIndicator,
+    description: '컨트롤의 on/off 값이 켜져 있음을 표시.',
     note: '눌러서 켜고 끄는 버튼은 Pressed, 값을 고르는 컨트롤은 Checked를 씁니다.',
     tokens: [],
   },
   {
     state: 'selected',
+    figure: selectedIndicator,
     selectors: ['aria-selected'],
-    description: '목록에서 고른 항목이라는 표시입니다.',
+    components: ['fff-selected-indicator'],
+    description: '목록에서 고른 항목임을 표시.',
     tokens: [],
   },
   {
     state: 'current',
     figure: currentIndicator,
     selectors: ['aria-current'],
-    description: '내비게이션에서 지금 위치한 곳이라는 표시입니다.',
-    note: 'Current는 논리상 지금 어느 페이지에 있는지를 알리는 위치 표시지만, UI 형태는 선택 상태와 같아 함께 둡니다.',
+    components: ['fff-current-indicator'],
+    description: '같은 종류의 항목들 가운데 지금 위치한 항목임을 표시.',
+    note: 'Current는 내비게이션의 현재 페이지뿐 아니라 단계, 날짜 등 어떤 UI에서든 지금 위치를 표시. 논리상 선택과 다르지만 UI 형태는 선택 상태와 같아 함께 둡니다.',
     tokens: [],
   },
 ]
@@ -308,13 +329,18 @@ const main = html`
                   </fff-code-tag>
                   <span class="cue-text">Text</span>
                 </span>
-                <fff-code-tag slot="tags">primary-color</fff-code-tag>
+                <fff-code-tag slot="tags">text</fff-code-tag>
+                <fff-code-tag slot="tags">primary-colored</fff-code-tag>
               </fff-figure-card>
               <fff-figure-card description="브랜드 색 아이콘은 이동하거나 실행하는 링크입니다.">
                 <span class="cue-figure" slot="figure" data-cue="link-icon">
-                  <fff-icon name=${ICON_NAMES.NEXT}></fff-icon>
+                  <fff-icon name=${ICON_NAMES.EXTERNAL_LINK}></fff-icon>
                 </span>
                 <fff-code-tag slot="tags">icon</fff-code-tag>
+                <fff-caption>
+                  아이콘은 눌러서 실행할 수 있다는 힌트입니다. 장식이나 상태 표시에는 브랜드 색을
+                  쓰지 않습니다.
+                </fff-caption>
               </fff-figure-card>
               <fff-figure-card
                 description="밑줄은 텍스트 링크(링크 스타일에 따라 마우스 오버 상태 또는 기본 상태)에만 사용되며 강조를 위한 수단으로 사용해서는 안 됩니다."
@@ -322,7 +348,8 @@ const main = html`
                 <span class="cue-figure" slot="figure" data-cue="underline">
                   <span class="cue-text">Link</span>
                 </span>
-                <fff-code-tag slot="tags">underline</fff-code-tag>
+                <fff-code-tag slot="tags">text</fff-code-tag>
+                <fff-code-tag slot="tags">underlined</fff-code-tag>
               </fff-figure-card>
             </fff-grid>
           </fff-content-section>

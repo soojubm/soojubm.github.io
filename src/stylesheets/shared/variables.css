@@ -92,14 +92,14 @@
    */
   --interaction-active-background-color: var(--accent-color);
   --interaction-focus-outline: 2px solid var(--gray800);
-  --interaction-active-shadow: 0 0 0 2px #c8f3fa, inset 0 0 0 2px var(--gray0);
+  --interaction-active-shadow: 0 0 0 2px var(--gray200), inset 0 0 0 2px var(--gray0);
   --interaction-selected-background-color: var(--primary-subtle-color);
   --interaction-selected-foreground-color: var(--background-strong-color);
   --interaction-selected-border-color: var(--background-strong-color);
   --interaction-hover-background-color: var(--gray100);
   --interaction-disabled-opacity: var(--opacity-50);
   /* 채울 배경이 없는 클릭 가능한 떠 있는 표면은 hover에서 배경 대신 이 값만큼 떠오른다. */
-  --interaction-hover-lift: translateY(-2px);
+  --interaction-hover-translate-y: translateY(-2px);
 
   --background-base-color: var(--gray0);
   --background-subtle-color: var(--gray100);
@@ -259,7 +259,8 @@
   --material-overlay-border: var(--border);
 
   --interaction-hover-background-color: var(--background-subtle-color);
-  --interaction-active-shadow: 0 0 0 2px #c8f3fa, inset 0 0 0 2px var(--background-base-color);
+  --interaction-active-shadow: 0 0 0 2px var(--gray200),
+    inset 0 0 0 2px var(--background-base-color);
 
   --border-base-color: var(--gray800);
 

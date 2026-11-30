@@ -27,7 +27,7 @@ export class FoundationItem extends LitElement {
       }
 
       a:hover {
-        --foundation-item-transform: var(--interaction-hover-lift);
+        --foundation-item-transform: var(--interaction-hover-translate-y);
       }
 
       a:focus-visible {

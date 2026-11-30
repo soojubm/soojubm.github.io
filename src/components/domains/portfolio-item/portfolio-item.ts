@@ -31,7 +31,7 @@ export class PortfolioItem extends LitElement {
     }
 
     article[role='button']:hover {
-      --portfolio-item-transform: var(--interaction-hover-lift);
+      --portfolio-item-transform: var(--interaction-hover-translate-y);
     }
 
     article[role='button']:focus-visible {
