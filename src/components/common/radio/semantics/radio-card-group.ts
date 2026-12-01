@@ -3,14 +3,17 @@ import { customElement, property, queryAssignedElements } from 'lit/decorators.j
 
 import type { RadioCard } from '@/components/common/radio/semantics/radio-card'
 
-import { inputSelectionGroupStyles } from '@/components/common/input/input.styles'
+import {
+  inputLegendHiddenStyles,
+  inputSelectionGroupStyles,
+} from '@/components/common/input/input.styles'
 import { SingleSelection } from '@/controllers/single-selection'
 import { resetStyles } from '@/stylesheets/shared.styles'
 import { emit } from '@/utils'
 
 @customElement('fff-radio-card-group')
 export class RadioCardGroup extends LitElement {
-  static styles = [resetStyles, inputSelectionGroupStyles]
+  static styles = [resetStyles, inputSelectionGroupStyles, inputLegendHiddenStyles]
   @property({ type: String }) value = ''
   @property({ type: String }) name = ''
   @property({ type: Boolean }) disabled = false

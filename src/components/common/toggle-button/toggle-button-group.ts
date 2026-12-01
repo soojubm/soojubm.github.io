@@ -11,6 +11,7 @@ import { SingleSelection } from '@/controllers/single-selection'
 import { resetStyles } from '@/stylesheets/shared.styles'
 import { emit } from '@/utils'
 import '@/components/common/icon/icon'
+import '@/components/common/input/semantics/textfield-label'
 
 @customElement('fff-toggle-button-group')
 export class ToggleButtonGroup extends LitElement {
@@ -21,6 +22,8 @@ export class ToggleButtonGroup extends LitElement {
     css`
       :host {
         display: inline-flex;
+        flex-direction: column;
+        gap: var(--space-1);
       }
 
       button {
@@ -43,7 +46,6 @@ export class ToggleButtonGroup extends LitElement {
 
       [role='group'] {
         display: flex;
-        flex: 1;
       }
 
       :host([stretch]) button {
@@ -57,6 +59,8 @@ export class ToggleButtonGroup extends LitElement {
   // 아이콘만 보일 때 label을 보이는 텍스트 대신 버튼의 접근성 이름으로 쓴다.
   @property({ type: Boolean, attribute: 'hidden-label' }) hiddenLabel = false
   @property({ type: String }) orientation: Orientation = 'horizontal'
+  @property({ type: String }) label = ''
+  @property({ type: Boolean, attribute: 'hide-label' }) hideLabel = false
   @property({ type: String, attribute: 'aria-label' }) ariaLabel = ''
   @queryAll('button') private buttons!: NodeListOf<HTMLButtonElement>
   private selection = new SingleSelection({
@@ -73,13 +77,23 @@ export class ToggleButtonGroup extends LitElement {
 
   render() {
     return html`
-      <div role="group" aria-label=${this.ariaLabel || nothing}>
+      ${this.renderLabel()}
+      <div role="group" aria-label=${this.ariaLabel || this.label || nothing}>
         ${repeat(
           this.options,
           option => option.value,
           option => this.renderOption(option),
         )}
       </div>
+    `
+  }
+
+  // 이름은 그룹의 aria-label이 전달하므로, 보이는 라벨은 스크린리더가 한 번 더 읽지 않게 가린다.
+  private renderLabel() {
+    if (!this.label || this.hideLabel) return nothing
+
+    return html`
+      <fff-textfield-label aria-hidden="true">${this.label}</fff-textfield-label>
     `
   }
 

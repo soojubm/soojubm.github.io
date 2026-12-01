@@ -6,6 +6,7 @@ import type { RadioSize } from '@/components/common/radio/radio'
 import type { OptionItem } from '@/types'
 
 import {
+  inputLegendLabelStyles,
   inputSelectionGroupStyles,
   inputVisuallyHiddenStyles,
 } from '@/components/common/input/input.styles'
@@ -17,13 +18,21 @@ import '@/components/common/text/semantics/paragraph'
 
 @customElement('fff-radio-group')
 export class RadioGroup extends LitElement {
-  static styles = [resetStyles, inputVisuallyHiddenStyles, inputSelectionGroupStyles, radioStyles]
+  static styles = [
+    resetStyles,
+    inputVisuallyHiddenStyles,
+    inputSelectionGroupStyles,
+    inputLegendLabelStyles,
+    radioStyles,
+  ]
   @property({ attribute: false }) options: OptionItem[] = []
   @property({ type: String }) value = ''
   @property({ type: String }) name = ''
   @property({ type: String, reflect: true }) size: RadioSize = 'medium'
   @property({ type: Boolean }) disabled = false
-  @property({ type: String }) legend?: string
+  @property({ type: String }) label?: string
+  @property({ type: Boolean, reflect: true, attribute: 'hide-label' }) hideLabel = false
+  @property({ type: String, attribute: 'aria-label' }) ariaLabel = ''
   // name을 주지 않아도 네이티브 radio가 한 그룹으로 묶이도록 내부 이름을 둔다.
   private fallbackName = uniqueId('radio-group')
   private selection = new SingleSelection({
@@ -35,7 +44,7 @@ export class RadioGroup extends LitElement {
 
   render() {
     return html`
-      <fieldset ?disabled=${this.disabled}>
+      <fieldset aria-label=${this.ariaLabel || nothing} ?disabled=${this.disabled}>
         ${this.renderLegend()}
         ${repeat(
           this.options,
@@ -47,10 +56,10 @@ export class RadioGroup extends LitElement {
   }
 
   private renderLegend() {
-    if (!this.legend) return nothing
+    if (!this.label) return nothing
 
     return html`
-      <legend>${this.legend}</legend>
+      <legend>${this.label}</legend>
     `
   }
 

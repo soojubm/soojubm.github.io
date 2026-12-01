@@ -407,7 +407,8 @@ const main = html`
         ></fff-list-item>
 
         <fff-radio-group
-          legend="옵션"
+          label="옵션"
+          hide-label
           name="cart-option"
           value="lifetime"
           .options=${cartOptions}

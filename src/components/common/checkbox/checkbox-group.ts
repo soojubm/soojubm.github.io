@@ -8,6 +8,7 @@ import type { OptionItem } from '@/types'
 
 import { checkboxStyles } from '@/components/common/checkbox/checkbox.styles'
 import {
+  inputLegendLabelStyles,
   inputSelectionGroupStyles,
   inputVisuallyHiddenStyles,
 } from '@/components/common/input/input.styles'
@@ -22,13 +23,16 @@ export class CheckboxGroup extends LitElement {
     resetStyles,
     inputVisuallyHiddenStyles,
     inputSelectionGroupStyles,
+    inputLegendLabelStyles,
     checkboxStyles,
   ]
   @property({ attribute: false }) options: OptionItem[] = []
   @property({ attribute: false }) values: string[] = []
   @property({ type: String }) name?: string
   @property({ type: String, reflect: true }) size: CheckboxSize = 'medium'
-  @property({ type: String }) legend?: string
+  @property({ type: String }) label?: string
+  @property({ type: Boolean, reflect: true, attribute: 'hide-label' }) hideLabel = false
+  @property({ type: String, attribute: 'aria-label' }) ariaLabel = ''
   // shadow 안에서만 쓰는 label 연결용 id라 컴포넌트의 id와 섞지 않는다.
   private idPrefix = uniqueId('checkbox-group')
   private selection = new MultipleSelection({
@@ -41,7 +45,7 @@ export class CheckboxGroup extends LitElement {
 
   render() {
     return html`
-      <fieldset>
+      <fieldset aria-label=${this.ariaLabel || nothing}>
         ${this.renderLegend()}
         ${repeat(
           this.options,
@@ -53,10 +57,10 @@ export class CheckboxGroup extends LitElement {
   }
 
   private renderLegend() {
-    if (!this.legend) return nothing
+    if (!this.label) return nothing
 
     return html`
-      <legend>${this.legend}</legend>
+      <legend>${this.label}</legend>
     `
   }
 

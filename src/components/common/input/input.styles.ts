@@ -16,7 +16,7 @@ export const inputVisuallyHiddenStyles = css`
   }
 `
 
-/** 선택 컨트롤을 fieldset으로 묶는 그룹. 그룹 이름(legend)은 스크린리더에만 전달한다. */
+/** 선택 컨트롤을 fieldset으로 묶는 그룹. */
 export const inputSelectionGroupStyles = css`
   :host {
     display: block;
@@ -29,8 +29,23 @@ export const inputSelectionGroupStyles = css`
     gap: var(--space-2);
     min-width: 0;
   }
+`
 
+/** 그룹 이름(legend)을 스크린리더에만 전달한다. */
+export const inputLegendHiddenStyles = css`
   legend {
+    ${visuallyHiddenStyles};
+  }
+`
+
+/** 그룹 이름(legend)을 화면에 보이고, hide-label이면 스크린리더에만 전달한다. */
+export const inputLegendLabelStyles = css`
+  legend {
+    margin-block-end: var(--space-1);
+    line-height: var(--size-24);
+  }
+
+  :host([hide-label]) legend {
     ${visuallyHiddenStyles};
   }
 `
