@@ -1,4 +1,4 @@
-import { LitElement, html } from 'lit'
+import { LitElement, html, nothing } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 import { repeat } from 'lit/directives/repeat.js'
 
@@ -23,7 +23,7 @@ export class RadioGroup extends LitElement {
   @property({ type: String }) name = ''
   @property({ type: String, reflect: true }) size: RadioSize = 'medium'
   @property({ type: Boolean }) disabled = false
-  @property({ type: String }) legend = ''
+  @property({ type: String }) legend?: string
   // name을 주지 않아도 네이티브 radio가 한 그룹으로 묶이도록 내부 이름을 둔다.
   private fallbackName = uniqueId('radio-group')
   private selection = new SingleSelection({
@@ -36,13 +36,21 @@ export class RadioGroup extends LitElement {
   render() {
     return html`
       <fieldset ?disabled=${this.disabled}>
-        <legend>${this.legend}</legend>
+        ${this.renderLegend()}
         ${repeat(
           this.options,
           option => option.value,
           option => this.renderOption(option),
         )}
       </fieldset>
+    `
+  }
+
+  private renderLegend() {
+    if (!this.legend) return nothing
+
+    return html`
+      <legend>${this.legend}</legend>
     `
   }
 

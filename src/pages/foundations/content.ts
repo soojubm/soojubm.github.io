@@ -768,8 +768,7 @@ const main = html`
             .texts=${[
               html`
                 ${code('menuitemcheckbox')}는 ${code('menu')} 안에서만 쓰고, 밖에서는
-                ${code('checkbox')}를 쓴다. 폼으로 제출할 값은 ${code('fff-checkbox-group')}을
-                사용한다
+                ${code('checkbox')}를 쓴다
               `,
               html`
                 ${code('menu')}는 방향키로 항목을 옮기는 목록이다. 링크마다 Tab으로 지나가야 하는

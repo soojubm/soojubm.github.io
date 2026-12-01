@@ -9,10 +9,6 @@ import '@/components/common/input/semantics/textfield-validation'
 export class FormField extends LitElement {
   static styles = css`
     :host {
-      display: block;
-    }
-
-    .group {
       display: flex;
       flex-direction: column;
       gap: var(--space-1);
@@ -25,13 +21,9 @@ export class FormField extends LitElement {
 
   render() {
     return html`
-      <div class="group" role="group" aria-labelledby="label">
-        <fff-textfield-label id="label" ?optional=${this.optional}>
-          ${this.label}
-        </fff-textfield-label>
-        <slot></slot>
-        ${this.renderDescription()} ${this.renderValidation()}
-      </div>
+      <fff-textfield-label ?optional=${this.optional}>${this.label}</fff-textfield-label>
+      <slot></slot>
+      ${this.renderDescription()} ${this.renderValidation()}
     `
   }
 

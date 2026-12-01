@@ -41,6 +41,11 @@ export class ToggleButtonGroup extends LitElement {
         display: flex;
       }
 
+      [role='group'] {
+        display: flex;
+        flex: 1;
+      }
+
       :host([stretch]) button {
         flex: 1;
       }
@@ -52,6 +57,7 @@ export class ToggleButtonGroup extends LitElement {
   // 아이콘만 보일 때 label을 보이는 텍스트 대신 버튼의 접근성 이름으로 쓴다.
   @property({ type: Boolean, attribute: 'hidden-label' }) hiddenLabel = false
   @property({ type: String }) orientation: Orientation = 'horizontal'
+  @property({ type: String, attribute: 'aria-label' }) ariaLabel = ''
   @queryAll('button') private buttons!: NodeListOf<HTMLButtonElement>
   private selection = new SingleSelection({
     getValue: () => this.value,
@@ -65,18 +71,15 @@ export class ToggleButtonGroup extends LitElement {
     getActiveIndex: () => this.options.findIndex(option => this.selection.isOptionSelected(option)),
   })
 
-  connectedCallback() {
-    super.connectedCallback()
-    this.setAttribute('role', 'group')
-  }
-
   render() {
     return html`
-      ${repeat(
-        this.options,
-        option => option.value,
-        option => this.renderOption(option),
-      )}
+      <div role="group" aria-label=${this.ariaLabel || nothing}>
+        ${repeat(
+          this.options,
+          option => option.value,
+          option => this.renderOption(option),
+        )}
+      </div>
     `
   }
 
