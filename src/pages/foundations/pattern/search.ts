@@ -247,7 +247,7 @@ export const searchPanel = html`
       <fff-content-section
         heading-level="3"
         heading="추천 검색어"
-        description="검색어를 입력하지 않아도, 사용자가 관심을 가질 만한 키워드를 추천하여 검색을 유도한다."
+        description="검색어를 입력하기 전에 관심을 가질 만한 키워드를 보여 준다. 사용자는 입력 없이 키워드를 눌러 바로 검색한다."
       >
         <fff-component-example width="narrow">
           <fff-flex direction="column" gap="3">
