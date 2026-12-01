@@ -37,7 +37,6 @@ export class MenuItemCheckboxGroup extends LitElement {
   render() {
     return html`
       <fff-menu-item-group
-        role="group"
         size=${this.size}
         gap=${ifDefined(this.gap)}
         aria-label=${this.ariaLabel || nothing}

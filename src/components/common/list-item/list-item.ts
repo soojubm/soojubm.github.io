@@ -36,6 +36,8 @@ export class ListItem extends LitElement {
   @state() private hasTrailing = false
 
   protected willUpdate(changed: PropertyValues) {
+    this.toggleAttribute('has-leading', this.hasLeading)
+
     if (!changed.has('description') && !changed.has('size')) return
 
     this.toggleAttribute('has-description', this.size !== 'small' && !!this.description)

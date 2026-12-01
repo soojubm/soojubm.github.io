@@ -1,8 +1,10 @@
 import { css, LitElement } from 'lit'
-import { customElement } from 'lit/decorators.js'
+import { customElement, state } from 'lit/decorators.js'
 import { literal } from 'lit/static-html.js'
 
-import { menuItemStyles } from '@/components/common/menu-item/menu-item.styles'
+import type { MenuItemGroup } from '@/components/common/menu-item/menu-item-group'
+
+import { menuItemHostStyles, menuItemStyles } from '@/components/common/menu-item/menu-item.styles'
 import {
   renderMenuItemCheckedRow,
   withMenuItemPresentation,
@@ -17,7 +19,7 @@ export class MenuItemCheckbox extends withMenuItemToggleState(
   static styles = [
     css`
       :host {
-        display: block;
+        ${menuItemHostStyles}
       }
 
       div[role] {
@@ -26,10 +28,17 @@ export class MenuItemCheckbox extends withMenuItemToggleState(
     `,
   ]
 
-  // menu 밖(체크 그룹)에서 쓰이므로 menuitemcheckbox가 아니라 checkbox로 둔다.
+  @state() private rowRole: 'menuitemcheckbox' | 'checkbox' = 'checkbox'
+
+  connectedCallback() {
+    super.connectedCallback()
+    const group = this.closest<MenuItemGroup>('fff-menu-item-group')
+    this.rowRole = group?.role === 'menu' ? 'menuitemcheckbox' : 'checkbox'
+  }
+
   render() {
     return renderMenuItemCheckedRow(this, {
-      role: 'checkbox',
+      role: this.rowRole,
       control: literal`fff-checkbox`,
       activate: this.activate,
     })

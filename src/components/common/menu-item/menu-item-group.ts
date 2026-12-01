@@ -11,7 +11,7 @@ import '@/components/common/text/semantics/heading'
 export type MenuItemGroupSize = Extract<ComponentSize, 'medium' | 'large'>
 /** 행 사이 간격은 기본(size가 정함) 외에 space 1만 고를 수 있다. */
 export type MenuItemGroupGap = '1'
-export type MenuItemGroupRole = 'menu' | 'radiogroup' | 'group'
+export type MenuItemGroupRole = 'menu' | 'radiogroup'
 
 // 각 항목이 shadow 안에 렌더하는 포커스 대상. 행 조립 규칙은 menu-item 계열이 소유한다.
 const ITEM_SELECTOR = '[role^="menuitem"], [role="radio"]'
@@ -44,6 +44,7 @@ export class MenuItemGroup extends LitElement {
   private rovingFocus = new RovingFocusController(this, {
     getItems: () => this.items,
     orientation: 'vertical',
+    wrap: () => this.role === 'radiogroup',
     getActiveIndex: () =>
       this.items.findIndex(item => item.getAttribute('aria-checked') === 'true'),
     onFocusMove: index => this.selectFocusedRadio(index),

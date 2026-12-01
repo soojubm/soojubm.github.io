@@ -2,7 +2,7 @@ import { css, LitElement } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 import { literal } from 'lit/static-html.js'
 
-import { menuItemStyles } from '@/components/common/menu-item/menu-item.styles'
+import { menuItemHostStyles, menuItemStyles } from '@/components/common/menu-item/menu-item.styles'
 import {
   renderMenuItemCheckedRow,
   withMenuItemPresentation,
@@ -15,7 +15,7 @@ export class MenuItemRadio extends withMenuItemPresentation(LitElement) {
   static styles = [
     css`
       :host {
-        display: block;
+        ${menuItemHostStyles}
       }
 
       div[role] {

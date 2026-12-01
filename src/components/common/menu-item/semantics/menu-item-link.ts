@@ -4,7 +4,7 @@ import { ifDefined } from 'lit/directives/if-defined.js'
 
 import '@/components/common/icon/icon'
 import { ICON_NAMES } from '@/components/common/icon/icon-names'
-import { menuItemStyles } from '@/components/common/menu-item/menu-item.styles'
+import { menuItemHostStyles, menuItemStyles } from '@/components/common/menu-item/menu-item.styles'
 import {
   renderMenuItemContent,
   withMenuItemPresentation,
@@ -17,7 +17,7 @@ export class MenuItemLink extends withMenuItemPresentation(LitElement) {
     resetStyles,
     css`
       :host {
-        display: block;
+        ${menuItemHostStyles}
       }
 
       a {

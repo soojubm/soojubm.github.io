@@ -180,48 +180,46 @@ function filterSheetTemplate() {
       <fff-sheet-header heading="필터"></fff-sheet-header>
       <fff-sheet-body>
         <form>
-          <fff-menu-item-switch
-            size="medium"
-            icon=${ICON_NAMES.DATE}
-            label="즉시 예약"
-            value="instant"
-            description="호스트 승인을 기다릴 필요 없이 예약할 수 있는 숙소"
-          ></fff-menu-item-switch>
-          <fff-separator></fff-separator>
-          <fff-form-field label="예산">
-            <fff-menu-item-radio-group
-              name="budget"
-              .options=${[
-                { value: '50000', label: '50,000원 미만' },
-                { value: '100000', label: '100,000원 미만' },
-                { value: '150000', label: '150,000원 미만' },
-              ]}
-            ></fff-menu-item-radio-group>
-          </fff-form-field>
-          <fff-separator></fff-separator>
-          <fff-form-field label="평수">
-            <fff-filter-button-group
-              mode="single"
-              .options=${[
-                { value: '10', label: '10평 미만' },
-                { value: '20', label: '20평' },
-                { value: '30', label: '30평' },
-              ]}
-            ></fff-filter-button-group>
-          </fff-form-field>
-          <fff-separator></fff-separator>
-          <fff-form-field
-            label="접근성 편의"
-            description="호스트가 제공하고 에어비앤비에서 검토한 정보입니다."
-          >
-            <fff-menu-item-checkbox-group
-              .options=${[
-                { value: 'no-stairs', label: '게스트 출입구에 계단이나 문턱 없음' },
-                { value: 'entrance-width', label: '너비 81cm 이상의 게스트 출입구' },
-                { value: 'parking', label: '휠체어 접근 가능 주차 공간' },
-              ]}
-            ></fff-menu-item-checkbox-group>
-          </fff-form-field>
+          <fff-form-fieldset aria-label="필터" gap="6">
+            <fff-menu-item-switch
+              size="medium"
+              icon=${ICON_NAMES.DATE}
+              label="즉시 예약"
+              value="instant"
+              description="호스트 승인을 기다릴 필요 없이 예약할 수 있는 숙소"
+            ></fff-menu-item-switch>
+            <fff-form-field label="예산">
+              <fff-radio-group
+                name="budget"
+                .options=${[
+                  { value: '50000', label: '50,000원 미만' },
+                  { value: '100000', label: '100,000원 미만' },
+                  { value: '150000', label: '150,000원 미만' },
+                ]}
+              ></fff-radio-group>
+            </fff-form-field>
+            <fff-form-field label="평수">
+              <fff-toggle-button-group
+                .options=${[
+                  { value: '10', label: '10평 미만' },
+                  { value: '20', label: '20평' },
+                  { value: '30', label: '30평' },
+                ]}
+              ></fff-toggle-button-group>
+            </fff-form-field>
+            <fff-form-field
+              label="접근성 편의"
+              description="호스트가 제공하고 에어비앤비에서 검토한 정보입니다."
+            >
+              <fff-checkbox-group
+                .options=${[
+                  { value: 'no-stairs', label: '게스트 출입구에 계단이나 문턱 없음' },
+                  { value: 'entrance-width', label: '너비 81cm 이상의 게스트 출입구' },
+                  { value: 'parking', label: '휠체어 접근 가능 주차 공간' },
+                ]}
+              ></fff-checkbox-group>
+            </fff-form-field>
+          </fff-form-fieldset>
         </form>
       </fff-sheet-body>
       <fff-sheet-footer

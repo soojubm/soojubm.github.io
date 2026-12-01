@@ -196,8 +196,8 @@ const keyLegend: { key: keyof typeof KEY_TONES; description: TemplateResult }[] 
   {
     key: 'Arrow Keys',
     description: html`
-      항목 사이로 포커스를 옮긴다. 끝 항목에서 더 눌러도 멈추지만 탭은 반대편 끝으로 이어진다.
-      탭에서는 포커스를 옮기는 것이 곧 선택이다
+      항목 사이로 포커스를 옮긴다. 끝 항목에서 더 눌러도 멈추지만 탭과 라디오 그룹은 반대편 끝으로
+      이어진다. 탭과 라디오 그룹에서는 포커스를 옮기는 것이 곧 선택이다
     `,
   },
   {
@@ -214,6 +214,40 @@ const groupKeys: { name: string; keys: (keyof typeof KEY_TONES)[] }[] = [
   { name: 'fff-menu-item-group', keys: ['Tab Key'] },
   { name: 'fff-select', keys: ['Tab Key'] },
 ]
+
+const menuRoleRows = html`
+  <tr>
+    <th scope="row"><fff-code-tag>menu</fff-code-tag></th>
+    <td>
+      <fff-code-tag>menuitem</fff-code-tag>
+      <fff-code-tag>menuitemcheckbox</fff-code-tag>
+    </td>
+    <td>그룹에 한 번만 들어온다</td>
+    <td>항목 사이를 옮기고, 끝에서 멈춘다</td>
+    <td>fff-menu-item-group, fff-menu-item-checkbox-group</td>
+  </tr>
+  <tr>
+    <th scope="row"><fff-code-tag>radiogroup</fff-code-tag></th>
+    <td><fff-code-tag>radio</fff-code-tag></td>
+    <td>선택된 항목으로 들어온다</td>
+    <td>항목을 옮기면 곧 선택되고, 끝에서 반대편으로 이어진다</td>
+    <td>fff-menu-item-radio-group</td>
+  </tr>
+  <tr>
+    <th scope="row"><fff-code-tag>group</fff-code-tag></th>
+    <td><fff-code-tag>checkbox</fff-code-tag></td>
+    <td>항목마다 멈춘다</td>
+    <td>없다. Space로 켜고 끈다</td>
+    <td>fff-checkbox-group</td>
+  </tr>
+  <tr>
+    <th scope="row"><fff-code-tag>list</fff-code-tag></th>
+    <td><fff-code-tag>listitem</fff-code-tag></td>
+    <td>안의 링크·버튼마다 멈춘다</td>
+    <td>없다</td>
+    <td>사이트 내비게이션</td>
+  </tr>
+`
 
 const terms = [
   {
@@ -726,6 +760,34 @@ const main = html`
                 </fff-tag-group>
               </fff-flex>
             </fff-flex>
+          </fff-content-section>
+
+          <fff-content-section
+            heading-level="3"
+            heading="메뉴와 선택 그룹의 role"
+            .texts=${[
+              html`
+                ${code('menuitemcheckbox')}는 ${code('menu')} 안에서만 쓰고, 밖에서는
+                ${code('checkbox')}를 쓴다. 폼으로 제출할 값은 ${code('fff-checkbox-group')}을
+                사용한다
+              `,
+              html`
+                ${code('menu')}는 방향키로 항목을 옮기는 목록이다. 링크마다 Tab으로 지나가야 하는
+                내비게이션은 ${code('list')}로 둔다
+              `,
+            ]}
+          >
+            <fff-table
+              caption="목록 role별 항목 role과 키보드 동작"
+              .rows=${menuRoleRows}
+              .columns=${[
+                { label: '그룹 role' },
+                { label: '항목 role' },
+                { label: 'Tab' },
+                { label: '방향키' },
+                { label: '사용처' },
+              ]}
+            ></fff-table>
           </fff-content-section>
         </fff-content-section-list>
       </fff-tab-panel>

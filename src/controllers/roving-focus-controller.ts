@@ -10,8 +10,8 @@ interface RovingFocusControllerOptions {
   getItems: () => HTMLElement[]
   // 방향키 매핑을 결정한다. 함수로 주면 매 입력마다 다시 읽는다.
   orientation?: Orientation | (() => Orientation)
-  // 끝에서 반대편 끝으로 이어 순환한다. 기본은 경계에서 멈춘다. 탭처럼 순환하는 패턴에서 켠다.
-  wrap?: boolean
+  // 끝에서 반대편 끝으로 이어 순환한다. 기본은 경계에서 멈춘다. 함수로 주면 매 입력마다 다시 읽는다.
+  wrap?: boolean | (() => boolean)
   // Tab으로 진입했을 때 tabindex=0이 될 기준 항목. 보통 선택된 항목이다.
   getActiveIndex?: () => number
   // 키보드로 포커스를 옮긴 뒤 호출한다. 이동이 곧 선택인 radiogroup에서 넘긴다.
@@ -126,7 +126,8 @@ export class RovingFocusController implements ReactiveController {
   // 키를 목표 인덱스로 해석한다. 처리 대상이 아니면 undefined.
   private targetIndex(event: KeyboardEvent, items: HTMLElement[]): number | undefined {
     const isFocusable = (index: number) => this.isFocusable(items[index])
-    const wrap = this.options.wrap ?? false
+    const { wrap: wrapOption = false } = this.options
+    const wrap = typeof wrapOption === 'function' ? wrapOption() : wrapOption
     const next = (from: number, step: 1 | -1) =>
       nextFocusableIndex(from, step, isFocusable, items.length, wrap)
 

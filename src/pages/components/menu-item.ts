@@ -9,7 +9,7 @@ import type {
 import type { MenuOptionItem } from '@/types'
 
 import { ICON_NAMES } from '@/components/common'
-import { code, sharedPropsOf, subComponentPropsOf } from '@/components/domains/component'
+import { sharedPropsOf, subComponentPropsOf } from '@/components/domains/component'
 import { renderPage } from '@/components/layouts/base-layouts'
 
 const relatedComponents: ComponentRelatedItemData[] = [
@@ -61,11 +61,12 @@ const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Interactive - action',
     description:
-      '행 전체를 눌러 명령을 실행합니다. 행 안의 버튼·스위치로 조작하는 행은 list-item을 사용하세요.',
+      '명령이 실행되거나 다른 페이지로 이동합니다. 행 안의 버튼·스위치로 조작하는 행은 list-item을 사용하세요.',
   },
   {
     heading: 'Interactive - selection',
-    description: '행을 눌러 선택 여부를 바꿉니다.',
+    description:
+      '옵션이 선택되거나 켜고 꺼집니다. 하나만 고를 수도, 여러 개를 켜고 끌 수도 있습니다.',
   },
 ]
 
@@ -100,6 +101,7 @@ const sizeCode = `<fff-menu-item-group aria-label="크기 메뉴" size="large">
 const leadingCode = `<fff-menu-item-group aria-label="리딩 메뉴">
   <fff-menu-item-action icon="person" label="아이콘"></fff-menu-item-action>
   <fff-menu-item-action emoji="🦔" label="이모지"></fff-menu-item-action>
+  <fff-menu-item-action label="리딩 없음"></fff-menu-item-action>
   <fff-menu-item-action .avatar=\${{ src: '...', shape: 'circle' }} label="아바타"></fff-menu-item-action>
 </fff-menu-item-group>`
 
@@ -147,6 +149,7 @@ const main = html`
           <fff-menu-item-group aria-label="리딩 메뉴">
             <fff-menu-item-action icon=${ICON_NAMES.USER} label="아이콘"></fff-menu-item-action>
             <fff-menu-item-action emoji="🦔" label="이모지"></fff-menu-item-action>
+            <fff-menu-item-action label="리딩 없음"></fff-menu-item-action>
             <fff-menu-item-action
               .avatar=${{ src: '/src/images/soojubm.png', shape: 'circle' }}
               label="아바타"
@@ -190,17 +193,7 @@ const main = html`
       <fff-content-section
         heading-level="3"
         heading="언제 사용하나요"
-        description="더보기·컨텍스트 메뉴처럼 눌러서 실행하는 명령 목록에 사용합니다."
-        .texts=${[
-          html`
-            메뉴 안에서 값을 하나 고르거나 여러 개 켜고 끌 때는
-            ${code('fff-menu-item-radio-group')}·${code('fff-menu-item-checkbox-group')}으로 행을
-            묶는다
-          `,
-          html`
-            이 그룹은 ${code('options')}로 받은 옵션을 메뉴 행으로 그린다
-          `,
-        ]}
+        description="메뉴 목록에서 명령을 실행하거나 옵션을 선택할 때 사용합니다."
       ></fff-content-section>
     </fff-component-guide>
 

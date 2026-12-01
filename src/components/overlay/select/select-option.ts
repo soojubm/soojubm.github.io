@@ -2,7 +2,7 @@ import { LitElement, css, html } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 import { ifDefined } from 'lit/directives/if-defined.js'
 
-import { menuItemStyles } from '@/components/common/menu-item/menu-item.styles'
+import { menuItemHostStyles, menuItemStyles } from '@/components/common/menu-item/menu-item.styles'
 import {
   renderMenuItemContent,
   withMenuItemPresentation,
@@ -15,12 +15,12 @@ export class SelectOption extends withMenuItemPresentation(LitElement) {
   static styles = [
     css`
       :host {
-        display: block;
+        ${menuItemHostStyles}
       }
 
       [role='option'] {
         ${menuItemStyles}
-        padding-inline: var(--space-2);
+        padding-inline: var(--menu-item-padding-inline);
       }
     `,
   ]

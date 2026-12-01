@@ -4,7 +4,7 @@ import { literal } from 'lit/static-html.js'
 
 import type { MenuItemGroup } from '@/components/common/menu-item/menu-item-group'
 
-import { menuItemStyles } from '@/components/common/menu-item/menu-item.styles'
+import { menuItemHostStyles, menuItemStyles } from '@/components/common/menu-item/menu-item.styles'
 import {
   renderMenuItemCheckedRow,
   withMenuItemPresentation,
@@ -17,7 +17,7 @@ export class MenuItemSwitch extends withMenuItemToggleState(withMenuItemPresenta
   static styles = [
     css`
       :host {
-        display: block;
+        ${menuItemHostStyles}
       }
 
       div[role] {
