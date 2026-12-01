@@ -21,7 +21,7 @@ export class SearchSuggestionGroup extends LitElement {
 
   render() {
     return html`
-      <fff-scroll gap="2" hide-scrollbar>
+      <fff-scroll gap="2" hint-size="small" hide-scrollbar>
         <slot></slot>
       </fff-scroll>
     `
