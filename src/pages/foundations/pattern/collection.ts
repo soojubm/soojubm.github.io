@@ -58,7 +58,7 @@ export const collectionPanel = html`
             <fff-top-bar heading="새 컬렉션">
               <fff-button slot="action" variant="tertiary">완료</fff-button>
             </fff-top-bar>
-            <fff-textfield label="컬렉션 이름" placeholder="컬렉션 이름"></fff-textfield>
+            <fff-textfield label="컬렉션 이름"></fff-textfield>
             <fff-toggle-button-group
               .options=${visibilityOptions}
               value="public"

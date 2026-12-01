@@ -58,7 +58,7 @@ const searchResults: SearchResult[] = [
   },
   {
     href: 'toggle-button.html',
-    label: 'ToggleButton',
+    label: 'Toggle Button',
     description: toSegments(
       '누를 때마다 켜짐과 꺼짐이 바뀌는 버튼입니다. 눌린 상태를 버튼 스스로 표시하고, 여러 개를 묶으면 그중 하나만 선택되는 세그먼트로 동작하므로, 사용자는 현재 적용된 설정을 한눈에 보고 한 번의 클릭으로 전환할 수 있습니다.',
       searchKeyword,
@@ -97,7 +97,7 @@ export const searchPanel = html`
     <fff-content-section-list>
       <fff-paragraph>
         키워드로 콘텐츠를 찾는 흐름입니다. 진입·포커스·입력·제출 단계마다 최근 검색어와
-        추천·자동완성, 결과를 알맞은 때에 보여주므로, 사용자는 검색어를 다 쓰기 전에도 원하는 것에
+        추천·자동완성, 결과를 알맞은 때에 보여 주므로, 사용자는 검색어를 다 쓰기 전에도 원하는 것에
         닿을 수 있습니다.
       </fff-paragraph>
       <fff-content-section heading-level="3" heading="전역 검색 × 지역 검색">
@@ -105,7 +105,7 @@ export const searchPanel = html`
           <fff-flex justify-content="center" wrap="wrap" gap="6">
             <fff-figure-card
               class="do-dont-card"
-              description="서비스 전체를 찾는 전역 검색은 기본 크기 검색 필드를 쓴다. navbar의 검색 시트처럼 검색이 화면의 주 과제인 자리에 놓여 입력 영역이 먼저 눈에 들어온다."
+              description="서비스 전체를 찾는 전역 검색은 기본 크기 검색 필드를 씁니다. navbar의 검색 시트처럼 검색이 화면의 주 과제인 자리에 놓여 입력 영역이 먼저 눈에 들어옵니다."
             >
               <fff-flex slot="figure" stretch class="search-figure">
                 <fff-searchfield placeholder="컴포넌트, 패턴을 검색하세요"></fff-searchfield>
@@ -114,7 +114,7 @@ export const searchPanel = html`
             </fff-figure-card>
             <fff-figure-card
               class="do-dont-card"
-              description='현재 화면의 목록·표를 좁히는 지역 검색은 size="small" 검색 필드를 쓴다. 대상 콘텐츠 바로 위 툴바에 다른 컨트롤과 나란히 놓여, 콘텐츠보다 앞서지 않는다.'
+              description='현재 화면의 목록·표를 좁히는 지역 검색은 size="small" 검색 필드를 씁니다. 대상 콘텐츠 바로 위 툴바에 다른 컨트롤과 나란히 놓여, 콘텐츠보다 앞서지 않습니다.'
             >
               <fff-flex slot="figure" stretch class="search-figure">
                 <fff-searchfield size="small" placeholder="컴포넌트 찾기"></fff-searchfield>
@@ -165,7 +165,7 @@ export const searchPanel = html`
       <fff-text-block
         level="3"
         heading="제출할 때 검색"
-        description="요청마다 비용이 큰 검색은 Enter 키나 검색 버튼을 누를 때 실행합니다. 서버에서 전체 결과를 모아 오므로, 입력 중에는 제안만 보여주고 결과는 별도 화면에 모읍니다."
+        description="요청마다 비용이 큰 검색은 Enter 키나 검색 버튼을 누를 때 실행합니다. 서버에서 전체 결과를 모아 오므로, 입력 중에는 제안만 보여 주고 결과는 별도 화면에 모읍니다."
       >
         <fff-flex direction="column" gap="2">
           <fff-tag-group>
@@ -184,7 +184,7 @@ export const searchPanel = html`
         <fff-text-list
           variant="check"
           .texts=${[
-            '입력 중에는 키보드 위에 남는 높이 안에서 제안을 하나 이상 보여준다. 일치하는 제안이 없으면 유사·추천 콘텐츠로 채워 다음에 고를 것을 남기고, 키보드에 가린 제안은 화면에 드러나지 않으므로 개수를 그 높이에 맞춘다',
+            '입력 중에는 키보드 위에 남는 높이 안에서 제안을 하나 이상 보여 준다. 일치하는 제안이 없으면 유사·추천 콘텐츠로 채워 다음에 고를 것을 남기고, 키보드에 가린 제안은 화면에 드러나지 않으므로 개수를 그 높이에 맞춘다',
             '결과 페이지는 URL로 공유할 수 있게 한다. 같은 URL로 같은 검색 결과를 다시 열 수 있다',
           ]}
         ></fff-text-list>
@@ -193,7 +193,7 @@ export const searchPanel = html`
       <fff-content-section
         heading-level="3"
         heading="검색 결과"
-        description="일치하는 결과는 이름과 설명을 한 행에 보여 주고 행 전체를 링크로 둔다. 사용자는 페이지에 들어가기 전에 찾던 것인지 가려낼 수 있다."
+        description="일치하는 결과는 이름과 설명을 한 행에 보여 주고 행 전체를 링크로 둡니다. 사용자는 페이지에 들어가기 전에 찾던 것인지 가려낼 수 있습니다."
       >
         <fff-component-example>
           <fff-search-result-list
@@ -206,7 +206,7 @@ export const searchPanel = html`
       <fff-content-section
         heading-level="3"
         heading="검색 결과 없음"
-        description="제출한 검색에 일치하는 결과가 없으면 결과 없음 상태로 추천 검색어를 제안하여 새 검색을 유도한다."
+        description="제출한 검색에 일치하는 결과가 없으면 추천 검색어를 함께 보여 줍니다. 사용자는 빈 화면에서 멈추지 않고 추천 검색어를 눌러 바로 다시 검색할 수 있습니다."
       >
         <fff-component-example>
           <fff-search-result-empty query="[키워드]">
@@ -247,7 +247,7 @@ export const searchPanel = html`
       <fff-content-section
         heading-level="3"
         heading="추천 검색어"
-        description="검색어를 입력하기 전에 관심을 가질 만한 키워드를 보여 준다. 사용자는 입력 없이 키워드를 눌러 바로 검색한다."
+        description="검색어를 입력하기 전에 관심을 가질 만한 키워드를 보여 줍니다. 사용자는 입력 없이 키워드를 눌러 바로 검색할 수 있습니다."
       >
         <fff-component-example width="narrow">
           <fff-flex direction="column" gap="3">
@@ -278,7 +278,7 @@ export const searchPanel = html`
             <fff-flex align-items="center" gap="2">
               <fff-searchfield
                 size="small"
-                placeholder="iOS pattern"
+                placeholder="컴포넌트 찾기"
                 style="flex: 1"
               ></fff-searchfield>
               <fff-button variant="secondary">취소</fff-button>
@@ -287,7 +287,7 @@ export const searchPanel = html`
               <fff-icon-button icon=${ICON_NAMES.BACK} aria-label="뒤로"></fff-icon-button>
               <fff-searchfield
                 size="small"
-                placeholder="Android pattern"
+                placeholder="컴포넌트 찾기"
                 style="flex: 1"
               ></fff-searchfield>
             </fff-flex>

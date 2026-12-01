@@ -14,7 +14,7 @@ export class SearchResultEmpty extends LitElement {
 
   render() {
     return html`
-      <fff-result heading="'${this.query}'와(과) 일치하는 내용이 없습니다.">
+      <fff-result heading="'${this.query}'에 대한 검색 결과가 없습니다.">
         <slot></slot>
       </fff-result>
     `

@@ -3,7 +3,6 @@ import { customElement, property } from 'lit/decorators.js'
 
 import type { SearchResultSegment } from '@/components/domains/search/search-result-list'
 
-import { ICON_NAMES } from '@/components/common'
 import { listItemInteractiveStyles } from '@/components/common/list-item/list-item.styles'
 import { resetStyles } from '@/stylesheets/shared.styles'
 import '@/components/common'
@@ -35,13 +34,7 @@ export class SearchResultItem extends LitElement {
   render() {
     return html`
       <a href=${this.href}>
-        <fff-list-item
-          size="medium"
-          icon=${ICON_NAMES.SEARCH}
-          .avatar=${{ variant: 'tertiary' }}
-          label=${this.label}
-          description=${this.description}
-        >
+        <fff-list-item size="medium" label=${this.label} description=${this.description}>
           ${this.renderDescription()}
         </fff-list-item>
       </a>

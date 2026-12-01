@@ -94,6 +94,11 @@ export const disclosurePanel = html`
         heading-level="3"
         heading="접근성"
         .texts=${[
+          html`
+            트리거는 펼침 여부를 알린다. 모양만으로는 스크린리더 사용자가 내용이 펼쳐졌는지 알 수
+            없다. ${code('aria-expanded')}로 열림·닫힘을, ${code('aria-controls')}로 펼쳐지는 내용을
+            알린다
+          `,
           '트리거는 제목으로 표시한다. 스크린리더 사용자가 제목 단위로 건너뛰며 읽고 싶은 항목을 바로 찾을 수 있다. 제목 단계는 목록이 놓인 자리에 맞추고, 트리거의 모양은 그대로 둔다',
           html`
             접힌 내용은 포커스되지 않도록 한다. 시각적으로만 숨기면 화면에 없는 내용이 탭 순서에
@@ -122,9 +127,23 @@ export const disclosurePanel = html`
             content="접힌 자리에 앞부분이 남아 있어, 사용자는 이 문단을 계속 읽을지 여기서 멈출지 본문을 보고 정합니다. 훑어 고르는 목록과 달리 문장이 이어지므로 트리거는 문단 끝에 이어 붙습니다."
           ></fff-read-more-paragraph>
           <div role="list">
-            <fff-sidebar-section icon=${ICON_NAMES.PALETTE} label="Foundations" open>
-              <fff-sidebar-page-link emoji="#" label="Interaction"></fff-sidebar-page-link>
-              <fff-sidebar-page-link emoji="#" label="Disclosure"></fff-sidebar-page-link>
+            <fff-sidebar-section icon=${ICON_NAMES.BOOK} label="Foundations" open>
+              <fff-sidebar-page-link
+                icon=${ICON_NAMES.SIDEBAR_PAGE}
+                label="Layout"
+              ></fff-sidebar-page-link>
+              <fff-sidebar-page-link
+                icon=${ICON_NAMES.SIDEBAR_PAGE}
+                label="Interaction"
+              ></fff-sidebar-page-link>
+              <fff-sidebar-page-link
+                icon=${ICON_NAMES.SIDEBAR_PAGE}
+                label="Pattern"
+              ></fff-sidebar-page-link>
+              <fff-sidebar-page-link
+                icon=${ICON_NAMES.SIDEBAR_PAGE}
+                label="Content"
+              ></fff-sidebar-page-link>
             </fff-sidebar-section>
           </div>
         </fff-flex>

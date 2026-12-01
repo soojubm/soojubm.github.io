@@ -111,9 +111,9 @@ export const conversationPanel = html`
           html`
             답이 시작되기 전에는 입력 중임을 알린다. 빈 화면으로 두면 사용자는 요청이 전달됐는지 알
             수 없다. ${code('fff-ai-chat-bubble')}에 ${code('typing')}을 주면 말풍선 자리에서 점으로
-            응답을 준비 중임을 보여준다
+            응답을 준비 중임을 보여 준다
           `,
-          '진행 단계를 목록으로 보여준다. 아무 변화가 없으면 사용자는 멈춘 것인지 기다려야 하는 것인지 알 수 없다. 끝낸 단계, 진행 중인 단계, 남은 단계를 한 목록에 두어 지금 위치를 알린다',
+          '진행 단계를 목록으로 보여 준다. 아무 변화가 없으면 사용자는 멈춘 것인지 기다려야 하는 것인지 알 수 없다. 끝낸 단계, 진행 중인 단계, 남은 단계를 한 목록에 두어 지금 위치를 알린다',
         ]}
       >
         <fff-component-example width="narrow">
@@ -140,7 +140,7 @@ export const conversationPanel = html`
           html`
             생성을 중단할 수 있게 한다. 잘못 보낸 질문이나 긴 답을 끝까지 기다리게 하면 사용자는
             아무것도 할 수 없다. ${code('fff-prompt-input')}은 ${code('loading')} 동안 전송을 막고,
-            ${code('stop')} 이벤트를 구독하면 중단 버튼을 보여준다
+            ${code('stop')} 이벤트를 구독하면 중단 버튼을 보여 준다
           `,
         ]}
       >
@@ -191,7 +191,7 @@ export const conversationPanel = html`
       <fff-content-section
         heading-level="3"
         heading="ChatMessage"
-        description="말한 사람별로 말풍선을 묶어 보여주는 단위입니다."
+        description="말한 사람별로 말풍선을 묶어 보여 주는 단위입니다."
       >
         <fff-grid columns="3" gap="6">
           <fff-figure-card
@@ -237,7 +237,7 @@ export const conversationPanel = html`
         .texts=${[
           html`
             평가는 닫을 수 있게 한다. 평가 요청이 남아 있으면 사용자가 답을 읽는 자리를 계속
-            차지한다. ${code('dismiss')} 이벤트를 구독하면 닫기 버튼을 보여준다
+            차지한다. ${code('dismiss')} 이벤트를 구독하면 닫기 버튼을 보여 준다
           `,
         ]}
       >
