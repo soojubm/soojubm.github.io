@@ -80,10 +80,12 @@ export const myChatBubbleStyles = [
       display: block;
       font-size: var(--font-size-12);
       text-align: right;
+      opacity: 0.7;
     }
 
     :host([status='failed']) .status {
       color: var(--foreground-danger-color);
+      opacity: 1;
     }
   `,
 ]

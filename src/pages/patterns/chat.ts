@@ -2,18 +2,22 @@ import { html } from 'lit'
 
 import { ICON_NAMES } from '@/components/common'
 import { renderPage } from '@/components/layouts/base-layouts'
+import { findSitemapItem } from '@/sitemap'
 
 // 닫기·재전송 버튼은 이벤트를 구독해야 나타난다. 데모라 동작은 연결하지 않는다.
 const handleFeedbackDismiss = () => {}
 const handleRetry = () => {}
 
 const main = html`
+  <fff-fixed-top style="background: var(--background-base-color)">
+    <fff-top-bar
+      id="chat-top-bar"
+      heading="채팅"
+      style="padding-inline: var(--layout-padding-inline)"
+    ></fff-top-bar>
+  </fff-fixed-top>
   <fff-main layout="chat" full-width>
     <fff-chat-room>
-      <fff-chat-header>
-        <fff-top-bar id="chat-top-bar" heading="채팅"></fff-top-bar>
-      </fff-chat-header>
-
       <fff-chat-body>
         <fff-chat-feed>
           <fff-flex direction="column" gap="4">
@@ -164,8 +168,11 @@ const main = html`
   </fff-main>
 `
 
+const chatPage = findSitemapItem('chat')
+
 renderPage(main, {
   closeSidebar: true,
+  navbar: !chatPage?.hideNavbar,
   initialize: () => {
     document.getElementById('chat-top-bar')?.addEventListener('nav-click', () => {
       history.back()

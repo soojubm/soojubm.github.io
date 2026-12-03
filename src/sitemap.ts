@@ -178,7 +178,7 @@ export const SITEMAP: SitemapNode[] = [
       { id: 'setting', name: 'Setting', hideNavbar: true },
       { id: 'class', name: 'Class' },
       { id: 'movie-detail', name: 'Movie Detail', hideSidebar: true },
-      { id: 'chat', name: 'Chat' },
+      { id: 'chat', name: 'Chat', hideNavbar: true },
       { id: 'dashboard', name: 'Dashboard' },
       { id: 'product', name: 'Product' },
       { id: 'auth', name: 'Auth' },

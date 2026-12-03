@@ -1,5 +1,4 @@
 import '@/components/domains/chat/chat-room'
-import '@/components/domains/chat/chat-header'
 import '@/components/domains/chat/chat-body'
 import '@/components/domains/chat/chat-footer'
 import '@/components/domains/chat/chat-feed'

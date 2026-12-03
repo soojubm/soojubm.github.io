@@ -527,21 +527,21 @@ const main = html`
                 {
                   description: '뜻마다 아이콘을 하나씩 정해, 어디서나 같은 아이콘으로 나타냅니다.',
                   figure: html`
-                    <fff-flex slot="figure" align-items="center" gap="4">
+                    <fff-button-group slot="figure">
                       <fff-icon-button icon="heart" aria-label="좋아요"></fff-icon-button>
                       <fff-icon-button icon="bookmark" aria-label="보관"></fff-icon-button>
                       <fff-icon-button icon="star" aria-label="즐겨찾기"></fff-icon-button>
-                    </fff-flex>
+                    </fff-button-group>
                   `,
                 },
                 {
                   description:
                     '같은 하트를 좋아요와 보관에 함께 쓰면 누를 때마다 뜻을 다시 해석해야 합니다.',
                   figure: html`
-                    <fff-flex slot="figure" align-items="center" gap="4">
+                    <fff-button-group slot="figure">
                       <fff-icon-button icon="heart" aria-label="좋아요"></fff-icon-button>
                       <fff-icon-button icon="heart" aria-label="보관"></fff-icon-button>
-                    </fff-flex>
+                    </fff-button-group>
                   `,
                 },
               )}
@@ -557,19 +557,19 @@ const main = html`
                   description:
                     '레이블이 있으면 레이블만 두고, 아이콘만 남으면 대체 텍스트를 줍니다.',
                   figure: html`
-                    <fff-flex slot="figure" align-items="center" gap="4">
+                    <fff-button-group slot="figure">
                       <fff-button>삭제</fff-button>
                       <fff-icon-button icon="trash" aria-label="삭제"></fff-icon-button>
-                    </fff-flex>
+                    </fff-button-group>
                   `,
                 },
                 {
                   description:
                     '레이블이 가리키는 것을 아이콘으로 되풀이하면 같은 뜻을 두 번 읽게 됩니다.',
                   figure: html`
-                    <fff-flex slot="figure" align-items="center" gap="4">
+                    <fff-button-group slot="figure">
                       <fff-button icon="trash">삭제</fff-button>
-                    </fff-flex>
+                    </fff-button-group>
                   `,
                 },
               )}

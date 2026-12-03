@@ -31,7 +31,7 @@ export const renderChatMessageTime = (datetime: string) => {
   if (!datetime) return nothing
 
   return html`
-    <fff-text size="12">
+    <fff-text size="12" color="light">
       <time datetime=${datetime}>${formatChatDatetime(datetime, chatTimeFormat)}</time>
     </fff-text>
   `

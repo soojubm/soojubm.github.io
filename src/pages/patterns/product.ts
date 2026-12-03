@@ -119,16 +119,16 @@ const main = html`
           alt="제품 이미지"
         ></fff-product-image>
 
-        <fff-flex direction="column" justify-content="space-between" gap="6">
-          <fff-flex direction="column" gap="6">
-            <fff-flex direction="column" gap="3">
-              <fff-flex align-items="center" justify-content="space-between" gap="2">
-                <fff-link href="#">Hachimitsupai</fff-link>
-                <fff-flex align-items="center" gap="1">
-                  <fff-bookmark-button shape="heart"></fff-bookmark-button>
-                  <fff-share-button></fff-share-button>
-                </fff-flex>
-              </fff-flex>
+        <fff-flex direction="column" gap="6">
+          <fff-flex direction="column" gap="3">
+            <fff-flex align-items="center" justify-content="space-between" gap="2">
+              <fff-link href="#">Hachimitsupai</fff-link>
+              <fff-button-group>
+                <fff-bookmark-button shape="heart"></fff-bookmark-button>
+                <fff-share-button></fff-share-button>
+              </fff-button-group>
+            </fff-flex>
+            <mm-flex direction="column" gap="1">
               <fff-heading level="1">センチメンタル通り</fff-heading>
               <fff-product-price
                 size="large"
@@ -136,64 +136,56 @@ const main = html`
                 discount="36% 할인"
                 price="₩ 16,000"
               ></fff-product-price>
-              <fff-paragraph>
-                I have 2 kids so sleep is hard to come by, these have helped me to wake up feeling
-                more refreshed and ready to start the day
-              </fff-paragraph>
-              <fff-review-summary
-                rating=${averageRating}
-                review-count=${reviewCount}
-              ></fff-review-summary>
-            </fff-flex>
-
-            <fff-flex direction="column" gap="4">
-              <fff-flex direction="column" gap="2">
-                <fff-flex gap="2">
-                  <fff-text>사이즈</fff-text>
-                  <fff-text id="size-value">M</fff-text>
-                </fff-flex>
-                <fff-scroll id="size-options" gap="2" hide-scrollbar>
-                  ${sizeOptions.map(
-                    size => html`
-                      <fff-toggle-button value=${size} .pressed=${size === 'M'}>
-                        ${size}
-                      </fff-toggle-button>
-                    `,
-                  )}
-                </fff-scroll>
-              </fff-flex>
-
-              <fff-flex direction="column" gap="2">
-                <fff-flex gap="2">
-                  <fff-text>색상</fff-text>
-                  <fff-text id="color-value">블랙</fff-text>
-                </fff-flex>
-                <fff-scroll id="color-options" gap="2" hide-scrollbar>
-                  ${colorOptions.map(
-                    option => html`
-                      <fff-color-chip
-                        value=${option.value}
-                        color=${option.color}
-                        aria-label=${option.label}
-                        .pressed=${option.value === 'black'}
-                      ></fff-color-chip>
-                    `,
-                  )}
-                </fff-scroll>
-              </fff-flex>
-            </fff-flex>
-
-            <fff-button
-              id="product-cta"
-              aria-controls="cart-sheet"
-              aria-haspopup="dialog"
-              variant="primary"
-              size="large"
-              full-width
-            >
-              장바구니 추가
-            </fff-button>
+            </mm-flex>
+            <fff-paragraph>
+              I have 2 kids so sleep is hard to come by, these have helped me to wake up feeling
+              more refreshed and ready to start the day
+            </fff-paragraph>
+            <fff-review-summary
+              rating=${averageRating}
+              review-count=${reviewCount}
+            ></fff-review-summary>
           </fff-flex>
+
+          <fff-flex direction="column" gap="4">
+            <fff-form-field id="size-field" label="사이즈 M">
+              <fff-scroll id="size-options" gap="2" hide-scrollbar>
+                ${sizeOptions.map(
+                  size => html`
+                    <fff-toggle-button value=${size} .pressed=${size === 'M'}>
+                      ${size}
+                    </fff-toggle-button>
+                  `,
+                )}
+              </fff-scroll>
+            </fff-form-field>
+
+            <fff-form-field id="color-field" label="색상 블랙">
+              <fff-scroll id="color-options" gap="2" hide-scrollbar>
+                ${colorOptions.map(
+                  option => html`
+                    <fff-color-chip
+                      value=${option.value}
+                      color=${option.color}
+                      aria-label=${option.label}
+                      .pressed=${option.value === 'black'}
+                    ></fff-color-chip>
+                  `,
+                )}
+              </fff-scroll>
+            </fff-form-field>
+          </fff-flex>
+
+          <fff-button
+            id="product-cta"
+            aria-controls="cart-sheet"
+            aria-haspopup="dialog"
+            variant="primary"
+            size="large"
+            full-width
+          >
+            장바구니 추가
+          </fff-button>
 
           <fff-list-item-group gap="0">
             <fff-list-item
@@ -441,6 +433,8 @@ const main = html`
 
 renderPage(main, { closeSidebar: true, initialize: setupCartSheet })
 
+type FormField = HTMLElement & { label: string }
+
 type OrderPriceSummary = HTMLElement & {
   subtotal: string
   total: string
@@ -455,8 +449,8 @@ function setupCartSheet() {
   setupSectionNav()
   setupPurchaseBar()
   setupReviews()
-  setupSingleChoice('#size-options', '#size-value', value => value)
-  setupSingleChoice('#color-options', '#color-value', value => {
+  setupSingleChoice('#size-options', '#size-field', '사이즈', value => value)
+  setupSingleChoice('#color-options', '#color-field', '색상', value => {
     return colorOptions.find(option => option.value === value)?.label ?? value
   })
 
@@ -473,16 +467,17 @@ function setupCartSheet() {
   })
 }
 
-// 칩은 각자 토글이지만 옵션은 하나만 고르므로, 눌린 칩 하나만 남기고 선택값을 라벨 옆에 보인다.
+// 칩은 각자 토글이지만 옵션은 하나만 고르므로, 눌린 칩 하나만 남기고 선택값을 필드 라벨 옆에 보인다.
 function setupSingleChoice(
   groupSelector: string,
-  valueSelector: string,
+  fieldSelector: string,
+  title: string,
   getLabel: (value: string) => string,
 ) {
   const group = document.querySelector<HTMLElement>(groupSelector)
-  const valueText = document.querySelector<HTMLElement>(valueSelector)
+  const field = document.querySelector<FormField>(fieldSelector)
 
-  if (!group || !valueText) return
+  if (!group || !field) return
 
   const items = Array.from(group.children) as (ValueElement & { pressed: boolean })[]
 
@@ -493,7 +488,7 @@ function setupSingleChoice(
     items.forEach(item => {
       item.pressed = item === selected
     })
-    valueText.textContent = getLabel(selected.value)
+    field.label = `${title} ${getLabel(selected.value)}`
   })
 }
 
