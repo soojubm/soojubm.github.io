@@ -37,10 +37,6 @@ export class MultipleSelection implements SelectionStore {
     return this.options.getValues().length === 0
   }
 
-  isSelected(value: string) {
-    return this.options.getValues().includes(value)
-  }
-
   isOptionSelected(option: SelectionOption) {
     if (!option.selectAll) return this.isSelected(option.value)
 
@@ -52,7 +48,6 @@ export class MultipleSelection implements SelectionStore {
     return selectableValues.length > 0 && selectableValues.every(value => this.isSelected(value))
   }
 
-  /** 고를 수 있는 항목 중 일부만 선택된 상태. 전체 선택 컨트롤의 indeterminate에 쓴다. */
   isPartiallySelected() {
     const selectableValues = this.selectableValues
     const selectedCount = selectableValues.filter(value => this.isSelected(value)).length
@@ -69,6 +64,10 @@ export class MultipleSelection implements SelectionStore {
     const otherValues = this.options.getValues().filter(value => !selectableValues.includes(value))
 
     this.options.setValues(selected ? [...otherValues, ...selectableValues] : otherValues)
+  }
+
+  private isSelected(value: string) {
+    return this.options.getValues().includes(value)
   }
 
   private getValuesForState(value: string, selected: boolean) {

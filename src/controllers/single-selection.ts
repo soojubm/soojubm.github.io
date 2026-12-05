@@ -24,11 +24,7 @@ export class SingleSelection implements SelectionStore {
     return !this.options.getValue()
   }
 
-  isSelected(value: string) {
-    return this.options.getValue() === value
-  }
-
   isOptionSelected(option: SelectionOption) {
-    return this.isSelected(option.value)
+    return this.options.getValue() === option.value
   }
 }

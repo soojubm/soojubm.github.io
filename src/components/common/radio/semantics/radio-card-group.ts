@@ -71,7 +71,7 @@ export class RadioCardGroup extends LitElement {
       // 그룹 disabled는 카드 자신의 disabled를 덮지 않고 더한다.
       // disabled는 reflect하지 않으므로 attribute가 마크업이 선언한 의도로 남는다.
       card.disabled = this.disabled || card.hasAttribute('disabled')
-      card.checked = this.selection.isSelected(cardValue(card))
+      card.checked = this.selection.isOptionSelected({ value: cardValue(card) })
     })
   }
 
