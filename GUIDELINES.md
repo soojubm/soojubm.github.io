@@ -10,7 +10,7 @@
 ### 토큰 절감
 
 **토큰 값 하나 또는 문자열 리터럴 하나만 바뀌는 수정은 브라우저 검증을 생략한다.**
-브라우저 검증은 `[검증 절차: 실제 명령·URL로 교체]`를 가리킨다. 스타일 규칙·마크업 구조·로직이 바뀌면 검증한다.
+브라우저 검증은 `.claude/launch.json`의 `dev` 설정(`npx webpack serve --mode=development --port 9100`)으로 서버를 띄우고, `http://localhost:9100/`에서 수정한 페이지를 열어 화면과 콘솔 에러를 확인하는 것을 가리킨다. 스타일 규칙·마크업 구조·로직이 바뀌면 검증한다.
 
 ### 작업 원칙
 
@@ -21,7 +21,7 @@ Shadow DOM 등 기술적 제약을 우회하느라 추가 코드가 20줄 이상
 
 - 코드 수정 후 Prettier를 실행한다.
 - 컴포넌트 prop을 바꾸면 `npm run manifest`로 prop 문서를 생성한다.
-- `[테스트·빌드 명령: 실제 명령으로 교체]`
+- CI(`.github/workflows/webpack.yml`)와 같은 검사를 실행한다: `npm run typecheck && npm run lint && npm run lint:css && npm run check:docs`. 빌드 설정이나 번들에 영향이 있으면 `npm run build`까지 실행한다.
 
 ## 코드 규칙
 
