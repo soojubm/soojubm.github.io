@@ -1,8 +1,6 @@
 import { LitElement, css, html } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
-import { MEDIA } from '@/constants'
-
 import '@/components/domains/commerce/order-product-item'
 import '@/components/domains/commerce/product-price'
 
@@ -12,6 +10,7 @@ export class ProductPurchaseBar extends LitElement {
     :host {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: var(--space-4);
       padding: var(--space-3) var(--layout-padding-inline);
       border-top: var(--material-chrome-border);
@@ -21,25 +20,15 @@ export class ProductPurchaseBar extends LitElement {
       -webkit-backdrop-filter: var(--material-chrome-backdrop-filter);
     }
 
-    /* 상품 요약이 남는 폭을 가져가 가격을 구매 버튼 곁으로 민다. */
+    /* 상품 요약이 최소 폭을 지키며 남는 폭을 가져가, 담을 폭이 모자라면 가격과 구매 버튼이 아래 줄로 내려간다. */
     fff-order-product-item {
-      flex: 1;
+      flex: 1 1 calc(var(--size-80) * 3);
       min-width: 0;
     }
 
-    /* 좁은 폭에서는 상품 요약이 한 줄을 차지하고, 가격과 구매 버튼이 아래 줄을 나눈다. */
-    @media ${MEDIA.narrow} {
-      :host {
-        flex-wrap: wrap;
-      }
-
-      fff-order-product-item {
-        flex-basis: 100%;
-      }
-
-      fff-product-price {
-        flex: 1;
-      }
+    /* 아래 줄로 내려가도 가격은 왼쪽에, 구매 버튼은 오른쪽에 둔다. */
+    fff-product-price {
+      margin-inline-end: auto;
     }
   `
   @property({ type: String }) name = ''

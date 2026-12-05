@@ -110,13 +110,13 @@ export const disclosurePanel = html`
       <fff-content-section heading-level="3" heading="컴포넌트 예시">
         <fff-flex direction="column" gap="6">
           <fff-faq-list>
-            <fff-faq-item question="서비스를 탈퇴하고 싶어요." open>
+            <fff-faq-item question="서비스를 탈퇴하고 싶어요." heading-level="4" open>
               <fff-paragraph>
                 마이페이지 → 계정 설정 → 회원 탈퇴 순서로 진행하시면 됩니다. 탈퇴 후 30일간 데이터가
                 보관되며 이후 완전히 삭제됩니다.
               </fff-paragraph>
             </fff-faq-item>
-            <fff-faq-item question="결제 영수증은 어디서 확인하나요?">
+            <fff-faq-item question="결제 영수증은 어디서 확인하나요?" heading-level="4">
               <fff-paragraph>
                 마이페이지 → 결제 내역에서 영수증을 확인하고 다운로드할 수 있습니다.
               </fff-paragraph>

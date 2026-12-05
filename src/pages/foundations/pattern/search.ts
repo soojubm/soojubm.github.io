@@ -170,7 +170,6 @@ export const searchPanel = html`
         <fff-flex direction="column" gap="2">
           <fff-tag-group>
             <fff-code-tag tone="orange">onChange</fff-code-tag>
-            <fff-code-tag>Search Results</fff-code-tag>
             <fff-code-tag>Suggested Searches</fff-code-tag>
             <fff-code-tag>Search Autocomplete</fff-code-tag>
           </fff-tag-group>

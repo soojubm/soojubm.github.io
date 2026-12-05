@@ -56,6 +56,7 @@ export class FaqItem extends LitElement {
     `,
   ]
   @property({ type: String }) question = ''
+  @property({ type: Number, attribute: 'heading-level' }) headingLevel = 2
   @property({ type: Boolean, reflect: true }) open = false
   @query('button.question') private trigger?: HTMLElement
   private readonly answerId = uniqueId('faq-answer')
@@ -69,12 +70,12 @@ export class FaqItem extends LitElement {
 
   render() {
     return html`
-      <h2>
+      <div role="heading" aria-level=${this.headingLevel}>
         <button class="question" aria-controls=${this.answerId}>
           <slot name="question">${this.question}</slot>
           <fff-expand-indicator ?expanded=${this.open}></fff-expand-indicator>
         </button>
-      </h2>
+      </div>
 
       <div id=${this.answerId} class="answer" ?inert=${!this.open}>
         <div><slot></slot></div>
