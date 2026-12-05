@@ -5,7 +5,6 @@ import type { DotTone } from '@/components/common/dot/dot.styles'
 import type { TagTone } from '@/components/common/tag/tag.styles'
 import type { ComponentReferenceItemData } from '@/components/domains/component'
 
-import { code } from '@/components/domains/component'
 import { referencesOtherTokens, rootTokenNames } from '@/components/domains/component/token-values'
 import { renderPage } from '@/components/layouts/base-layouts'
 import './tokens.css'

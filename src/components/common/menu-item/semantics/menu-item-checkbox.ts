@@ -27,7 +27,6 @@ export class MenuItemCheckbox extends withMenuItemToggleState(
       }
     `,
   ]
-
   @state() private rowRole: 'menuitemcheckbox' | 'checkbox' = 'checkbox'
 
   connectedCallback() {
