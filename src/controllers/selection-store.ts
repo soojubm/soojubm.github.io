@@ -1,4 +1,3 @@
-/** 선택 값을 다루는 Single/MultipleSelection이 소비자에게 내미는 표면. */
 export interface SelectionStore {
   isEmpty(): boolean
   isOptionSelected(option: { value: string }): boolean

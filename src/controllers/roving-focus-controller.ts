@@ -98,7 +98,7 @@ export class RovingFocusController implements ReactiveController {
     return !item.hasAttribute('disabled') && item.getAttribute('aria-disabled') !== 'true'
   }
 
-  // 기준 항목(보통 선택된 항목)으로 포커스를 옮긴다. 목록 표면이 열릴 때 쓴다.
+  // 목록 표면이 열릴 때 쓴다.
   focusTabStop() {
     const items = this.options.getItems()
     const tabStop = this.resolveTabStop(items)

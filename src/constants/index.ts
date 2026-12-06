@@ -12,6 +12,7 @@ export const MEDIA_QUERY = {
   default: `(max-width: ${BREAKPOINT.default})`,
   narrow: `(max-width: ${BREAKPOINT.narrow})`,
   compact: `(max-width: ${BREAKPOINT.compact})`,
+  reducedMotion: '(prefers-reduced-motion: reduce)',
 } as const
 
 export const MEDIA = {

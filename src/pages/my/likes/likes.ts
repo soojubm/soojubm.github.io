@@ -1,6 +1,7 @@
 import { html } from 'lit'
 
 import { renderPage } from '@/components/layouts/base-layouts'
+import { MEDIA_QUERY } from '@/constants'
 import './likes.css'
 
 interface Like {
@@ -85,7 +86,7 @@ function floatBubbles() {
     })
   render()
 
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (matchMedia(MEDIA_QUERY.reducedMotion).matches) return
 
   const tick = () => {
     const { width, height } = stage.getBoundingClientRect()

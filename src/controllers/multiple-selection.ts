@@ -54,12 +54,12 @@ export class MultipleSelection implements SelectionStore {
     return selectedCount > 0 && selectedCount < selectableValues.length
   }
 
-  /** 전부 선택돼 있으면 해제하고, 아니면(일부·없음) 전부 선택한다. 전체 선택 컨트롤을 누른 동작이다. */
+  /** 전부 선택돼 있으면 해제하고, 아니면(일부·없음) 전부 선택한다. */
   toggleAll() {
     this.setAllSelected(!this.isAllSelected())
   }
 
-  setAllSelected(selected: boolean) {
+  private setAllSelected(selected: boolean) {
     const selectableValues = this.selectableValues
     const otherValues = this.options.getValues().filter(value => !selectableValues.includes(value))
 

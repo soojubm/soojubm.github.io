@@ -61,7 +61,7 @@ export class ScrollLockController implements ReactiveController {
     this.set(false)
   }
 
-  /** active이면 잠그고 아니면 해제한다. 같은 상태로의 중복 호출은 무시된다. */
+  /** 같은 상태로의 중복 호출은 무시된다. */
   set(active: boolean) {
     if (active === this.locked) return
 

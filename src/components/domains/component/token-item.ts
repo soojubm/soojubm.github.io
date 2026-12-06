@@ -3,6 +3,7 @@ import { customElement, property, state as internalState } from 'lit/decorators.
 
 import { surfaceBaseStyles } from '@/components/common/surface/surface.styles'
 import { componentTokenValue, displayTokenValue } from '@/components/domains/component/token-values'
+import { MEDIA_QUERY } from '@/constants'
 import { ThemeChangeController } from '@/controllers/theme-change-controller'
 import '@/components/common'
 
@@ -43,7 +44,7 @@ export class TokenItem extends LitElement {
   }
 
   private highlightChange() {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (matchMedia(MEDIA_QUERY.reducedMotion).matches) return
 
     this.animate([{ backgroundColor: 'var(--primary-subtle-color)' }], {
       duration: 600,

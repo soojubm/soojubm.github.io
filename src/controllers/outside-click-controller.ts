@@ -36,7 +36,7 @@ export class OutsideClickController implements ReactiveController {
     this.removeListener()
   }
 
-  // 열림에 맞춰 리스너를 걸고 뺀다. 이미 걸려 있거나 빠져 있으면 아무것도 하지 않는다.
+  // 이미 걸려 있거나 빠져 있으면 아무것도 하지 않는다.
   private syncListener() {
     if (this.options.open()) this.addListener()
     else this.removeListener()

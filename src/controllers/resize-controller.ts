@@ -36,7 +36,7 @@ export class ResizeController implements ReactiveController {
     this.observed.clear()
   }
 
-  /** 관찰 대상을 getTargets 기준으로 다시 맞춘다. 연결이 끊긴 동안에는 관찰을 되살리지 않는다. */
+  /** 연결이 끊긴 동안에는 관찰을 되살리지 않는다. */
   refresh() {
     if (!this.connected) return
 

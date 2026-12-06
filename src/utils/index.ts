@@ -25,10 +25,7 @@ type ToggleHost<State extends ToggleState> = HTMLElement &
  * 바꿀 상태는 `{ checked: true }`처럼 이름과 값을 한 객체로 받고, 그 객체가 change detail이 된다. value는 늘 string으로 싣는다.
  * 상태는 컴포넌트의 reactive property라 값을 바꾸면 컴포넌트가 스스로 다시 그린다.
  */
-export const setToggleState = <State extends ToggleState>(
-  host: ToggleHost<State>,
-  state: State,
-) => {
+const setToggleState = <State extends ToggleState>(host: ToggleHost<State>, state: State) => {
   if (host.disabled) return
 
   Object.assign(host, state)

@@ -65,7 +65,7 @@ export class PortalController implements ReactiveController {
     unwatch(this)
   }
 
-  /** 자리표가 문서에서 떨어졌으면 옮겨간 host를 걷어낸다. 공유 관찰자가 부른다. */
+  /** 공유 관찰자가 부른다. */
   removeIfOrphaned() {
     if (!this.portaled || this.anchor.isConnected) return
 

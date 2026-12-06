@@ -52,7 +52,7 @@ export class EscapeKeyController implements ReactiveController {
     this.host.close()
   }
 
-  // 열리면 맨 위에 쌓고 닫히면 뺀다. 이미 열려 있는 표면은 쌓인 자리를 유지한다.
+  // 이미 열려 있는 표면은 쌓인 자리를 유지한다.
   private syncStack() {
     if (this.host.open) push(this)
     else remove(this)

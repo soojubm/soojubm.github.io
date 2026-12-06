@@ -2,6 +2,7 @@ import { LitElement, css, html } from 'lit'
 import { customElement, state } from 'lit/decorators.js'
 
 import { ICON_NAMES } from '@/components/common'
+import { MEDIA_QUERY } from '@/constants'
 import { scrollbarStyles } from '@/stylesheets/shared.styles'
 
 import '@/components/common'
@@ -89,7 +90,7 @@ export class ChatBody extends LitElement {
   }
 
   private handleScrollBottomClick() {
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduceMotion = matchMedia(MEDIA_QUERY.reducedMotion).matches
     this.scrollTo({ top: this.scrollHeight, behavior: reduceMotion ? 'auto' : 'smooth' })
   }
 }
