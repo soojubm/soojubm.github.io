@@ -61,20 +61,6 @@ const renderWord = ({ term, definition }: Word): TemplateResult => html`
   </fff-flex>
 `
 
-// // 임시: 홈에서 빼낸 Component Feature 태그를 자리를 정할 때까지 이 페이지 하단에 둔다.
-// // Interaction은 blue, Presentation은 purple 톤으로 묶음을 구분한다.
-// const componentFeatures: { tone: 'blue' | 'purple'; name: string }[] = [
-//   { tone: 'blue', name: 'Interactive - action' },
-//   { tone: 'blue', name: 'Interactive - selection' },
-//   { tone: 'blue', name: 'Interactive - input' },
-//   { tone: 'blue', name: 'Feedback' },
-//   { tone: 'purple', name: 'Glanceable' },
-//   { tone: 'purple', name: 'Representative' },
-//   { tone: 'purple', name: 'Stateful' },
-//   { tone: 'purple', name: 'Structural' },
-//   { tone: 'purple', name: 'Contextual' },
-// ]
-
 const main = html`
   <fff-main>
     <fff-page-header
@@ -92,14 +78,6 @@ const main = html`
       <fff-content-section heading-level="3" heading="용어">
         <fff-flex direction="column" gap="6">${words.map(renderWord)}</fff-flex>
       </fff-content-section>
-
-      <!--
-      <fff-content-section heading-level="3" heading="Component Feature">
-        <fff-tag-group>
-          componentFeatures.map(({ tone, name }) => <fff-code-tag tone=tone size="large">name</fff-code-tag>)
-        </fff-tag-group>
-      </fff-content-section>
-      -->
     </fff-page-body>
   </fff-main>
 `

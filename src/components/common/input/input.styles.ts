@@ -94,7 +94,6 @@ export const inputBaseStyles = css`
 
     &:focus-within {
       outline: var(--input-focus-outline);
-      /* outline-offset: 2px; */
     }
 
     &[aria-invalid='true'] {
