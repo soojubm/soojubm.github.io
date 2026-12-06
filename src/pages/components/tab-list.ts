@@ -87,11 +87,7 @@ const settingsTabItems = tabItemsOf('settings', settingsTabs)
 const exampleCode = `<fff-tab-list
   value="daily"
   variant="pill"
-  .tabs=\${[
-    { value: 'daily', label: '일간' },
-    { value: 'weekly', label: '주간' },
-    { value: 'monthly', label: '월간' },
-  ]}
+  .tabs=\${tabs}
 ></fff-tab-list>
 <fff-tab-panel value="daily">오늘 생성된 데이터...</fff-tab-panel>
 <fff-tab-panel value="weekly">이번 주 누적 데이터...</fff-tab-panel>

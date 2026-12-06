@@ -23,7 +23,7 @@ export class PostItem extends LitElement {
   ]
   @property({ type: String }) href = ''
   @property({ type: String }) thumbnail = ''
-  @property({ type: String }) title = ''
+  @property({ type: String }) heading = ''
   @property({ type: String }) category = ''
   @property({ type: String }) date = ''
   @property({ type: Number, attribute: 'heading-level' }) headingLevel = 3
@@ -31,7 +31,7 @@ export class PostItem extends LitElement {
   render() {
     const body = html`
       <fff-image src=${this.thumbnail} ratio="1:1"></fff-image>
-      <fff-heading level=${this.headingLevel}>${this.title}</fff-heading>
+      <fff-heading level=${this.headingLevel}>${this.heading}</fff-heading>
       <fff-meta-item-group layout="inline">
         <fff-text>${this.category}</fff-text>
         <fff-text as="time" color="light">${this.date}</fff-text>

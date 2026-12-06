@@ -35,7 +35,7 @@ const main = html`
                 href=${DETAIL_HREF}
                 thumbnail="/src/images/soojubm.png"
                 heading-level="3"
-                title=${post.title}
+                heading=${post.title}
                 category=${CATEGORIES[post.category].label}
                 date=${post.date}
               ></fff-post-item>

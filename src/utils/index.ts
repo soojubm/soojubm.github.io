@@ -15,7 +15,7 @@ export const emit = <T = unknown>(
 ): boolean =>
   host.dispatchEvent(new CustomEvent(type, { bubbles: true, composed: true, detail, ...init }))
 
-type ToggleKey = 'checked' | 'pressed'
+type ToggleKey = 'checked' | 'pressed' | 'revealed'
 type ToggleState = Partial<Record<ToggleKey, boolean>>
 type ToggleHost<State extends ToggleState> = HTMLElement &
   Record<keyof State, boolean> & { disabled: boolean; value?: string }

@@ -38,7 +38,7 @@ const singleCode = `<fff-checkbox name="remember" value="remember">로그인 상
 const sizeCode = `<fff-checkbox-group name="size-default" .options=\${options}></fff-checkbox-group>
 <fff-checkbox-group name="size-large" size="large" .options=\${options}></fff-checkbox-group>`
 
-const stateCode = `<fff-checkbox-group name="state" .options=\${options} .values=\${['checked', 'disabled-checked']}></fff-checkbox-group>
+const stateCode = `<fff-checkbox-group name="state" .options=\${options} .values=\${values}></fff-checkbox-group>
 <fff-checkbox indeterminate>Indeterminate</fff-checkbox>`
 
 const main = html`

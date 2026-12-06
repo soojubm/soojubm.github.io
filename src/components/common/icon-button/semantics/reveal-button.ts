@@ -4,7 +4,7 @@ import { customElement, property } from 'lit/decorators.js'
 import { ICON_NAMES } from '@/components/common/icon/icon-names'
 import { iconButtonStyles } from '@/components/common/icon-button/icon-button.styles'
 import { resetStyles } from '@/stylesheets/shared.styles'
-import { emit } from '@/utils'
+import { toggleState } from '@/utils'
 import '@/components/common/icon'
 
 @customElement('fff-reveal-button')
@@ -28,8 +28,6 @@ export class RevealButton extends LitElement {
   }
 
   private handleClick() {
-    if (this.disabled) return
-    this.revealed = !this.revealed
-    emit(this, 'toggle', { revealed: this.revealed }, { bubbles: false, composed: false })
+    toggleState(this, 'revealed')
   }
 }

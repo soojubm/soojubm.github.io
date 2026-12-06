@@ -115,7 +115,7 @@ export class MediaList extends LitElement {
   private renderCard(item: MediaItem) {
     return html`
       <fff-media-card
-        title=${item.titlekorean}
+        heading=${item.titlekorean}
         subtitle=${item.titleenglish}
         director=${item.director}
         country=${item.country ?? ''}

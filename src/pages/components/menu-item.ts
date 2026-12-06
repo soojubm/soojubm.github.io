@@ -102,7 +102,7 @@ const leadingCode = `<fff-menu-item-group aria-label="리딩 메뉴">
   <fff-menu-item-action icon="person" label="아이콘"></fff-menu-item-action>
   <fff-menu-item-action emoji="🦔" label="이모지"></fff-menu-item-action>
   <fff-menu-item-action label="리딩 없음"></fff-menu-item-action>
-  <fff-menu-item-action .avatar=\${{ src: '...', shape: 'circle' }} label="아바타"></fff-menu-item-action>
+  <fff-menu-item-action .avatar=\${avatar} label="아바타"></fff-menu-item-action>
 </fff-menu-item-group>`
 
 const destructiveCode = `<fff-menu-item-action icon="trash" label="삭제" destructive></fff-menu-item-action>`

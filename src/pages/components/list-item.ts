@@ -66,15 +66,15 @@ const componentFeatures: ComponentFeatureItem[] = [
 ]
 
 const sizeCode = `<fff-list-item-group>
-  <fff-list-item label="Small" .avatar=\${{ src: '...', shape: 'circle' }}></fff-list-item>
-  <fff-list-item size="medium" label="Medium" description="..." .avatar=\${{ src: '...', shape: 'circle' }}></fff-list-item>
-  <fff-list-item size="large" label="Large" description="..." .avatar=\${{ src: '...', shape: 'circle' }}></fff-list-item>
+  <fff-list-item label="Small" .avatar=\${avatar}></fff-list-item>
+  <fff-list-item size="medium" label="Medium" description="..." .avatar=\${avatar}></fff-list-item>
+  <fff-list-item size="large" label="Large" description="..." .avatar=\${avatar}></fff-list-item>
 </fff-list-item-group>`
 
 const leadingCode = `<fff-list-item-group>
   <fff-list-item icon="person" label="아이콘"></fff-list-item>
   <fff-list-item emoji="🦔" label="이모지"></fff-list-item>
-  <fff-list-item .avatar=\${{ src: '...', shape: 'circle' }} label="아바타"></fff-list-item>
+  <fff-list-item .avatar=\${avatar} label="아바타"></fff-list-item>
 </fff-list-item-group>
 <fff-list-item-group>
   <fff-list-item size="medium" label="이메일 주소" description="...">
@@ -83,7 +83,7 @@ const leadingCode = `<fff-list-item-group>
 </fff-list-item-group>`
 
 const trailingCode = `<fff-list-item-group>
-  <fff-list-item size="medium" label="수줍이" description="..." .avatar=\${{ src: '...', shape: 'circle' }}>
+  <fff-list-item size="medium" label="수줍이" description="..." .avatar=\${avatar}>
     <fff-follow-button slot="trailing"></fff-follow-button>
   </fff-list-item>
   <fff-list-item icon="bell" label="알림">
@@ -95,10 +95,10 @@ const multilineCode = `<fff-list-item-group>
   <fff-list-item icon="bell" label="small 행의 라벨이 영역보다 길어져서 두 줄 이상으로 넘어가는 경우">
     <fff-tag slot="trailing">신규</fff-tag>
   </fff-list-item>
-  <fff-list-item size="medium" label="medium 행의 라벨이 영역보다 길어져서 두 줄로 넘어가는 경우" description="..." .avatar=\${{ src: '...', shape: 'circle' }}>
+  <fff-list-item size="medium" label="medium 행의 라벨이 영역보다 길어져서 두 줄로 넘어가는 경우" description="..." .avatar=\${avatar}>
     <fff-button slot="trailing">변경</fff-button>
   </fff-list-item>
-  <fff-list-item size="large" label="large 행의 긴 라벨이 두 줄로 넘어가는 경우" description="..." .avatar=\${{ src: '...', shape: 'circle' }}></fff-list-item>
+  <fff-list-item size="large" label="large 행의 긴 라벨이 두 줄로 넘어가는 경우" description="..." .avatar=\${avatar}></fff-list-item>
 </fff-list-item-group>`
 
 // 보정 전은 list-item의 보정을 거치지 않은 같은 구조를 직접 그려 보여 준다.

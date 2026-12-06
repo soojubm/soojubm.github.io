@@ -5,7 +5,7 @@ import type {
   ComponentPropItemData,
   ComponentRelatedItemData,
 } from '@/components/domains/component'
-import type { ActionConfig } from '@/types'
+import type { Dialog } from '@/components/overlay/dialog/dialog'
 
 import { componentPropsOf, openStateMethods } from '@/components/domains/component'
 import { renderPage } from '@/components/layouts/base-layouts'
@@ -37,7 +37,17 @@ const componentFeatures: ComponentFeatureItem[] = [
 ]
 
 const exampleCode = `<fff-button aria-controls="dialog-confirm" aria-haspopup="dialog">Confirm</fff-button>
-<fff-dialog id="dialog-confirm" heading="페이지를 나가시겠어요?" description="..."></fff-dialog>`
+<fff-dialog
+  id="dialog-confirm"
+  heading="페이지를 나가시겠어요?"
+  description="..."
+  .primaryAction=\${primaryAction}
+  .secondaryAction=\${secondaryAction}
+></fff-dialog>`
+
+const closeDialog = (id: string) => () => {
+  document.querySelector<Dialog>(`#${id}`)?.close()
+}
 
 const main = html`
   <fff-main>
@@ -58,12 +68,15 @@ const main = html`
         id="dialog-alert"
         heading="Alert Dialog"
         description="부끄러우니까 보지마요!"
+        .primaryAction=${{ label: '확인', onClick: closeDialog('dialog-alert') }}
       ></fff-dialog>
 
       <fff-dialog
         id="dialog-confirm"
         heading="페이지를 나가시겠어요?"
         description="저장되지 않은 변경 사항이 있습니다. 이 페이지에서 나가면 변경 사항이 취소됩니다."
+        .primaryAction=${{ label: '계속 수정하기', onClick: closeDialog('dialog-confirm') }}
+        .secondaryAction=${{ label: '나가기', onClick: closeDialog('dialog-confirm') }}
       ></fff-dialog>
     </fff-component-example>
     <fff-component-code .code=${exampleCode}></fff-component-code>
@@ -80,33 +93,4 @@ const main = html`
   </fff-main>
 `
 
-type DialogElement = HTMLElement & {
-  open: boolean
-  close: () => void
-  primaryAction?: ActionConfig
-  secondaryAction?: ActionConfig
-}
-
-renderPage(main, { initialize: setupDialogActions })
-
-function setupDialogActions() {
-  const alertDialog = document.querySelector<DialogElement>('#dialog-alert')
-  if (alertDialog) {
-    alertDialog.primaryAction = {
-      label: '확인',
-      onClick: () => alertDialog.close(),
-    }
-  }
-
-  const confirmDialog = document.querySelector<DialogElement>('#dialog-confirm')
-  if (confirmDialog) {
-    confirmDialog.primaryAction = {
-      label: '계속 수정하기',
-      onClick: () => confirmDialog.close(),
-    }
-    confirmDialog.secondaryAction = {
-      label: '나가기',
-      onClick: () => confirmDialog.close(),
-    }
-  }
-}
+renderPage(main)

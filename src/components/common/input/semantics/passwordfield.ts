@@ -41,7 +41,7 @@ export class PasswordField extends withTextfieldState(LitElement) {
         <fff-reveal-button
           .revealed=${this.revealed}
           ?disabled=${this.disabled}
-          @toggle=${this.handleRevealToggle}
+          @change=${this.handleRevealChange}
         ></fff-reveal-button>
       </div>
       ${renderFieldDescription(this.description, this.descriptionId)}
@@ -49,7 +49,7 @@ export class PasswordField extends withTextfieldState(LitElement) {
     `
   }
 
-  private handleRevealToggle(event: CustomEvent<{ revealed: boolean }>) {
+  private handleRevealChange(event: CustomEvent<{ revealed: boolean }>) {
     event.stopPropagation()
     this.revealed = event.detail.revealed
   }

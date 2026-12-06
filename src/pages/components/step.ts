@@ -49,17 +49,9 @@ const verticalItems: StepItemData[] = [
   },
 ]
 
-const horizontalCode = `<fff-step .items=\${[
-  { label: '장바구니', active: true, ariaCurrent: 'step' },
-  { label: '결제' },
-  { label: '주문완료' },
-]}></fff-step>`
+const horizontalCode = `<fff-step .items=\${steps}></fff-step>`
 
-const verticalCode = `<fff-step orientation="vertical" .items=\${[
-  { label: "I'm an engineer", active: true, content: html\`<fff-paragraph>...</fff-paragraph>\` },
-  { label: 'I want to design from scratch', active: true, ariaCurrent: 'step' },
-  { label: 'One last thing', content: html\`<fff-button-group>...</fff-button-group>\` },
-]}></fff-step>`
+const verticalCode = `<fff-step orientation="vertical" .items=\${verticalSteps}></fff-step>`
 
 const main = html`
   <fff-main>

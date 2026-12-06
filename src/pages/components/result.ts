@@ -47,10 +47,7 @@ const exampleCode = `<fff-result
 >
   <fff-meta-item-group
     direction="column"
-    .items=\${[
-      { label: '주문일자', value: '2019.08.10.' },
-      { label: '결제금액', value: '₩ 54,000' },
-    ]}
+    .items=\${metaItems}
   ></fff-meta-item-group>
 </fff-result>`
 

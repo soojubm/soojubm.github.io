@@ -17,7 +17,7 @@ export class MediaCard extends LitElement {
       gap: var(--space-2);
     }
   `
-  @property({ type: String }) title = ''
+  @property({ type: String }) heading = ''
   @property({ type: String }) subtitle = ''
   @property({ type: String }) director = ''
   @property({ type: String }) country = ''
@@ -30,7 +30,7 @@ export class MediaCard extends LitElement {
           <fff-text as="time" size="14">${this.year}</fff-text>
           <fff-text size="14">${this.country}</fff-text>
         </header>
-        <fff-text weight="bold">${this.title}</fff-text>
+        <fff-text weight="bold">${this.heading}</fff-text>
         <fff-paragraph size="small">${this.subtitle}</fff-paragraph>
         <fff-paragraph style="margin-top:var(--space-2);">${this.director}</fff-paragraph>
       </fff-surface>

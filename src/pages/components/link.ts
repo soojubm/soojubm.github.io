@@ -39,8 +39,8 @@ const nextLink: PagerLink = { href: '#', heading: 'Button', description: '다음
 
 const pagerCode = `<fff-pager
   aria-label="문서 이동"
-  .previous=\${{ href: 'breadcrumb.html', heading: 'Breadcrumb', description: '이전 문서' }}
-  .next=\${{ href: 'button.html', heading: 'Button', description: '다음 문서' }}
+  .previous=\${previousLink}
+  .next=\${nextLink}
 ></fff-pager>`
 
 const linkPromptCode = `<fff-link-prompt icon="text-bubble" message="궁금증이 해결되지 않는다면?" link-label="지금 문의하기" href="#"></fff-link-prompt>`

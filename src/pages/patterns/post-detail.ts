@@ -164,7 +164,7 @@ const main = html`
             <fff-post-item
               href="post-detail.html"
               thumbnail="/src/images/soojubm.png"
-              title=${post.title}
+              heading=${post.title}
               category=${CATEGORIES[post.category].label}
               date=${post.date}
             ></fff-post-item>
