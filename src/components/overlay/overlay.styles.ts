@@ -261,9 +261,16 @@ export const popoverPositionStyles = css`
       visibility 0s linear var(--transition-duration-close);
   }
 
+  /* 스크롤바가 패널 가장자리에 붙도록 패널 padding을 스크롤 영역 안쪽으로 옮긴다 */
+  .panel {
+    padding: 0;
+  }
+
   .panel fff-scroll {
     flex: 1 1 auto;
     min-height: 0;
+    padding: var(--overlay-panel-padding);
+    box-sizing: border-box;
   }
 
   :host([open]) .panel {

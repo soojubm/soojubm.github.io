@@ -26,6 +26,10 @@ const placementOptions = placements.map(placement => ({ value: placement, label:
 const releaseChannelOptions = [
   { value: 'stable', label: 'Stable' },
   { value: 'beta', label: 'Beta' },
+  { value: 'alpha', label: 'Alpha' },
+  { value: 'canary', label: 'Canary' },
+  { value: 'nightly', label: 'Nightly' },
+  { value: 'rc', label: 'Release Candidate' },
 ]
 
 const componentProps: ComponentPropItemData[] = [
