@@ -29,7 +29,7 @@ export class ChartStackedBar extends LitElement {
       border-radius: var(--border-radius);
     }
   `
-  @property({ type: Array }) items: ChartStackedBarItem[] = []
+  @property({ attribute: false }) items: ChartStackedBarItem[] = []
 
   // 색 면만 그리고 이름은 범례가 맡으므로 보조 기술에는 드러내지 않는다.
   connectedCallback() {

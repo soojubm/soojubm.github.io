@@ -346,13 +346,5 @@ renderPage(main, {
     document.getElementById('setting-top-bar')?.addEventListener('nav-click', () => {
       history.back()
     })
-
-    // 시트는 aria-controls로 찾은 첫 트리거에만 클릭을 연결하므로, 같은 시트를 여는 나머지 행은 직접 연다.
-    const [, ...otherTriggers] = document.querySelectorAll('[aria-controls="sheet-profile"]')
-    otherTriggers.forEach(trigger => {
-      trigger.addEventListener('click', () => {
-        document.querySelector<Sheet>('#sheet-profile')?.show()
-      })
-    })
   },
 })

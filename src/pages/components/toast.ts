@@ -32,20 +32,8 @@ const componentFeatures: ComponentFeatureItem[] = [
   },
 ]
 
-type ToastElement = HTMLElement & {
-  show(): void
-}
-
-function setupToastTrigger() {
-  const trigger = document.querySelector<HTMLElement>('[data-open-toast]')
-  const toast = document.querySelector<ToastElement>('fff-toast')
-  if (!trigger || !toast) return
-
-  trigger.addEventListener('click', () => toast.show())
-}
-
-const exampleCode = `<fff-button data-open-toast>토스트 띄우기</fff-button>
-<fff-toast>저장되었습니다.</fff-toast>`
+const exampleCode = `<fff-button aria-controls="toast-saved">토스트 띄우기</fff-button>
+<fff-toast id="toast-saved">저장되었습니다.</fff-toast>`
 
 const main = html`
   <fff-main>
@@ -57,8 +45,8 @@ const main = html`
     <fff-component-aka .items=${['Snackbar']}></fff-component-aka>
 
     <fff-component-example>
-      <fff-button data-open-toast>토스트 띄우기</fff-button>
-      <fff-toast>저장되었습니다.</fff-toast>
+      <fff-button aria-controls="toast-saved">토스트 띄우기</fff-button>
+      <fff-toast id="toast-saved">저장되었습니다.</fff-toast>
     </fff-component-example>
     <fff-component-code .code=${exampleCode}></fff-component-code>
 
@@ -89,4 +77,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main, { initialize: setupToastTrigger })
+renderPage(main)

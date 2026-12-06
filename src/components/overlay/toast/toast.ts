@@ -2,6 +2,7 @@ import { LitElement, html } from 'lit'
 import { customElement } from 'lit/decorators.js'
 
 import { toastStyles } from '@/components/overlay/toast/toast.styles'
+import { DisclosureController } from '@/controllers/disclosure-controller'
 import { PortalController } from '@/controllers/portal-controller'
 import { ScheduleController } from '@/controllers/schedule-controller'
 import { withOpenState } from '@/utils/open-state'
@@ -18,6 +19,12 @@ export class Toast extends withOpenState(LitElement) {
 
   constructor() {
     super()
+    // 토스트는 결과를 알리는 표면이라 트리거는 열기만 하고, 열려 있을 때 다시 누르면 표시 시간이 처음부터 흐른다.
+    // 부를 메서드가 없어 host에 등록만 하면 된다. 생성자가 addController를 호출한다.
+    new DisclosureController(this, {
+      getRoot: () => this.portal.originRoot,
+      triggerAction: 'show',
+    })
     // 리스너 대상이 host 자신이라 연결이 바뀌어도 유지되므로 생성자에서 한 번만 등록한다.
     this.addEventListener('mouseenter', this.handleHostEnter)
     this.addEventListener('focusin', this.handleHostEnter)

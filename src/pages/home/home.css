@@ -451,7 +451,7 @@
 /* 선 끝의 굵은 열린 화살촉. 네모의 두 변만 그려 45도 돌린다. */
 .cycle-arrow {
   position: relative;
-  z-index: 1;
+  z-index: var(--material-zindex-elevated);
   flex-shrink: 0;
   width: var(--size-16);
   height: var(--size-16);

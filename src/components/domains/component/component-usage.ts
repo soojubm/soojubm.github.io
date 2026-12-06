@@ -35,7 +35,7 @@ export class ComponentUsage extends LitElement {
       gap: var(--space-1) var(--space-4);
     }
   `
-  @property({ type: Array }) items: ComponentUsageItem[] = []
+  @property({ attribute: false }) items: ComponentUsageItem[] = []
   @state() private selected = ''
 
   render() {

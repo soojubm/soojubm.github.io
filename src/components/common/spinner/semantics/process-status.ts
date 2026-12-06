@@ -59,7 +59,7 @@ export class ProcessStatus extends LitElement {
       color: var(--process-status-icon-color);
     }
   `
-  @property({ type: Array }) items: ProcessStatusItem[] = []
+  @property({ attribute: false }) items: ProcessStatusItem[] = []
 
   // 항목마다 live region이면 겹쳐 읽히므로, 목록 전체가 하나의 live region이 된다.
   connectedCallback() {

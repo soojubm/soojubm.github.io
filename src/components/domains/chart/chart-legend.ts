@@ -30,7 +30,7 @@ export class ChartLegend extends LitElement {
       margin-left: auto;
     }
   `
-  @property({ type: Array }) items: ChartLegendItem[] = []
+  @property({ attribute: false }) items: ChartLegendItem[] = []
 
   connectedCallback() {
     super.connectedCallback()

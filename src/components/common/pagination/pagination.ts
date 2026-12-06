@@ -19,7 +19,7 @@ export class Pagination extends LitElement {
   static styles = paginationStyles
   @property({ type: Number, attribute: 'current-page' }) currentPage = 1
   @property({ type: Number, attribute: 'page-count' }) pageCount = 1
-  @property({ type: String, attribute: 'aria-label' }) ariaLabel = 'pagination'
+  @property({ type: String, attribute: 'aria-label' }) ariaLabel = '페이지 이동'
 
   render() {
     const currentPage = this.safeCurrentPage

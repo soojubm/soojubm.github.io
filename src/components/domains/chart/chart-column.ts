@@ -74,7 +74,7 @@ export class ChartColumn extends LitElement {
       }
     `,
   ]
-  @property({ type: Array }) items: ChartColumnItem[] = []
+  @property({ attribute: false }) items: ChartColumnItem[] = []
   @property({ type: Boolean }) selectable = false
   @property({ type: String }) selected = ''
 

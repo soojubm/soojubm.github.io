@@ -55,7 +55,7 @@ export class Breadcrumb extends LitElement {
     `,
   ]
   @property({ attribute: false }) items: BreadcrumbItem[] = []
-  @property({ type: String, attribute: 'aria-label' }) ariaLabel = 'breadcrumb'
+  @property({ type: String, attribute: 'aria-label' }) ariaLabel = '이동 경로'
   @property({ type: String }) divider = '/'
 
   render() {

@@ -32,7 +32,7 @@ export class Spinner extends LitElement {
       width: var(--spinner-width);
       height: var(--spinner-height);
       flex-shrink: 0;
-      border: 2px solid var(--spinner-track-color);
+      border: calc(var(--border-width) * 2) solid var(--spinner-track-color);
       border-top-color: var(--spinner-indicator-color);
       border-radius: 50%;
       box-sizing: border-box;
