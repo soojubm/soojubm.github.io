@@ -4,6 +4,7 @@ import { styleMap } from 'lit/directives/style-map.js'
 import { ICON_NAMES, type IconName, type ToggleButtonGroup } from '@/components/common'
 import '@/components/domains/component/reference-cell'
 import { renderPage } from '@/components/layouts/base-layouts'
+import { MEDIA_QUERY } from '@/constants'
 import { SITEMAP } from '@/sitemap'
 
 import referencesData from './references.json'
@@ -489,7 +490,8 @@ function setupScrollSpySampler() {
       target.getBoundingClientRect().top -
       scrollRoot.getBoundingClientRect().top +
       scrollRoot.scrollTop
-    scrollRoot.scrollTo({ top, behavior: 'smooth' })
+    const reduceMotion = matchMedia(MEDIA_QUERY.reducedMotion).matches
+    scrollRoot.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' })
   })
 }
 

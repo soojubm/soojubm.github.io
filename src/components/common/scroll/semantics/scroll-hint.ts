@@ -5,6 +5,7 @@ import type { IconButtonSize } from '@/components/common/icon-button/icon-button
 
 import '@/components/common/icon-button/semantics/prev-button'
 import '@/components/common/icon-button/semantics/next-button'
+import { MEDIA_QUERY } from '@/constants'
 import { ResizeController } from '@/controllers/resize-controller'
 import { ScheduleController } from '@/controllers/schedule-controller'
 
@@ -124,7 +125,11 @@ export class ScrollHint extends LitElement {
     const root = this.scrollRoot
     if (!root) return
 
-    root.scrollBy({ left: direction * root.clientWidth * 0.8, behavior: 'smooth' })
+    const reduceMotion = matchMedia(MEDIA_QUERY.reducedMotion).matches
+    root.scrollBy({
+      left: direction * root.clientWidth * 0.8,
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    })
   }
 
   // gap은 측정값이고 host가 소비하므로 host에 직접 주입한다.

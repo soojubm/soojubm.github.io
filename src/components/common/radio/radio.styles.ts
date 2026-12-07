@@ -58,12 +58,6 @@ export const radioStyles = css`
       box-shadow: 0 0 0 0 var(--background-base-color) inset;
     }
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    input[type='radio']:checked + label > .indicator {
-      animation: none;
-    }
-  }
 `
 
 export const radioCardStyles = css`

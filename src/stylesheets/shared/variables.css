@@ -209,6 +209,14 @@
   --transition-delay-second: 0.4s;
 }
 
+/* 움직임 줄이기 설정이면 duration 토큰을 쓰는 전환이 모두 바로 끝난다. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-duration: 0s;
+    --transition-duration-open: 0s;
+  }
+}
+
 .shape-square {
   --border-radius: 0px;
   --border-radius-large: 0px;

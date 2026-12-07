@@ -2,6 +2,7 @@ import { html, render } from 'lit'
 
 import { ICON_NAMES } from '@/components/common'
 import { renderPage } from '@/components/layouts/base-layouts'
+import { MEDIA_QUERY } from '@/constants'
 
 const sectionNavOptions = [
   { value: 'detail', label: '상세' },
@@ -533,7 +534,8 @@ function setupSectionNav() {
     }, 800)
 
     const top = target.getBoundingClientRect().top + window.scrollY - getOffset()
-    window.scrollTo({ top, behavior: 'smooth' })
+    const reduceMotion = matchMedia(MEDIA_QUERY.reducedMotion).matches
+    window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' })
   })
 
   window.addEventListener('scroll', syncCurrentSection, { passive: true })

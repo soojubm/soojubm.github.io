@@ -7,6 +7,7 @@ import {
   iconButtonStyles,
 } from '@/components/common/icon-button/icon-button.styles'
 import { renderIconButton } from '@/components/common/icon-button/icon-button.utils'
+import { MEDIA_QUERY } from '@/constants'
 import { resetStyles } from '@/stylesheets/shared.styles'
 
 @customElement('fff-to-top-button')
@@ -22,6 +23,7 @@ export class ToTopButton extends LitElement {
   }
 
   private handleClick() {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    const reduceMotion = matchMedia(MEDIA_QUERY.reducedMotion).matches
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
   }
 }

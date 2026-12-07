@@ -93,10 +93,4 @@ export const checkboxStyles = css`
       transform: rotate(-50deg) scale(0);
     }
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    input[type='checkbox']:checked:not(:indeterminate) + label > .indicator::after {
-      animation: none;
-    }
-  }
 `

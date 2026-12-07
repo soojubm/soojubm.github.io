@@ -28,6 +28,12 @@ export class TypingIndicator extends LitElement {
       animation-delay: var(--transition-delay-second);
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      span {
+        animation: none;
+      }
+    }
+
     @keyframes chatting {
       0% {
         transform: translateY(0);
