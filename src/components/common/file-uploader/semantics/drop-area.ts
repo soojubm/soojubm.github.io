@@ -1,12 +1,13 @@
-import { LitElement, css, html } from 'lit'
-import { customElement, property } from 'lit/decorators.js'
+import { LitElement, css, html, nothing } from 'lit'
+import { customElement, property, state } from 'lit/decorators.js'
 
 import { ICON_NAMES } from '@/components/common/icon/icon-names'
+import { emit } from '@/utils'
+import '@/components/common/file-uploader/semantics/attachment-button'
 import '@/components/common/icon/icon'
 import '@/components/common/text/semantics/caption'
 import '@/components/common/text/text'
 
-/** 파일을 끌어다 놓을 영역. 영역의 모양만 제공하고, 드래그 상태와 파일 수신은 아직 다루지 않는다. */
 @customElement('fff-drop-area')
 export class DropArea extends LitElement {
   static styles = css`
@@ -22,9 +23,19 @@ export class DropArea extends LitElement {
       background-color: var(--background-subtle-color);
       text-align: center;
     }
+
+    :host([dragging]) {
+      border-color: var(--primary-color);
+      background-color: var(--primary-subtle-color);
+    }
   `
   @property({ type: String }) label = '파일을 여기에 끌어다 놓으세요'
   @property({ type: String }) description?: string
+  @property({ type: String }) accept = ''
+  @property({ type: Boolean }) multiple = false
+  /** @internal 끌고 있는 파일이 영역 위에 있는지 */
+  @property({ type: Boolean, reflect: true }) dragging = false
+  @state() private error = ''
 
   render() {
     return html`
@@ -34,8 +45,86 @@ export class DropArea extends LitElement {
         ? html`
             <fff-caption>${this.description}</fff-caption>
           `
-        : ''}
-      <slot></slot>
+        : nothing}
+      <fff-attachment-button
+        label="파일 선택"
+        accept=${this.accept}
+        ?multiple=${this.multiple}
+        @change=${this.handleButtonChange}
+      ></fff-attachment-button>
+      ${this.renderError()}
     `
+  }
+
+  private renderError() {
+    if (!this.error) return nothing
+
+    return html`
+      <fff-text as="span" size="12" weight="medium" color="danger" role="alert">
+        ${this.error}
+      </fff-text>
+    `
+  }
+
+  constructor() {
+    super()
+    // 영역 전체가 놓는 자리이므로 host에서 받는다.
+    this.addEventListener('dragenter', this.handleDragOver)
+    this.addEventListener('dragover', this.handleDragOver)
+    this.addEventListener('dragleave', this.handleDragLeave)
+    this.addEventListener('drop', this.handleDrop)
+  }
+
+  private handleDragOver = (event: DragEvent) => {
+    if (!event.dataTransfer?.types.includes('Files')) return
+
+    // 기본 동작을 막아야 drop이 발생하고, 브라우저가 파일을 열지 않는다.
+    event.preventDefault()
+    this.dragging = true
+  }
+  private handleDragLeave = (event: DragEvent) => {
+    // 영역 안의 자식 사이를 옮길 때도 dragleave가 난다.
+    if (this.contains(event.relatedTarget as Node | null)) return
+
+    this.dragging = false
+  }
+  private handleDrop = (event: DragEvent) => {
+    this.dragging = false
+    const files = Array.from(event.dataTransfer?.files ?? [])
+    if (!files.length) return
+
+    event.preventDefault()
+    this.receiveFiles(files)
+  }
+
+  private handleButtonChange(event: CustomEvent<{ files: File[] }>) {
+    event.stopPropagation()
+
+    this.receiveFiles(event.detail.files)
+  }
+
+  // 끌어다 놓은 파일은 input의 accept를 거치지 않으므로 여기서 거른다.
+  private receiveFiles(files: File[]) {
+    const accepted = files.filter(file => this.isAccepted(file))
+    const rejected = files.filter(file => !this.isAccepted(file))
+    const rejectedNames = rejected.map(file => file.name).join(', ')
+    this.error = rejected.length ? `올릴 수 없는 형식입니다: ${rejectedNames}` : ''
+    if (!accepted.length) return
+
+    emit(this, 'change', { files: this.multiple ? accepted : accepted.slice(0, 1) })
+  }
+
+  private isAccepted(file: File) {
+    const rules = this.accept
+      .split(',')
+      .map(rule => rule.trim().toLowerCase())
+      .filter(Boolean)
+    if (!rules.length) return true
+
+    return rules.some(rule => {
+      if (rule.startsWith('.')) return file.name.toLowerCase().endsWith(rule)
+      if (rule.endsWith('/*')) return file.type.startsWith(rule.slice(0, -1))
+      return file.type === rule
+    })
   }
 }

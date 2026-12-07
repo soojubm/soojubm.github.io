@@ -1,4 +1,4 @@
-import { html } from 'lit'
+import { html, render } from 'lit'
 
 import type {
   ComponentFeatureItem,
@@ -37,6 +37,11 @@ const componentProps: ComponentPropItemData[] = [
   { name: 'change', type: 'CustomEvent detail: files', kind: 'event' },
 ]
 
+const dropAreaProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-drop-area'),
+  { name: 'change', type: 'CustomEvent detail: files', kind: 'event' },
+]
+
 const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Input - file',
@@ -50,6 +55,21 @@ const componentFeatures: ComponentFeatureItem[] = [
 ]
 
 const exampleCode = `<fff-file-uploader accept=".jpg,.png" max-size="500kb" multiple></fff-file-uploader>`
+
+const dropAreaCode = `<fff-drop-area accept=".jpg,.png" description="JPG, PNG" multiple></fff-drop-area>`
+
+// 예제용 목록: 받은 파일 이름을 영역 아래에 보여 준다.
+const handleDropAreaChange = (event: CustomEvent<{ files: File[] }>) => {
+  const result = (event.currentTarget as HTMLElement).nextElementSibling as HTMLElement
+  const names = event.detail.files.map(file => file.name).join(', ')
+
+  render(
+    html`
+      <fff-caption>받은 파일: ${names}</fff-caption>
+    `,
+    result,
+  )
+}
 
 // 예제용 재시작 시뮬레이션: 에러를 지우고 진행률을 0부터 올린 뒤 완료되면 비운다.
 const handleRetry = (event: Event) => {
@@ -120,10 +140,19 @@ const main = html`
 
     <fff-component-section
       heading="Drag and Drop Area"
-      description="파일을 끌어다 놓아 첨부하는 영역입니다."
+      description="파일을 끌어다 놓아 첨부하는 영역입니다. 끌어다 놓기 어려운 환경에서는 버튼으로 고릅니다."
+      .code=${dropAreaCode}
     >
-      <fff-drop-area description="JPG, PNG · 최대 500KB"></fff-drop-area>
+      <fff-drop-area
+        accept=".jpg,.png"
+        description="JPG, PNG"
+        multiple
+        @change=${handleDropAreaChange}
+      ></fff-drop-area>
+      <div aria-live="polite"></div>
     </fff-component-section>
+
+    <fff-component-props .props=${dropAreaProps}></fff-component-props>
 
     <fff-component-related .items=${relatedComponents}></fff-component-related>
 
