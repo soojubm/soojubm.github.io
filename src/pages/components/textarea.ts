@@ -44,9 +44,8 @@ const componentFeatures: ComponentFeatureItem[] = [
 
 const defaultCode = `<fff-textarea placeholder="자유롭게 적어주세요"></fff-textarea>`
 
-const labelCode = `<fff-textarea-field label="자기소개" description="..." placeholder="자유롭게 적어주세요"></fff-textarea-field>`
-
-const optionalCode = `<fff-textarea-field label="요청 사항" placeholder="직접 입력" optional></fff-textarea-field>`
+const labelCode = `<fff-textarea-field label="자기소개" description="..." maxlength="200" placeholder="자유롭게 적어주세요"></fff-textarea-field>
+<fff-textarea-field label="요청 사항" placeholder="직접 입력" optional></fff-textarea-field>`
 
 const stateCode = `<fff-textarea placeholder="Placeholder"></fff-textarea>
 <fff-textarea placeholder="Disabled" disabled></fff-textarea>
@@ -66,7 +65,6 @@ const main = html`
         .tabs=${[
           { value: 'default', label: 'Default' },
           { value: 'label', label: 'With Label' },
-          { value: 'optional', label: 'Optional' },
           { value: 'state', label: 'State' },
         ]}
       ></fff-tab-list>
@@ -89,29 +87,22 @@ const main = html`
             <fff-textarea-field
               label="자기소개"
               description="200자 이내로 입력하세요."
+              maxlength="200"
               placeholder="자유롭게 적어주세요"
             ></fff-textarea-field>
-            <fff-paragraph>
-              레이블과 설명이 필요하면
-              <fff-code>fff-textarea-field</fff-code>
-              를 씁니다.
-            </fff-paragraph>
-          </fff-flex>
-        </fff-component-example>
-        <fff-component-code .code=${labelCode}></fff-component-code>
-      </fff-tab-panel>
-      <fff-tab-panel value="optional">
-        <fff-component-example>
-          <fff-flex direction="column" gap="6">
             <fff-textarea-field
               label="요청 사항"
               placeholder="직접 입력"
               optional
             ></fff-textarea-field>
-            <fff-paragraph>텍스트 영역은 기본적으로 필수 입력입니다.</fff-paragraph>
+            <fff-paragraph>
+              레이블과 설명이 필요하면
+              <fff-code>fff-textarea-field</fff-code>
+              를 씁니다. 텍스트 영역은 기본적으로 필수 입력입니다.
+            </fff-paragraph>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${optionalCode}></fff-component-code>
+        <fff-component-code .code=${labelCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="state">
         <fff-component-example>

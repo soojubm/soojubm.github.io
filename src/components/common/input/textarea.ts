@@ -50,6 +50,7 @@ export class Textarea extends LitElement {
   @property({ type: String }) placeholder = ''
   @property({ type: String, attribute: 'aria-describedby' }) ariaDescribedBy: AriaIdRef = null
   @property({ type: Number }) rows = 2
+  @property({ type: Number }) maxLength?: number
   @property({ type: Boolean, reflect: true }) disabled = false
   @property({ type: String, attribute: 'aria-invalid' }) ariaInvalid: AriaInvalid = null
   @query('textarea') protected textarea!: HTMLTextAreaElement
@@ -123,6 +124,7 @@ export class Textarea extends LitElement {
         <textarea
           id=${this.textareaId}
           rows=${this.visibleRows}
+          maxlength=${ifDefined(this.maxLength)}
           .value=${this.value}
           name=${ifDefined(this.name || undefined)}
           placeholder=${ifDefined(this.placeholder || undefined)}
