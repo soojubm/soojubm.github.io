@@ -15,6 +15,11 @@ export class ContentSection extends LitElement {
       gap: var(--space-6);
     }
 
+    /* 작은 제목에 넓은 간격을 두면 본문이 제목과 떨어져 보인다. */
+    :host([heading-level='4']) {
+      gap: var(--space-3);
+    }
+
     .title {
       display: flex;
       align-items: flex-start;
@@ -29,7 +34,7 @@ export class ContentSection extends LitElement {
     }
   `
   @property({ type: String }) heading = ''
-  @property({ type: Number, attribute: 'heading-level' }) headingLevel = 2
+  @property({ type: Number, attribute: 'heading-level', reflect: true }) headingLevel = 2
   @property({ type: String }) description = ''
   @property({ attribute: false }) texts?: Array<string | TemplateResult>
   @property({ type: String }) variant: ListMarkerVariant = 'check'

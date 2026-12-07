@@ -1,7 +1,6 @@
 import { html } from 'lit'
 
 import type { Sheet } from '@/components/overlay/sheet/sheet'
-import type { MenuOptionItem } from '@/types'
 
 import { ICON_NAMES } from '@/components/common'
 import { renderPage } from '@/components/layouts/base-layouts'
@@ -29,11 +28,15 @@ const priceSummary = html`
   ></fff-order-price-summary>
 `
 
-const paymentOptions: MenuOptionItem[] = [
-  { value: 'card', label: '신용카드/체크카드', description: '개인/법인/카드사선택' },
-  { value: 'cash', label: '현금' },
-  { value: 'bank', label: '무통장입금', disabled: true },
-]
+// 배송지 선택 카드와 주문완료 화면이 같은 배송지 표기를 쓴다. 줄 간격은 감싸는 쪽이 정한다.
+const defaultAddress = html`
+  <fff-flex gap="1">
+    <fff-paragraph>수줍이 집</fff-paragraph>
+    <fff-tag>기본배송지</fff-tag>
+  </fff-flex>
+  <fff-paragraph>[07655] 서울특별시 강서구 까치산로 182 1202호</fff-paragraph>
+  <fff-paragraph color="light">010-3121-7045</fff-paragraph>
+`
 
 const closeShippingSheet = () => {
   document.querySelector<Sheet>('#shipping-sheet')?.close()
@@ -65,14 +68,7 @@ const main = html`
           <fff-checkout-section heading="배송지">
             <fff-flex direction="column" gap="3">
               <fff-radio-card-group name="shipping" value="default" legend="배송지 선택">
-                <fff-radio-card value="default">
-                  <fff-flex gap="1">
-                    <fff-paragraph>수줍이 집</fff-paragraph>
-                    <fff-tag>기본배송지</fff-tag>
-                  </fff-flex>
-                  <fff-paragraph>[07655] 서울특별시 강서구 까치산로 182 1202호</fff-paragraph>
-                  <fff-paragraph color="light">010-3121-7045</fff-paragraph>
-                </fff-radio-card>
+                <fff-radio-card value="default">${defaultAddress}</fff-radio-card>
                 <fff-radio-card value="office">
                   <fff-paragraph>회사</fff-paragraph>
                   <fff-paragraph>[03925] 서울특별시 마포구 월드컵북로 400 상암동</fff-paragraph>
@@ -92,7 +88,6 @@ const main = html`
               <fff-list-item size="medium" label="보너스 쿠폰">
                 <fff-select
                   slot="trailing"
-                  variant="tertiary"
                   aria-label="보너스 쿠폰"
                   value="welcome"
                   .options=${[
@@ -110,15 +105,18 @@ const main = html`
               <fff-button>보유 마일리지 1,186p 모두사용</fff-button>
             </fff-flex>
 
+            <fff-separator></fff-separator>
+
             <fff-flex direction="column" gap="3">
-              <fff-surface>
-                <fff-menu-item-radio-group
-                  name="payment"
-                  value="card"
-                  aria-label="결제수단 선택"
-                  .options=${paymentOptions}
-                ></fff-menu-item-radio-group>
-              </fff-surface>
+              <fff-radio-card-group name="payment" value="card" legend="결제수단 선택">
+                <fff-radio-card value="card">
+                  <fff-paragraph>신용카드/체크카드</fff-paragraph>
+                  <fff-paragraph color="light">개인/법인/카드사선택</fff-paragraph>
+                </fff-radio-card>
+                <fff-radio-card value="bank" disabled>
+                  <fff-paragraph>무통장입금</fff-paragraph>
+                </fff-radio-card>
+              </fff-radio-card-group>
 
               <fff-list-item
                 size="medium"
@@ -126,7 +124,7 @@ const main = html`
                 label="VISA 1988 XXXX 1111"
                 description="Expires on 10/23"
               >
-                <fff-link slot="trailing" href="#">수정</fff-link>
+                <fff-button slot="trailing">수정</fff-button>
               </fff-list-item>
               <fff-add-button label="결제수단 추가"></fff-add-button>
             </fff-flex>
@@ -154,10 +152,11 @@ const main = html`
                     { label: '적립 예정 포인트', value: '최대 1,147원' },
                   ]}
                 ></fff-meta-item-group>
-                <fff-button variant="primary" size="large" full-width>결제</fff-button>
               </fff-flex>
             </fff-surface>
           </fff-checkout-section>
+
+          <fff-button variant="primary" size="large" full-width>결제</fff-button>
         </fff-flex>
       </fff-checkout-screen>
 
@@ -179,22 +178,15 @@ const main = html`
 
             <fff-separator></fff-separator>
 
-            <fff-text-block
-              level="4"
-              heading="수줍이"
-              description="서울특별시 중구 퇴계로27길 49 (저동2가, 센트럴에쓰) 2층 (04555), 010-3121-7045"
-            ></fff-text-block>
+            <fff-content-section heading-level="4" heading="배송지">
+              <fff-flex direction="column" gap="1">${defaultAddress}</fff-flex>
+            </fff-content-section>
 
             <fff-separator></fff-separator>
 
-            <fff-flex direction="column" gap="2">
-              <fff-text-block
-                level="4"
-                heading="주문상품 1건"
-                description="13:00 까지 결제 시 오늘 발송"
-              ></fff-text-block>
+            <fff-content-section heading-level="4" heading="주문상품 1건">
               ${orderedProduct}
-            </fff-flex>
+            </fff-content-section>
 
             <fff-separator></fff-separator>
 
@@ -203,19 +195,18 @@ const main = html`
 
               <fff-separator></fff-separator>
 
-              <fff-flex direction="column" gap="4">
-                <fff-meta-item-group
-                  direction="column"
-                  .items=${[
-                    { label: '결제상세', value: '카드 간편결제 + 마일리지' },
-                    { label: '포인트 혜택', value: '최대 1,147원' },
-                  ]}
-                ></fff-meta-item-group>
-                <fff-button variant="secondary" size="large" full-width>주문 상세 보기</fff-button>
-              </fff-flex>
+              <fff-meta-item-group
+                direction="column"
+                .items=${[
+                  { label: '결제상세', value: '카드 간편결제 + 마일리지' },
+                  { label: '포인트 혜택', value: '최대 1,147원' },
+                ]}
+              ></fff-meta-item-group>
             </fff-flex>
           </fff-flex>
         </fff-surface>
+
+        <fff-button variant="secondary" size="large" full-width>주문 상세 보기</fff-button>
       </fff-checkout-screen>
     </fff-flex>
   </fff-main>
