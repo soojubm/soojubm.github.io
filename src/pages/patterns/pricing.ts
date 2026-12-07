@@ -199,7 +199,7 @@ const handleContactClick = () => {
 
 const main = html`
   <fff-main width="large">
-    <fff-flex direction="column" gap="section">
+    <fff-content-section-list>
       <fff-flex direction="column" align-items="center" gap="8">
         <fff-page-header
           centered
@@ -242,7 +242,7 @@ const main = html`
           도입 문의하기
         </fff-button>
       </fff-banner>
-    </fff-flex>
+    </fff-content-section-list>
   </fff-main>
 `
 

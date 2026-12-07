@@ -50,7 +50,7 @@ const main = html`
     <fff-flex direction="column" gap="section">
       <!-- 주문/결제 -->
       <fff-checkout-screen aria-label="주문/결제">
-        <fff-flex direction="column" gap="section">
+        <fff-content-section-list>
           <fff-checkout-section heading="주문상품">
             <fff-flex direction="column" gap="3">
               ${orderedProduct}
@@ -157,7 +157,7 @@ const main = html`
           </fff-checkout-section>
 
           <fff-button variant="primary" size="large" full-width>결제</fff-button>
-        </fff-flex>
+        </fff-content-section-list>
       </fff-checkout-screen>
 
       <!-- 주문완료 -->

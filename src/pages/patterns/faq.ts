@@ -3,6 +3,8 @@ import { html } from 'lit'
 import { ICON_NAMES } from '@/components/common'
 import { renderPage } from '@/components/layouts/base-layouts'
 
+import './section-heading.css'
+
 interface FaqItem {
   question: string
   answer: string
@@ -67,17 +69,19 @@ const faqCategories: FaqCategory[] = [
 
 const renderFaqCategory = ({ icon, label, description, items }: FaqCategory) => html`
   <fff-flex direction="column" gap="2">
-    <fff-list-item
-      .avatar=${{ variant: 'tertiary' }}
-      size="medium"
-      icon=${icon}
-      label=${label}
-      description=${description}
-    ></fff-list-item>
+    <h2>
+      <fff-list-item
+        .avatar=${{ variant: 'tertiary' }}
+        size="medium"
+        icon=${icon}
+        label=${label}
+        description=${description}
+      ></fff-list-item>
+    </h2>
     <fff-faq-list>
       ${items.map(
         ({ question, answer }) => html`
-          <fff-faq-item question=${question}>
+          <fff-faq-item question=${question} heading-level="3">
             <fff-paragraph>${answer}</fff-paragraph>
           </fff-faq-item>
         `,
@@ -98,7 +102,9 @@ const main = html`
         description="원하는 답을 찾지 못했다면 고객센터로 문의해 주세요."
       ></fff-page-header>
 
-      <fff-flex direction="column" gap="8">${faqCategories.map(renderFaqCategory)}</fff-flex>
+      <fff-content-section-list size="small">
+        ${faqCategories.map(renderFaqCategory)}
+      </fff-content-section-list>
 
       <fff-flex direction="column" align-items="center" gap="2">
         <fff-paragraph>원하는 답을 찾지 못하셨나요?</fff-paragraph>

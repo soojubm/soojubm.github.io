@@ -98,7 +98,7 @@ const main = html`
         </fff-button-group>
       </fff-flex>
 
-      <fff-flex direction="column" gap="section">
+      <fff-content-section-list>
         <fff-flex direction="column" gap="4">
           <fff-text-block level="3" heading="출연진"></fff-text-block>
           <fff-flex direction="column" gap="4">
@@ -135,7 +135,7 @@ const main = html`
           ></fff-text-block>
           <fff-button variant="secondary">Read More Reviews</fff-button>
         </fff-flex>
-      </fff-flex>
+      </fff-content-section-list>
     </fff-flex>
   </fff-main>
 `

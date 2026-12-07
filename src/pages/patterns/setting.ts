@@ -6,7 +6,7 @@ import { ICON_NAMES } from '@/components/common'
 import { renderPage } from '@/components/layouts/base-layouts'
 import { findSitemapItem } from '@/sitemap'
 
-import './setting.css'
+import './section-heading.css'
 
 const closeProfileSheet = () => {
   document.querySelector<Sheet>('#sheet-profile')?.close()
@@ -36,7 +36,7 @@ const main = html`
       <fff-paragraph size="large">수줍이님, 어서와요!</fff-paragraph>
     </fff-flex>
 
-    <fff-flex direction="column" gap="8">
+    <fff-content-section-list size="small">
       <fff-flex direction="column" gap="2">
         <h2>
           <fff-list-item
@@ -321,7 +321,7 @@ const main = html`
           href="#"
         ></fff-link-prompt>
       </fff-flex>
-    </fff-flex>
+    </fff-content-section-list>
   </fff-main>
 
   <fff-sheet

@@ -21,7 +21,7 @@ const main = html`
       description="팀이 직접 전하는 최신 소식을 확인하세요."
     ></fff-page-header>
 
-    <fff-flex direction="column" gap="section">
+    <fff-content-section-list>
       <fff-flex direction="column" gap="4">
         <fff-filter-button-group
           aria-label="카테고리"
@@ -55,7 +55,7 @@ const main = html`
           )}
         </fff-button-group>
       </fff-flex>
-    </fff-flex>
+    </fff-content-section-list>
   </fff-main>
 `
 
