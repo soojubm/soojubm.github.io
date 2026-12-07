@@ -129,7 +129,7 @@ const main = html`
                 <fff-share-button></fff-share-button>
               </fff-button-group>
             </fff-flex>
-            <mm-flex direction="column" gap="1">
+            <fff-flex direction="column" gap="1">
               <fff-heading level="1">センチメンタル通り</fff-heading>
               <fff-product-price
                 size="large"
@@ -137,7 +137,7 @@ const main = html`
                 discount="36% 할인"
                 price="₩ 16,000"
               ></fff-product-price>
-            </mm-flex>
+            </fff-flex>
             <fff-paragraph>
               I have 2 kids so sleep is hard to come by, these have helped me to wake up feeling
               more refreshed and ready to start the day
