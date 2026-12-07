@@ -28,7 +28,9 @@ const main = html`
           <fff-heading level="1">
             Runway enables next-generation content creation with AI and Vercel
           </fff-heading>
-          <fff-text as="time" color="light">2024년 3월 23일</fff-text>
+          <time datetime="2024-03-23">
+            <fff-text color="light">2024년 3월 23일</fff-text>
+          </time>
         </fff-flex>
       </header>
 
@@ -166,7 +168,7 @@ const main = html`
               thumbnail="/src/images/soojubm.png"
               heading=${post.title}
               category=${CATEGORIES[post.category].label}
-              date=${post.date}
+              datetime=${post.datetime}
             ></fff-post-item>
           `,
         )}

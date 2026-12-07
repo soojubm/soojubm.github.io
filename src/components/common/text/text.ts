@@ -11,7 +11,7 @@ import {
 } from '@/components/common/text/text.styles'
 import { resetStyles } from '@/stylesheets/shared.styles'
 
-export type TextAs = 'span' | 'p' | 'strong' | 'time' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
+export type TextAs = 'span' | 'p' | 'strong' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
 
 @customElement('fff-text')
 export class Text extends LitElement {

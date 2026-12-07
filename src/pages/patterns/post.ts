@@ -37,7 +37,7 @@ const main = html`
                 heading-level="3"
                 heading=${post.title}
                 category=${CATEGORIES[post.category].label}
-                date=${post.date}
+                datetime=${post.datetime}
               ></fff-post-item>
             `,
           )}

@@ -5,6 +5,8 @@ import { postLinkStyles } from '@/components/domains/post/post.styles'
 import { resetStyles } from '@/stylesheets/shared.styles'
 import '@/components/common'
 
+const postDateFormat = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'long' })
+
 @customElement('fff-post-item')
 export class PostItem extends LitElement {
   static styles = [
@@ -25,7 +27,7 @@ export class PostItem extends LitElement {
   @property({ type: String }) thumbnail = ''
   @property({ type: String }) heading = ''
   @property({ type: String }) category = ''
-  @property({ type: String }) date = ''
+  @property({ type: String }) datetime = ''
   @property({ type: Number, attribute: 'heading-level' }) headingLevel = 3
 
   render() {
@@ -34,7 +36,9 @@ export class PostItem extends LitElement {
       <fff-heading level=${this.headingLevel}>${this.heading}</fff-heading>
       <fff-meta-item-group layout="inline">
         <fff-text>${this.category}</fff-text>
-        <fff-text as="time" color="light">${this.date}</fff-text>
+        <time datetime=${this.datetime}>
+          <fff-text color="light">${this.formattedDatetime}</fff-text>
+        </time>
       </fff-meta-item-group>
     `
 
@@ -47,5 +51,11 @@ export class PostItem extends LitElement {
     return html`
       <a class="link" href=${this.href}>${body}</a>
     `
+  }
+
+  private get formattedDatetime() {
+    if (!this.datetime) return ''
+    // 날짜만 있는 값은 UTC가 아니라 로컬 자정으로 읽는다.
+    return postDateFormat.format(new Date(`${this.datetime}T00:00`))
   }
 }

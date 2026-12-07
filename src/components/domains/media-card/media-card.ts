@@ -1,5 +1,6 @@
 import { LitElement, css, html } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
+import { ifDefined } from 'lit/directives/if-defined.js'
 
 import '@/components/common'
 
@@ -27,7 +28,9 @@ export class MediaCard extends LitElement {
     return html`
       <fff-surface>
         <header style="margin-bottom:var(--space-1);">
-          <fff-text as="time" size="14">${this.year}</fff-text>
+          <time datetime=${ifDefined(this.year || undefined)}>
+            <fff-text size="14">${this.year}</fff-text>
+          </time>
           <fff-text size="14">${this.country}</fff-text>
         </header>
         <fff-text weight="bold">${this.heading}</fff-text>
