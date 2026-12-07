@@ -1,5 +1,11 @@
 import { LitElement, css, html } from 'lit'
-import { customElement } from 'lit/decorators.js'
+import { customElement, property } from 'lit/decorators.js'
+
+import type { ActionConfig } from '@/types'
+
+import { renderActionButtons } from '@/components/common/button/button.utils'
+import '@/components/common/button/button'
+import '@/components/common/button/button-group'
 
 @customElement('fff-form')
 export class Form extends LitElement {
@@ -10,6 +16,7 @@ export class Form extends LitElement {
       gap: var(--space-4);
     }
   `
+  @property({ attribute: false }) primaryAction?: ActionConfig
 
   connectedCallback() {
     super.connectedCallback()
@@ -19,6 +26,7 @@ export class Form extends LitElement {
   render() {
     return html`
       <slot></slot>
+      ${renderActionButtons({ primaryAction: this.primaryAction, size: 'large' })}
     `
   }
 }

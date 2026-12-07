@@ -5,8 +5,10 @@ import type {
   ComponentReferenceItemData,
   ComponentRelatedItemData,
 } from '@/components/domains/component'
+import type { ActionConfig } from '@/types'
 
 import '@/components/domains/component/component-notice'
+import '@/components/domains/ui-placeholder'
 import { componentPropsOf } from '@/components/domains/component'
 import { renderPage } from '@/components/layouts/base-layouts'
 
@@ -32,17 +34,12 @@ const formProps: ComponentPropItemData[] = [
   { name: 'slot: default', type: 'HTMLElement', optional: true },
 ]
 
-const fieldsetProps: ComponentPropItemData[] = [
-  ...componentPropsOf('fff-form-fieldset'),
-  { name: 'slot: default', type: 'HTMLElement', optional: true },
-]
+const primaryAction: ActionConfig = {
+  label: '저장',
+  onClick: () => {},
+}
 
-const formFieldProps: ComponentPropItemData[] = [
-  ...componentPropsOf('fff-form-field'),
-  { name: 'slot: default', type: 'HTMLElement', optional: true },
-]
-
-const formCode = `<fff-form aria-label="프로필">
+const formCode = `<fff-form aria-label="프로필" .primaryAction=\${primaryAction}>
   <fff-form-fieldset aria-label="기본 정보" gap="6">
     <fff-textfield label="닉네임" description="..." placeholder="수줍이"></fff-textfield>
     <fff-form-field label="성별">
@@ -56,11 +53,11 @@ const formCode = `<fff-form aria-label="프로필">
   </fff-form-fieldset>
 </fff-form>`
 
-const formFieldCode = `<fff-form-field label="국가" description="..." validation-text="국가를 선택해 주세요.">
-  <fff-select .options=\${countryOptions}></fff-select>
-</fff-form-field>
-
-<fff-textfield label="닉네임" description="..." placeholder="수줍이"></fff-textfield>`
+const renderSlot = (label: string) => html`
+  <fff-ui-placeholder variant="slot" style="--ui-placeholder-height: var(--size-32)">
+    <fff-text size="12" weight="bold">${label}</fff-text>
+  </fff-ui-placeholder>
+`
 
 const main = html`
   <fff-main>
@@ -70,7 +67,7 @@ const main = html`
     ></fff-page-header>
 
     <fff-component-example>
-      <fff-form aria-label="프로필">
+      <fff-form aria-label="프로필" .primaryAction=${primaryAction}>
         <fff-form-fieldset aria-label="기본 정보" gap="6">
           <fff-textfield
             label="닉네임"
@@ -108,40 +105,39 @@ const main = html`
 
     <fff-component-props .props=${formProps}></fff-component-props>
 
-    <fff-component-section
-      heading="Fieldset"
-      description="관련된 필드를 하나의 그룹으로 묶고 그룹 이름을 보조기술에 전달합니다."
+    <fff-component-anatomy
+      style="--component-anatomy-width: 100%"
+      .parts=${[
+        '필드 묶음 — 관련된 필드를 묶어 fff-form에 넣습니다(slot: default).',
+        '레이블 — 입력 항목의 이름을 나타냅니다(label).',
+        '컨트롤 — 레이블이 없는 컨트롤 하나를 fff-form-field에 넣습니다(slot: default). Textfield 계열은 감싸지 않고 필드 묶음에 바로 넣습니다.',
+        '설명 텍스트 — 입력을 돕는 정보를 안내합니다(description).',
+        '검증 텍스트 — 오류나 검증 결과를 전달합니다(validation-text).',
+        '주요 액션 — 저장처럼 폼을 마치는 버튼입니다(primaryAction).',
+      ]}
+      .markers=${[
+        { placement: 'inline-end', offset: '5rem' },
+        { placement: 'inline-start', offset: '0.75rem' },
+        { placement: 'inline-start', offset: '2.75rem' },
+        { placement: 'inline-start', offset: '4.75rem' },
+        { placement: 'inline-start', offset: '6.5rem' },
+        { placement: 'inline-start', offset: '15.5rem' },
+      ]}
     >
-      <fff-component-props .props=${fieldsetProps}></fff-component-props>
-    </fff-component-section>
-
-    <fff-component-section
-      heading="Form Field"
-      description="레이블이 없는 컨트롤에 레이블·설명·검증 텍스트를 붙입니다. 자체 레이블·설명·검증을 가진 Textfield 계열은 감싸지 않고 그대로 놓습니다."
-      .code=${formFieldCode}
-    >
-      <fff-flex direction="column" gap="6">
-        <fff-form-field
-          label="국가"
-          description="배송 가능한 국가만 표시됩니다."
-          validation-text="국가를 선택해 주세요."
-        >
-          <fff-select
-            .options=${[
-              { value: 'kr', label: '대한민국' },
-              { value: 'jp', label: '일본' },
-              { value: 'us', label: '미국' },
-            ]}
-          ></fff-select>
-        </fff-form-field>
-        <fff-textfield
-          label="닉네임"
-          description="서비스에서 다른 사용자에게 보이는 이름입니다."
-          placeholder="수줍이"
-        ></fff-textfield>
-      </fff-flex>
-    </fff-component-section>
-    <fff-component-props .props=${formFieldProps}></fff-component-props>
+      <fff-form aria-label="배송 정보" .primaryAction=${primaryAction}>
+        <fff-form-fieldset aria-label="배송지">
+          <fff-form-field
+            label="국가"
+            description="배송 가능한 국가만 표시됩니다."
+            validation-text="국가를 선택해 주세요."
+          >
+            ${renderSlot('slot: default — 컨트롤')}
+          </fff-form-field>
+          ${renderSlot('slot: default — 필드')}
+        </fff-form-fieldset>
+        ${renderSlot('slot: default — 필드 묶음')}
+      </fff-form>
+    </fff-component-anatomy>
 
     <fff-component-section heading="제출과 검증">
       <fff-component-notice variant="todo" heading="제출 흐름과 필드 검증 연결을 만들지 않았다">
