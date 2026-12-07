@@ -42,7 +42,6 @@ const main = html`
             `,
           )}
         </fff-post-list>
-        <div style="height:.5rem"></div>
         <fff-show-more-button></fff-show-more-button>
       </fff-flex>
       <fff-flex direction="column" gap="4">

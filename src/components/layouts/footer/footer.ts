@@ -17,7 +17,6 @@ export class Footer extends LitElement {
   render() {
     return html`
       <footer class="footer" id="footer" role="contentinfo">
-        <figure hidden></figure>
         <fff-user-snippet
           name="수줍이"
           email="soojubm@gmail.com"
