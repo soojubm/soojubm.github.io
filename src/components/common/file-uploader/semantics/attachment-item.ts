@@ -7,6 +7,7 @@ import { emit } from '@/utils'
 import '@/components/common/avatar/avatar'
 import '@/components/common/icon-button/icon-button'
 import '@/components/common/icon-button/semantics/clear-button'
+import '@/components/common/progress-bar/progress-bar'
 import '@/components/common/text/semantics/caption'
 import '@/components/common/text/text'
 
@@ -25,36 +26,20 @@ export class AttachmentItem extends LitElement {
       position: relative;
     }
 
-    progress {
+    fff-progress-bar {
+      --progress-bar-height: var(--space-1);
+
       width: calc(100% - var(--space-2) * 2);
-      height: var(--space-1);
-      border: 0;
-      border-radius: var(--border-radius);
-      background-color: var(--background-subtle-color);
-      overflow: hidden;
-      appearance: none;
       position: absolute;
       bottom: var(--space-2);
       left: var(--space-2);
     }
 
-    progress::-webkit-progress-bar {
-      background-color: var(--background-subtle-color);
-    }
-
-    progress::-webkit-progress-value {
-      background-color: var(--primary-color);
-    }
-
-    progress::-moz-progress-bar {
-      background-color: var(--primary-color);
-    }
-
-    .preview fff-icon-button {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
+    .status {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-1);
     }
 
     fff-clear-button {
@@ -81,7 +66,7 @@ export class AttachmentItem extends LitElement {
           src=${ifDefined(this.previewUrl)}
           icon=${this.fallbackIconName}
         ></fff-avatar>
-        ${this.renderProgress()} ${this.renderRetryButton()}
+        ${this.renderProgress()}
       </div>
       <fff-caption>${this.fileName}</fff-caption>
       ${this.renderStatus()}
@@ -96,11 +81,10 @@ export class AttachmentItem extends LitElement {
     if (!this.isUploading) return nothing
 
     return html`
-      <progress
-        value=${this.progress ?? 0}
-        max="100"
-        aria-label=${`${this.fileName} 업로드 진행률`}
-      ></progress>
+      <fff-progress-bar
+        .value=${this.progress ?? 0}
+        label=${`${this.fileName} 업로드 진행률`}
+      ></fff-progress-bar>
     `
   }
 
@@ -120,9 +104,12 @@ export class AttachmentItem extends LitElement {
   private renderStatus() {
     if (this.error) {
       return html`
-        <fff-text as="span" size="12" weight="medium" color="danger" role="alert">
-          ${this.error}
-        </fff-text>
+        <div class="status">
+          <fff-text as="span" size="12" weight="medium" color="danger" role="alert">
+            ${this.error}
+          </fff-text>
+          ${this.renderRetryButton()}
+        </div>
       `
     }
 

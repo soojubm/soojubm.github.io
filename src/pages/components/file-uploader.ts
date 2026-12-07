@@ -51,6 +51,25 @@ const componentFeatures: ComponentFeatureItem[] = [
 
 const exampleCode = `<fff-file-uploader accept=".jpg,.png" max-size="500kb" multiple></fff-file-uploader>`
 
+// 예제용 재시작 시뮬레이션: 에러를 지우고 진행률을 0부터 올린 뒤 완료되면 비운다.
+const handleRetry = (event: Event) => {
+  const item = event.currentTarget as HTMLElement
+  let progress = 0
+
+  item.removeAttribute('error')
+  item.setAttribute('progress', '0')
+
+  const timer = window.setInterval(() => {
+    progress += 10
+    if (progress >= 100) {
+      window.clearInterval(timer)
+      item.removeAttribute('progress')
+      return
+    }
+    item.setAttribute('progress', String(progress))
+  }, 300)
+}
+
 const main = html`
   <fff-main>
     <fff-page-header
@@ -94,6 +113,7 @@ const main = html`
           file-size="2.4 MB"
           type="application/pdf"
           error="업로드 실패"
+          @retry=${handleRetry}
         ></fff-attachment-item>
       </fff-attachment-item-list>
     </fff-component-section>
@@ -102,9 +122,7 @@ const main = html`
       heading="Drag and Drop Area"
       description="파일을 끌어다 놓아 첨부하는 영역입니다."
     >
-      <fff-component-notice heading="끌어다 놓는 영역을 만든다">
-        아직 만들지 않았습니다. 드래그하는 동안에는 놓을 수 있다는 상태를 보여 줘야 합니다.
-      </fff-component-notice>
+      <fff-drop-area description="JPG, PNG · 최대 500KB"></fff-drop-area>
     </fff-component-section>
 
     <fff-component-related .items=${relatedComponents}></fff-component-related>
