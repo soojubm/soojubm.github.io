@@ -15,12 +15,23 @@ const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'list-item.html', label: 'List Item' },
   { href: 'separator.html', label: 'Separator' },
   { href: 'surface.html', label: 'Surface' },
+  { href: 'layout.html', label: 'Layout' },
 ]
 
 const contentSectionProps: ComponentPropItemData[] = [
   ...componentPropsOf('fff-content-section'),
   { name: 'slot: default', type: 'HTMLElement', optional: true },
   { name: 'slot: action', type: 'HTMLElement', optional: true },
+]
+
+const flexProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-flex'),
+  { name: 'slot: default', type: 'HTMLElement', optional: true },
+]
+
+const gridProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-grid'),
+  { name: 'slot: default', type: 'HTMLElement', optional: true },
 ]
 
 const exampleCode = `<fff-content-section
@@ -128,7 +139,7 @@ const main = html`
 
     <fff-component-section
       heading="Hero Section"
-      description="페이지 최상단에서 가장 먼저 읽히는 제목과 설명을 세웁니다. 그 아래에 버튼 그룹이나 목록을 두어 다음 행동을 이어 줍니다. 사용자는 페이지의 목적과 시작점을 한눈에 알 수 있습니다."
+      description="페이지 최상단에서 가장 먼저 읽히는 제목과 설명을 세웁니다. 사용자는 페이지의 목적과 시작점을 한눈에 알 수 있습니다."
       .code=${heroSectionCode}
     >
       <fff-hero-section
@@ -138,6 +149,22 @@ const main = html`
         .secondaryAction=${{ label: '더 알아보기' }}
       ></fff-hero-section>
     </fff-component-section>
+
+    <fff-component-section
+      heading="Flex"
+      description="배치만 맡는 유틸리티 컴포넌트입니다. 자식을 가로나 세로 한 줄로 놓습니다."
+    >
+      <fff-flex-preview></fff-flex-preview>
+    </fff-component-section>
+    <fff-component-props .props=${flexProps}></fff-component-props>
+
+    <fff-component-section
+      heading="Grid"
+      description="배치만 맡는 유틸리티 컴포넌트입니다. 반복되는 항목을 열 단위로 놓습니다."
+    >
+      <fff-grid-preview></fff-grid-preview>
+    </fff-component-section>
+    <fff-component-props .props=${gridProps}></fff-component-props>
 
     <fff-component-related .items=${relatedComponents}></fff-component-related>
 

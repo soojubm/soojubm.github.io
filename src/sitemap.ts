@@ -96,7 +96,6 @@ export const SITEMAP: SitemapNode[] = [
       { id: 'list-item', name: 'List Item' },
       { id: 'table', name: 'Table' },
       { id: 'content-section', name: 'Content Section' },
-      { id: 'flex-grid', name: 'Flex & Grid' },
     ],
   },
   {
