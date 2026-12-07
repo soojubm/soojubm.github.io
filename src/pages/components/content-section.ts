@@ -54,22 +54,20 @@ const main = html`
       description="제목과 본문을 한 구획으로 묶는 컴포넌트입니다. 제목 줄에 '모두 보기' 같은 동작이 필요하거나 구획을 여러 개 쌓을 때 사용합니다. 제목 단계를 문서 구조에 맞게 지정하면 보조기술 사용자가 제목으로 훑으며 구획을 오갈 수 있습니다."
     ></fff-page-header>
 
-    <fff-flex direction="column" gap="4">
-      <fff-component-example>
-        <fff-content-section
-          heading-level="3"
-          heading="섹션 제목"
-          description="설명 아래에 목록과 본문이 이어집니다."
-          .texts=${['항목마다 한 가지만 씁니다.', '순서가 중요하면 number를 씁니다.']}
-        >
-          <fff-link slot="action" href="./post.html">모두 보기</fff-link>
-          <fff-ui-placeholder variant="slot">
-            <fff-text size="12" weight="bold">slot: default — 본문</fff-text>
-          </fff-ui-placeholder>
-        </fff-content-section>
-      </fff-component-example>
-      <fff-component-code .code=${exampleCode}></fff-component-code>
-    </fff-flex>
+    <fff-component-example>
+      <fff-content-section
+        heading-level="3"
+        heading="섹션 제목"
+        description="설명 아래에 목록과 본문이 이어집니다."
+        .texts=${['항목마다 한 가지만 씁니다.', '순서가 중요하면 number를 씁니다.']}
+      >
+        <fff-link slot="action" href="./post.html">모두 보기</fff-link>
+        <fff-ui-placeholder variant="slot">
+          <fff-text size="12" weight="bold">slot: default — 본문</fff-text>
+        </fff-ui-placeholder>
+      </fff-content-section>
+    </fff-component-example>
+    <fff-component-code .code=${exampleCode}></fff-component-code>
 
     <fff-component-props .props=${contentSectionProps}></fff-component-props>
 
