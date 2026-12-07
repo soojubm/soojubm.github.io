@@ -155,7 +155,7 @@ const main = html`
 
     <fff-component-section
       heading="Paragraph / ParagraphGroup"
-      description="본문(Body). label, help text, caption / kicker/overline/eyebrow"
+      description="본문(Body). kicker/overline/eyebrow"
     >
       <fff-paragraph-group>
         <fff-paragraph size="small">

@@ -130,23 +130,6 @@ const renderModalContrast = () => html`
   </fff-grid>
 `
 
-const controllers = [
-  ['DisclosureController', '트리거를 눌러 표면을 열고 닫으며 aria-expanded를 맞춘다'],
-  [
-    'SheetController',
-    'viewport 기준 modal 표면의 스크롤 잠금·포커스 가두기·배경 클릭 닫기를 맡는다',
-  ],
-  ['AdaptiveOverlay', '넓은 화면에서는 popover로, 좁은 화면에서는 sheet로 목록을 연다'],
-  ['AnchorController', '트리거의 위치를 재어 popover와 tooltip이 트리거 옆에 붙게 한다'],
-  ['EscapeKeyController', 'ESC를 누르면 표면을 닫는다'],
-  ['OutsideClickController', '표면 바깥을 누르면 닫는다'],
-  ['ScrollLockController', 'modal이 열린 동안 뒤 화면의 스크롤을 잠그고 닫으면 위치를 되돌린다'],
-  [
-    'PortalController',
-    '표면을 문서 끝의 portal 컨테이너로 옮겨 다른 요소에 가려지거나 잘리지 않게 한다',
-  ],
-] as const
-
 /** overlay 하나의 이름과 분류 속성을 색으로 구분된 태그로 나열한다. */
 const renderOverlay = (overlay: OverlayInfo) =>
   html`
@@ -637,23 +620,6 @@ const main = html`
           >
             <fff-code-block language="typescript" .code=${placementTypeCode}></fff-code-block>
           </fff-content-section>
-
-          <fff-text-block
-            level="3"
-            heading="Controller"
-            description="열림 상태, 스크롤 잠금, portal 이동처럼 overlay가 공통으로 하는 동작은 컨트롤러가 맡고, overlay 컴포넌트는 이를 가져다 씁니다."
-          >
-            <fff-flex direction="column" gap="4">
-              ${controllers.map(
-                ([name, description]) => html`
-                  <fff-flex direction="column" align-items="flex-start" gap="1">
-                    <fff-code-tag>${name}</fff-code-tag>
-                    <fff-paragraph>${description}</fff-paragraph>
-                  </fff-flex>
-                `,
-              )}
-            </fff-flex>
-          </fff-text-block>
         </fff-content-section-list>
       </fff-tab-panel>
 

@@ -149,6 +149,7 @@ export const SITEMAP: SitemapNode[] = [
     title: 'Forms',
     icon: ICON_NAMES.DOCUMENT_CHECK,
     items: [
+      { id: 'form', name: 'Form' },
       { id: 'checkbox', name: 'Checkbox' },
       { id: 'radio', name: 'Radio' },
       { id: 'switch', name: 'Switch' },

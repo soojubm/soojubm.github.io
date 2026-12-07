@@ -10,10 +10,6 @@ const contentSectionCode = `<fff-content-section heading-level="3" heading="액�
   <fff-link slot="action" href="./post.html">모두 보기</fff-link>
 </fff-content-section>`
 
-const formFieldCode = `<fff-form-field label="관심 주제" optional description="...">
-  <fff-checkbox-group name="topics" .options=\${topicOptions}></fff-checkbox-group>
-</fff-form-field>`
-
 const textBlockCode = `<fff-text-block level="3" heading="제목" description="..."></fff-text-block>`
 
 const sharedStyleNames = [
@@ -51,11 +47,6 @@ const contentSectionProps: ComponentPropItemData[] = [
 
 const textBlockProps: ComponentPropItemData[] = componentPropsOf('fff-text-block')
 
-const formFieldProps: ComponentPropItemData[] = [
-  ...componentPropsOf('fff-form-field'),
-  { name: 'slot: default', type: 'HTMLElement', optional: true },
-]
-
 const main = html`
   <fff-main>
     <fff-page-header
@@ -86,38 +77,6 @@ const main = html`
         </fff-flex>
       </fff-component-section>
       <fff-component-props .props=${contentSectionProps}></fff-component-props>
-
-      <fff-component-section
-        heading="Form Field"
-        description="컨트롤에 레이블·설명·검증 텍스트를 한 묶음으로 붙이는 필드입니다. 어떤 컨트롤이든 같은 규칙으로 붙으므로, 사용자는 무엇을 입력하는지와 어디가 잘못됐는지를 같은 자리에서 확인할 수 있습니다."
-        .code=${formFieldCode}
-      >
-        <fff-form-fieldset aria-label="프로필" gap="6">
-          <fff-form-field label="성별">
-            <fff-gender-selector stretch></fff-gender-selector>
-          </fff-form-field>
-          <fff-form-field label="관심 주제" optional description="여러 개를 선택할 수 있습니다.">
-            <fff-checkbox-group
-              name="topics"
-              .options=${[
-                { value: 'tech', label: '기술' },
-                { value: 'design', label: '디자인' },
-                { value: 'biz', label: '비즈니스' },
-              ]}
-            ></fff-checkbox-group>
-          </fff-form-field>
-          <fff-form-field label="국가" description="배송 가능한 국가만 표시됩니다.">
-            <fff-select
-              .options=${[
-                { value: 'kr', label: '대한민국' },
-                { value: 'jp', label: '일본' },
-                { value: 'us', label: '미국' },
-              ]}
-            ></fff-select>
-          </fff-form-field>
-        </fff-form-fieldset>
-      </fff-component-section>
-      <fff-component-props .props=${formFieldProps}></fff-component-props>
 
       <fff-component-section
         heading="Text Block"
