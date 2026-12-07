@@ -7,9 +7,12 @@ import '@/components/common/text/semantics/text-block'
 export class AuthLayout extends LitElement {
   static styles = css`
     :host {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-6);
+      display: block;
+    }
+
+    /* 본문에 separator가 놓이므로 host에 gap을 두지 않고 제목 묶음만 띄운다. */
+    fff-text-block {
+      margin-bottom: var(--space-6);
     }
   `
   @property({ type: String }) heading = ''
@@ -24,9 +27,7 @@ export class AuthLayout extends LitElement {
         description=${this.description}
         ?centered=${this.centered}
       ></fff-text-block>
-      <div>
-        <slot></slot>
-      </div>
+      <slot></slot>
     `
   }
 }

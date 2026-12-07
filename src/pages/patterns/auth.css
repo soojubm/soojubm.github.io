@@ -1,0 +1,9 @@
+/* 탭은 본문 폭에 갇히면 가로 스크롤이 생기므로 넓게 두고, 패널만 좁은 폭으로 가운데 둔다. */
+fff-tabs {
+  align-items: center;
+}
+
+fff-tab-panel {
+  width: 100%;
+  max-width: var(--layout-width-narrow);
+}

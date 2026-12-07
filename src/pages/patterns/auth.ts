@@ -2,21 +2,33 @@ import { html } from 'lit'
 
 import { renderPage } from '@/components/layouts/base-layouts'
 
+import './auth.css'
+
 // 설명 문구의 자릿수와 입력 칸 수를 한 값으로 맞춘다.
 const codeLength = 6
 const codeIndexes = Array.from({ length: codeLength }, (_, index) => index + 1)
 
 const main = html`
-  <fff-main width="narrow">
-    <fff-flex direction="column" gap="12">
+  <fff-main width="small">
+    <fff-tabs
+      variant="text"
+      search-param="tab"
+      .tabs=${[
+        { value: 'sign-in', label: '로그인' },
+        { value: 'sign-up', label: '회원가입' },
+        { value: 'reset-request', label: '재설정' },
+        { value: 'new-password', label: '새 비밀번호' },
+        { value: 'verification', label: '인증' },
+      ]}
+    >
       <!-- 로그인 -->
-      <fff-surface>
+      <fff-tab-panel value="sign-in">
         <fff-auth-layout
           heading="Sign in to your account"
           description="Lorem Ipsum is simply dummy text."
         >
           <fff-social-auth-button provider="facebook"></fff-social-auth-button>
-          <fff-separator level="section">또는</fff-separator>
+          <fff-separator level="element">또는</fff-separator>
 
           <fff-form aria-label="로그인">
             <fff-form-fieldset aria-label="로그인 정보">
@@ -45,16 +57,16 @@ const main = html`
             ></fff-link-prompt>
           </fff-form>
         </fff-auth-layout>
-      </fff-surface>
+      </fff-tab-panel>
 
       <!-- 회원가입 -->
-      <fff-surface>
+      <fff-tab-panel value="sign-up">
         <fff-auth-layout
           heading="Welcome!"
           description="Find your people. Engage your customers. Build your brand. Do it all with Mailchimp's Marketing Platform."
         >
           <fff-social-auth-button provider="facebook"></fff-social-auth-button>
-          <fff-separator level="section">또는</fff-separator>
+          <fff-separator level="element">또는</fff-separator>
           <fff-form aria-label="회원가입">
             <fff-form-fieldset aria-label="필수입력">
               <fff-textfield
@@ -96,17 +108,19 @@ const main = html`
             </fff-button>
           </fff-form>
         </fff-auth-layout>
-      </fff-surface>
+      </fff-tab-panel>
 
       <!-- 비밀번호 재설정 요청 -->
-      <fff-surface>
+      <fff-tab-panel value="reset-request">
         <fff-auth-layout
           heading="Reset Your Password"
           description="비밀번호가 기억이 안 나세요? 걱정 말아요! 임시 비밀번호를 이메일로 보내드릴게요."
         >
           <fff-form aria-label="비밀번호 재설정 요청">
-            <fff-textfield label="이메일 주소" placeholder="soojubm@gmail.com"></fff-textfield>
-            <fff-button type="submit" variant="primary" size="large">재설정 메일 받기</fff-button>
+            <fff-form-fieldset aria-label="재설정 메일 요청">
+              <fff-textfield label="이메일 주소" placeholder="soojubm@gmail.com"></fff-textfield>
+              <fff-button type="submit" variant="primary" size="large">재설정 메일 받기</fff-button>
+            </fff-form-fieldset>
             <fff-link-prompt
               message="이메일을 받지 못하셨나요?"
               link-label="알아보기"
@@ -114,10 +128,10 @@ const main = html`
             ></fff-link-prompt>
           </fff-form>
         </fff-auth-layout>
-      </fff-surface>
+      </fff-tab-panel>
 
       <!-- 새 비밀번호 입력 -->
-      <fff-surface>
+      <fff-tab-panel value="new-password">
         <fff-auth-layout
           heading="비밀번호 재설정"
           description="Enter your email to receive a password reset link"
@@ -131,10 +145,10 @@ const main = html`
             <fff-button type="submit" variant="primary" size="large">비밀번호 변경</fff-button>
           </fff-form>
         </fff-auth-layout>
-      </fff-surface>
+      </fff-tab-panel>
 
       <!-- 이메일 인증 코드 입력 -->
-      <fff-surface>
+      <fff-tab-panel value="verification">
         <fff-auth-layout
           centered
           heading="Please check your email!"
@@ -155,8 +169,8 @@ const main = html`
             ></fff-link-prompt>
           </fff-form>
         </fff-auth-layout>
-      </fff-surface>
-    </fff-flex>
+      </fff-tab-panel>
+    </fff-tabs>
   </fff-main>
 `
 
