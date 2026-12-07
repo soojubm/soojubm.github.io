@@ -11,6 +11,7 @@ import { componentPropsOf } from '@/components/domains/component'
 import { renderPage } from '@/components/layouts/base-layouts'
 
 const relatedComponents: ComponentRelatedItemData[] = [
+  { href: 'content-section.html', label: 'Content Section' },
   { href: 'dialog.html', label: 'Dialog' },
   { href: 'result.html', label: 'Result' },
   { href: 'notice.html', label: 'Notice' },
@@ -37,6 +38,12 @@ const componentReferences: ComponentReferenceItemData[] = [
 const componentProps: ComponentPropItemData[] = [...componentPropsOf('fff-text')]
 
 const componentFeatures: ComponentFeatureItem[] = []
+
+const textBlockProps: ComponentPropItemData[] = componentPropsOf('fff-text-block')
+
+const textBlockCode = `<fff-text-block level="3" heading="제목" description="..."></fff-text-block>
+
+<fff-text-block level="3" heading="제목" description="..." centered></fff-text-block>`
 
 const sizeCode = `<fff-text size="32">font size 32px</fff-text>
 <fff-text size="24">font size 24px</fff-text>
@@ -145,6 +152,37 @@ const main = html`
         <fff-heading level="5">가장 낮은 소제목</fff-heading>
       </fff-flex>
     </fff-component-section>
+
+    <fff-component-section
+      heading="Text Block"
+      description="제목 바로 아래 설명이 붙는 한 쌍을 놓습니다. 아래에 본문이 이어지거나 제목 줄에 동작이 필요하면 Content Section을 씁니다. 문서 안에서 깊어질수록 제목이 작아져 위계가 드러납니다."
+      .code=${textBlockCode}
+    >
+      <fff-flex direction="column" gap="6">
+        <fff-text-block
+          level="2"
+          heading="Level 2 Title"
+          description="페이지의 큰 구획을 여는 단계입니다."
+        ></fff-text-block>
+        <fff-text-block
+          level="3"
+          heading="Level 3 Title"
+          description="한 구획 안에서 하위 주제를 소개하는 단계입니다."
+        ></fff-text-block>
+        <fff-text-block
+          level="4"
+          heading="Level 4 Title"
+          description="세부 항목을 소개하는 가장 작은 단계입니다."
+        ></fff-text-block>
+        <fff-text-block
+          level="3"
+          heading="Centered"
+          description="제목과 설명을 가운데로 모읍니다."
+          centered
+        ></fff-text-block>
+      </fff-flex>
+    </fff-component-section>
+    <fff-component-props .props=${textBlockProps}></fff-component-props>
 
     <fff-component-section
       heading="Caption"

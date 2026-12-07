@@ -59,12 +59,6 @@ export const SITEMAP: SitemapNode[] = [
   },
   {
     type: 'standalone',
-    id: 'utilities',
-    title: 'Utilities',
-    icon: ICON_NAMES.GRID_VIEW,
-  },
-  {
-    type: 'standalone',
     id: 'word-list',
     title: 'Word list',
     icon: ICON_NAMES.DOCUMENT,
@@ -101,6 +95,8 @@ export const SITEMAP: SitemapNode[] = [
       { id: 'separator', name: 'Separator' },
       { id: 'list-item', name: 'List Item' },
       { id: 'table', name: 'Table' },
+      { id: 'content-section', name: 'Content Section' },
+      { id: 'flex-grid', name: 'Flex & Grid' },
     ],
   },
   {
