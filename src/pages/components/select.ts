@@ -147,6 +147,16 @@ const main = html`
         heading="좁은 화면에서는 어떻게 보이나요"
         description="좁은 화면에서는 목록이 화면 아래의 bottom sheet로 열립니다."
       ></fff-text-block>
+
+      <fff-content-section
+        heading-level="3"
+        heading="접근성"
+        .texts=${[
+          'Enter나 Space로 열고, 넓은 화면에서는 선택된 옵션에서 시작해 위아래 방향키와 Home·End로 옮겨 다닌다.',
+          'Enter나 Space로 고르면 목록이 닫히고, ESC를 누르면 값을 바꾸지 않고 닫힌다.',
+          '이름을 지정하면 보조기술이 이름과 현재 값을 함께 읽는다.',
+        ]}
+      ></fff-content-section>
     </fff-component-guide>
 
     <fff-component-section

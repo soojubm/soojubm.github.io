@@ -58,7 +58,7 @@ const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Interactive - selection',
     description:
-      '여러 탭 중 현재 보고 있는 탭 하나를 드러냅니다. 페이지 링크, 콘텐츠 정렬, 콘텐츠 필터 또는 탭투스크롤로 사용하지 마세요. 키보드로는 좌우 방향키로 탭을 이동하고 Home·End로 처음·마지막 탭을 선택합니다.',
+      '여러 탭 중 현재 보고 있는 탭 하나를 드러냅니다. 페이지 링크, 콘텐츠 정렬, 콘텐츠 필터 또는 탭투스크롤로 사용하지 마세요.',
   },
   {
     heading: 'Glanceable',
@@ -336,6 +336,15 @@ const main = html`
           '페이지를 대표하는 탭은 선택 상태를 URL에 남긴다. 새로고침하거나 링크를 공유해도 사용자가 보던 탭이 그대로 열린다',
           '탭 전환은 뒤로 가기 기록에 쌓지 않는다. 쌓이면 뒤로 갈 때 탭을 하나씩 거슬러 가느라 이전 페이지로 돌아가지 못한다',
           '문서 예제나 시트 안의 탭에는 쓰지 않는다',
+        ]}
+      ></fff-content-section>
+
+      <fff-content-section
+        heading-level="3"
+        heading="접근성"
+        .texts=${[
+          'Tab으로는 선택된 탭 하나에 들어오고, 다시 누르면 탭 목록을 벗어난다.',
+          '좌우 방향키와 Home·End로 옮기면 그 탭이 바로 선택되며, 양 끝은 서로 이어진다.',
         ]}
       ></fff-content-section>
     </fff-component-guide>

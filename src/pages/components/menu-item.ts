@@ -195,6 +195,15 @@ const main = html`
         heading="언제 사용하나요"
         description="메뉴 목록에서 명령을 실행하거나 옵션을 선택할 때 사용합니다."
       ></fff-content-section>
+
+      <fff-content-section
+        heading-level="3"
+        heading="접근성"
+        .texts=${[
+          'Menu Item Group은 Tab으로 한 번에 들어오고, 위아래 방향키와 Home·End로 옮겨 다닌다.',
+          '명령 목록은 Enter나 Space를 눌러야 실행되고, 하나를 고르는 목록은 옮기는 즉시 선택된다.',
+        ]}
+      ></fff-content-section>
     </fff-component-guide>
 
     <fff-component-section

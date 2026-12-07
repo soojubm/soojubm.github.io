@@ -32,7 +32,7 @@ const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Modality',
     description:
-      '다이얼로그는 modal이라 열린 동안 뒤 화면을 조작할 수 없고, 확인이 필요한 작업이므로 배경 클릭으로는 닫히지 않습니다. ESC는 어느 액션도 실행하지 않고 닫아, 키보드 사용자가 언제든 흐름을 중단하고 빠져나갈 수 있습니다. 포커스는 다이얼로그 안에 머물고, 닫으면 연 버튼으로 돌아갑니다. 다른 다이얼로그 위에 겹쳐 열지 않습니다.',
+      '다이얼로그는 modal이라 열린 동안 뒤 화면을 조작할 수 없고, 확인이 필요한 작업이므로 배경 클릭으로는 닫히지 않습니다. 다른 다이얼로그 위에 겹쳐 열지 않습니다.',
   },
 ]
 
@@ -86,6 +86,18 @@ const main = html`
     <fff-component-tokens .elements=${['fff-dialog']}></fff-component-tokens>
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
+
+    <fff-component-guide>
+      <fff-content-section
+        heading-level="3"
+        heading="접근성"
+        .texts=${[
+          '열리면 포커스가 다이얼로그로 옮겨 가고 뒤 화면에는 닿지 않아, 키보드 사용자도 확인을 건너뛰지 않는다.',
+          'ESC를 누르면 어느 액션도 실행하지 않고 닫혀, 키보드 사용자가 언제든 빠져나올 수 있다.',
+          '닫히면 포커스가 다이얼로그를 연 자리로 돌아와 하던 일을 이어 간다.',
+        ]}
+      ></fff-content-section>
+    </fff-component-guide>
 
     <fff-component-related .items=${relatedComponents}></fff-component-related>
 

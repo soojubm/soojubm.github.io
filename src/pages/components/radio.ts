@@ -157,6 +157,17 @@ const main = html`
       </fff-radio-card-group>
     </fff-component-section>
 
+    <fff-component-guide>
+      <fff-content-section
+        heading-level="3"
+        heading="접근성"
+        .texts=${[
+          'RadioGroup은 Tab으로 한 번에 들어오고, 방향키로 옮기면 그 항목이 바로 선택된다.',
+          '그룹에 이름을 주면 보조기술 사용자가 무엇을 고르는지 알 수 있다.',
+        ]}
+      ></fff-content-section>
+    </fff-component-guide>
+
     <fff-component-related .items=${relatedComponents}></fff-component-related>
 
     <fff-component-references .items=${componentReferences}></fff-component-references>

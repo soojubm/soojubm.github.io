@@ -121,6 +121,15 @@ const main = html`
           '맥락이 다른 액션을 묶어 제공할 때는 단일선택·다중선택·삭제·펼침메뉴 같은 성격을 기표로 충분히 드러낸다.',
         ]}
       ></fff-text-list>
+
+      <fff-content-section
+        heading-level="3"
+        heading="접근성"
+        .texts=${[
+          'ToggleButtonGroup은 Tab으로 한 번에 들어오고, 방향키와 Home·End로 옮긴 뒤 Enter나 Space로 고른다.',
+          '아이콘만 보이는 항목도 보조기술에는 이름이 읽히도록 항목마다 레이블을 준다.',
+        ]}
+      ></fff-content-section>
     </fff-component-guide>
 
     <fff-component-section heading="ToggleButtonGroup">

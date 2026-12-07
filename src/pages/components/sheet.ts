@@ -107,6 +107,16 @@ function sheetPageTemplate() {
           heading="안전마진도 고려해야 하나요?"
           description="패널이 닿은 화면 변에는 노치·홈 인디케이터 영역만큼 여백이 더해집니다. footer 유무와 상관없이 같은 여백이 유지되므로, footer나 사용하는 쪽에서 따로 두지 않습니다."
         ></fff-content-section>
+
+        <fff-content-section
+          heading-level="3"
+          heading="접근성"
+          .texts=${[
+            '열리면 포커스가 sheet로 옮겨 가고, 닫기 전까지 뒤 화면에는 닿지 않는다.',
+            '끌어내릴 수 없는 키보드 사용자는 ESC로 닫는다.',
+            '닫히면 포커스가 sheet를 연 자리로 돌아와 하던 일을 이어 간다.',
+          ]}
+        ></fff-content-section>
       </fff-component-guide>
 
       <fff-component-section heading="Filter" description="샘플">

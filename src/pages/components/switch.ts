@@ -75,6 +75,15 @@ const main = html`
           </fff-figure-card>
         </fff-grid>
       </fff-content-section>
+
+      <fff-content-section
+        heading-level="3"
+        heading="접근성"
+        .texts=${[
+          'Tab으로 옮겨 가 Space로 켜고 끄며, 보조기술은 켜짐과 꺼짐을 함께 읽는다.',
+          '레이블은 상태가 바뀌어도 그대로 둔다. 레이블까지 바뀌면 지금 상태인지 누르면 될 상태인지 헷갈린다.',
+        ]}
+      ></fff-content-section>
     </fff-component-guide>
 
     <fff-component-related .items=${relatedComponents}></fff-component-related>

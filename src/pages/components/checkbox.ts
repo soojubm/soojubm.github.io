@@ -138,6 +138,17 @@ const main = html`
       </fff-surface>
     </fff-component-section>
 
+    <fff-component-guide>
+      <fff-content-section
+        heading-level="3"
+        heading="접근성"
+        .texts=${[
+          'Tab으로 항목을 하나씩 옮겨 다니고 Space로 선택하거나 해제한다.',
+          '그룹에 이름을 주면 보조기술 사용자가 각 항목이 무엇에 대한 선택인지 알 수 있다.',
+        ]}
+      ></fff-content-section>
+    </fff-component-guide>
+
     <fff-component-related .items=${relatedComponents}></fff-component-related>
 
     <fff-component-pager></fff-component-pager>
