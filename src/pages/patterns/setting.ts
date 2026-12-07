@@ -330,7 +330,7 @@ const main = html`
     heading="프로필 정보 수정"
     .primaryAction=${{ label: '완료', onClick: closeProfileSheet }}
   >
-    <form>
+    <fff-form aria-label="프로필 정보 수정">
       <fff-flex direction="column" gap="3">
         <fff-paragraph size="large">
           어떻게
@@ -352,7 +352,7 @@ const main = html`
           제공하는 데 사용될 수 있습니다.
         </fff-caption>
       </fff-flex>
-    </form>
+    </fff-form>
   </fff-sheet>
 `
 

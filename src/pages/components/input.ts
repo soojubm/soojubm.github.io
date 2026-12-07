@@ -217,14 +217,14 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section heading="NewsletterField">
-      <form>
+      <fff-form aria-label="뉴스레터 구독">
         <fff-textfield type="email" placeholder="Enter Your Email..">
           <fff-icon slot="leading" name="letter"></fff-icon>
           <fff-button slot="trailing" type="submit" variant="primary" size="medium">
             뉴스레터 구독
           </fff-button>
         </fff-textfield>
-      </form>
+      </fff-form>
     </fff-component-section>
 
     <fff-component-related .items=${relatedComponents}></fff-component-related>

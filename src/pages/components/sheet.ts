@@ -192,7 +192,7 @@ function filterSheetTemplate() {
       .primaryAction=${showResultsAction}
       .secondaryAction=${resetAction}
     >
-      <form>
+      <fff-form aria-label="필터">
         <fff-form-fieldset aria-label="필터" gap="6">
           <fff-menu-item-switch
             size="medium"
@@ -233,7 +233,7 @@ function filterSheetTemplate() {
             ></fff-checkbox-group>
           </fff-form-field>
         </fff-form-fieldset>
-      </form>
+      </fff-form>
     </fff-sheet>
   `
 }
