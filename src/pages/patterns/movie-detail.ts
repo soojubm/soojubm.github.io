@@ -76,17 +76,14 @@ const main = html`
                 {
                   label: '리뷰 116개',
                   value: '⭐ 4.8',
-                  valueSize: 'large',
                 },
                 {
                   label: 'Tomatometer',
                   value: '🍅 97%',
-                  valueSize: 'large',
                 },
                 {
                   label: '등급',
                   value: '18세 이상',
-                  valueSize: 'large',
                 },
               ]}
             ></fff-meta-item-group>

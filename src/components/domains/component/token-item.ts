@@ -15,7 +15,10 @@ export class TokenItem extends LitElement {
       ${surfaceBaseStyles};
       --surface-padding: var(--space-3) var(--space-4);
 
+      display: flex;
+      flex-direction: column;
       width: auto;
+      font-family: var(--font-family-code);
     }
   `
   private themeChange = new ThemeChangeController(this)
@@ -39,7 +42,8 @@ export class TokenItem extends LitElement {
 
   render() {
     return html`
-      <fff-meta-item code layout="stacked" label=${this.key} value=${this.value}></fff-meta-item>
+      <fff-paragraph size="small" color="light">${this.key}</fff-paragraph>
+      <fff-paragraph size="small">${this.value}</fff-paragraph>
     `
   }
 

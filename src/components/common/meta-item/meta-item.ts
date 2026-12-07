@@ -17,18 +17,16 @@ export class MetaItem extends LitElement {
   static styles = [metaItemStyles]
   @property({ type: String, reflect: true }) layout: MetaItemLayout = 'horizontal'
   @property({ type: String, reflect: true }) align: 'start' | 'center' = 'start'
-  @property({ type: Boolean, reflect: true }) code = false
   @property({ type: String }) label = ''
   @property({ type: String }) value = ''
   @property({ type: String, attribute: 'value-size' }) valueSize: 'medium' | 'large' = 'medium'
 
   render() {
-    // code는 토큰·prop 이름처럼 촘촘히 읽는 값이라 라벨과 값 모두 작은 크기로 쓴다.
-    const labelSize = this.code ? 'small' : 'medium'
-    const valueSize = this.code ? 'small' : this.valueSize
+    // stacked는 값이 항목의 주인공이라 항상 크게 쓴다.
+    const valueSize = this.layout === 'stacked' ? 'large' : this.valueSize
 
     return html`
-      <fff-paragraph size=${labelSize} color="light">${this.label}</fff-paragraph>
+      <fff-paragraph size="medium" color="light">${this.label}</fff-paragraph>
       <fff-paragraph size=${valueSize}>${this.value}</fff-paragraph>
     `
   }

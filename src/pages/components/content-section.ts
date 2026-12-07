@@ -47,6 +47,13 @@ const iconHeaderCode = `<fff-flex direction="column" gap="2">
   <!-- 본문 -->
 </fff-flex>`
 
+const heroSectionCode = `<fff-hero-section
+  heading="Hero Title"
+  description="..."
+  .primaryAction=\${{ label: '콜 투 액션' }}
+  .secondaryAction=\${{ label: '더 알아보기' }}
+></fff-hero-section>`
+
 const main = html`
   <fff-main>
     <fff-page-header
@@ -117,6 +124,19 @@ const main = html`
           description="넓은 간격으로 나뉩니다."
         ></fff-content-section>
       </fff-content-section-list>
+    </fff-component-section>
+
+    <fff-component-section
+      heading="Hero Section"
+      description="페이지 최상단에서 가장 먼저 읽히는 제목과 설명을 세웁니다. 그 아래에 버튼 그룹이나 목록을 두어 다음 행동을 이어 줍니다. 사용자는 페이지의 목적과 시작점을 한눈에 알 수 있습니다."
+      .code=${heroSectionCode}
+    >
+      <fff-hero-section
+        heading="Hero Title"
+        description="이런 생각을 한 건 다들 식탁에 앉은 후였고, 나는 재미있는 고래잡이 이야기를 들을 기대에 부풀었다. 그런데 이거 참 놀랍게도 거의 모두가 깊은 침묵에 잠겼다. 이야기를 들을 기대에 부풀었다. 그런데 이거 참 놀랍게도 거의 모두가 깊은 침묵에 잠겼다."
+        .primaryAction=${{ label: '콜 투 액션' }}
+        .secondaryAction=${{ label: '더 알아보기' }}
+      ></fff-hero-section>
     </fff-component-section>
 
     <fff-component-related .items=${relatedComponents}></fff-component-related>
