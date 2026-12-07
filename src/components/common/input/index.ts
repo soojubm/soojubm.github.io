@@ -10,6 +10,7 @@ import '@/components/common/input/semantics/form'
 import '@/components/common/input/semantics/searchfield'
 import '@/components/common/input/semantics/passwordfield'
 import '@/components/common/input/semantics/quantity-field'
+import '@/components/common/input/semantics/date-picker'
 import '@/components/common/input/textarea'
 import '@/components/common/input/semantics/textarea-field'
 

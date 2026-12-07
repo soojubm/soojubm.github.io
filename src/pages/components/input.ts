@@ -56,6 +56,8 @@ const stateCode = `<fff-textfield placeholder="Placeholder"></fff-textfield>
 <fff-textfield placeholder="Disabled" disabled></fff-textfield>
 <fff-textfield value="Invalid" placeholder="Placeholder..." aria-invalid="true" validation-text="이미 등록된 이메일입니다."></fff-textfield>`
 
+const datePickerCode = `<fff-date-picker name="date" label="날짜"></fff-date-picker>`
+
 const main = html`
   <fff-main>
     <fff-page-header
@@ -144,10 +146,12 @@ const main = html`
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
-    <fff-component-section heading="DatePicker">
-      <fff-textfield type="date" name="date" label="날짜" placeholder="YYYY. MM. DD.">
-        <fff-icon slot="trailing" name="calendar"></fff-icon>
-      </fff-textfield>
+    <fff-component-section
+      heading="DatePicker"
+      description="날짜를 직접 입력하거나 달력에서 고릅니다. 요일이나 앞뒤 일정을 보며 정해야 하는 날짜에 사용하고, 생년월일처럼 이미 외우고 있는 날짜는 직접 입력받습니다."
+      .code=${datePickerCode}
+    >
+      <fff-date-picker name="date" label="날짜"></fff-date-picker>
     </fff-component-section>
 
     <fff-component-section
