@@ -1,35 +1,54 @@
 import { LitElement, css, html, nothing } from 'lit'
 import { customElement, property, state } from 'lit/decorators.js'
+import { ifDefined } from 'lit/directives/if-defined.js'
 
 import { ICON_NAMES } from '@/components/common/icon/icon-names'
+import { visuallyHiddenStyles, resetStyles, focusRingStyles } from '@/stylesheets/shared.styles'
 import { emit } from '@/utils'
-import '@/components/common/file-uploader/semantics/attachment-button'
 import '@/components/common/icon/icon'
 import '@/components/common/text/semantics/caption'
 import '@/components/common/text/text'
 
 @customElement('fff-drop-area')
 export class DropArea extends LitElement {
-  static styles = css`
-    :host {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-1);
-      padding: var(--space-6);
-      border: var(--border-width) dashed var(--border-base-color);
-      border-radius: var(--border-radius);
-      background-color: var(--background-subtle-color);
-      text-align: center;
-    }
+  static styles = [
+    resetStyles,
+    css`
+      :host {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        text-align: center;
+      }
 
-    :host([dragging]) {
-      border-color: var(--primary-color);
-      background-color: var(--primary-subtle-color);
-    }
-  `
-  @property({ type: String }) label = '파일을 여기에 끌어다 놓으세요'
+      label {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-1);
+        padding: var(--space-6);
+        border: var(--border-width) dashed var(--border-base-color);
+        border-radius: var(--border-radius);
+        background-color: var(--background-subtle-color);
+        cursor: pointer;
+      }
+
+      label:has(input:focus-visible) {
+        ${focusRingStyles};
+      }
+
+      :host([dragging]) label {
+        border-color: var(--primary-color);
+        background-color: var(--primary-subtle-color);
+      }
+
+      input {
+        ${visuallyHiddenStyles};
+      }
+    `,
+  ]
+  @property({ type: String }) label = '파일을 끌어다 놓거나 눌러서 선택하세요'
   @property({ type: String }) description?: string
   @property({ type: String }) accept = ''
   @property({ type: Boolean }) multiple = false
@@ -39,19 +58,21 @@ export class DropArea extends LitElement {
 
   render() {
     return html`
-      <fff-icon name=${ICON_NAMES.ADD_CIRCLE}></fff-icon>
-      <fff-text as="span" size="14" weight="medium">${this.label}</fff-text>
-      ${this.description
-        ? html`
-            <fff-caption>${this.description}</fff-caption>
-          `
-        : nothing}
-      <fff-attachment-button
-        label="파일 선택"
-        accept=${this.accept}
-        ?multiple=${this.multiple}
-        @change=${this.handleButtonChange}
-      ></fff-attachment-button>
+      <label>
+        <fff-icon name=${ICON_NAMES.ADD_CIRCLE}></fff-icon>
+        <fff-text as="span" size="14" weight="medium">${this.label}</fff-text>
+        ${this.description
+          ? html`
+              <fff-caption>${this.description}</fff-caption>
+            `
+          : nothing}
+        <input
+          type="file"
+          accept=${ifDefined(this.accept || undefined)}
+          ?multiple=${this.multiple}
+          @change=${this.handleFilesChange}
+        />
+      </label>
       ${this.renderError()}
     `
   }
@@ -97,10 +118,11 @@ export class DropArea extends LitElement {
     this.receiveFiles(files)
   }
 
-  private handleButtonChange(event: CustomEvent<{ files: File[] }>) {
-    event.stopPropagation()
-
-    this.receiveFiles(event.detail.files)
+  private handleFilesChange(event: Event) {
+    const input = event.target as HTMLInputElement
+    this.receiveFiles(Array.from(input.files ?? []))
+    // 비워야 같은 파일을 다시 골라도 change가 난다.
+    input.value = ''
   }
 
   // 끌어다 놓은 파일은 input의 accept를 거치지 않으므로 여기서 거른다.

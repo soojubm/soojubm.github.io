@@ -140,7 +140,7 @@ const main = html`
 
     <fff-component-section
       heading="Drag and Drop Area"
-      description="파일을 끌어다 놓아 첨부하는 영역입니다. 끌어다 놓기 어려운 환경에서는 버튼으로 고릅니다."
+      description="파일을 끌어다 놓아 첨부하는 영역입니다. 끌어다 놓기 어려운 환경에서는 영역을 눌러 고릅니다."
       .code=${dropAreaCode}
     >
       <fff-drop-area
