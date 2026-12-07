@@ -330,31 +330,29 @@ const main = html`
     heading="프로필 정보 수정"
     .primaryAction=${{ label: '완료', onClick: closeProfileSheet }}
   >
-    <fff-sheet-body>
-      <form>
-        <fff-flex direction="column" gap="3">
-          <fff-paragraph size="large">
-            어떻게
-            <br />
-            불러 드릴까요?
-          </fff-paragraph>
+    <form>
+      <fff-flex direction="column" gap="3">
+        <fff-paragraph size="large">
+          어떻게
+          <br />
+          불러 드릴까요?
+        </fff-paragraph>
 
-          <fff-link-prompt
-            message="닉네임은 프로필 페이지와 내가 쓴 글에 표시되는 필수 항목입니다."
-            link-label="더 알아보기"
-            href="#"
-          ></fff-link-prompt>
-          <fff-textfield label="닉네임" placeholder="이름이요."></fff-textfield>
-          <fff-form-field label="성별">
-            <fff-gender-selector stretch></fff-gender-selector>
-          </fff-form-field>
-          <fff-caption>
-            성별 정보는 Google이 사용자를 지칭하는 방식을 포함해 Google 서비스에서 맞춤설정된 환경을
-            제공하는 데 사용될 수 있습니다.
-          </fff-caption>
-        </fff-flex>
-      </form>
-    </fff-sheet-body>
+        <fff-link-prompt
+          message="닉네임은 프로필 페이지와 내가 쓴 글에 표시되는 필수 항목입니다."
+          link-label="더 알아보기"
+          href="#"
+        ></fff-link-prompt>
+        <fff-textfield label="닉네임" placeholder="이름이요."></fff-textfield>
+        <fff-form-field label="성별">
+          <fff-gender-selector stretch></fff-gender-selector>
+        </fff-form-field>
+        <fff-caption>
+          성별 정보는 Google이 사용자를 지칭하는 방식을 포함해 Google 서비스에서 맞춤설정된 환경을
+          제공하는 데 사용될 수 있습니다.
+        </fff-caption>
+      </fff-flex>
+    </form>
   </fff-sheet>
 `
 

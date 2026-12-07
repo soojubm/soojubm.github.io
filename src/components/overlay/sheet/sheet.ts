@@ -11,6 +11,7 @@ import {
 } from '@/components/overlay/overlay.styles'
 import '@/components/overlay/backdrop/backdrop'
 import '@/components/overlay/sheet/sheet-header'
+import '@/components/overlay/sheet/sheet-body'
 import '@/components/overlay/sheet/sheet-footer'
 import { SheetController } from '@/controllers/sheet-controller'
 import { withOpenState } from '@/utils/open-state'
@@ -51,7 +52,7 @@ export class Sheet extends withOpenState(LitElement) {
       <fff-backdrop></fff-backdrop>
       <aside class="panel" ?open=${this.open}>
         ${this.renderDragHandle()} ${this.renderHeader()}
-        <slot></slot>
+        <fff-sheet-body><slot></slot></fff-sheet-body>
         ${this.renderFooter()}
       </aside>
     `

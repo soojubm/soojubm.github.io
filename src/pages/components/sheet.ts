@@ -47,6 +47,7 @@ const componentReferences: ComponentReferenceItemData[] = [
 
 const componentProps: ComponentPropItemData[] = [
   ...componentPropsOf('fff-sheet'),
+  { name: 'slot: default', type: 'HTMLElement', optional: true },
   ...openStateMethods,
   { name: 'toggle', type: 'CustomEvent<{ open: boolean }>', kind: 'event' },
 ]
@@ -78,9 +79,7 @@ const exampleCode = `<fff-button aria-controls="bottom-sheet" aria-haspopup="dia
   .primaryAction=\${primaryAction}
   .secondaryAction=\${secondaryAction}
 >
-  <fff-sheet-body>
-    <fff-paragraph>콘텐츠</fff-paragraph>
-  </fff-sheet-body>
+  <fff-paragraph>콘텐츠</fff-paragraph>
 </fff-sheet>`
 
 renderPage(sheetPageTemplate())
@@ -147,11 +146,9 @@ function sheetExampleTemplate() {
     </fff-button-group>
 
     <fff-sheet id="top-sheet" placement="top" heading="Top Sheet">
-      <fff-sheet-body>
-        <fff-paragraph>
-          상단 트리거에서 여는 검색·알림처럼 시작점이 위쪽인 흐름에 씁니다.
-        </fff-paragraph>
-      </fff-sheet-body>
+      <fff-paragraph>
+        상단 트리거에서 여는 검색·알림처럼 시작점이 위쪽인 흐름에 씁니다.
+      </fff-paragraph>
     </fff-sheet>
     <fff-sheet
       id="bottom-sheet"
@@ -161,23 +158,21 @@ function sheetExampleTemplate() {
       .primaryAction=${primaryAction}
       .secondaryAction=${secondaryAction}
     >
-      <fff-sheet-body>
-        <fff-menu-item-group size="large">
-          <fff-menu-item-action size="medium" label="검색"></fff-menu-item-action>
-          <fff-menu-item-action size="medium" label="저장"></fff-menu-item-action>
-          <fff-menu-item-action size="medium" label="공유"></fff-menu-item-action>
-          <fff-menu-item-action size="medium" label="보관"></fff-menu-item-action>
-          <fff-menu-item-action size="medium" label="숨기기"></fff-menu-item-action>
-          <fff-menu-item-action size="medium" label="신고"></fff-menu-item-action>
-          <fff-menu-item-action size="medium" label="삭제" destructive></fff-menu-item-action>
-        </fff-menu-item-group>
-      </fff-sheet-body>
+      <fff-menu-item-group size="large">
+        <fff-menu-item-action size="medium" label="검색"></fff-menu-item-action>
+        <fff-menu-item-action size="medium" label="저장"></fff-menu-item-action>
+        <fff-menu-item-action size="medium" label="공유"></fff-menu-item-action>
+        <fff-menu-item-action size="medium" label="보관"></fff-menu-item-action>
+        <fff-menu-item-action size="medium" label="숨기기"></fff-menu-item-action>
+        <fff-menu-item-action size="medium" label="신고"></fff-menu-item-action>
+        <fff-menu-item-action size="medium" label="삭제" destructive></fff-menu-item-action>
+      </fff-menu-item-group>
     </fff-sheet>
     <fff-sheet id="left-sheet" placement="left" heading="Left Sheet">
-      <fff-sheet-body><fff-paragraph>왼쪽 패널 콘텐츠</fff-paragraph></fff-sheet-body>
+      <fff-paragraph>왼쪽 패널 콘텐츠</fff-paragraph>
     </fff-sheet>
     <fff-sheet id="right-sheet" placement="right" heading="Right Sheet">
-      <fff-sheet-body><fff-paragraph>오른쪽 패널 콘텐츠</fff-paragraph></fff-sheet-body>
+      <fff-paragraph>오른쪽 패널 콘텐츠</fff-paragraph>
     </fff-sheet>
   `
 }
@@ -197,50 +192,48 @@ function filterSheetTemplate() {
       .primaryAction=${showResultsAction}
       .secondaryAction=${resetAction}
     >
-      <fff-sheet-body>
-        <form>
-          <fff-form-fieldset aria-label="필터" gap="6">
-            <fff-menu-item-switch
-              size="medium"
-              icon=${ICON_NAMES.DATE}
-              label="즉시 예약"
-              value="instant"
-              description="호스트 승인을 기다릴 필요 없이 예약할 수 있는 숙소"
-            ></fff-menu-item-switch>
-            <fff-form-field label="예산">
-              <fff-radio-group
-                name="budget"
-                .options=${[
-                  { value: '50000', label: '50,000원 미만' },
-                  { value: '100000', label: '100,000원 미만' },
-                  { value: '150000', label: '150,000원 미만' },
-                ]}
-              ></fff-radio-group>
-            </fff-form-field>
-            <fff-form-field label="평수">
-              <fff-toggle-button-group
-                .options=${[
-                  { value: '10', label: '10평 미만' },
-                  { value: '20', label: '20평' },
-                  { value: '30', label: '30평' },
-                ]}
-              ></fff-toggle-button-group>
-            </fff-form-field>
-            <fff-form-field
-              label="접근성 편의"
-              description="호스트가 제공하고 에어비앤비에서 검토한 정보입니다."
-            >
-              <fff-checkbox-group
-                .options=${[
-                  { value: 'no-stairs', label: '게스트 출입구에 계단이나 문턱 없음' },
-                  { value: 'entrance-width', label: '너비 81cm 이상의 게스트 출입구' },
-                  { value: 'parking', label: '휠체어 접근 가능 주차 공간' },
-                ]}
-              ></fff-checkbox-group>
-            </fff-form-field>
-          </fff-form-fieldset>
-        </form>
-      </fff-sheet-body>
+      <form>
+        <fff-form-fieldset aria-label="필터" gap="6">
+          <fff-menu-item-switch
+            size="medium"
+            icon=${ICON_NAMES.DATE}
+            label="즉시 예약"
+            value="instant"
+            description="호스트 승인을 기다릴 필요 없이 예약할 수 있는 숙소"
+          ></fff-menu-item-switch>
+          <fff-form-field label="예산">
+            <fff-radio-group
+              name="budget"
+              .options=${[
+                { value: '50000', label: '50,000원 미만' },
+                { value: '100000', label: '100,000원 미만' },
+                { value: '150000', label: '150,000원 미만' },
+              ]}
+            ></fff-radio-group>
+          </fff-form-field>
+          <fff-form-field label="평수">
+            <fff-toggle-button-group
+              .options=${[
+                { value: '10', label: '10평 미만' },
+                { value: '20', label: '20평' },
+                { value: '30', label: '30평' },
+              ]}
+            ></fff-toggle-button-group>
+          </fff-form-field>
+          <fff-form-field
+            label="접근성 편의"
+            description="호스트가 제공하고 에어비앤비에서 검토한 정보입니다."
+          >
+            <fff-checkbox-group
+              .options=${[
+                { value: 'no-stairs', label: '게스트 출입구에 계단이나 문턱 없음' },
+                { value: 'entrance-width', label: '너비 81cm 이상의 게스트 출입구' },
+                { value: 'parking', label: '휠체어 접근 가능 주차 공간' },
+              ]}
+            ></fff-checkbox-group>
+          </fff-form-field>
+        </fff-form-fieldset>
+      </form>
     </fff-sheet>
   `
 }

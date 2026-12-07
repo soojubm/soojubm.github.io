@@ -38,17 +38,15 @@ export class NavbarSearch extends LitElement {
         ?open=${this.open}
         @toggle=${this.handleSheetToggle}
       >
-        <fff-sheet-body>
-          <form role="search" style="display: flex; flex-direction: column; gap: var(--space-2)">
-            <fff-searchfield
-              autofocus
-              placeholder="컴포넌트, 패턴을 검색하세요"
-              .value=${this.search.query}
-              @input=${this.handleSearchInput}
-            ></fff-searchfield>
-            ${this.renderResults()}
-          </form>
-        </fff-sheet-body>
+        <form role="search" style="display: flex; flex-direction: column; gap: var(--space-2)">
+          <fff-searchfield
+            autofocus
+            placeholder="컴포넌트, 패턴을 검색하세요"
+            .value=${this.search.query}
+            @input=${this.handleSearchInput}
+          ></fff-searchfield>
+          ${this.renderResults()}
+        </form>
       </fff-sheet>
     `
   }

@@ -217,45 +217,43 @@ const main = html`
     heading="배송지 등록"
     .primaryAction=${{ label: '배송지 등록', onClick: closeShippingSheet }}
   >
-    <fff-sheet-body>
-      <fff-flex direction="column" gap="6">
-        <fff-flex direction="column" gap="3">
-          <fff-textfield
-            label="받는 사람"
-            type="text"
-            name="recipient"
-            placeholder="수줍이"
-          ></fff-textfield>
-          <fff-textfield
-            label="연락처"
-            type="text"
-            name="phone"
-            placeholder="01012345678"
-          ></fff-textfield>
-          <fff-textfield
-            label="주소"
-            type="text"
-            name="address"
-            placeholder="클릭하여 우편번호 찾기"
-          ></fff-textfield>
-          <fff-textfield
-            label="상세주소"
-            type="text"
-            name="address-detail"
-            placeholder="동 호수"
-            optional
-          ></fff-textfield>
-          <fff-textfield
-            label="배송 메시지"
-            type="text"
-            name="message"
-            placeholder="직접 입력"
-            optional
-          ></fff-textfield>
-        </fff-flex>
-        <fff-checkbox size="large">개인정보 수집 및 이용 동의</fff-checkbox>
+    <fff-flex direction="column" gap="6">
+      <fff-flex direction="column" gap="3">
+        <fff-textfield
+          label="받는 사람"
+          type="text"
+          name="recipient"
+          placeholder="수줍이"
+        ></fff-textfield>
+        <fff-textfield
+          label="연락처"
+          type="text"
+          name="phone"
+          placeholder="01012345678"
+        ></fff-textfield>
+        <fff-textfield
+          label="주소"
+          type="text"
+          name="address"
+          placeholder="클릭하여 우편번호 찾기"
+        ></fff-textfield>
+        <fff-textfield
+          label="상세주소"
+          type="text"
+          name="address-detail"
+          placeholder="동 호수"
+          optional
+        ></fff-textfield>
+        <fff-textfield
+          label="배송 메시지"
+          type="text"
+          name="message"
+          placeholder="직접 입력"
+          optional
+        ></fff-textfield>
       </fff-flex>
-    </fff-sheet-body>
+      <fff-checkbox size="large">개인정보 수집 및 이용 동의</fff-checkbox>
+    </fff-flex>
   </fff-sheet>
 `
 

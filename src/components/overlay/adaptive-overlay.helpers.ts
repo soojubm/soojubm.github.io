@@ -36,7 +36,7 @@ export function renderAdaptiveOverlay(
       ${overlay.isViewportCompact ? nothing : content}
     </fff-popover>
     <fff-sheet heading=${label} ?open=${overlay.sheetOpen} @toggle=${overlay.handleSheetToggle}>
-      <fff-sheet-body>${overlay.isViewportCompact ? content : nothing}</fff-sheet-body>
+      ${overlay.isViewportCompact ? content : nothing}
     </fff-sheet>
   `
 }

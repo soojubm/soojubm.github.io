@@ -387,47 +387,45 @@ const main = html`
   </fff-fixed-bottom>
 
   <fff-sheet id="cart-sheet" placement="right" heading="장바구니">
-    <fff-sheet-body>
-      <fff-flex direction="column" gap="4">
-        <fff-list-item
-          size="large"
-          .avatar=${{
-            src: '/src/images/AlbumArt_{B5020207-474E-4720-B8A7-C6073790C400}_Large.jpg',
-          }}
-          label="センチメンタル通り"
-          description="Hachimitsupai"
-        ></fff-list-item>
+    <fff-flex direction="column" gap="4">
+      <fff-list-item
+        size="large"
+        .avatar=${{
+          src: '/src/images/AlbumArt_{B5020207-474E-4720-B8A7-C6073790C400}_Large.jpg',
+        }}
+        label="センチメンタル通り"
+        description="Hachimitsupai"
+      ></fff-list-item>
 
-        <fff-radio-group
-          label="옵션"
-          hide-label
-          name="cart-option"
-          value="lifetime"
-          .options=${cartOptions}
-        ></fff-radio-group>
+      <fff-radio-group
+        label="옵션"
+        hide-label
+        name="cart-option"
+        value="lifetime"
+        .options=${cartOptions}
+      ></fff-radio-group>
 
-        <fff-quantity-field
-          id="cart-quantity"
-          value="1"
-          min="1"
-          max="99"
-          label="수량"
-        ></fff-quantity-field>
+      <fff-quantity-field
+        id="cart-quantity"
+        value="1"
+        min="1"
+        max="99"
+        label="수량"
+      ></fff-quantity-field>
 
-        <fff-separator></fff-separator>
+      <fff-separator></fff-separator>
 
-        <fff-heading level="2">결제 금액</fff-heading>
-        <fff-order-price-summary
-          id="cart-summary"
-          subtotal="₩ 16,000"
-          shipping="무료"
-          total="₩ 16,000"
-        ></fff-order-price-summary>
+      <fff-heading level="2">결제 금액</fff-heading>
+      <fff-order-price-summary
+        id="cart-summary"
+        subtotal="₩ 16,000"
+        shipping="무료"
+        total="₩ 16,000"
+      ></fff-order-price-summary>
 
-        <fff-paragraph>미국 내 $40 이상 주문은 무료로 배송됩니다.</fff-paragraph>
-        <fff-button variant="primary" size="large" full-width>결제하기</fff-button>
-      </fff-flex>
-    </fff-sheet-body>
+      <fff-paragraph>미국 내 $40 이상 주문은 무료로 배송됩니다.</fff-paragraph>
+      <fff-button variant="primary" size="large" full-width>결제하기</fff-button>
+    </fff-flex>
   </fff-sheet>
 `
 
