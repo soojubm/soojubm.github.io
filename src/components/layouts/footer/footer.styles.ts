@@ -6,7 +6,7 @@ export const footerStyles = css`
   }
 
   .footer {
-    padding: 2rem var(--layout-padding-inline);
+    padding: var(--space-8) var(--layout-padding-inline);
     padding-left: var(--sidebar-content-shift);
     margin: 0 auto;
     position: relative;

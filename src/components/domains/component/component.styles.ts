@@ -74,7 +74,7 @@ export const componentPropsStyles = [
     }
     .component-props-more {
       display: flex;
-      padding: 0.75rem var(--component-content-padding-inline) 2rem;
+      padding: var(--space-3) var(--component-content-padding-inline) var(--space-8);
       background-color: inherit;
       position: absolute;
       left: 0;

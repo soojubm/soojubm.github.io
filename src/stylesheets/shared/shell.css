@@ -8,7 +8,7 @@
 
 .offline {
   margin: 0 auto;
-  padding: 0.5rem 1rem;
+  padding: var(--space-2) var(--space-4);
   border-radius: var(--border-radius);
   background: var(--background-danger-color);
   color: var(--foreground-on-strong-color);

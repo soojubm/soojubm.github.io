@@ -75,7 +75,7 @@ export const tabsStyles = css`
       display: flex;
       align-items: center;
       justify-content: center;
-      top: -0.25rem;
+      top: var(--space-1-minus);
       height: var(--size-16);
     }
   }

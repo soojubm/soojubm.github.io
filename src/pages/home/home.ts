@@ -257,7 +257,7 @@ const main = html`
     <section class="tagline-section" style="margin-bottom:1rem;">
       <h1 class="visually-hidden" lang="en">${taglineHeading}</h1>
       <!-- <span class="tagline-mark" aria-hidden="true"><span class="tagline-mark-text">fff</span></span> -->
-      <div style="border-top:var(--home-border);padding:1rem 0;">
+      <div style="border-top:var(--home-border);padding:var(--space-4) 0;">
         <fff-tagline aria-hidden="true">
           <span data-reveal style=${styleMap({
             '--tagline-chars': String('Fewer decisions'.length),
@@ -267,7 +267,7 @@ const main = html`
         </fff-tagline>
       </div>
       <div
-        style="border-top:var(--home-border);border-bottom:var(--home-border);text-align:right;padding:1rem 0;"
+        style="border-top:var(--home-border);border-bottom:var(--home-border);text-align:right;padding:var(--space-4) 0;"
       >
         <fff-tagline aria-hidden="true">
           <span data-reveal style=${styleMap({

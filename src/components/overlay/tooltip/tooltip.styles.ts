@@ -28,7 +28,7 @@ export const tooltipTriggerStyles = css`
 export const tooltipBubbleStyles = css`
   :host {
     --tooltip-bubble-max-width: 280px;
-    --tooltip-bubble-padding: 0.5rem var(--space-3);
+    --tooltip-bubble-padding: var(--space-2) var(--space-3);
     --tooltip-bubble-border-radius: var(--border-radius);
     --tooltip-bubble-background-color: var(--background-strong-color);
     --tooltip-bubble-text-color: var(--foreground-on-strong-color);
