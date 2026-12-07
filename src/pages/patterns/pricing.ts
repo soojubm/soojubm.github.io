@@ -6,6 +6,8 @@ import type { PricingCard } from '@/components/domains/pricing/pricing-card'
 import { ICON_NAMES } from '@/components/common'
 import { renderPage } from '@/components/layouts/base-layouts'
 
+import './section-heading.css'
+
 type BillingCycle = 'monthly' | 'yearly'
 type PlanName = 'Free' | 'Pro' | 'Team'
 
@@ -32,6 +34,13 @@ interface ComparisonRow {
 interface FaqItem {
   question: string
   answer: string
+}
+
+interface FaqCategory {
+  icon: string
+  label: string
+  description: string
+  items: FaqItem[]
 }
 
 const defaultCycle: BillingCycle = 'monthly'
@@ -96,29 +105,83 @@ const comparisonRows: ComparisonRow[] = [
   { feature: '답변 시간', values: { Free: false, Pro: '2영업일', Team: '1영업일' } },
 ]
 
-const faqItems: FaqItem[] = [
+const faqCategories: FaqCategory[] = [
   {
-    question: '무료 요금제로 만든 서비스도 상업적으로 써도 되나요?',
-    answer:
-      '네. 기본 컴포넌트는 요금제와 관계없이 상업 프로젝트에 쓸 수 있습니다. 다만 유료 요금제의 템플릿과 디자인 키트를 그대로 다시 판매하거나 배포할 수는 없습니다.',
+    icon: ICON_NAMES.DOCUMENT_CHECK,
+    label: '요금제',
+    description: '이용 범위와 변경',
+    items: [
+      {
+        question: '무료 요금제로 만든 서비스도 상업적으로 써도 되나요?',
+        answer:
+          '네. 기본 컴포넌트는 요금제와 관계없이 상업 프로젝트에 쓸 수 있습니다. 다만 유료 요금제의 템플릿과 디자인 키트를 그대로 다시 판매하거나 배포할 수는 없습니다.',
+      },
+      {
+        question: '구독을 해지하면 이미 만든 화면은 어떻게 되나요?',
+        answer:
+          '구독 기간에 받은 템플릿과 디자인 키트로 만든 화면은 해지한 뒤에도 계속 쓸 수 있습니다. 새로 나오는 템플릿과 업데이트, 지원만 받을 수 없게 됩니다.',
+      },
+      {
+        question: '쓰던 요금제를 중간에 바꿀 수 있나요?',
+        answer:
+          '상위 요금제로 바꾸면 바로 적용되고, 남은 기간만큼 차액을 계산해 청구합니다. 하위 요금제로 바꾸면 다음 결제일부터 적용됩니다.',
+      },
+    ],
   },
   {
-    question: '구독을 해지하면 이미 만든 화면은 어떻게 되나요?',
-    answer:
-      '구독 기간에 받은 템플릿과 디자인 키트로 만든 화면은 해지한 뒤에도 계속 쓸 수 있습니다. 새로 나오는 템플릿과 업데이트, 지원만 받을 수 없게 됩니다.',
+    icon: ICON_NAMES.USER,
+    label: '계정',
+    description: '이메일과 비밀번호',
+    items: [
+      {
+        question: '이메일 주소를 변경하고 싶어요.',
+        answer: '마이페이지 → 계정 설정 → 이메일 변경에서 인증 후 변경할 수 있습니다.',
+      },
+      {
+        question: '비밀번호를 잊어버렸어요.',
+        answer: '로그인 화면의 비밀번호 찾기에서 가입한 이메일로 재설정 링크를 받을 수 있습니다.',
+      },
+    ],
   },
   {
-    question: '쓰던 요금제를 중간에 바꿀 수 있나요?',
-    answer:
-      '상위 요금제로 바꾸면 바로 적용되고, 남은 기간만큼 차액을 계산해 청구합니다. 하위 요금제로 바꾸면 다음 결제일부터 적용됩니다.',
+    icon: ICON_NAMES.CREDIT_CARD,
+    label: '주문·결제',
+    description: '주문 취소와 영수증',
+    items: [
+      {
+        question: '주문을 취소하고 싶어요.',
+        answer:
+          '배송 준비 전까지는 마이페이지 → 주문 내역에서 직접 취소할 수 있습니다. 이후에는 고객센터로 문의해 주세요.',
+      },
+      {
+        question: '결제한 뒤에도 환불받을 수 있나요?',
+        answer: '결제 후 7일 안에 템플릿이나 디자인 키트를 내려받지 않았다면 전액 환불해 드립니다.',
+      },
+      {
+        question: '결제 영수증은 어디서 확인하나요?',
+        answer: '마이페이지 → 결제 내역에서 영수증을 확인하고 다운로드할 수 있습니다.',
+      },
+      {
+        question: '세금계산서를 발행받을 수 있나요?',
+        answer: '결제 설정에 사업자 정보를 등록하면 결제할 때마다 세금계산서가 발행됩니다.',
+      },
+    ],
   },
   {
-    question: '결제한 뒤에도 환불받을 수 있나요?',
-    answer: '결제 후 7일 안에 템플릿이나 디자인 키트를 내려받지 않았다면 전액 환불해 드립니다.',
-  },
-  {
-    question: '세금계산서를 발행받을 수 있나요?',
-    answer: '결제 설정에 사업자 정보를 등록하면 결제할 때마다 세금계산서가 발행됩니다.',
+    icon: ICON_NAMES.DELIVERY,
+    label: '배송',
+    description: '배송 기간과 배송지',
+    items: [
+      {
+        question: '배송은 얼마나 걸리나요?',
+        answer:
+          '결제 완료 후 평균 2~3일 이내에 배송됩니다. 도서산간 지역은 1~2일 추가될 수 있습니다.',
+      },
+      {
+        question: '배송지를 변경할 수 있나요?',
+        answer: '상품 준비 중 상태까지는 마이페이지에서 배송지를 변경할 수 있습니다.',
+      },
+    ],
   },
 ]
 
@@ -187,10 +250,28 @@ const renderComparisonRow = ({ feature, values }: ComparisonRow) => html`
   </tr>
 `
 
-const renderFaqItem = ({ question, answer }: FaqItem) => html`
-  <fff-faq-item question=${question}>
-    <fff-paragraph>${answer}</fff-paragraph>
-  </fff-faq-item>
+// 섹션 제목 "자주 묻는 질문"이 h2라서 분류는 h3, 질문은 h4로 한 단계씩 내린다.
+const renderFaqCategory = ({ icon, label, description, items }: FaqCategory) => html`
+  <fff-flex direction="column" gap="2">
+    <h3>
+      <fff-list-item
+        .avatar=${{ variant: 'tertiary' }}
+        size="medium"
+        icon=${icon}
+        label=${label}
+        description=${description}
+      ></fff-list-item>
+    </h3>
+    <fff-faq-list>
+      ${items.map(
+        ({ question, answer }) => html`
+          <fff-faq-item question=${question} heading-level="4">
+            <fff-paragraph>${answer}</fff-paragraph>
+          </fff-faq-item>
+        `,
+      )}
+    </fff-faq-list>
+  </fff-flex>
 `
 
 const handleContactClick = () => {
@@ -231,7 +312,9 @@ const main = html`
 
       <fff-flex direction="column" gap="4">
         <fff-text-block level="2" heading="자주 묻는 질문"></fff-text-block>
-        <fff-faq-list>${faqItems.map(renderFaqItem)}</fff-faq-list>
+        <fff-content-section-list size="small">
+          ${faqCategories.map(renderFaqCategory)}
+        </fff-content-section-list>
       </fff-flex>
 
       <fff-banner
