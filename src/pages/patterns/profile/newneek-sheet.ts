@@ -4,8 +4,7 @@ import '../cta-arrow.css'
 import './newneek-sheet.css'
 
 export const newneekSheet = html`
-  <fff-sheet id="sheet-newneek" placement="bottom" width="large" height="90vh">
-    <fff-sheet-header heading="뉴닉"></fff-sheet-header>
+  <fff-sheet id="sheet-newneek" placement="bottom" width="large" height="90vh" heading="뉴닉">
     <fff-sheet-body>
       <fff-flex direction="column" gap="section">
         <div class="home-mangrove">

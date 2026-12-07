@@ -7,7 +7,7 @@ import { PortalController } from '@/controllers/portal-controller'
 import { ScrollLockController } from '@/controllers/scroll-lock-controller'
 import { getDeepActiveElement } from '@/utils'
 
-type Host = ReactiveControllerHost & HTMLElement & OpenState
+type Host = ReactiveControllerHost & HTMLElement & OpenState & { heading?: string }
 
 // 모달이 겹쳐 열려도 아래쪽 표면과 본문이 위 표면이 닫히는 순서와 무관하게 풀리도록, 요소마다 inert를 건 표면의 수를 센다.
 // 이미 inert인 요소(닫힌 사이드바 등)는 그 요소가 상태를 소유하므로 세지 않고 건드리지 않는다.
@@ -46,6 +46,7 @@ interface SheetControllerOptions {
  * viewport 기준 modal 표면(fff-sheet, fff-dialog)을 트리거로 열고, portal로 옮기고, 스크롤을 잠그고,
  * ESC와 closeOnBackdrop을 켠 배경 클릭으로 닫아 주는 ReactiveController.
  * 트리거는 aria-controls로 컴포넌트를 가리키는 요소이며, 열림 상태는 컴포넌트의 `open`을 따른다.
+ * 컴포넌트의 `heading`은 표면의 접근성 이름이 된다.
  * 열린 동안 나머지 화면을 inert로 만들어 포커스를 표면 안에 가두고, 닫히면 연 요소로 돌려준다.
  */
 export class SheetController implements ReactiveController {
@@ -53,6 +54,7 @@ export class SheetController implements ReactiveController {
   private wasOpen = false
   private returnFocusElement?: HTMLElement
   private inertElements: HTMLElement[] = []
+  private labelledHeading?: string
 
   constructor(private host: Host, private options: SheetControllerOptions) {
     this.scrollLock = new ScrollLockController(host)
@@ -71,6 +73,10 @@ export class SheetController implements ReactiveController {
     if (!this.host.hasAttribute('tabindex')) this.host.tabIndex = -1
   }
 
+  hostUpdate() {
+    this.syncLabel()
+  }
+
   hostDisconnected() {
     if (this.wasOpen) this.releaseFocus()
   }
@@ -87,6 +93,18 @@ export class SheetController implements ReactiveController {
     }
 
     this.releaseFocus()
+  }
+
+  // 제목이 shadow 안에 있어 aria-labelledby가 닿지 않으므로 이름을 host에 옮긴다.
+  private syncLabel() {
+    const { heading } = this.host
+    if (heading === this.labelledHeading) return
+
+    if (heading) this.host.setAttribute('aria-label', heading)
+    // 처음부터 제목이 없으면 사용하는 쪽이 준 aria-label을 그대로 둔다.
+    else if (this.labelledHeading) this.host.removeAttribute('aria-label')
+
+    this.labelledHeading = heading
   }
 
   private trapFocus() {

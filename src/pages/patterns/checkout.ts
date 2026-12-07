@@ -220,8 +220,12 @@ const main = html`
     </fff-flex>
   </fff-main>
 
-  <fff-sheet id="shipping-sheet" placement="bottom">
-    <fff-sheet-header heading="배송지 등록"></fff-sheet-header>
+  <fff-sheet
+    id="shipping-sheet"
+    placement="bottom"
+    heading="배송지 등록"
+    .primaryAction=${{ label: '배송지 등록', onClick: closeShippingSheet }}
+  >
     <fff-sheet-body>
       <fff-flex direction="column" gap="6">
         <fff-flex direction="column" gap="3">
@@ -261,9 +265,6 @@ const main = html`
         <fff-checkbox size="large">개인정보 수집 및 이용 동의</fff-checkbox>
       </fff-flex>
     </fff-sheet-body>
-    <fff-sheet-footer
-      .primaryAction=${{ label: '배송지 등록', onClick: closeShippingSheet }}
-    ></fff-sheet-footer>
   </fff-sheet>
 `
 

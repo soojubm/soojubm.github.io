@@ -1,8 +1,13 @@
 import { html } from 'lit'
 
 export const worksSheet = html`
-  <fff-sheet id="sheet-etc-works" placement="bottom" width="large" height="90vh">
-    <fff-sheet-header heading="스터디움 프로모션 웹사이트"></fff-sheet-header>
+  <fff-sheet
+    id="sheet-etc-works"
+    placement="bottom"
+    width="large"
+    height="90vh"
+    heading="스터디움 프로모션 웹사이트"
+  >
     <fff-sheet-body>
       <fff-flex direction="column" gap="3">
         <fff-image
@@ -34,8 +39,7 @@ export const worksSheet = html`
 `
 
 export const letteringSheet = html`
-  <fff-sheet id="sheet-lettering" placement="bottom" width="large" height="90vh">
-    <fff-sheet-header heading="레터링"></fff-sheet-header>
+  <fff-sheet id="sheet-lettering" placement="bottom" width="large" height="90vh" heading="레터링">
     <fff-sheet-body>
       <fff-flex direction="column" gap="3">
         <fff-image
@@ -50,8 +54,13 @@ export const letteringSheet = html`
 `
 
 export const flatSitemapSheet = html`
-  <fff-sheet id="sheet-flat_sitemap" placement="bottom" width="large" height="90vh">
-    <fff-sheet-header heading='"Flat" Site Architecture'></fff-sheet-header>
+  <fff-sheet
+    id="sheet-flat_sitemap"
+    placement="bottom"
+    width="large"
+    height="90vh"
+    heading='"Flat" Site Architecture'
+  >
     <fff-sheet-body>
       <fff-flex direction="column" gap="3">
         <fff-text-block

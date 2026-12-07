@@ -1,7 +1,7 @@
 import { LitElement, html, nothing } from 'lit'
 import { customElement, property, query } from 'lit/decorators.js'
 
-import type { AriaBoolean } from '@/types'
+import type { ActionConfig, AriaBoolean } from '@/types'
 
 import {
   sheetPositionStyles,
@@ -10,6 +10,8 @@ import {
   type ViewportPlacementType,
 } from '@/components/overlay/overlay.styles'
 import '@/components/overlay/backdrop/backdrop'
+import '@/components/overlay/sheet/sheet-header'
+import '@/components/overlay/sheet/sheet-footer'
 import { SheetController } from '@/controllers/sheet-controller'
 import { withOpenState } from '@/utils/open-state'
 
@@ -27,6 +29,9 @@ export class Sheet extends withOpenState(LitElement) {
   @property({ type: String, reflect: true }) placement: SheetPlacement = 'bottom'
   @property({ type: String, reflect: true }) width: SheetWidth = 'small'
   @property({ type: String }) height?: string
+  @property({ type: String }) heading?: string
+  @property({ attribute: false }) primaryAction?: ActionConfig
+  @property({ attribute: false }) secondaryAction?: ActionConfig
   @property({ type: Boolean, reflect: true, attribute: 'full-width' }) fullWidth = false
   @query('.panel') private sheetEl!: HTMLElement
   private dragging = false
@@ -45,8 +50,9 @@ export class Sheet extends withOpenState(LitElement) {
     return html`
       <fff-backdrop></fff-backdrop>
       <aside class="panel" ?open=${this.open}>
-        ${this.renderDragHandle()}
+        ${this.renderDragHandle()} ${this.renderHeader()}
         <slot></slot>
+        ${this.renderFooter()}
       </aside>
     `
   }
@@ -66,6 +72,30 @@ export class Sheet extends withOpenState(LitElement) {
     `
   }
 
+  // 빈 제목도 닫기 버튼은 필요하므로, heading을 아예 주지 않은 sheet만 header를 뺀다.
+  private renderHeader() {
+    if (this.heading === undefined) return nothing
+
+    return html`
+      <fff-sheet-header heading=${this.heading} @close=${this.handleHeaderClose}></fff-sheet-header>
+    `
+  }
+
+  private renderFooter() {
+    if (!this.primaryAction && !this.secondaryAction) return nothing
+
+    return html`
+      <fff-sheet-footer
+        .primaryAction=${this.primaryAction}
+        .secondaryAction=${this.secondaryAction}
+      ></fff-sheet-footer>
+    `
+  }
+
+  private handleHeaderClose = (e: Event) => {
+    e.stopPropagation()
+    this.close()
+  }
   private handleDragStart = (e: PointerEvent) => {
     ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
     this.dragging = true

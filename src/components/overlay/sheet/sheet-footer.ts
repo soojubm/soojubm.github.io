@@ -10,7 +10,9 @@ import '@/components/common'
 @customElement('fff-sheet-footer')
 export class SheetFooter extends LitElement {
   static styles = sheetFooterStyles
+  /** @internal */
   @property({ attribute: false }) primaryAction?: ActionConfig
+  /** @internal */
   @property({ attribute: false }) secondaryAction?: ActionConfig
 
   render() {

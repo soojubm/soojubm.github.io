@@ -6,13 +6,10 @@ import type {
   ComponentReferenceItemData,
   ComponentRelatedItemData,
 } from '@/components/domains/component'
+import type { ActionConfig } from '@/types'
 
 import { ICON_NAMES } from '@/components/common'
-import {
-  componentPropsOf,
-  openStateMethods,
-  subComponentPropsOf,
-} from '@/components/domains/component'
+import { componentPropsOf, openStateMethods } from '@/components/domains/component'
 import { renderPage } from '@/components/layouts/base-layouts'
 
 const relatedComponents: ComponentRelatedItemData[] = [
@@ -50,8 +47,6 @@ const componentReferences: ComponentReferenceItemData[] = [
 
 const componentProps: ComponentPropItemData[] = [
   ...componentPropsOf('fff-sheet'),
-  ...subComponentPropsOf('fff-sheet-header'),
-  ...subComponentPropsOf('fff-sheet-footer'),
   ...openStateMethods,
   { name: 'toggle', type: 'CustomEvent<{ open: boolean }>', kind: 'event' },
 ]
@@ -69,13 +64,23 @@ const componentFeatures: ComponentFeatureItem[] = [
   },
 ]
 
+const primaryAction: ActionConfig = { label: '저장', onClick: () => {} }
+const secondaryAction: ActionConfig = { label: '취소', onClick: () => {} }
+const showResultsAction: ActionConfig = { label: '숙소 25개 표시', onClick: () => {} }
+const resetAction: ActionConfig = { label: '초기화', onClick: () => {} }
+
 const exampleCode = `<fff-button aria-controls="bottom-sheet" aria-haspopup="dialog">Bottom</fff-button>
-<fff-sheet id="bottom-sheet" placement="bottom" height="360px">
-  <fff-sheet-header heading="Bottom Sheet"></fff-sheet-header>
+<fff-sheet
+  id="bottom-sheet"
+  placement="bottom"
+  height="360px"
+  heading="Bottom Sheet"
+  .primaryAction=\${primaryAction}
+  .secondaryAction=\${secondaryAction}
+>
   <fff-sheet-body>
     <fff-paragraph>콘텐츠</fff-paragraph>
   </fff-sheet-body>
-  <fff-sheet-footer></fff-sheet-footer>
 </fff-sheet>`
 
 renderPage(sheetPageTemplate())
@@ -141,16 +146,21 @@ function sheetExampleTemplate() {
       <fff-button aria-controls="right-sheet" aria-haspopup="dialog">Right</fff-button>
     </fff-button-group>
 
-    <fff-sheet id="top-sheet" placement="top">
-      <fff-sheet-header heading="Top Sheet"></fff-sheet-header>
+    <fff-sheet id="top-sheet" placement="top" heading="Top Sheet">
       <fff-sheet-body>
         <fff-paragraph>
           상단 트리거에서 여는 검색·알림처럼 시작점이 위쪽인 흐름에 씁니다.
         </fff-paragraph>
       </fff-sheet-body>
     </fff-sheet>
-    <fff-sheet id="bottom-sheet" placement="bottom" height="360px">
-      <fff-sheet-header heading="Bottom Sheet"></fff-sheet-header>
+    <fff-sheet
+      id="bottom-sheet"
+      placement="bottom"
+      height="360px"
+      heading="Bottom Sheet"
+      .primaryAction=${primaryAction}
+      .secondaryAction=${secondaryAction}
+    >
       <fff-sheet-body>
         <fff-menu-item-group size="large">
           <fff-menu-item-action size="medium" label="검색"></fff-menu-item-action>
@@ -162,17 +172,11 @@ function sheetExampleTemplate() {
           <fff-menu-item-action size="medium" label="삭제" destructive></fff-menu-item-action>
         </fff-menu-item-group>
       </fff-sheet-body>
-      <fff-sheet-footer
-        .primaryAction=${{ label: '저장', onClick: () => {} }}
-        .secondaryAction=${{ label: '취소', onClick: () => {} }}
-      ></fff-sheet-footer>
     </fff-sheet>
-    <fff-sheet id="left-sheet" placement="left">
-      <fff-sheet-header heading="Left Sheet"></fff-sheet-header>
+    <fff-sheet id="left-sheet" placement="left" heading="Left Sheet">
       <fff-sheet-body><fff-paragraph>왼쪽 패널 콘텐츠</fff-paragraph></fff-sheet-body>
     </fff-sheet>
-    <fff-sheet id="right-sheet" placement="right">
-      <fff-sheet-header heading="Right Sheet"></fff-sheet-header>
+    <fff-sheet id="right-sheet" placement="right" heading="Right Sheet">
       <fff-sheet-body><fff-paragraph>오른쪽 패널 콘텐츠</fff-paragraph></fff-sheet-body>
     </fff-sheet>
   `
@@ -186,8 +190,13 @@ function filterSheetTemplate() {
       aria-controls="filter-sheet"
       aria-haspopup="dialog"
     ></fff-icon-button>
-    <fff-sheet placement="bottom" id="filter-sheet">
-      <fff-sheet-header heading="필터"></fff-sheet-header>
+    <fff-sheet
+      placement="bottom"
+      id="filter-sheet"
+      heading="필터"
+      .primaryAction=${showResultsAction}
+      .secondaryAction=${resetAction}
+    >
       <fff-sheet-body>
         <form>
           <fff-form-fieldset aria-label="필터" gap="6">
@@ -232,10 +241,6 @@ function filterSheetTemplate() {
           </fff-form-fieldset>
         </form>
       </fff-sheet-body>
-      <fff-sheet-footer
-        .primaryAction=${{ label: '숙소 25개 표시', onClick: () => {} }}
-        .secondaryAction=${{ label: '초기화', onClick: () => {} }}
-      ></fff-sheet-footer>
     </fff-sheet>
   `
 }

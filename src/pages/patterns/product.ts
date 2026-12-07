@@ -386,8 +386,7 @@ const main = html`
     </fff-product-purchase-bar>
   </fff-fixed-bottom>
 
-  <fff-sheet id="cart-sheet" placement="right">
-    <fff-sheet-header heading="장바구니"></fff-sheet-header>
+  <fff-sheet id="cart-sheet" placement="right" heading="장바구니">
     <fff-sheet-body>
       <fff-flex direction="column" gap="4">
         <fff-list-item

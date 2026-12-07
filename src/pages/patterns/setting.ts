@@ -324,8 +324,12 @@ const main = html`
     </fff-flex>
   </fff-main>
 
-  <fff-sheet id="sheet-profile" placement="bottom">
-    <fff-sheet-header heading="프로필 정보 수정"></fff-sheet-header>
+  <fff-sheet
+    id="sheet-profile"
+    placement="bottom"
+    heading="프로필 정보 수정"
+    .primaryAction=${{ label: '완료', onClick: closeProfileSheet }}
+  >
     <fff-sheet-body>
       <form>
         <fff-flex direction="column" gap="3">
@@ -351,9 +355,6 @@ const main = html`
         </fff-flex>
       </form>
     </fff-sheet-body>
-    <fff-sheet-footer
-      .primaryAction=${{ label: '완료', onClick: closeProfileSheet }}
-    ></fff-sheet-footer>
   </fff-sheet>
 `
 
