@@ -6,6 +6,8 @@ import { ICON_NAMES } from '@/components/common'
 import { renderPage } from '@/components/layouts/base-layouts'
 import { findSitemapItem } from '@/sitemap'
 
+import './setting.css'
+
 const closeProfileSheet = () => {
   document.querySelector<Sheet>('#sheet-profile')?.close()
 }
@@ -36,13 +38,15 @@ const main = html`
 
     <fff-flex direction="column" gap="8">
       <fff-flex direction="column" gap="2">
-        <fff-list-item
-          .avatar=${{ variant: 'tertiary' }}
-          size="medium"
-          icon=${ICON_NAMES.USER}
-          label="계정 정보"
-          description="로그인에 사용하는 이메일과 비밀번호"
-        ></fff-list-item>
+        <h2>
+          <fff-list-item
+            .avatar=${{ variant: 'tertiary' }}
+            size="medium"
+            icon=${ICON_NAMES.USER}
+            label="계정 정보"
+            description="로그인에 사용하는 이메일과 비밀번호"
+          ></fff-list-item>
+        </h2>
         <fff-surface variant="paper" radius="large" bleed="narrow">
           <fff-menu-item-group>
             <fff-menu-item-link
@@ -62,13 +66,15 @@ const main = html`
       </fff-flex>
 
       <fff-flex direction="column" gap="2">
-        <fff-list-item
-          .avatar=${{ variant: 'tertiary' }}
-          size="medium"
-          icon=${ICON_NAMES.USER}
-          label="프로필 정보"
-          description="닉네임, 성별"
-        ></fff-list-item>
+        <h2>
+          <fff-list-item
+            .avatar=${{ variant: 'tertiary' }}
+            size="medium"
+            icon=${ICON_NAMES.USER}
+            label="프로필 정보"
+            description="닉네임, 성별"
+          ></fff-list-item>
+        </h2>
         <fff-surface variant="paper" radius="large" bleed="narrow">
           <fff-menu-item-group>
             <fff-menu-item-action
@@ -90,13 +96,15 @@ const main = html`
       </fff-flex>
 
       <fff-flex direction="column" gap="2">
-        <fff-list-item
-          .avatar=${{ variant: 'tertiary' }}
-          size="medium"
-          icon=${ICON_NAMES.DELIVERY}
-          label="서비스 설정"
-          description="배송지, 관심분야, 뉴스레터"
-        ></fff-list-item>
+        <h2>
+          <fff-list-item
+            .avatar=${{ variant: 'tertiary' }}
+            size="medium"
+            icon=${ICON_NAMES.DELIVERY}
+            label="서비스 설정"
+            description="배송지, 관심분야, 뉴스레터"
+          ></fff-list-item>
+        </h2>
         <fff-surface variant="paper" radius="large" bleed="narrow">
           <fff-setting-item
             label="배송지"
@@ -128,13 +136,15 @@ const main = html`
       </fff-flex>
 
       <fff-flex direction="column" gap="2">
-        <fff-list-item
-          .avatar=${{ variant: 'tertiary' }}
-          size="medium"
-          icon=${ICON_NAMES.NOTIFICATION}
-          label="알림"
-          description="소식을 받는 방법"
-        ></fff-list-item>
+        <h2>
+          <fff-list-item
+            .avatar=${{ variant: 'tertiary' }}
+            size="medium"
+            icon=${ICON_NAMES.NOTIFICATION}
+            label="알림"
+            description="소식을 받는 방법"
+          ></fff-list-item>
+        </h2>
         <fff-surface variant="paper" radius="large" bleed="narrow">
           <fff-menu-item-group>
             <fff-menu-item-switch
@@ -159,13 +169,15 @@ const main = html`
       </fff-flex>
 
       <fff-flex direction="column" gap="2">
-        <fff-list-item
-          .avatar=${{ variant: 'tertiary' }}
-          size="medium"
-          icon=${ICON_NAMES.PALETTE}
-          label="화면"
-          description="테마, 언어"
-        ></fff-list-item>
+        <h2>
+          <fff-list-item
+            .avatar=${{ variant: 'tertiary' }}
+            size="medium"
+            icon=${ICON_NAMES.PALETTE}
+            label="화면"
+            description="테마, 언어"
+          ></fff-list-item>
+        </h2>
         <fff-surface variant="paper" radius="large" bleed="narrow">
           <fff-setting-item
             .avatar=${{ variant: 'tertiary' }}
@@ -195,13 +207,15 @@ const main = html`
       </fff-flex>
 
       <fff-flex direction="column" gap="2">
-        <fff-list-item
-          .avatar=${{ variant: 'tertiary' }}
-          size="medium"
-          icon=${ICON_NAMES.EXTERNAL_LINK}
-          label="소셜 네트워크로 로그인"
-          description="연동한 소셜 계정으로 간편하게 로그인"
-        ></fff-list-item>
+        <h2>
+          <fff-list-item
+            .avatar=${{ variant: 'tertiary' }}
+            size="medium"
+            icon=${ICON_NAMES.EXTERNAL_LINK}
+            label="소셜 네트워크로 로그인"
+            description="연동한 소셜 계정으로 간편하게 로그인"
+          ></fff-list-item>
+        </h2>
         <fff-surface variant="paper" radius="large" bleed="narrow">
           <fff-setting-item
             .avatar=${{ variant: 'tertiary' }}
@@ -229,13 +243,15 @@ const main = html`
       </fff-flex>
 
       <fff-flex direction="column" gap="2">
-        <fff-list-item
-          .avatar=${{ variant: 'tertiary' }}
-          size="medium"
-          icon=${ICON_NAMES.CREDIT_CARD}
-          label="구독 정보"
-          description="멤버십, 결제수단, 청구서 등"
-        ></fff-list-item>
+        <h2>
+          <fff-list-item
+            .avatar=${{ variant: 'tertiary' }}
+            size="medium"
+            icon=${ICON_NAMES.CREDIT_CARD}
+            label="구독 정보"
+            description="멤버십, 결제수단, 청구서 등"
+          ></fff-list-item>
+        </h2>
         <fff-surface variant="paper" radius="large" bleed="narrow">
           <fff-flex direction="column">
             <fff-setting-item icon=${ICON_NAMES.CREDIT_CARD} label="Premium 개인">
@@ -255,13 +271,15 @@ const main = html`
       </fff-flex>
 
       <fff-flex direction="column" gap="2">
-        <fff-list-item
-          .avatar=${{ variant: 'tertiary' }}
-          size="medium"
-          icon=${ICON_NAMES.INFO}
-          label="정보·지원"
-          description="약관과 도움말"
-        ></fff-list-item>
+        <h2>
+          <fff-list-item
+            .avatar=${{ variant: 'tertiary' }}
+            size="medium"
+            icon=${ICON_NAMES.INFO}
+            label="정보·지원"
+            description="약관과 도움말"
+          ></fff-list-item>
+        </h2>
         <fff-surface variant="paper" radius="large" bleed="narrow">
           <fff-flex direction="column">
             <fff-menu-item-group>
@@ -280,13 +298,15 @@ const main = html`
       </fff-flex>
 
       <fff-flex direction="column" gap="2">
-        <fff-list-item
-          .avatar=${{ variant: 'tertiary' }}
-          size="medium"
-          icon=${ICON_NAMES.LOCK}
-          label="계정 관리"
-          description="로그아웃, 계정 비활성화"
-        ></fff-list-item>
+        <h2>
+          <fff-list-item
+            .avatar=${{ variant: 'tertiary' }}
+            size="medium"
+            icon=${ICON_NAMES.LOCK}
+            label="계정 관리"
+            description="로그아웃, 계정 비활성화"
+          ></fff-list-item>
+        </h2>
         <fff-surface variant="paper" radius="large" bleed="narrow">
           <fff-setting-item
             label="계정 비활성화"
