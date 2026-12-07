@@ -42,7 +42,8 @@ const sizeCode = `<fff-textfield placeholder="Default"></fff-textfield>
 <fff-textfield size="small" placeholder="Small"></fff-textfield>`
 
 const labelCode = `<fff-textfield label="이메일" placeholder="name@example.com"></fff-textfield>
-<fff-textfield label="이메일" description="..." placeholder="name@example.com"></fff-textfield>`
+<fff-textfield label="이메일" description="..." placeholder="name@example.com"></fff-textfield>
+<fff-textfield label="배송 메시지" placeholder="직접 입력" optional></fff-textfield>`
 
 const iconCode = `<fff-textfield placeholder="name@example.com">
   <fff-icon slot="leading" name="letter"></fff-icon>
@@ -50,9 +51,6 @@ const iconCode = `<fff-textfield placeholder="name@example.com">
 <fff-textfield type="date" placeholder="YYYY. MM. DD.">
   <fff-icon slot="trailing" name="calendar"></fff-icon>
 </fff-textfield>`
-
-const optionalCode = `<fff-textfield label="받는 분" placeholder="이름"></fff-textfield>
-<fff-textfield label="배송 메시지" placeholder="직접 입력" optional></fff-textfield>`
 
 const stateCode = `<fff-textfield placeholder="Placeholder"></fff-textfield>
 <fff-textfield placeholder="Disabled" disabled></fff-textfield>
@@ -75,7 +73,6 @@ const main = html`
           { value: 'size', label: 'Size' },
           { value: 'label', label: 'With Label' },
           { value: 'icon', label: 'With Icon' },
-          { value: 'optional', label: 'Optional' },
           { value: 'state', label: 'State' },
         ]}
       ></fff-tab-list>
@@ -90,13 +87,17 @@ const main = html`
       </fff-tab-panel>
       <fff-tab-panel value="label">
         <fff-component-example>
-          <fff-flex direction="column" gap="3">
-            <fff-textfield label="이메일" placeholder="name@example.com"></fff-textfield>
-            <fff-textfield
-              label="이메일"
-              description="가입 후에는 변경할 수 없어요."
-              placeholder="name@example.com"
-            ></fff-textfield>
+          <fff-flex direction="column" gap="6">
+            <fff-flex direction="column" gap="3">
+              <fff-textfield label="이메일" placeholder="name@example.com"></fff-textfield>
+              <fff-textfield
+                label="이메일"
+                description="가입 후에는 변경할 수 없어요."
+                placeholder="name@example.com"
+              ></fff-textfield>
+              <fff-textfield label="배송 메시지" placeholder="직접 입력" optional></fff-textfield>
+            </fff-flex>
+            <fff-paragraph>텍스트필드는 기본적으로 필수 입력입니다.</fff-paragraph>
           </fff-flex>
         </fff-component-example>
         <fff-component-code .code=${labelCode}></fff-component-code>
@@ -119,18 +120,6 @@ const main = html`
           </fff-flex>
         </fff-component-example>
         <fff-component-code .code=${iconCode}></fff-component-code>
-      </fff-tab-panel>
-      <fff-tab-panel value="optional">
-        <fff-component-example>
-          <fff-flex direction="column" gap="6">
-            <fff-flex direction="column" gap="3">
-              <fff-textfield label="받는 분" placeholder="이름"></fff-textfield>
-              <fff-textfield label="배송 메시지" placeholder="직접 입력" optional></fff-textfield>
-            </fff-flex>
-            <fff-paragraph>텍스트필드는 기본적으로 필수 입력입니다.</fff-paragraph>
-          </fff-flex>
-        </fff-component-example>
-        <fff-component-code .code=${optionalCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="state">
         <fff-component-example>
