@@ -41,6 +41,19 @@ export class Dialog extends withOpenState(LitElement) {
     this.setAttribute('role', 'alertdialog')
   }
 
+  // 제목이 shadow 안에 있어 aria-labelledby가 닿지 않으므로 이름을 host에 옮긴다.
+  protected willUpdate(changed: Map<string, unknown>) {
+    if (!changed.has('heading')) return
+
+    if (this.heading) {
+      this.setAttribute('aria-label', this.heading)
+      return
+    }
+
+    // 처음부터 제목이 없으면 사용하는 쪽이 준 aria-label을 그대로 둔다.
+    if (changed.get('heading')) this.removeAttribute('aria-label')
+  }
+
   render() {
     return html`
       <fff-backdrop></fff-backdrop>

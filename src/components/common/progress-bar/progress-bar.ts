@@ -1,5 +1,6 @@
 import { LitElement, css, html } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
+import { ifDefined } from 'lit/directives/if-defined.js'
 
 @customElement('fff-progress-bar')
 export class ProgressBar extends LitElement {
@@ -43,7 +44,7 @@ export class ProgressBar extends LitElement {
 
   render() {
     return html`
-      <progress value=${this.value ?? ''} max=${this.max} aria-label=${this.label}></progress>
+      <progress value=${ifDefined(this.value)} max=${this.max} aria-label=${this.label}></progress>
     `
   }
 }
