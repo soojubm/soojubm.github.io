@@ -21,7 +21,6 @@ export class TextBlock extends LitElement {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: var(--space-4);
     }
     header {
       display: flex;
@@ -52,7 +51,6 @@ export class TextBlock extends LitElement {
         <fff-heading level=${Number(this.level)}>${this.renderHeadingLines()}</fff-heading>
         ${this.renderDescription()}
       </header>
-      <slot></slot>
     `
   }
 

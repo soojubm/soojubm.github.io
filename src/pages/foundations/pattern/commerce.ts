@@ -46,8 +46,8 @@ export const commercePanel = html`
         고를 수 있습니다.
       </fff-paragraph>
 
-      <fff-text-block
-        level="3"
+      <fff-content-section
+        heading-level="3"
         heading="구매의 단계"
         description="구매는 탐색, 선택, 담기, 결제 순서로 진행하며 단계마다 쓰이는 컴포넌트가 달라집니다."
       >
@@ -75,7 +75,7 @@ export const commercePanel = html`
             <fff-code-tag>fff-order-price-summary</fff-code-tag>
           </fff-tag-group>
         </fff-flex>
-      </fff-text-block>
+      </fff-content-section>
 
       <fff-content-section
         heading-level="3"

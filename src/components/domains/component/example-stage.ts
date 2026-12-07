@@ -14,7 +14,7 @@ export class ExampleStage extends LitElement {
       --surface-border-radius: var(--border-radius-large);
 
       overflow: hidden;
-      /* 왼쪽 정렬 flex 부모(fff-text-block 등) 안에서도 내용 폭으로 줄지 않고 가로를 채운다. */
+      /* 왼쪽 정렬 flex 부모 안에서도 내용 폭으로 줄지 않고 가로를 채운다. */
       align-self: stretch;
     }
 

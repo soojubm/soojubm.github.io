@@ -78,7 +78,7 @@ Shadow DOM 등 기술적 제약을 우회하느라 추가 코드가 20줄 이상
 - **페이지 최상단 제목·설명은 `fff-page-header`를 사용한다.**
 - **텍스트 성격에 맞는 전용 타이포그래피 컴포넌트를 사용한다.** 새 콘텐츠에 raw 텍스트 태그를 쓰지 않는다. 제목과 설명은 text block 컴포넌트로, 연관 메타 정보는 메타 그룹 컴포넌트로 묶고 구조를 임의로 바꾸지 않는다.
 - **`fff-code-tag`의 텍스트는 영어로 쓴다.** 컴포넌트·속성·키·개념처럼 코드의 어휘를 가리키는 이름이라 번역하지 않는다. 예: `Modal`, `Non-modal`, `Tab Key`.
-- **제목 바로 아래 설명이 한 쌍으로 붙으면 `fff-text-block`의 `heading`·`description`으로 쓴다.** `fff-content-section` 안에 `fff-paragraph`를 따로 두어 흉내 내지 않는다. 설명 아래로 본문이 이어지면 `fff-text-block`의 slot에 놓고, 제목 줄에 동작이 필요하거나 구획 단위로 본문을 쌓을 때만 `fff-content-section`을 쓴다.
+- **제목 바로 아래 설명이 한 쌍으로 붙으면 `fff-text-block`의 `heading`·`description`으로 쓴다.** `fff-content-section` 안에 `fff-paragraph`를 따로 두어 흉내 내지 않는다. 설명 아래로 본문이 이어지거나 제목 줄에 동작이 필요하면 `fff-content-section`을 쓴다. `fff-text-block`은 slot을 갖지 않는다.
 - **메타 항목이 둘 이상 나열되면 `fff-meta-item-group`으로 모두 감싼다.** 가로 그룹의 gap은 `2`로 통일한다. 항목이 하나뿐이면 감싸지 않는다.
 - **정보 위계와 텍스트 크기·색상은 제목·본문·핵심 수치 수준의 최소 단계로 구성한다.**
 

@@ -19,6 +19,7 @@ export class ContentSection extends LitElement {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
+      gap: var(--space-4);
     }
 
     .intro {

@@ -526,32 +526,29 @@ const main = html`
 
       <fff-tab-panel value="division">
         <fff-content-section-list>
-          <fff-text-block
-            level="3"
+          <fff-content-section
+            heading-level="3"
             heading="간격의 관계"
             description="가까이 배치된 요소들은 서로 관련된 인상을 줍니다. 요소 사이의 거리가 멀어질수록 그 관계는 약해지고, 충분히 멀어지면 서로 독립된 요소로 읽힙니다."
+            .texts=${[
+              '그룹·리스트 안의 요소는 관계가 강하므로 가장 좁은 간격을 둔다',
+              '섹션 사이는 관계가 약하므로 더 넓은 간격을 둔다',
+              html`
+                구분선도 같은 단계를 따른다. ${code('level')}이 ${code('element')}이면 그룹·리스트
+                안의 요소를, ${code('section')}이면 섹션 사이를 가른다
+              `,
+            ]}
           >
-            <fff-text-list
-              variant="check"
-              .texts=${[
-                '그룹·리스트 안의 요소는 관계가 강하므로 가장 좁은 간격을 둔다',
-                '섹션 사이는 관계가 약하므로 더 넓은 간격을 둔다',
-                html`
-                  구분선도 같은 단계를 따른다. ${code('level')}이 ${code('element')}이면 그룹·리스트
-                  안의 요소를, ${code('section')}이면 섹션 사이를 가른다
-                `,
-              ]}
-            ></fff-text-list>
             ${renderProximityDiagram()}
-          </fff-text-block>
+          </fff-content-section>
 
-          <fff-text-block
-            level="3"
+          <fff-content-section
+            heading-level="3"
             heading=""
             description="덩어리 안의 간격은 덩어리 사이의 간격보다 좁아야 하며, 중첩이 한 단계 바깥으로 나갈수록 간격이 한 단계씩 커집니다. 한 경계에 간격과 구분선을 함께 쓰지 않습니다."
           >
             ${renderSpacingOverview()}
-          </fff-text-block>
+          </fff-content-section>
 
           <fff-grid columns="2" gap="4">
             <fff-term-block

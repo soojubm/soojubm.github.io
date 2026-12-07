@@ -125,8 +125,8 @@ export const searchPanel = html`
         </fff-surface>
       </fff-content-section>
 
-      <fff-text-block
-        level="3"
+      <fff-content-section
+        heading-level="3"
         heading="입력할 때 검색"
         description="결과를 바로 받을 수 있는 검색은 키워드가 바뀔 때마다 실행합니다. 현재 화면의 목록을 좁히거나 미리 받아 둔 색인을 찾을 때처럼 응답이 빨라, 입력하는 동안 결과가 그 자리에서 좁혀집니다."
       >
@@ -160,10 +160,10 @@ export const searchPanel = html`
             `,
           ]}
         ></fff-text-list>
-      </fff-text-block>
+      </fff-content-section>
 
-      <fff-text-block
-        level="3"
+      <fff-content-section
+        heading-level="3"
         heading="제출할 때 검색"
         description="요청마다 비용이 큰 검색은 Enter 키나 검색 버튼을 누를 때 실행합니다. 서버에서 전체 결과를 모아 오므로, 입력 중에는 제안만 보여 주고 결과는 별도 화면에 모읍니다."
       >
@@ -187,7 +187,7 @@ export const searchPanel = html`
             '결과 페이지는 URL로 공유할 수 있게 한다. 같은 URL로 같은 검색 결과를 다시 열 수 있다',
           ]}
         ></fff-text-list>
-      </fff-text-block>
+      </fff-content-section>
 
       <fff-content-section
         heading-level="3"

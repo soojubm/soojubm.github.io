@@ -3,14 +3,25 @@ import { html } from 'lit'
 import type { ComponentPropItemData } from '@/components/domains/component'
 
 import '@/components/domains/component/component-notice'
+import '@/components/domains/ui-placeholder'
 import { componentPropsOf } from '@/components/domains/component'
 import { renderPage } from '@/components/layouts/base-layouts'
 
-const contentSectionCode = `<fff-content-section heading-level="3" heading="액션이 있는 섹션">
-  <fff-link slot="action" href="./post.html">모두 보기</fff-link>
-</fff-content-section>`
+const contentSectionCode = `<fff-content-section-list size="small">
+  <fff-content-section heading-level="3" heading="액션이 있는 섹션">
+    <fff-link slot="action" href="./post.html">모두 보기</fff-link>
+  </fff-content-section>
 
-const textBlockCode = `<fff-text-block level="3" heading="제목" description="..."></fff-text-block>`
+  <fff-content-section heading-level="3" heading="본문이 있는 섹션" description="...">
+    <!-- 설명 아래에 이어지는 본문 -->
+  </fff-content-section>
+
+  <fff-content-section heading-level="3" heading="목록이 있는 섹션" .texts=\${texts}></fff-content-section>
+</fff-content-section-list>`
+
+const textBlockCode = `<fff-text-block level="3" heading="제목" description="..."></fff-text-block>
+
+<fff-text-block level="3" heading="제목" description="..." centered></fff-text-block>`
 
 const sharedStyleNames = [
   'buttonBaseStyles',
@@ -45,6 +56,11 @@ const contentSectionProps: ComponentPropItemData[] = [
   { name: 'slot: action', type: 'HTMLElement', optional: true },
 ]
 
+const contentSectionListProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-content-section-list'),
+  { name: 'slot: default', type: 'HTMLElement', optional: true },
+]
+
 const textBlockProps: ComponentPropItemData[] = componentPropsOf('fff-text-block')
 
 const main = html`
@@ -70,24 +86,39 @@ const main = html`
         description="제목과 본문을 한 구획으로 묶습니다. 제목 줄에 '모두 보기' 같은 동작이 필요하거나 구획을 여러 개 쌓을 때 사용합니다. 제목 단계를 문서 구조에 맞게 지정하면 보조기술 사용자가 제목으로 훑으며 구획을 오갈 수 있습니다."
         .code=${contentSectionCode}
       >
-        <fff-flex direction="column" gap="3">
-          <fff-content-section heading-level="4" heading="액션이 있는 섹션">
+        <fff-content-section-list size="small">
+          <fff-content-section heading-level="3" heading="액션이 있는 섹션">
             <fff-link slot="action" href="./post.html">모두 보기</fff-link>
           </fff-content-section>
-        </fff-flex>
+          <fff-content-section
+            heading-level="3"
+            heading="본문이 있는 섹션"
+            description="설명 아래에 본문이 이어집니다."
+          >
+            <fff-ui-placeholder variant="slot">
+              <fff-text size="12" weight="bold">slot: default — 본문</fff-text>
+            </fff-ui-placeholder>
+          </fff-content-section>
+          <fff-content-section
+            heading-level="3"
+            heading="목록이 있는 섹션"
+            .texts=${['항목마다 한 가지만 씁니다.', '순서가 중요하면 number를 씁니다.']}
+          ></fff-content-section>
+        </fff-content-section-list>
       </fff-component-section>
       <fff-component-props .props=${contentSectionProps}></fff-component-props>
+      <fff-component-props .props=${contentSectionListProps}></fff-component-props>
 
       <fff-component-section
         heading="Text Block"
-        description="제목 바로 아래 설명이 붙는 한 쌍을 놓습니다. 제목 줄에 동작이 필요하거나 구획을 쌓을 때는 Content Section을 씁니다. 문서 안의 깊이가 깊어질수록 제목과 설명이 함께 작아져 위계가 유지됩니다."
+        description="제목 바로 아래 설명이 붙는 한 쌍을 놓습니다. 아래에 본문이 이어지거나 제목 줄에 동작이 필요하면 Content Section을 씁니다. 문서 안에서 깊어질수록 제목이 작아져 위계가 드러납니다."
         .code=${textBlockCode}
       >
-        <fff-flex direction="column" gap="3">
+        <fff-flex direction="column" gap="6">
           <fff-text-block
-            level="1"
-            heading="Level 1 Title"
-            description="페이지 전체를 소개하는 가장 큰 단계입니다."
+            level="2"
+            heading="Level 2 Title"
+            description="페이지의 큰 구획을 여는 단계입니다."
           ></fff-text-block>
           <fff-text-block
             level="3"
@@ -98,6 +129,12 @@ const main = html`
             level="4"
             heading="Level 4 Title"
             description="세부 항목을 소개하는 가장 작은 단계입니다."
+          ></fff-text-block>
+          <fff-text-block
+            level="3"
+            heading="Centered"
+            description="제목과 설명을 가운데로 모읍니다."
+            centered
           ></fff-text-block>
         </fff-flex>
       </fff-component-section>

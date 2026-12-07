@@ -48,8 +48,8 @@ const answerFeedbackOptions: OptionItem[] = [
 export const conversationPanel = html`
   <fff-tab-panel value="conversation">
     <fff-content-section-list>
-      <fff-text-block
-        level="3"
+      <fff-content-section
+        heading-level="3"
         heading="대화의 종류"
         description="대화는 상대가 AI인지 사용자인지에 따라 쓰는 구성요소가 달라집니다."
       >
@@ -73,10 +73,10 @@ export const conversationPanel = html`
             <fff-code-tag>fff-participant-chat-bubble</fff-code-tag>
           </fff-tag-group>
         </fff-flex>
-      </fff-text-block>
+      </fff-content-section>
 
-      <fff-text-block
-        level="3"
+      <fff-content-section
+        heading-level="3"
         heading="응답의 단계"
         description="한 번의 응답은 생성 중, 응답 완료, 다음 입력 순서로 진행하며 단계마다 보이는 요소가 바뀝니다."
       >
@@ -101,7 +101,7 @@ export const conversationPanel = html`
             <fff-code-tag>fff-prompt-input</fff-code-tag>
           </fff-tag-group>
         </fff-flex>
-      </fff-text-block>
+      </fff-content-section>
 
       <fff-content-section
         heading-level="3"

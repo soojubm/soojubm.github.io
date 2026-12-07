@@ -40,23 +40,18 @@ export class ComponentSection extends LitElement {
 
   render() {
     return html`
-      <fff-text-block level="2" heading=${this.heading} description=${this.description}>
-        ${this.renderChecks()}
-      </fff-text-block>
+      <fff-content-section
+        heading-level="2"
+        heading=${this.heading}
+        description=${this.description}
+        .texts=${this.checks.length ? this.checks : undefined}
+      ></fff-content-section>
       <div class="example">
         <fff-example-stage aligned>
           <slot></slot>
         </fff-example-stage>
         ${this.renderCode()}
       </div>
-    `
-  }
-
-  private renderChecks() {
-    if (!this.checks.length) return nothing
-
-    return html`
-      <fff-text-list .texts=${this.checks}></fff-text-list>
     `
   }
 
