@@ -96,8 +96,12 @@ const sectionTokens = (key: keyof typeof sectionPatterns) => tokensBySection[key
 /** 타이포그래피 스펙시멘으로 소개할 fff-text의 size 단계. 값과 행간은 스펙시멘이 직접 잰다. */
 const TEXT_SIZES = ['12', '14', '18', '24', '32']
 
-/** 다른 토큰을 참조해 만들어지는 레이아웃 토큰. chrome-inset은 :root에서 0px이지만 테마가 space 토큰으로 바꾸는 여백이고, sidebar-width는 사이드바 컴포넌트가 쓰는 값이라 여기 묶는다. */
-const layoutComponentTokens = ['layout-chrome-inset', 'layout-sidebar-width']
+/** 다른 토큰을 참조해 만들어지는 레이아웃 토큰. chrome-inset은 :root에서 0px이지만 테마가 space 토큰으로 바꾸는 여백이고, sidebar-width·sidebar-rail-width는 사이드바 컴포넌트가 쓰는 값이라 여기 묶는다. */
+const layoutComponentTokens = [
+  'layout-chrome-inset',
+  'layout-sidebar-width',
+  'layout-sidebar-rail-width',
+]
 
 const isLayoutComposite = (name: string) =>
   referencesOtherTokens(name) || layoutComponentTokens.includes(name)

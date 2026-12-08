@@ -111,6 +111,7 @@ export const ICON_CATALOG = {
     AWARD: 'trophy',
     BOOK: 'book',
     CODE: 'code',
+    COMPONENTS: 'grid',
     DOCUMENT: 'file',
     DOCUMENT_CHECK: 'clipboard-check',
     FLOWER: 'flower',

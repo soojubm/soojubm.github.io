@@ -10,7 +10,7 @@ import '@/stylesheets/shared.css'
 
 /**
  * 모든 페이지가 공유하는 셸(navbar·sidebar·footer)을 document.body에 렌더한다.
- * 문서 페이지는 사이드바를 연 기본값을 그대로 쓰고, 패턴 페이지는 closeSidebar로 접는다.
+ * 문서 페이지는 사이드바를 연 기본값을 그대로 쓰고, 패턴 페이지는 closeSidebar로 레일까지 접는다.
  */
 export interface LayoutOptions {
   footer?: boolean
@@ -27,7 +27,11 @@ export const renderLayout = (content: TemplateResult | string, options: LayoutOp
       ${navbar
         ? html`
             <fff-navbar></fff-navbar>
-            <fff-sidebar id="site-sidebar" ?open=${!options.closeSidebar}></fff-sidebar>
+            <fff-sidebar
+              id="site-sidebar"
+              ?open=${!options.closeSidebar}
+              ?rail=${!options.closeSidebar}
+            ></fff-sidebar>
           `
         : nothing}
       ${body}
