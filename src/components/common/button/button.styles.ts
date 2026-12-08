@@ -62,6 +62,7 @@ export const buttonBaseStyles = css`
     border: var(--button-border);
     border-radius: var(--button-border-radius);
     background: var(--button-background-color);
+    box-shadow: var(--material-control-shadow);
     box-sizing: border-box;
 
     font-family: var(--font-family);

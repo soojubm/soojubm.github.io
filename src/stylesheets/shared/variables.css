@@ -183,6 +183,12 @@
   /* 가장자리에 붙은 chrome은 테두리로 구분한다. 떠 있는 chrome을 그리는 테마가 반경과 그림자를 켠다 */
   --material-chrome-border-radius: 0px;
   --material-chrome-shadow: none;
+  /* chrome 위 컨트롤이 입는 그림자. chrome 표면이 --material-control-shadow로 내려준다 */
+  --material-chrome-control-shadow: none;
+
+  /* ===== material-control ===== */
+  /* 버튼 계열이 읽는 그림자. 기본은 없고, 재질을 가진 표면이 자기 control 값으로 덮어 내려준다 */
+  --material-control-shadow: none;
 
   /* ===== material-overlay ===== */
   --material-overlay-background-color: var(--gray0);
@@ -333,6 +339,10 @@
   --material-chrome-backdrop-filter: saturate(180%) blur(var(--blur-20));
   --material-chrome-border-radius: var(--border-radius-large);
   --material-chrome-shadow: var(--shadow-4);
+  /* 위쪽 가장자리 광으로 유리감을 낸다. 뒤가 이미 흐린 유리판이라 blur는 더하지 않는다 */
+  --material-chrome-control-shadow: inset 0 1px 0
+      color-mix(in srgb, var(--gray0) var(--opacity-50), transparent),
+    var(--shadow-4);
 
   /* ===== material-overlay ===== */
   --material-overlay-background-color: color-mix(

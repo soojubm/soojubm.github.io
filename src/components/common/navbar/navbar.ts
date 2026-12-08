@@ -20,6 +20,7 @@ export class Navbar extends LitElement {
           <fff-theme-selector></fff-theme-selector>
           <fff-navbar-search></fff-navbar-search>
         </div>
+        <fff-button variant="primary">시작하기</fff-button>
       </nav>
       <div class="navbar-backdrop"></div>
     `
