@@ -71,9 +71,11 @@ export class ToggleButtonGroup extends LitElement {
     },
   })
   private rovingFocus = new RovingFocusController(this, {
-    getItems: () => Array.from(this.buttons),
+    getItems: () => this.items,
     orientation: () => this.orientation,
     getActiveIndex: () => this.options.findIndex(option => this.selection.isOptionSelected(option)),
+    // toolbar 안에서는 toolbar가 그룹 경계를 넘어 방향키 이동을 맡는다.
+    disabled: () => this.closest('fff-toolbar') !== null,
   })
 
   render() {
@@ -92,6 +94,11 @@ export class ToggleButtonGroup extends LitElement {
         )}
       </div>
     `
+  }
+
+  /** @internal toolbar가 방향키로 옮겨 다닐 항목이다. */
+  get items(): HTMLButtonElement[] {
+    return Array.from(this.buttons)
   }
 
   // 이름은 그룹의 aria-label이 전달하므로, 보이는 라벨은 스크린리더가 한 번 더 읽지 않게 가린다.

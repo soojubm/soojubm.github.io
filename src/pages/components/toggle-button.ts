@@ -80,6 +80,11 @@ const genreOptions: FilterOption[] = [
   { value: 'music', label: '음악' },
 ]
 
+const toolbarCode = `<fff-toolbar aria-label="보기 설정">
+  <fff-toggle-button-group aria-label="보기" value="grid" .options=\${viewOptions}></fff-toggle-button-group>
+  <fff-toggle-button-group aria-label="밀도" value="compact" .options=\${densityOptions}></fff-toggle-button-group>
+</fff-toolbar>`
+
 const exampleCode = `<fff-button-group>
   <fff-toggle-button value="bookmark" icon="bookmark" pressed>북마크</fff-toggle-button>
   <fff-toggle-button value="like" icon="heart">좋아요</fff-toggle-button>
@@ -155,6 +160,25 @@ const main = html`
           .options=${densityOptions}
         ></fff-toggle-button-group>
       </fff-flex>
+    </fff-component-section>
+
+    <fff-component-section
+      heading="Toolbar"
+      description="여러 ToggleButtonGroup을 하나의 도구 막대로 묶습니다. Tab 한 번으로 들어와 방향키로 그룹을 넘나들므로, 설정이 여러 개여도 키보드 사용자가 막대 전체를 한 번에 지나칠 수 있습니다. 보조기술에는 막대가 도구 막대(toolbar)로, 안의 묶음이 각자 이름을 가진 그룹(group)으로 전달되어 버튼이 어떤 설정에 속하는지 알 수 있습니다."
+    >
+      <fff-toolbar aria-label="보기 설정">
+        <fff-toggle-button-group
+          aria-label="보기"
+          value="grid"
+          .options=${labelOnlyViewOptions}
+        ></fff-toggle-button-group>
+        <fff-toggle-button-group
+          aria-label="밀도"
+          value="compact"
+          .options=${densityOptions}
+        ></fff-toggle-button-group>
+      </fff-toolbar>
+      <fff-component-code .code=${toolbarCode}></fff-component-code>
     </fff-component-section>
 
     <fff-component-section

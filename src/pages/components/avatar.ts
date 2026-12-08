@@ -165,7 +165,7 @@ const main = html`
     <fff-component-props .props=${componentProps}></fff-component-props>
 
     <fff-component-tokens>
-      <fff-flex wrap="wrap" gap="4">
+      <fff-toolbar aria-label="토큰 상태">
         <fff-toggle-button-group
           id="avatar-token-variant"
           aria-label="variant"
@@ -184,7 +184,7 @@ const main = html`
           value="square"
           .options=${avatarTokenShapes}
         ></fff-toggle-button-group>
-      </fff-flex>
+      </fff-toolbar>
 
       <fff-token-group aria-label="avatar 토큰">
         <fff-token-item element="fff-avatar" key="avatar-width"></fff-token-item>

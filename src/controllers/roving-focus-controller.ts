@@ -16,6 +16,8 @@ interface RovingFocusControllerOptions {
   getActiveIndex?: () => number
   // 키보드로 포커스를 옮긴 뒤 호출한다. 이동이 곧 선택인 radiogroup에서 넘긴다.
   onFocusMove?: (index: number) => void
+  // true를 돌려주는 동안 tab stop과 방향키를 바깥 컨트롤러에 맡긴다. toolbar 안의 그룹이 넘긴다.
+  disabled?: () => boolean
 }
 
 // 방향키를 이동 방향(+1/-1)으로 좁힌다. 방향과 무관한 키는 undefined.
@@ -57,6 +59,8 @@ export class RovingFocusController implements ReactiveController {
     host.addEventListener('keydown', this.handleHostKeydown)
     host.addEventListener('focusin', this.handleHostFocusChange)
     host.addEventListener('focusout', this.handleHostFocusChange)
+    // 같은 shadow 안에서 옮긴 포커스는 focusin이 host까지 오지 않아 클릭 뒤에도 맞춘다.
+    host.addEventListener('click', this.handleHostFocusChange)
   }
 
   // 렌더 후 항목이 갱신되면 tab stop 하나만 tabindex=0으로 유지한다.
@@ -66,6 +70,8 @@ export class RovingFocusController implements ReactiveController {
 
   /** tab stop을 다시 맞춘다. 컴포넌트 렌더와 무관하게 항목이나 기준 항목이 바뀌면 직접 부른다. */
   refresh() {
+    if (this.options.disabled?.()) return
+
     const items = this.options.getItems()
     const tabStop = this.resolveTabStop(items)
 
@@ -111,6 +117,7 @@ export class RovingFocusController implements ReactiveController {
   private handleHostKeydown = (event: KeyboardEvent) => {
     // 중첩된 그룹이 이미 처리한 키는 바깥 그룹이 다시 처리하지 않는다.
     if (event.defaultPrevented) return
+    if (this.options.disabled?.()) return
 
     const items = this.options.getItems()
     if (items.length === 0) return
@@ -120,6 +127,7 @@ export class RovingFocusController implements ReactiveController {
 
     event.preventDefault()
     items[target]?.focus()
+    this.refresh()
     this.options.onFocusMove?.(target)
   }
 
