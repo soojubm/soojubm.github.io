@@ -4,7 +4,7 @@ import { customElement, property } from 'lit/decorators.js'
 import type { IconName } from '@/components/common/icon/icon-names'
 import type { TooltipPlacement } from '@/components/overlay/tooltip/tooltip'
 import type { ComponentSize, ComponentVariant } from '@/stylesheets/shared.types'
-import type { AriaBoolean, AriaHasPopup, AriaIdRef } from '@/types'
+import type { AriaBoolean, AriaCurrent, AriaHasPopup, AriaIdRef } from '@/types'
 
 import {
   iconButtonSelectedStyles,
@@ -31,6 +31,11 @@ export class IconButton extends LitElement {
       :host button[aria-pressed='true'] {
         --icon-button-background-color: var(--icon-button-pressed-background-color);
       }
+
+      /* 현재 위치는 아래 점 대신 색으로 알린다. 아이콘 버튼은 세로로도 쌓여, 점이 다음 버튼과 겹친다 */
+      :host button[aria-current]:not([aria-current='false']) {
+        --icon-button-text-color: var(--interaction-selected-foreground-color);
+      }
     `,
   ]
   @property({ type: String }) icon?: IconName
@@ -45,6 +50,8 @@ export class IconButton extends LitElement {
   @property({ type: String, attribute: 'aria-expanded' }) ariaExpanded: AriaBoolean = null
   @property({ type: String, attribute: 'aria-pressed' }) ariaPressed: AriaBoolean = null
   @property({ type: String, attribute: 'aria-controls' }) ariaControls: AriaIdRef = null
+  @property({ type: String, attribute: 'aria-current', reflect: true }) ariaCurrent: AriaCurrent =
+    null
 
   render() {
     return renderIconButton({
@@ -56,6 +63,7 @@ export class IconButton extends LitElement {
       ariaExpanded: this.ariaExpanded,
       ariaPressed: this.ariaPressed,
       ariaControls: this.ariaControls,
+      ariaCurrent: this.ariaCurrent,
     })
   }
 }

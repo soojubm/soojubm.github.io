@@ -4,7 +4,7 @@ import { ifDefined } from 'lit/directives/if-defined.js'
 
 import type { IconName } from '@/components/common/icon/icon-names'
 import type { TooltipPlacement } from '@/components/overlay/tooltip/tooltip'
-import type { AriaBoolean, AriaHasPopup, AriaIdRef } from '@/types'
+import type { AriaBoolean, AriaCurrent, AriaHasPopup, AriaIdRef } from '@/types'
 
 import {
   iconButtonSecondarySkinStyles,
@@ -52,6 +52,7 @@ export interface IconButtonRenderOptions {
   ariaExpanded?: AriaBoolean
   ariaPressed?: AriaBoolean
   ariaControls?: AriaIdRef
+  ariaCurrent?: AriaCurrent
 }
 
 /**
@@ -68,6 +69,7 @@ export const renderIconButton = ({
   ariaExpanded,
   ariaPressed,
   ariaControls,
+  ariaCurrent,
 }: IconButtonRenderOptions): TemplateResult => html`
   <fff-tooltip content=${ariaLabel} placement=${tooltipPlacement}>
     <button
@@ -78,6 +80,7 @@ export const renderIconButton = ({
       aria-expanded=${ifDefined(ariaExpanded ?? undefined)}
       aria-pressed=${ifDefined(ariaPressed ?? undefined)}
       aria-controls=${ifDefined(ariaControls ?? undefined)}
+      aria-current=${ifDefined(ariaCurrent ?? undefined)}
       ?disabled=${disabled}
       @click=${onClick}
     >
