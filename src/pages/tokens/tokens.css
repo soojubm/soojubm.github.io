@@ -192,12 +192,6 @@ fff-example-stage:hover .stagger-item {
   content: '';
 }
 
-.kind-figure[data-tier='semantic'][data-kind='interaction']::before {
-  outline: var(--interaction-focus-outline);
-  outline-offset: var(--space-1);
-  background: var(--interaction-active-background-color);
-}
-
 .kind-figure[data-tier='primitive'][data-kind='color']::before {
   width: calc(var(--size-80) * 1.5);
   height: var(--size-24);

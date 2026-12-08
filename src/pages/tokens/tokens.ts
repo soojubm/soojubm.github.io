@@ -5,6 +5,7 @@ import type { DotTone } from '@/components/common/dot/dot.styles'
 import type { TagTone } from '@/components/common/tag/tag.styles'
 import type { ComponentReferenceItemData } from '@/components/domains/component'
 
+import { code } from '@/components/domains/component'
 import { referencesOtherTokens, rootTokenNames } from '@/components/domains/component/token-values'
 import { renderPage } from '@/components/layouts/base-layouts'
 import './tokens.css'
@@ -58,7 +59,7 @@ const sectionPatterns = {
   // category 토큰이 참조하는 원시 색. 스테이지와 토큰 항목이 소개하므로 Palette에서 뺀다.
   categoryPalette: /^(blue|green|pink|orange|cyan|yellow|red|purple)(100|900)$/,
   category: /^category-/,
-  palette: /^(gray|green|red|yellow|orange|blue|black|white)\d+$/,
+  palette: /^(gray|green-gray|green|red|yellow|orange|blue|black|white)\d+$/,
   background: /^background-/,
 }
 
@@ -297,15 +298,22 @@ const renderPrimitiveMaterialStage = () => {
   `
 }
 
+// control은 표면이 자기 위 컨트롤에 그림자를 내려주는 자리라, 면으로 그리면 base와 똑같아 티어로 오해된다.
+const NON_TIER_MATERIALS = ['control']
+
 /** 티어 이름은 토큰 이름에서 뽑아 선언 순서대로 늘어놓는다. 티어가 늘면 스테이지도 따라 는다. */
-const renderMaterialStage = (tokens: string[]) =>
-  [...new Set(tokens.map(token => token.split('-')[1]))].map(
+const renderMaterialStage = (tokens: string[]) => {
+  const names = [...new Set(tokens.map(token => token.split('-')[1]))]
+  const tiers = names.filter(name => !NON_TIER_MATERIALS.includes(name))
+
+  return tiers.map(
     tier => html`
       <div class="material-swatch" style=${materialSwatch(tier, tokens)}>
         <fff-caption>${tier}</fff-caption>
       </div>
     `,
   )
+}
 
 /**
  * 경계 토큰은 목록 순서 그대로 한 칸씩 그린다. border-width는 선 굵기 하나라
@@ -351,7 +359,7 @@ const motionTracks: MotionTrack[] = [
   { duration: 'transition-duration-open', easing: 'transition-easing-open' },
 ]
 
-// 순서대로 나타나는 항목이 첫 항목 뒤에 늦게 시작하는 정도. 첫 항목은 delay 없이 시작한다.
+// 끝없이 반복되는 모션이 쓰는 값. 상태 전환이 아니라 transition 토큰을 쓰지 않는 값이 많아 메모로 남긴다.
 const loopingMotionColumns = [
   { label: '컴포넌트', width: '160px' },
   { label: 'duration', width: '100px' },
@@ -359,7 +367,6 @@ const loopingMotionColumns = [
   { label: 'delay', width: '260px' },
 ]
 
-// 끝없이 반복되는 모션이 쓰는 값. 상태 전환이 아니라 transition 토큰을 쓰지 않는 값이 많아 메모로 남긴다.
 const loopingMotionRows = html`
   <tr>
     <th scope="row">spinner</th>
@@ -375,6 +382,7 @@ const loopingMotionRows = html`
   </tr>
 `
 
+// 순서대로 나타나는 항목이 첫 항목 뒤에 늦게 시작하는 정도. 첫 항목은 delay 없이 시작한다.
 const staggerDelays = [undefined, 'transition-delay-first', 'transition-delay-second']
 
 const renderStaggerStage = () =>
@@ -454,13 +462,9 @@ const renderTierChain = (chain: [TokenTier, string][]) => {
   `
 }
 
-/** Semantic Token 대상의 분류. Component Token의 State와 같은 이름·색을 쓴다. */
-type SemanticGroup = 'state'
-
 interface TokenKind {
   target: string
   description: string
-  group?: SemanticGroup
   /** 이 종류가 나뉘거나 쓰이는 하위 이름. 종류 이름 옆에 다른 색으로 붙는다. */
   subtokens?: string[]
 }
@@ -491,21 +495,14 @@ const primitiveKinds: TokenKind[] = [
   },
 ]
 
-// 분류가 있는 대상은 분류 색, 나머지는 이름 규칙의 대상 자리 색으로 칠한다.
-const kindTone = (group?: SemanticGroup): TagTone => {
-  if (group === 'state') return 'purple'
-
-  return 'blue'
-}
-
-/** 종류마다 도형과 이름을 그린다. 분류가 있으면 이름을 분류 색으로, 하위 이름은 Semantic Token 색으로 칠한다. */
+/** 종류마다 도형과 이름을 그린다. 이름은 이름 규칙의 대상 자리 색으로, 하위 이름은 Semantic Token 색으로 칠한다. */
 const renderTokenKind =
   (tier: TokenTier) =>
-  ({ target, description, group, subtokens = [] }: TokenKind) =>
+  ({ target, description, subtokens = [] }: TokenKind) =>
     html`
       <fff-figure-card description=${description}>
         <span class="kind-figure" slot="figure" data-tier=${tier} data-kind=${target}></span>
-        <fff-code-tag slot="tags" tone=${kindTone(group)}>${target}</fff-code-tag>
+        <fff-code-tag slot="tags" tone=${namePartTones.target}>${target}</fff-code-tag>
         ${subtokens.map(
           subtoken => html`
             <fff-code-tag slot="tags" tone=${tierTones.semantic}>${subtoken}</fff-code-tag>
@@ -606,7 +603,6 @@ const main = html`
 
       <fff-content-section-list>
         <fff-content-section
-          heading-level="3"
           heading="계층"
           description="Primitive는 값을, Semantic은 그 값이 화면에서 맡는 역할을, Component Token은 컴포넌트마다 조정할 자리를 맡습니다."
         >
@@ -618,7 +614,7 @@ const main = html`
           </fff-example-stage>
         </fff-content-section>
 
-        <fff-content-section heading-level="3" heading="이름 규칙">
+        <fff-content-section heading="이름 규칙">
           <fff-example-stage>
             <fff-flex class="stage-content" direction="column" gap="6">
               ${semanticNameAnatomies.map(renderNameAnatomy)}
@@ -630,7 +626,7 @@ const main = html`
 
       <fff-token-section heading="Color" description="색은 면과 글자의 역할과 상태를 구분합니다.">
         <fff-notice
-          description="권장 명도 대비. WCAG 2.1 AA 기준 일반 텍스트 4.5:1 이상, 큰 텍스트(18px 굵게 또는 24px 이상)·아이콘·테두리 3:1 이상"
+          description="권장 명도 대비. WCAG 2.1 AA 기준 일반 텍스트 4.5:1 이상, 큰 텍스트(24px 이상, 굵게는 18.66px 이상)·아이콘·테두리 3:1 이상"
         ></fff-notice>
 
         <fff-flex direction="column">
@@ -745,8 +741,12 @@ const main = html`
       >
         <fff-text-list
           .texts=${[
-            'border-radius-large는 섹션과 컨테이너처럼 다른 요소를 담는 큰 면에 쓴다.',
-            'border-radius는 기본 곡률이다. 컨테이너를 제외한 대부분의 요소에 쓴다.',
+            html`
+              ${code('border-radius-large')}는 섹션과 컨테이너처럼 다른 요소를 담는 큰 면에 쓴다.
+            `,
+            html`
+              ${code('border-radius')}는 기본 곡률이다. 컨테이너가 아닌 요소에 쓴다.
+            `,
           ]}
         ></fff-text-list>
         <fff-flex direction="column" gap="6">
