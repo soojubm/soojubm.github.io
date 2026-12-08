@@ -48,12 +48,9 @@ export const iconButtonSecondarySkinStyles = css`
  * 아이콘 버튼은 아이콘 자체가 채워져 선택을 알리므로 색만 바꾼다.
  */
 export const iconButtonSelectedStyles = css`
-  :host {
-    --icon-button-pressed-text-color: var(--interaction-selected-foreground-color);
-  }
-
-  button[aria-pressed='true'] {
-    --icon-button-text-color: var(--icon-button-pressed-text-color);
+  /* variant 규칙(:host([variant]) button)과 우선순위를 맞춰, primary도 눌리면 선택 색으로 바뀐다. */
+  :host button[aria-pressed='true'] {
+    --icon-button-text-color: var(--interaction-selected-foreground-color);
   }
 `
 

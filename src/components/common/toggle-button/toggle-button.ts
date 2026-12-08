@@ -13,17 +13,13 @@ export class ToggleButton extends LitElement {
   static styles = [
     resetStyles,
     buttonBaseStyles,
-    // radius는 그룹이 모서리를 묶도록 토큰으로 노출한다.
     css`
       :host {
         display: inline-flex;
-
-        --toggle-button-border-radius: var(--border-radius);
       }
 
       button {
         width: 100%;
-        border-radius: var(--toggle-button-border-radius);
       }
     `,
     buttonSelectedStyles,

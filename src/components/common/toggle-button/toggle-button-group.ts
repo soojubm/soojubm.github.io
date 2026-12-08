@@ -31,13 +31,13 @@ export class ToggleButtonGroup extends LitElement {
       }
 
       button:first-child {
-        border-start-start-radius: var(--border-radius);
-        border-end-start-radius: var(--border-radius);
+        border-start-start-radius: var(--button-border-radius);
+        border-end-start-radius: var(--button-border-radius);
       }
 
       button:last-child {
-        border-start-end-radius: var(--border-radius);
-        border-end-end-radius: var(--border-radius);
+        border-start-end-radius: var(--button-border-radius);
+        border-end-end-radius: var(--button-border-radius);
       }
 
       :host([stretch]) {

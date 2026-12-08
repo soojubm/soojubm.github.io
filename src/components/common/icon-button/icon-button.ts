@@ -24,12 +24,8 @@ export class IconButton extends LitElement {
     iconButtonSelectedStyles,
     // 범용 아이콘 버튼은 선택돼도 아이콘이 그대로라 색만으로는 눌린 상태가 약하다. 면도 함께 채운다.
     css`
-      :host {
-        --icon-button-pressed-background-color: var(--interaction-selected-background-color);
-      }
-
       :host button[aria-pressed='true'] {
-        --icon-button-background-color: var(--icon-button-pressed-background-color);
+        --icon-button-background-color: var(--interaction-selected-background-color);
       }
 
       /* 현재 위치는 아래 점 대신 색으로 알린다. 아이콘 버튼은 세로로도 쌓여, 점이 다음 버튼과 겹친다 */
