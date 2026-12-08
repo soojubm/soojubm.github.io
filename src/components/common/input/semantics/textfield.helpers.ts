@@ -2,20 +2,44 @@ import { LitElement, type PropertyValues, html, nothing } from 'lit'
 import { property, query, state } from 'lit/decorators.js'
 import { ifDefined } from 'lit/directives/if-defined.js'
 
-import type { InputType } from '@/components/common/input/input'
 import type { InputSize } from '@/components/common/input/input.styles'
 import type { AriaInvalid } from '@/types'
 
-import '@/components/common/input/semantics/textfield-label'
 import '@/components/common/input/semantics/textfield-description'
 import '@/components/common/input/semantics/textfield-validation'
+import '@/components/common/text/semantics/caption'
 import { type Constructor, emit, uniqueId } from '@/utils'
 
+export type InputType =
+  | 'text'
+  | 'search'
+  | 'tel'
+  | 'url'
+  | 'email'
+  | 'password'
+  | 'number'
+  | 'date'
+  | 'time'
+  | 'datetime-local'
+  | 'month'
+  | 'week'
+  | 'color'
+  | 'hidden'
+
+export const renderOptionalText = (optional: boolean) => {
+  if (!optional) return nothing
+
+  return html`
+    <fff-caption>선택입력</fff-caption>
+  `
+}
+
+// label과 input이 같은 shadow에 있어야 for 연결로 클릭 포커스와 접근 이름이 동작한다.
 export const renderFieldLabel = (forId: string, label: string | undefined, optional: boolean) => {
   if (!label) return nothing
 
   return html`
-    <fff-textfield-label for=${forId} ?optional=${optional}>${label}</fff-textfield-label>
+    <label for=${forId}>${label}${renderOptionalText(optional)}</label>
   `
 }
 
@@ -152,7 +176,7 @@ export const withTextfieldState = <T extends Constructor<LitElement>>(Base: T) =
     declare max?: number
     @property({ type: String, attribute: 'aria-invalid' }) ariaInvalid: AriaInvalid = null
     @state() private validityText = ''
-    @query('fff-input') private input?: HTMLElement
+    @query('input') private input?: HTMLInputElement
     readonly inputId = uniqueId('input')
 
     get resolvedValidationText() {
@@ -182,13 +206,15 @@ export const withTextfieldState = <T extends Constructor<LitElement>>(Base: T) =
         .join(' ')
     }
 
-    // 컴포넌트 자체는 포커스를 받지 않으므로 fff-input으로 넘긴다.
+    // 컴포넌트 자체는 포커스를 받지 않으므로 input으로 넘긴다.
     focus(options?: FocusOptions) {
       this.input?.focus(options)
     }
 
+    // 네이티브 input 이벤트는 shadow 밖으로 올라가므로, 멈추지 않으면 detail 없는 원본이 함께 전달된다.
     handleInput(event: Event) {
       const target = event.target as HTMLInputElement
+      event.stopPropagation()
       this.value = target.value
       emit(this, 'input', { value: this.value })
     }

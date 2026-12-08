@@ -11,12 +11,13 @@ import {
   withTextfieldState,
 } from '@/components/common/input/semantics/textfield.helpers'
 import '@/components/common/icon-button/icon-button'
-import '@/components/common/input/input'
+import { resetStyles } from '@/stylesheets/shared.styles'
 import { emit } from '@/utils'
 
 @customElement('fff-quantity-field')
 export class QuantityField extends withTextfieldState(LitElement) {
   static styles = [
+    resetStyles,
     textfieldStyles,
     css`
       .textfield-control {
@@ -35,22 +36,21 @@ export class QuantityField extends withTextfieldState(LitElement) {
         class="textfield-control"
         aria-invalid=${ifDefined(this.resolvedAriaInvalid ?? undefined)}
       >
-        <fff-input
-          input-id=${this.inputId}
-          .type=${'number'}
+        <input
+          id=${this.inputId}
+          type="number"
           .value=${this.value}
-          .name=${this.name}
-          .placeholder=${this.placeholder}
-          aria-label=${this.label ?? this.placeholder ?? nothing}
-          .min=${this.min}
-          .max=${this.max}
-          .step=${this.step}
+          name=${ifDefined(this.name || undefined)}
+          placeholder=${ifDefined(this.placeholder || undefined)}
+          min=${ifDefined(this.min)}
+          max=${ifDefined(this.max)}
+          step=${this.step}
           ?disabled=${this.disabled}
           aria-invalid=${ifDefined(this.resolvedAriaInvalid ?? undefined)}
           aria-describedby=${this.describedBy || nothing}
           @input=${this.handleInput}
           @focusout=${this.handleInputFocusout}
-        ></fff-input>
+        />
         <fff-icon-button
           variant="secondary"
           size="small"

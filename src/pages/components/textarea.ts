@@ -28,7 +28,7 @@ const componentReferences: ComponentReferenceItemData[] = [
 ]
 
 const componentProps: ComponentPropItemData[] = [
-  ...componentPropsOf('fff-textarea-field'),
+  ...componentPropsOf('fff-textarea'),
   { name: 'slot="leading"', type: '입력 영역 위쪽 액션', optional: true },
   { name: 'slot="trailing"', type: '입력 영역 아래쪽 액션', optional: true },
   { name: 'input', type: 'CustomEvent detail: value', kind: 'event' },
@@ -44,8 +44,8 @@ const componentFeatures: ComponentFeatureItem[] = [
 
 const defaultCode = `<fff-textarea placeholder="자유롭게 적어주세요"></fff-textarea>`
 
-const labelCode = `<fff-textarea-field label="자기소개" description="..." maxlength="200" placeholder="자유롭게 적어주세요"></fff-textarea-field>
-<fff-textarea-field label="요청 사항" placeholder="직접 입력" optional></fff-textarea-field>`
+const labelCode = `<fff-textarea label="자기소개" description="..." maxlength="200" placeholder="자유롭게 적어주세요"></fff-textarea>
+<fff-textarea label="요청 사항" placeholder="직접 입력" optional></fff-textarea>`
 
 const stateCode = `<fff-textarea placeholder="Placeholder"></fff-textarea>
 <fff-textarea placeholder="Disabled" disabled></fff-textarea>
@@ -73,8 +73,7 @@ const main = html`
           <fff-flex direction="column" gap="6">
             <fff-textarea placeholder="자유롭게 적어주세요"></fff-textarea>
             <fff-paragraph>
-              <fff-code>fff-textarea</fff-code>
-              는 레이블 없이 입력 영역만 보여 줍니다. 주변 제목이나 맥락이 입력 항목을 설명할 때
+              레이블 없이 입력 영역만 보여 줍니다. 주변 제목이나 맥락이 입력 항목을 설명할 때
               씁니다.
             </fff-paragraph>
           </fff-flex>
@@ -84,22 +83,14 @@ const main = html`
       <fff-tab-panel value="label">
         <fff-component-example>
           <fff-flex direction="column" gap="6">
-            <fff-textarea-field
+            <fff-textarea
               label="자기소개"
               description="200자 이내로 입력하세요."
               maxlength="200"
               placeholder="자유롭게 적어주세요"
-            ></fff-textarea-field>
-            <fff-textarea-field
-              label="요청 사항"
-              placeholder="직접 입력"
-              optional
-            ></fff-textarea-field>
-            <fff-paragraph>
-              레이블과 설명이 필요하면
-              <fff-code>fff-textarea-field</fff-code>
-              를 씁니다. 텍스트 영역은 기본적으로 필수 입력입니다.
-            </fff-paragraph>
+            ></fff-textarea>
+            <fff-textarea label="요청 사항" placeholder="직접 입력" optional></fff-textarea>
+            <fff-paragraph>텍스트 영역은 기본적으로 필수 입력입니다.</fff-paragraph>
           </fff-flex>
         </fff-component-example>
         <fff-component-code .code=${labelCode}></fff-component-code>

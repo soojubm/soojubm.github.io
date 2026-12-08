@@ -50,6 +50,16 @@ export const inputLegendLabelStyles = css`
   }
 `
 
+/** 컨트롤 이름(label)과 선택입력 표시를 한 줄에 놓는다. */
+export const inputLabelStyles = css`
+  label {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-1);
+    line-height: var(--size-24);
+  }
+`
+
 /** 입력 필드 크기 단계. medium이 기본(48) 크기다. */
 export type InputSize = Extract<ComponentSize, 'small' | 'medium'>
 
@@ -101,6 +111,43 @@ export const inputBaseStyles = css`
     }
   }
 
+  input {
+    flex: 1 1 auto;
+    min-width: 0;
+    outline: none;
+    color: var(--foreground-base-color);
+
+    &:focus-visible {
+      outline: 0;
+    }
+
+    &::placeholder {
+      color: var(--foreground-subtle-color);
+    }
+
+    &:read-only {
+      color: var(--foreground-subtle-color);
+      cursor: default;
+    }
+
+    &:disabled {
+      ${disabledStyles};
+    }
+
+    &[type='date'] {
+      display: block;
+      max-height: var(--size-48);
+
+      &::-webkit-calendar-picker-indicator {
+        width: 100%;
+        opacity: 0;
+        position: absolute;
+        left: 0;
+        bottom: 0;
+      }
+    }
+  }
+
   textarea {
     width: 100%;
     min-width: 0;
@@ -132,9 +179,10 @@ export const inputBaseStyles = css`
   }
 `
 
-/** label·description·validation을 함께 렌더하는 field 계열(textfield, textarea-field, quantity-field)의 공유 규칙. */
+/** label·description·validation을 함께 렌더하는 field 계열(textfield, passwordfield, quantity-field, textarea)의 공유 규칙. */
 export const textfieldStyles = [
   inputBaseStyles,
+  inputLabelStyles,
   css`
     fff-textfield-description,
     fff-textfield-validation {
@@ -142,7 +190,7 @@ export const textfieldStyles = [
     }
 
     /* 라벨을 시각적으로만 감추고 스크린리더에는 남김 (for 연결 유지) */
-    :host([hidden-label]) fff-textfield-label {
+    :host([hidden-label]) label {
       ${visuallyHiddenStyles};
     }
   `,

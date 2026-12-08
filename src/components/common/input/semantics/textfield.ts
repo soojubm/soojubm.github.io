@@ -2,20 +2,19 @@ import { LitElement, html, nothing } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 import { ifDefined } from 'lit/directives/if-defined.js'
 
-import type { InputType } from '@/components/common/input/input'
-
 import { textfieldStyles } from '@/components/common/input/input.styles'
 import {
+  type InputType,
   renderFieldDescription,
   renderFieldLabel,
   renderFieldValidation,
   withTextfieldState,
 } from '@/components/common/input/semantics/textfield.helpers'
-import '@/components/common/input/input'
+import { resetStyles } from '@/stylesheets/shared.styles'
 
 @customElement('fff-textfield')
 export class Textfield extends withTextfieldState(LitElement) {
-  static styles = textfieldStyles
+  static styles = [resetStyles, textfieldStyles]
   @property({ type: String }) type: InputType = 'text'
 
   render() {
@@ -27,19 +26,18 @@ export class Textfield extends withTextfieldState(LitElement) {
         aria-invalid=${ifDefined(this.resolvedAriaInvalid ?? undefined)}
       >
         <slot name="leading"></slot>
-        <fff-input
-          input-id=${this.inputId}
-          .type=${this.type}
+        <input
+          id=${this.inputId}
+          type=${this.type}
           .value=${this.value}
-          .name=${this.name}
-          .placeholder=${this.placeholder}
-          aria-label=${this.label ?? this.placeholder ?? nothing}
+          name=${ifDefined(this.name || undefined)}
+          placeholder=${ifDefined(this.placeholder || undefined)}
           ?disabled=${this.disabled}
           aria-invalid=${ifDefined(this.resolvedAriaInvalid ?? undefined)}
           aria-describedby=${this.describedBy || nothing}
           @input=${this.handleInput}
           @focusout=${this.handleInputFocusout}
-        ></fff-input>
+        />
         <slot name="trailing"></slot>
       </div>
       ${renderFieldDescription(this.description, this.descriptionId)}

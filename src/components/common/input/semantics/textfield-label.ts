@@ -1,35 +1,20 @@
-import { LitElement, css, html, nothing } from 'lit'
+import { LitElement, html } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
-import { ifDefined } from 'lit/directives/if-defined.js'
-import '@/components/common/text/semantics/caption'
+
+import { inputLabelStyles } from '@/components/common/input/input.styles'
+import { renderOptionalText } from '@/components/common/input/semantics/textfield.helpers'
 
 @customElement('fff-textfield-label')
 export class TextfieldLabel extends LitElement {
-  static styles = css`
-    label {
-      display: flex;
-      align-items: baseline;
-      gap: var(--space-1);
-      line-height: var(--size-24);
-    }
-  `
-  @property({ type: String, attribute: 'for' }) htmlFor = ''
+  static styles = inputLabelStyles
   @property({ type: Boolean }) optional = false
 
   render() {
     return html`
-      <label for=${ifDefined(this.htmlFor || undefined)}>
+      <label>
         <slot></slot>
-        ${this.renderOptionalText()}
+        ${renderOptionalText(this.optional)}
       </label>
-    `
-  }
-
-  private renderOptionalText() {
-    if (!this.optional) return nothing
-
-    return html`
-      <fff-caption>선택입력</fff-caption>
     `
   }
 }

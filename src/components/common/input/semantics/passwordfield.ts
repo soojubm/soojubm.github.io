@@ -10,11 +10,11 @@ import {
   withTextfieldState,
 } from '@/components/common/input/semantics/textfield.helpers'
 import '@/components/common/icon-button/semantics/reveal-button'
-import '@/components/common/input/input'
+import { resetStyles } from '@/stylesheets/shared.styles'
 
 @customElement('fff-passwordfield')
 export class PasswordField extends withTextfieldState(LitElement) {
-  static styles = textfieldStyles
+  static styles = [resetStyles, textfieldStyles]
   @state() private revealed = false
 
   render() {
@@ -25,19 +25,18 @@ export class PasswordField extends withTextfieldState(LitElement) {
         class="textfield-control"
         aria-invalid=${ifDefined(this.resolvedAriaInvalid ?? undefined)}
       >
-        <fff-input
-          input-id=${this.inputId}
-          .type=${this.revealed ? 'text' : 'password'}
+        <input
+          id=${this.inputId}
+          type=${this.revealed ? 'text' : 'password'}
           .value=${this.value}
-          .name=${this.name}
-          .placeholder=${this.placeholder}
-          aria-label=${this.label ?? this.placeholder ?? nothing}
+          name=${ifDefined(this.name || undefined)}
+          placeholder=${ifDefined(this.placeholder || undefined)}
           ?disabled=${this.disabled}
           aria-invalid=${ifDefined(this.resolvedAriaInvalid ?? undefined)}
           aria-describedby=${this.describedBy || nothing}
           @input=${this.handleInput}
           @focusout=${this.handleInputFocusout}
-        ></fff-input>
+        />
         <fff-reveal-button
           .revealed=${this.revealed}
           ?disabled=${this.disabled}
