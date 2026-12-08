@@ -67,7 +67,7 @@ export class ChatBody extends LitElement {
       <slot @slotchange=${this.handleSlotChange}></slot>
       <div class="scroll-bottom" ?hidden=${!this.awayFromBottom}>
         <fff-icon-button
-          variant="secondary"
+          variant="elevated"
           icon=${ICON_NAMES.SCROLL_BOTTOM}
           aria-label="맨 아래로 이동"
           @click=${this.handleScrollBottomClick}

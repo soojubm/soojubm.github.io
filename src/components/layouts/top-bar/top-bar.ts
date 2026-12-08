@@ -33,7 +33,7 @@ export class TopBar extends LitElement {
 
     return html`
       <fff-icon-button
-        variant="secondary"
+        variant="elevated"
         icon=${ICON_NAMES.BACK}
         aria-label="뒤로"
         @click=${this.handleNavClick}
@@ -46,7 +46,7 @@ export class TopBar extends LitElement {
 
     return html`
       <fff-icon-button
-        variant="secondary"
+        variant="elevated"
         icon=${ICON_NAMES.CLOSE}
         aria-label="닫기"
         @click=${this.handleNavClick}

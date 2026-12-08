@@ -22,7 +22,7 @@ export class BookmarkButton extends withTogglePressed(LitElement) {
     iconButtonSelectedStyles,
     css`
       :host {
-        ${iconButtonVariantSkin('ghost')}
+        ${iconButtonVariantSkin('tertiary')}
       }
     `,
   ]

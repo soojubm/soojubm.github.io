@@ -1,9 +1,10 @@
 import { LitElement, css } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
+import type { ButtonVariant } from '@/components/common/button/button'
 import type { IconName } from '@/components/common/icon/icon-names'
 import type { TooltipPlacement } from '@/components/overlay/tooltip/tooltip'
-import type { ComponentSize, ComponentVariant } from '@/stylesheets/shared.types'
+import type { ComponentSize } from '@/stylesheets/shared.types'
 import type { AriaBoolean, AriaCurrent, AriaHasPopup, AriaIdRef } from '@/types'
 
 import {
@@ -13,7 +14,7 @@ import {
 import { renderIconButton } from '@/components/common/icon-button/icon-button.utils'
 import { resetStyles } from '@/stylesheets/shared.styles'
 
-export type IconButtonVariant = Exclude<ComponentVariant, 'danger'>
+export type IconButtonVariant = ButtonVariant | 'elevated'
 export type IconButtonSize = Extract<ComponentSize, 'small' | 'medium'>
 
 @customElement('fff-icon-button')
@@ -35,7 +36,7 @@ export class IconButton extends LitElement {
     `,
   ]
   @property({ type: String }) icon?: IconName
-  @property({ type: String, reflect: true }) variant: IconButtonVariant = 'tertiary'
+  @property({ type: String, reflect: true }) variant: IconButtonVariant = 'secondary'
   @property({ type: Boolean, reflect: true }) destructive = false
   @property({ type: String, reflect: true }) size: IconButtonSize = 'medium'
   @property({ type: String, attribute: 'aria-label' }) ariaLabel = ''

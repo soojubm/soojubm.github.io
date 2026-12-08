@@ -56,7 +56,7 @@ export class MyChatMessage extends LitElement {
 
     return html`
       <fff-icon-button
-        variant="ghost"
+        variant="tertiary"
         icon=${ICON_NAMES.RETRY}
         aria-label="재전송"
         @click=${this.handleRetryClick}

@@ -20,7 +20,7 @@ export class ShareButton extends iconActionElement({
     iconButtonStyles,
     css`
       :host {
-        ${iconButtonVariantSkin('ghost')}
+        ${iconButtonVariantSkin('tertiary')}
       }
     `,
   ]

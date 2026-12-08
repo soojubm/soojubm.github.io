@@ -18,7 +18,7 @@ export class HamburgerButton extends LitElement {
     iconButtonStyles,
     css`
       :host {
-        ${iconButtonVariantSkin('ghost')}
+        ${iconButtonVariantSkin('tertiary')}
       }
     `,
   ]

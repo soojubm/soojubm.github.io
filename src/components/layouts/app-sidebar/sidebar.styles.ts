@@ -112,7 +112,7 @@ export const sidebarStyles = css`
     --icon-button-background-color: var(--interaction-selected-background-color);
   }
 
-  /* 섹션 버튼(ghost icon-button)과 같은 크기·모양으로 맞춘다 */
+  /* 섹션 버튼(tertiary icon-button)과 같은 크기·모양으로 맞춘다 */
   .home-link {
     display: inline-flex;
     align-items: center;

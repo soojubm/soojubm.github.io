@@ -19,7 +19,7 @@ export class PageButton extends LitElement {
     iconButtonStyles,
     css`
       :host {
-        ${iconButtonVariantSkin('ghost')}
+        ${iconButtonVariantSkin('tertiary')}
       }
 
       button[aria-current='page'] {

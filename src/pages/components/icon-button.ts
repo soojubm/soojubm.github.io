@@ -35,7 +35,7 @@ const variantCode = `<fff-button-group>
   <fff-icon-button variant="primary" icon="arrow-right" aria-label="Primary"></fff-icon-button>
   <fff-icon-button variant="secondary" icon="arrow-right" aria-label="Secondary"></fff-icon-button>
   <fff-icon-button variant="tertiary" icon="arrow-right" aria-label="Tertiary"></fff-icon-button>
-  <fff-icon-button variant="ghost" icon="arrow-right" aria-label="Ghost"></fff-icon-button>
+  <fff-icon-button variant="elevated" icon="arrow-right" aria-label="Elevated"></fff-icon-button>
   <fff-icon-button variant="primary" destructive icon="trash" aria-label="Destructive"></fff-icon-button>
 </fff-button-group>`
 
@@ -47,7 +47,7 @@ const sizeCode = `<fff-button-group>
 const stateCode = `<fff-button-group>
   <fff-icon-button variant="primary" icon="arrow-right" aria-label="다음" disabled></fff-icon-button>
   <fff-icon-button icon="heart" aria-label="좋아요" disabled></fff-icon-button>
-  <fff-icon-button variant="secondary" icon="arrow-left" aria-label="이전" disabled></fff-icon-button>
+  <fff-icon-button variant="elevated" icon="arrow-left" aria-label="이전" disabled></fff-icon-button>
 </fff-button-group>`
 
 const main = html`
@@ -89,9 +89,9 @@ const main = html`
               tooltip-placement="bottom"
             ></fff-icon-button>
             <fff-icon-button
-              variant="ghost"
+              variant="elevated"
               icon=${ICON_NAMES.FORWARD}
-              aria-label="Ghost"
+              aria-label="Elevated"
               tooltip-placement="bottom"
             ></fff-icon-button>
             <fff-icon-button
@@ -148,7 +148,7 @@ const main = html`
               disabled
             ></fff-icon-button>
             <fff-icon-button
-              variant="secondary"
+              variant="elevated"
               icon=${ICON_NAMES.BACK}
               aria-label="이전"
               tooltip-placement="bottom"

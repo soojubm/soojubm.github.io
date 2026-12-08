@@ -52,7 +52,7 @@ export class QuantityField extends withTextfieldState(LitElement) {
           @focusout=${this.handleInputFocusout}
         />
         <fff-icon-button
-          variant="secondary"
+          variant="elevated"
           size="small"
           icon=${ICON_NAMES.SUBTRACT}
           aria-label="감소"
@@ -61,7 +61,7 @@ export class QuantityField extends withTextfieldState(LitElement) {
           @click=${this.handleDecrementClick}
         ></fff-icon-button>
         <fff-icon-button
-          variant="secondary"
+          variant="elevated"
           size="small"
           icon=${ICON_NAMES.ADD}
           aria-label="증가"

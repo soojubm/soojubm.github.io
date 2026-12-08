@@ -24,7 +24,7 @@ export class CopyButton extends LitElement {
     iconButtonStyles,
     css`
       :host {
-        ${iconButtonVariantSkin('ghost')}
+        ${iconButtonVariantSkin('tertiary')}
       }
     `,
   ]

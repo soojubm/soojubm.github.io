@@ -7,7 +7,7 @@ import type { TooltipPlacement } from '@/components/overlay/tooltip/tooltip'
 import type { AriaBoolean, AriaCurrent, AriaHasPopup, AriaIdRef } from '@/types'
 
 import {
-  iconButtonSecondarySkinStyles,
+  iconButtonElevatedSkinStyles,
   iconButtonStyles,
 } from '@/components/common/icon-button/icon-button.styles'
 import { resetStyles } from '@/stylesheets/shared.styles'
@@ -103,7 +103,7 @@ export interface IconActionDefinition {
  */
 export const iconActionElement = ({ event, icon, ariaLabel }: IconActionDefinition) => {
   class IconActionButton extends withIconAction(LitElement, event) {
-    static styles: CSSResultGroup = [resetStyles, iconButtonStyles, iconButtonSecondarySkinStyles]
+    static styles: CSSResultGroup = [resetStyles, iconButtonStyles, iconButtonElevatedSkinStyles]
 
     render() {
       return renderIconButton({

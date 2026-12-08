@@ -26,7 +26,7 @@ export class ThemeSelector extends LitElement {
   render() {
     return html`
       <fff-icon-button
-        variant="ghost"
+        variant="tertiary"
         icon=${this.currentIcon}
         aria-label="테마 변경"
         aria-controls=${this.panelId}

@@ -13,19 +13,19 @@ const iconButtonSizeTokens: AttributeTokens<Exclude<IconButtonSize, 'medium'>> =
 export const iconButtonSizeSkin = (size: keyof typeof iconButtonSizeTokens) =>
   unsafeCSS(buildDeclarations(iconButtonSizeTokens[size]))
 
-const iconButtonVariantTokens: AttributeTokens<Exclude<IconButtonVariant, 'tertiary'>> = {
+const iconButtonVariantTokens: AttributeTokens<Exclude<IconButtonVariant, 'secondary'>> = {
   primary: {
     '--icon-button-background-color': 'var(--primary-color)',
     '--icon-button-text-color': 'var(--foreground-on-primary-color)',
   },
-  secondary: {
+  tertiary: {
+    '--icon-button-background-color': 'transparent',
+  },
+  elevated: {
     '--icon-button-border-radius': 'var(--border-radius-full)',
     '--icon-button-border': 'var(--border)',
     '--icon-button-background-color': 'var(--background-base-color)',
     '--icon-button-shadow': 'var(--material-elevated-shadow)',
-  },
-  ghost: {
-    '--icon-button-background-color': 'transparent',
   },
 }
 
@@ -34,12 +34,12 @@ export const iconButtonVariantSkin = (variant: keyof typeof iconButtonVariantTok
   unsafeCSS(buildDeclarations(iconButtonVariantTokens[variant]))
 
 /**
- * close/more/next/prev/to-top-button처럼 secondary 스킨을 그대로 쓰는 계열이 공유하는 스킨.
- * iconButtonStyles의 기본(tertiary)값 위에 얹어 쓴다.
+ * close/more/next/prev/to-top-button처럼 elevated 스킨을 그대로 쓰는 계열이 공유하는 스킨.
+ * iconButtonStyles의 기본(secondary)값 위에 얹어 쓴다.
  */
-export const iconButtonSecondarySkinStyles = css`
+export const iconButtonElevatedSkinStyles = css`
   :host {
-    ${iconButtonVariantSkin('secondary')};
+    ${iconButtonVariantSkin('elevated')};
   }
 `
 
@@ -94,7 +94,7 @@ export const iconButtonStyles = css`
 
   :host([destructive][variant='secondary']) button,
   :host([destructive][variant='tertiary']) button,
-  :host([destructive][variant='ghost']) button {
+  :host([destructive][variant='elevated']) button {
     --icon-button-text-color: var(--foreground-danger-color);
   }
 `
