@@ -1,10 +1,115 @@
 [
   {
     "releasedate": 1937,
+    "titlekorean": "",
+    "titleenglish": "",
+    "director": "토마스 만",
+    "country": "독일",
+    "etc": ""
+  },
+  {
+    "releasedate": 1937,
+    "titlekorean": "",
+    "titleenglish": "",
+    "director": "",
+    "country": "일본",
+    "etc": ""
+  },
+  {
+    "releasedate": 1937,
+    "titlekorean": "잃어버린 환상",
+    "titleenglish": "",
+    "director": "오노레 드 발자크",
+    "country": "프랑스",
+    "etc": ""
+  },
+
+  {
+    "releasedate": 1937,
+    "titlekorean": "",
+    "titleenglish": "",
+    "director": "",
+    "country": "나이지리아",
+    "etc": ""
+  },
+  {
+    "releasedate": 1937,
+    "titlekorean": "우미인초",
+    "titleenglish": "",
+    "director": "나쓰메 소세키",
+    "country": "일본",
+    "etc": ""
+  },
+  {
+    "releasedate": 1937,
     "titlekorean": "경희",
     "titleenglish": "瓊姬",
     "director": "나혜석",
     "country": "한국",
+    "etc": ""
+  },
+  {
+    "releasedate": 1937,
+    "titlekorean": "아들과 연인",
+    "titleenglish": "",
+    "director": "D.H 로렌스",
+    "country": "",
+    "etc": ""
+  },
+  {
+    "releasedate": 1937,
+    "titlekorean": "노생거 사원",
+    "titleenglish": "",
+    "director": "제인 오스틴",
+    "country": "",
+    "etc": ""
+  },
+  {
+    "releasedate": 1937,
+    "titlekorean": "페드르",
+    "titleenglish": "",
+    "director": "장 라신",
+    "country": "",
+    "etc": "2026/05/09"
+  },
+  {
+    "releasedate": 1937,
+    "titlekorean": "젊은 예술가의 초상",
+    "titleenglish": "",
+    "director": "제임스 조이스",
+    "country": "",
+    "etc": "재독. 2026/04/04 "
+  },
+  {
+    "releasedate": 1937,
+    "titlekorean": "더블린 사람들",
+    "titleenglish": "",
+    "director": "제임스 조이스",
+    "country": "",
+    "etc": "재독. 2026/03/28"
+  },
+  {
+    "releasedate": 1937,
+    "titlekorean": "뾰족한 전나무의 땅",
+    "titleenglish": "",
+    "director": "세라 온 주잇",
+    "country": "",
+    "etc": ""
+  },
+  {
+    "releasedate": 1937,
+    "titlekorean": "질투?",
+    "titleenglish": "",
+    "director": "마르셸 프루스트",
+    "country": "프랑스",
+    "etc": ""
+  },
+  {
+    "releasedate": 1937,
+    "titlekorean": "전쟁과 평화",
+    "titleenglish": "",
+    "director": "레프 톨스토이",
+    "country": "러시아",
     "etc": ""
   },
 
@@ -14,6 +119,14 @@
     "titleenglish": "聖餐",
     "director": "이효석",
     "country": "한국",
+    "etc": ""
+  },
+  {
+    "releasedate": 1937,
+    "titlekorean": "잃어버린 시간을 찾아서",
+    "titleenglish": "",
+    "director": "마르셸 프루스트",
+    "country": "프랑스",
     "etc": ""
   },
   {
