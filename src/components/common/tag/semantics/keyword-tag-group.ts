@@ -13,15 +13,18 @@ export class KeywordTagGroup extends LitElement {
   render() {
     if (!this.keywords.length) return nothing
     return html`
-      <fff-tag-group>${this.renderHeading()} ${this.renderKeywords()}</fff-tag-group>
+      <fff-tag-group role="list" aria-label=${this.heading || nothing}>
+        ${this.renderHeading()} ${this.renderKeywords()}
+      </fff-tag-group>
     `
   }
 
+  // 제목은 목록 이름(aria-label)으로 읽히므로 목록 항목에서 뺀다.
   private renderHeading() {
     if (!this.heading) return nothing
 
     return html`
-      <fff-accent-tag>${this.heading}</fff-accent-tag>
+      <fff-accent-tag aria-hidden="true">${this.heading}</fff-accent-tag>
     `
   }
 
@@ -31,7 +34,7 @@ export class KeywordTagGroup extends LitElement {
 
   private renderKeyword(keyword: string) {
     return html`
-      <fff-keyword-tag>${keyword}</fff-keyword-tag>
+      <fff-keyword-tag role="listitem">${keyword}</fff-keyword-tag>
     `
   }
 }
