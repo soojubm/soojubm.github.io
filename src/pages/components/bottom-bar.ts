@@ -28,7 +28,7 @@ const relatedComponents: ComponentRelatedItemData[] = [
 
 const componentProps: ComponentPropItemData[] = [
   ...componentPropsOf('fff-bottom-bar'),
-  { name: 'change', type: 'CustomEvent detail: index', kind: 'event' },
+  { name: 'change', type: 'CustomEvent detail: value (항목 index)', kind: 'event' },
 ]
 
 const navItems: BottomBarItem[] = [

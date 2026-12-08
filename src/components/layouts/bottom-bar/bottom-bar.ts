@@ -38,12 +38,12 @@ export class BottomBar extends LitElement {
         display: flex;
         justify-content: space-around;
         margin: var(--bottom-bar-margin);
-        border: var(--material-base-border);
+        border: var(--material-chrome-border);
         border-radius: var(--bottom-bar-border-radius);
-        background: var(--material-base-background-color);
-        box-shadow: var(--material-base-shadow);
-        backdrop-filter: var(--material-base-backdrop-filter);
-        -webkit-backdrop-filter: var(--material-base-backdrop-filter);
+        background: var(--material-chrome-background-color);
+        box-shadow: var(--material-chrome-shadow);
+        backdrop-filter: var(--material-chrome-backdrop-filter);
+        -webkit-backdrop-filter: var(--material-chrome-backdrop-filter);
         position: relative;
       }
 
@@ -166,6 +166,6 @@ export class BottomBar extends LitElement {
   private handleItemClick(e: Event, index: number, item: BottomBarItem) {
     if (!item.href || item.href === '#') e.preventDefault()
     this.selectedIndex = index
-    emit(this, 'change', { index })
+    emit(this, 'change', { value: index })
   }
 }
