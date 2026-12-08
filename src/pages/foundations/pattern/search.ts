@@ -127,6 +127,38 @@ export const searchPanel = html`
 
       <fff-content-section
         heading-level="3"
+        heading="검색 화면으로 이동하는 진입점"
+        description="검색이 화면의 주 과제가 아닌 홈·피드에서도 검색을 바로 찾을 수 있게 검색 필드 모양의 진입점을 둡니다. 누르면 검색 화면으로 이동하고, 사용자는 그곳의 검색 필드에서 입력을 이어 갑니다."
+        .texts=${[
+          '도착한 검색 화면에서는 검색 필드에 바로 포커스를 준다. 필드를 눌렀으므로 사용자는 곧바로 입력할 수 있다고 기대한다',
+          '누르자마자 키보드가 열려야 하는 화면에서는 이동하지 않고 제자리에서 검색 시트를 연다. iOS Safari는 화면을 새로 불러온 뒤에 준 포커스로 키보드를 열지 않아, 사용자가 필드를 한 번 더 눌러야 입력할 수 있다',
+        ]}
+      >
+        <fff-grid columns="2" column-min-width="16rem" gap="6">
+          <fff-figure-card
+            description="다른 화면으로 이동하는 진입점은 검색 필드처럼 보여도 링크로 두어, 스크린리더가 화면이 바뀐다는 것을 미리 알린다"
+          >
+            <fff-flex slot="figure" stretch class="search-figure">
+              <fff-search-link href="#">컴포넌트, 패턴을 검색하세요</fff-search-link>
+            </fff-flex>
+            <fff-code-tag slot="tags">Link</fff-code-tag>
+          </fff-figure-card>
+          <fff-figure-card
+            description="화면을 떠나지 않고 검색 시트를 여는 진입점은 버튼으로 두고 열림 여부를 알린다"
+          >
+            <fff-icon-button
+              slot="figure"
+              icon=${ICON_NAMES.SEARCH}
+              aria-label="검색"
+              aria-expanded="false"
+            ></fff-icon-button>
+            <fff-code-tag slot="tags">aria-expanded</fff-code-tag>
+          </fff-figure-card>
+        </fff-grid>
+      </fff-content-section>
+
+      <fff-content-section
+        heading-level="3"
         heading="입력할 때 검색"
         description="결과를 바로 받을 수 있는 검색은 키워드가 바뀔 때마다 실행합니다. 현재 화면의 목록을 좁히거나 미리 받아 둔 색인을 찾을 때처럼 응답이 빨라, 입력하는 동안 결과가 그 자리에서 좁혀집니다."
       >
