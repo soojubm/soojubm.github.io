@@ -1,9 +1,10 @@
 import { LitElement, html, nothing } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
+import { ifDefined } from 'lit/directives/if-defined.js'
 import { repeat } from 'lit/directives/repeat.js'
 
 import type { RadioSize } from '@/components/common/radio/radio'
-import type { OptionItem } from '@/types'
+import type { AriaInvalid, OptionItem } from '@/types'
 
 import {
   inputLegendLabelStyles,
@@ -33,6 +34,8 @@ export class RadioGroup extends LitElement {
   @property({ type: String }) label?: string
   @property({ type: Boolean, reflect: true, attribute: 'hide-label' }) hideLabel = false
   @property({ type: String, attribute: 'aria-label' }) ariaLabel = ''
+  @property({ type: String, attribute: 'aria-description' }) ariaDescription = ''
+  @property({ type: String, attribute: 'aria-invalid' }) ariaInvalid: AriaInvalid = null
   // name을 주지 않아도 네이티브 radio가 한 그룹으로 묶이도록 내부 이름을 둔다.
   private fallbackName = uniqueId('radio-group')
   private selection = new SingleSelection({
@@ -43,8 +46,15 @@ export class RadioGroup extends LitElement {
   })
 
   render() {
+    /* eslint-disable lit-a11y/role-supports-aria-attr -- aria-description은 ARIA 1.3의 전역 attribute인데 규칙 데이터가 아직 모른다 */
     return html`
-      <fieldset aria-label=${this.ariaLabel || nothing} ?disabled=${this.disabled}>
+      <fieldset
+        role="radiogroup"
+        aria-label=${this.ariaLabel || nothing}
+        aria-description=${this.ariaDescription || nothing}
+        aria-invalid=${ifDefined(this.ariaInvalid ?? undefined)}
+        ?disabled=${this.disabled}
+      >
         ${this.renderLegend()}
         ${repeat(
           this.options,

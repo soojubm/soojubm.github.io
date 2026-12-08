@@ -33,6 +33,7 @@ export class CheckboxGroup extends LitElement {
   @property({ type: String }) label?: string
   @property({ type: Boolean, reflect: true, attribute: 'hide-label' }) hideLabel = false
   @property({ type: String, attribute: 'aria-label' }) ariaLabel = ''
+  @property({ type: String, attribute: 'aria-description' }) ariaDescription = ''
   // shadow 안에서만 쓰는 label 연결용 id라 컴포넌트의 id와 섞지 않는다.
   private idPrefix = uniqueId('checkbox-group')
   private selection = new MultipleSelection({
@@ -45,7 +46,10 @@ export class CheckboxGroup extends LitElement {
 
   render() {
     return html`
-      <fieldset aria-label=${this.ariaLabel || nothing}>
+      <fieldset
+        aria-label=${this.ariaLabel || nothing}
+        aria-description=${this.ariaDescription || nothing}
+      >
         ${this.renderLegend()}
         ${repeat(
           this.options,

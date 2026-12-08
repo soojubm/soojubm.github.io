@@ -1,4 +1,4 @@
-import { LitElement, css, html } from 'lit'
+import { LitElement, css, html, nothing } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
 import type { OptionItem } from '@/types'
@@ -21,6 +21,8 @@ export class GenderSelector extends LitElement {
   `
   @property({ type: String }) value: Gender = 'other'
   @property({ type: Boolean, reflect: true }) stretch = false
+  @property({ type: String, attribute: 'aria-label' }) ariaLabel = ''
+  @property({ type: String, attribute: 'aria-description' }) ariaDescription = ''
   private readonly options: OptionItem[] = [
     { value: 'other', label: '기타' },
     { value: 'female', label: '여성' },
@@ -30,7 +32,8 @@ export class GenderSelector extends LitElement {
   render() {
     return html`
       <fff-toggle-button-group
-        aria-label="성별"
+        aria-label=${this.ariaLabel || '성별'}
+        aria-description=${this.ariaDescription || nothing}
         .options=${this.options}
         .value=${this.value}
         ?stretch=${this.stretch}

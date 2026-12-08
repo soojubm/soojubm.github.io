@@ -29,16 +29,26 @@ export class FormField extends LitElement {
   }
 
   protected updated(changed: PropertyValues) {
-    if (changed.has('label')) this.labelControls()
+    const ariaKeys = ['label', 'description', 'validationText']
+    if (ariaKeys.some(key => changed.has(key))) this.describeControls()
   }
 
   private handleSlotChange() {
-    this.labelControls()
+    this.describeControls()
   }
 
-  // 컨트롤 안쪽 요소는 다른 shadow 안이라 aria-labelledby로 가리킬 수 없어, 보이는 라벨을 aria-label로 넘긴다.
-  private labelControls() {
-    this.controls.forEach(control => control.setAttribute('aria-label', this.label))
+  // 컨트롤 안쪽 요소는 다른 shadow 안이라 id로 가리킬 수 없어, 보이는 라벨·설명·검증 문구를 문자열로 넘긴다.
+  // aria-invalid를 받을 수 있는 role인지는 컨트롤이 판단해 안쪽 요소에 전달한다.
+  private describeControls() {
+    const descriptions = [this.description, this.validationText].filter(Boolean)
+    const ariaDescription = descriptions.join(' ')
+    this.controls.forEach(control => {
+      control.setAttribute('aria-label', this.label)
+      if (this.validationText) control.setAttribute('aria-invalid', 'true')
+      else control.removeAttribute('aria-invalid')
+      if (ariaDescription) control.setAttribute('aria-description', ariaDescription)
+      else control.removeAttribute('aria-description')
+    })
   }
 
   private renderDescription() {

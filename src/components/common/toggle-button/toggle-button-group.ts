@@ -62,6 +62,7 @@ export class ToggleButtonGroup extends LitElement {
   @property({ type: String }) label = ''
   @property({ type: Boolean, attribute: 'hide-label' }) hideLabel = false
   @property({ type: String, attribute: 'aria-label' }) ariaLabel = ''
+  @property({ type: String, attribute: 'aria-description' }) ariaDescription = ''
   @queryAll('button') private buttons!: NodeListOf<HTMLButtonElement>
   private selection = new SingleSelection({
     getValue: () => this.value,
@@ -76,9 +77,14 @@ export class ToggleButtonGroup extends LitElement {
   })
 
   render() {
+    /* eslint-disable lit-a11y/role-supports-aria-attr -- aria-description은 ARIA 1.3의 전역 attribute인데 규칙 데이터가 아직 모른다 */
     return html`
       ${this.renderLabel()}
-      <div role="group" aria-label=${this.ariaLabel || this.label || nothing}>
+      <div
+        role="group"
+        aria-label=${this.ariaLabel || this.label || nothing}
+        aria-description=${this.ariaDescription || nothing}
+      >
         ${repeat(
           this.options,
           option => option.value,

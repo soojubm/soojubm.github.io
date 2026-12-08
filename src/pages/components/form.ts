@@ -50,6 +50,7 @@ const formCode = `<fff-form aria-label="프로필" .primaryAction=\${primaryActi
     <fff-form-field label="관심 주제" optional description="...">
       <fff-checkbox-group name="topics" .options=\${topicOptions}></fff-checkbox-group>
     </fff-form-field>
+    <fff-select label="국가" description="..." .options=\${countryOptions}></fff-select>
   </fff-form-fieldset>
 </fff-form>`
 
@@ -89,15 +90,15 @@ const main = html`
               ]}
             ></fff-checkbox-group>
           </fff-form-field>
-          <fff-form-field label="국가" description="배송 가능한 국가만 표시됩니다.">
-            <fff-select
-              .options=${[
-                { value: 'kr', label: '대한민국' },
-                { value: 'jp', label: '일본' },
-                { value: 'us', label: '미국' },
-              ]}
-            ></fff-select>
-          </fff-form-field>
+          <fff-select
+            label="국가"
+            description="배송 가능한 국가만 표시됩니다."
+            .options=${[
+              { value: 'kr', label: '대한민국' },
+              { value: 'jp', label: '일본' },
+              { value: 'us', label: '미국' },
+            ]}
+          ></fff-select>
         </fff-form-fieldset>
       </fff-form>
     </fff-component-example>
@@ -110,7 +111,7 @@ const main = html`
       .parts=${[
         '필드 묶음 — 관련된 필드를 묶어 fff-form에 넣습니다(slot: default).',
         '레이블 — 입력 항목의 이름을 나타냅니다(label).',
-        '컨트롤 — 레이블이 없는 컨트롤 하나를 fff-form-field에 넣습니다(slot: default). Textfield 계열은 감싸지 않고 필드 묶음에 바로 넣습니다.',
+        '컨트롤 — 레이블이 없는 컨트롤 하나를 fff-form-field에 넣습니다(slot: default). Textfield 계열과 Select는 감싸지 않고 필드 묶음에 바로 넣습니다.',
         '설명 텍스트 — 입력을 돕는 정보를 안내합니다(description).',
         '검증 텍스트 — 오류나 검증 결과를 전달합니다(validation-text).',
         '주요 액션 — 저장처럼 폼을 마치는 버튼입니다(primaryAction).',
@@ -127,9 +128,9 @@ const main = html`
       <fff-form aria-label="배송 정보" .primaryAction=${primaryAction}>
         <fff-form-fieldset aria-label="배송지">
           <fff-form-field
-            label="국가"
-            description="배송 가능한 국가만 표시됩니다."
-            validation-text="국가를 선택해 주세요."
+            label="관심 주제"
+            description="여러 개를 선택할 수 있습니다."
+            validation-text="하나 이상 선택해 주세요."
           >
             ${renderSlot('slot: default — 컨트롤')}
           </fff-form-field>
