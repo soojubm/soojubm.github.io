@@ -52,6 +52,8 @@ const variantCode = `<fff-select aria-label="릴리스 채널" variant="secondar
 
 const placementCode = `<fff-select aria-label="패널 위치" placement="bottom-start" value="bottom-start" .options=\${options}></fff-select>`
 
+const labelCode = `<fff-select label="릴리스 채널" description="..." value="stable" .options=\${options}></fff-select>`
+
 const main = html`
   <fff-main>
     <fff-page-header
@@ -68,6 +70,7 @@ const main = html`
         .tabs=${[
           { value: 'variant', label: 'Variant' },
           { value: 'placement', label: 'Placement' },
+          { value: 'label', label: 'With Label' },
         ]}
       ></fff-tab-list>
       <fff-tab-panel value="variant">
@@ -103,6 +106,17 @@ const main = html`
           </fff-button-group>
         </fff-component-example>
         <fff-component-code .code=${placementCode}></fff-component-code>
+      </fff-tab-panel>
+      <fff-tab-panel value="label">
+        <fff-component-example>
+          <fff-select
+            label="릴리스 채널"
+            description="Stable 외 채널은 새 기능을 먼저 받는 대신 문제가 생길 수 있습니다."
+            value="stable"
+            .options=${releaseChannelOptions}
+          ></fff-select>
+        </fff-component-example>
+        <fff-component-code .code=${labelCode}></fff-component-code>
       </fff-tab-panel>
     </fff-flex>
 

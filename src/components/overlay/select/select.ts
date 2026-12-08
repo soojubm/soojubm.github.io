@@ -8,13 +8,17 @@ import type { PopoverPlacement } from '@/components/overlay/popover/popover'
 import type { OptionItem } from '@/types'
 
 import '@/components/common'
+import { buttonBaseStyles, buttonVariantStyles } from '@/components/common/button/button.styles'
+import { inputLabelStyles } from '@/components/common/input/input.styles'
+import { renderFieldDescription } from '@/components/common/input/semantics/textfield.helpers'
 import '@/components/indicators/expand-indicator/expand-indicator'
 import '@/components/overlay/select/select-listbox'
 import '@/components/overlay/select/select-option'
 import { renderAdaptiveOverlay } from '@/components/overlay/adaptive-overlay.helpers'
 import { AdaptiveOverlay } from '@/controllers/adaptive-overlay'
 import { DisclosureController } from '@/controllers/disclosure-controller'
-import { emit } from '@/utils'
+import { resetStyles } from '@/stylesheets/shared.styles'
+import { emit, uniqueId } from '@/utils'
 import { withOpenState } from '@/utils/open-state'
 
 export type SelectVariant = Extract<ButtonVariant, 'secondary' | 'tertiary'>
@@ -25,24 +29,39 @@ const POPOVER_MAX_HEIGHT =
 
 @customElement('fff-select')
 export class Select extends withOpenState(LitElement) {
-  static styles = css`
-    /* 트리거 콘텐츠 폭을 따른다. 패널은 트리거 폭에 맞춰 늘어나므로, 컴포넌트가 부모를 채우면 놓인 자리마다 목록 폭이 달라진다 */
-    :host {
-      display: inline-flex;
-    }
+  static styles = [
+    resetStyles,
+    buttonBaseStyles,
+    buttonVariantStyles,
+    inputLabelStyles,
+    css`
+      /* 트리거 콘텐츠 폭을 따른다. 패널은 트리거 폭에 맞춰 늘어나므로, 컴포넌트가 부모를 채우면 놓인 자리마다 목록 폭이 달라진다 */
+      :host {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
 
-    /* 시각보정: indicator는 아이콘보다 큰 박스라 트리거 끝 여백이 padding보다 넓어 보인다. 그 차이만큼 바깥으로 당긴다 */
-    fff-expand-indicator {
-      margin-inline-end: calc(-1 * var(--space-1));
-    }
-  `
+      /* 시각보정: indicator는 아이콘보다 큰 박스라 트리거 끝 여백이 padding보다 넓어 보인다. 그 차이만큼 바깥으로 당긴다 */
+      fff-expand-indicator {
+        margin-inline-end: calc(-1 * var(--space-1));
+      }
+
+      fff-textfield-description {
+        margin: var(--space-1) 0 0;
+      }
+    `,
+  ]
   @property({ attribute: false }) options: OptionItem[] = []
   @property({ type: String }) value = ''
   /** 트리거 버튼의 variant. 배경 없이 본문에 얹을 때 tertiary를 쓴다. */
-  @property({ type: String }) variant: SelectVariant = 'secondary'
+  @property({ type: String, reflect: true }) variant: SelectVariant = 'secondary'
   @property({ type: String }) placement: PopoverPlacement = 'bottom-start'
+  @property({ type: String }) label?: string
+  @property({ type: String }) description?: string
   @property({ type: String, attribute: 'aria-label' }) ariaLabel = ''
-  @query('fff-button[aria-haspopup]') private triggerElement?: HTMLElement
+  @query('button[aria-haspopup]') private triggerElement?: HTMLButtonElement
+  private triggerId = uniqueId('select-trigger')
   private overlay = new AdaptiveOverlay(this)
   private disclosure = new DisclosureController(this, {
     getTrigger: () => this.triggerElement ?? undefined,
@@ -50,14 +69,20 @@ export class Select extends withOpenState(LitElement) {
 
   render() {
     return html`
-      ${this.renderTrigger()}
+      ${this.renderLabel()} ${this.renderTrigger()}
+      ${renderFieldDescription(this.description, this.descriptionId)}
       ${renderAdaptiveOverlay(this.overlay, this.renderOptionList(), {
-        label: this.ariaLabel,
+        label: this.accessibleName,
         placement: this.placement,
         anchor: this.disclosure.trigger,
         popoverStyle: { '--overlay-panel-max-height': POPOVER_MAX_HEIGHT },
       })}
     `
+  }
+
+  // 컴포넌트 자체는 포커스를 받지 않으므로 트리거로 넘긴다.
+  focus(options?: FocusOptions) {
+    this.triggerElement?.focus(options)
   }
 
   /**
@@ -66,20 +91,34 @@ export class Select extends withOpenState(LitElement) {
    */
   private renderTrigger() {
     return html`
-      <fff-button
-        variant=${this.variant}
+      <button
+        id=${this.triggerId}
+        type="button"
         aria-haspopup=${this.overlay.isViewportCompact ? 'dialog' : 'listbox'}
+        aria-labelledby=${this.label ? `${this.labelId} ${this.valueId}` : nothing}
         aria-label=${this.triggerLabel || nothing}
+        aria-describedby=${this.description ? this.descriptionId : nothing}
       >
-        ${this.currentLabel}
+        <span id=${this.valueId}>${this.currentLabel}</span>
         <fff-expand-indicator ?expanded=${this.open}></fff-expand-indicator>
-      </fff-button>
+      </button>
+    `
+  }
+
+  private renderLabel() {
+    if (!this.label) return nothing
+
+    return html`
+      <label id=${this.labelId} for=${this.triggerId}>${this.label}</label>
     `
   }
 
   private renderOptionList() {
     return html`
-      <fff-select-listbox aria-label=${this.ariaLabel || nothing} @input=${this.handleOptionInput}>
+      <fff-select-listbox
+        aria-label=${this.accessibleName || nothing}
+        @input=${this.handleOptionInput}
+      >
         ${repeat(
           this.options,
           option => option.value,
@@ -106,11 +145,28 @@ export class Select extends withOpenState(LitElement) {
     return this.options.find(option => option.value === this.value)?.label ?? ''
   }
 
+  private get accessibleName() {
+    return this.label || this.ariaLabel
+  }
+
   // aria-label은 버튼 콘텐츠를 대체하므로, 컨트롤 이름에 현재 값을 이어 붙여 선택값이 함께 읽히게 한다.
+  // 보이는 label이 있으면 aria-labelledby가 label과 현재 값을 함께 가리킨다.
   private get triggerLabel() {
-    if (!this.ariaLabel) return ''
+    if (this.label || !this.ariaLabel) return ''
 
     return `${this.ariaLabel}, ${this.currentLabel}`
+  }
+
+  private get labelId() {
+    return `${this.triggerId}-label`
+  }
+
+  private get valueId() {
+    return `${this.triggerId}-value`
+  }
+
+  private get descriptionId() {
+    return `${this.triggerId}-description`
   }
 
   protected willUpdate() {
