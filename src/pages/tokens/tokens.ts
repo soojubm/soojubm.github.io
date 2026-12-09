@@ -5,7 +5,6 @@ import type { DotTone } from '@/components/common/dot/dot.styles'
 import type { TagTone } from '@/components/common/tag/tag.styles'
 import type { ComponentReferenceItemData } from '@/components/domains/component'
 
-import { code } from '@/components/domains/component'
 import { referencesOtherTokens, rootTokenNames } from '@/components/domains/component/token-values'
 import { renderPage } from '@/components/layouts/base-layouts'
 import './tokens.css'
@@ -495,7 +494,7 @@ const primitiveKinds: TokenKind[] = [
   },
 ]
 
-/** 종류마다 도형과 이름을 그린다. 이름은 이름 규칙의 대상 자리 색으로, 하위 이름은 Semantic Token 색으로 칠한다. */
+/** 종류마다 도형과 이름을 그린다. 이름은 이름 규칙의 대상 자리 색으로 칠하고, 하위 이름은 색 없이 테두리로 둔다. */
 const renderTokenKind =
   (tier: TokenTier) =>
   ({ target, description, subtokens = [] }: TokenKind) =>
@@ -505,7 +504,7 @@ const renderTokenKind =
         <fff-code-tag slot="tags" tone=${namePartTones.target}>${target}</fff-code-tag>
         ${subtokens.map(
           subtoken => html`
-            <fff-code-tag slot="tags" tone=${tierTones.semantic}>${subtoken}</fff-code-tag>
+            <fff-code-tag slot="tags">${subtoken}</fff-code-tag>
           `,
         )}
       </fff-figure-card>
@@ -527,30 +526,38 @@ const namePartTones: Record<NamePart, TagTone> = {
   kind: 'green',
 }
 
-/** 이름 규칙마다 각 자리에 들어가는 단어의 예를 하나씩 보인다. */
-const semanticNameAnatomies: NameSegment[][] = [
-  [
-    { texts: ['background'], part: 'target', label: '속성' },
-    { texts: ['strong'], part: 'modifier', label: '세기·의미' },
-    { texts: ['color'], part: 'kind', label: '값의 종류' },
-  ],
-  [
-    { texts: ['foreground'], part: 'target', label: '속성' },
-    { texts: ['on-strong'], part: 'modifier', label: '대비 표면' },
-    { texts: ['color'], part: 'kind', label: '값의 종류' },
-  ],
-  [
-    { texts: ['interaction'], part: 'name', label: '맥락' },
-    { texts: ['hover'], part: 'modifier', label: '상태' },
-    { texts: ['background-color'], part: 'kind', label: '값의 종류' },
-  ],
-]
+interface TierNameAnatomies {
+  tier: TokenTier
+  anatomies: NameSegment[][]
+}
 
-/** Component Token은 첫 자리에 컴포넌트명을 둔다. */
-const componentNameAnatomy: NameSegment[] = [
-  { texts: ['button'], part: 'name', label: '컴포넌트' },
-  { texts: ['hover'], part: 'modifier', label: '상태' },
-  { texts: ['background-color'], part: 'kind', label: '값의 종류' },
+/** Semantic Token은 대상과 세기·의미를, Component Token은 컴포넌트와 값을 적용하는 속성을 이름에 담는다. */
+const tierNameAnatomies: TierNameAnatomies[] = [
+  {
+    tier: 'semantic',
+    anatomies: [
+      [
+        { texts: ['background'], part: 'target', label: '대상' },
+        { texts: ['strong', 'on-strong'], part: 'modifier', label: '세기·의미' },
+        { texts: ['color'], part: 'kind', label: '값의 종류' },
+      ],
+      [
+        { texts: ['interaction'], part: 'name', label: '맥락' },
+        { texts: ['hover'], part: 'modifier', label: '상태' },
+        { texts: ['background'], part: 'target', label: '대상' },
+        { texts: ['color'], part: 'kind', label: '값의 종류' },
+      ],
+    ],
+  },
+  {
+    tier: 'component',
+    anatomies: [
+      [
+        { texts: ['button'], part: 'name', label: '컴포넌트' },
+        { texts: ['background-color'], part: 'kind', label: '속성' },
+      ],
+    ],
+  },
 ]
 
 // 단어가 셋을 넘는 자리는 두 열로 접는다. 열 수를 정해 두어야 자리 폭이 단어 폭에 딱 맞고, 뒤의 '-'가 바로 붙는다.
@@ -591,6 +598,13 @@ const renderNameAnatomy = (segments: NameSegment[]) => {
   `
 }
 
+const renderTierNameAnatomies = ({ tier, anatomies }: TierNameAnatomies) => html`
+  <fff-flex direction="column" gap="4">
+    ${renderLegend([tierLegends[tier]])}
+    <fff-flex direction="column" gap="6">${anatomies.map(renderNameAnatomy)}</fff-flex>
+  </fff-flex>
+`
+
 const main = html`
   <fff-main>
     <fff-flex direction="column" gap="16">
@@ -601,28 +615,19 @@ const main = html`
         <fff-grid columns="3" gap="6">${primitiveKinds.map(renderTokenKind('primitive'))}</fff-grid>
       </fff-page-header>
 
-      <fff-content-section-list>
-        <fff-content-section
-          heading="계층"
-          description="Primitive는 값을, Semantic은 그 값이 화면에서 맡는 역할을, Component Token은 컴포넌트마다 조정할 자리를 맡습니다."
-        >
-          <fff-example-stage>
-            <fff-flex class="stage-content" direction="column" gap="6">
-              ${renderLegend(Object.values(tierLegends))}
-              <fff-flex direction="column" gap="6">${tierChains.map(renderTierChain)}</fff-flex>
+      <fff-content-section
+        heading="계층과 이름"
+        description="Primitive는 값을, Semantic은 그 값이 화면에서 맡는 역할을, Component Token은 컴포넌트마다 조정할 자리를 맡습니다."
+      >
+        <fff-example-stage>
+          <fff-flex class="stage-content" direction="column" gap="12">
+            <fff-flex direction="column" gap="6">
+              ${renderLegend(Object.values(tierLegends))} ${tierChains.map(renderTierChain)}
             </fff-flex>
-          </fff-example-stage>
-        </fff-content-section>
-
-        <fff-content-section heading="이름 규칙">
-          <fff-example-stage>
-            <fff-flex class="stage-content" direction="column" gap="6">
-              ${semanticNameAnatomies.map(renderNameAnatomy)}
-              ${renderNameAnatomy(componentNameAnatomy)}
-            </fff-flex>
-          </fff-example-stage>
-        </fff-content-section>
-      </fff-content-section-list>
+            ${tierNameAnatomies.map(renderTierNameAnatomies)}
+          </fff-flex>
+        </fff-example-stage>
+      </fff-content-section>
 
       <fff-token-section heading="Color" description="색은 면과 글자의 역할과 상태를 구분합니다.">
         <fff-notice
@@ -739,16 +744,6 @@ const main = html`
         heading="Border"
         description="테두리는 표면의 경계를 긋고, 모서리 곡률은 표면의 위계를 구분합니다."
       >
-        <fff-text-list
-          .texts=${[
-            html`
-              ${code('border-radius-large')}는 섹션과 컨테이너처럼 다른 요소를 담는 큰 면에 쓴다.
-            `,
-            html`
-              ${code('border-radius')}는 기본 곡률이다. 컨테이너가 아닌 요소에 쓴다.
-            `,
-          ]}
-        ></fff-text-list>
         <fff-flex direction="column" gap="6">
           <fff-flex direction="column" gap="4">
             <fff-example-stage>
