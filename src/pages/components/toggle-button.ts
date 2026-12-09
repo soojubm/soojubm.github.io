@@ -150,7 +150,7 @@ const main = html`
         heading-level="3"
         heading="접근성"
         .texts=${[
-          'ToggleButtonGroup은 Tab으로 한 번에 들어오고, 방향키와 Home·End로 옮긴 뒤 Enter나 Space로 고른다.',
+          '그룹은 Tab 한 번으로 들어오고, 방향키와 Home·End로 옮긴 뒤 Enter나 Space로 고른다. 옮기기만 해서는 선택이 바뀌지 않아, 훑어보는 동안 적용된 값이 그대로 남는다.',
           '아이콘만 보이는 항목도 보조기술에는 이름이 읽히도록 항목마다 레이블을 준다.',
         ]}
       ></fff-content-section>

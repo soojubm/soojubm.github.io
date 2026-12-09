@@ -200,8 +200,8 @@ const main = html`
         heading-level="3"
         heading="접근성"
         .texts=${[
-          'Menu Item Group은 Tab으로 한 번에 들어오고, 위아래 방향키와 Home·End로 옮겨 다닌다.',
-          '명령 목록은 Enter나 Space를 눌러야 실행되고, 하나를 고르는 목록은 옮기는 즉시 선택된다.',
+          '그룹은 Tab 한 번으로 들어오고 위아래 방향키와 Home·End로 옮겨 다닌다. 메뉴를 지나칠 때는 Tab 한 번으로 건너뛴다.',
+          '명령은 Enter나 Space를 눌러야 실행되어, 방향키로 훑는 동안에는 아무것도 실행되지 않는다. 하나를 고르는 목록은 옮기는 즉시 선택된다.',
         ]}
       ></fff-content-section>
     </fff-component-guide>

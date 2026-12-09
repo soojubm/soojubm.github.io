@@ -61,11 +61,14 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-guide>
-      <fff-text-block
-        level="3"
+      <fff-content-section
+        heading-level="3"
         heading="접근성"
-        description="내부에서 &lt;hr&gt;를 렌더하므로 화면 낭독기가 주제가 바뀌는 그 위치에서 '구분선'이라고 알립니다. 레이블은 선과 별개의 일반 텍스트로 읽히므로, '또는'처럼 앞뒤 맥락을 이어 주는 말만 둡니다."
-      ></fff-text-block>
+        .texts=${[
+          '화면 낭독기는 구분선이 놓인 자리에서 구분선이라고 알려, 보조기술 사용자도 맥락이 바뀌는 지점을 안다.',
+          "레이블은 선과 별개의 텍스트로 읽히므로, '또는'처럼 앞뒤 맥락을 이어 주는 말만 둔다.",
+        ]}
+      ></fff-content-section>
     </fff-component-guide>
 
     <fff-component-section

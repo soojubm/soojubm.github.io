@@ -64,11 +64,13 @@ const main = html`
         .texts=${['놓쳐도 흐름에 지장이 없는 피드백이어야 한다']}
       ></fff-content-section>
 
-      <fff-text-block
-        level="3"
+      <fff-content-section
+        heading-level="3"
         heading="접근성"
-        description="스크린리더는 사용자의 흐름을 끊지 않고 읽습니다."
-      ></fff-text-block>
+        .texts=${[
+          '화면 낭독기는 읽던 내용을 끊지 않고 마친 뒤에 알림을 읽어, 사용자는 하던 일을 멈추지 않고 결과를 듣는다.',
+        ]}
+      ></fff-content-section>
     </fff-component-guide>
 
     <fff-component-related .items=${relatedComponents}></fff-component-related>

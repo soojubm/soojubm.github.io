@@ -162,7 +162,7 @@ const main = html`
         heading-level="3"
         heading="접근성"
         .texts=${[
-          'RadioGroup은 Tab으로 한 번에 들어오고, 방향키로 옮기면 그 항목이 바로 선택된다.',
+          '그룹은 Tab 한 번으로 들어오고 방향키로 옮기면 그 항목이 바로 선택된다. 다음 입력으로 넘어갈 때는 Tab 한 번으로 그룹을 건너뛴다.',
           '그룹에 이름을 주면 보조기술 사용자가 무엇을 고르는지 알 수 있다.',
         ]}
       ></fff-content-section>

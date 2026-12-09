@@ -134,12 +134,12 @@ const main = html`
         <fff-text-block
           level="4"
           heading="액션 보완형"
-          description="아이콘 버튼의 이름을 보여주는 툴팁이라 따로 감싸지 않습니다. 이름과 같은 내용을 설명으로 다시 읽어 주지 않습니다."
+          description="아이콘 버튼은 이름을 툴팁으로 직접 보여 주므로 툴팁을 따로 붙이지 않습니다. 보조기술은 이름만 한 번 읽어, 사용자가 같은 말을 두 번 듣지 않습니다."
         ></fff-text-block>
         <fff-text-block
           level="4"
           heading="정보 설명형"
-          description="이미 이름이 있는 대상의 부가 설명이라, 보조기술에는 이름과 별개의 설명으로 전달됩니다."
+          description="이미 이름이 있는 대상에 덧붙이는 설명입니다. 보조기술은 이름을 읽은 뒤 설명을 이어 읽어, 사용자는 화면을 보지 않고도 부가 정보를 듣습니다."
         ></fff-text-block>
       </fff-content-section>
     </fff-component-guide>

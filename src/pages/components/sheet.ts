@@ -116,8 +116,8 @@ function sheetPageTemplate() {
           heading-level="3"
           heading="접근성"
           .texts=${[
-            '열리면 포커스가 sheet로 옮겨 가고, 닫기 전까지 뒤 화면에는 닿지 않는다.',
-            '끌어내릴 수 없는 키보드 사용자는 ESC로 닫는다.',
+            '열리면 포커스가 sheet로 옮겨 가고 닫기 전까지 뒤 화면에는 닿지 않아, 키보드 사용자가 가려진 화면을 헤매지 않는다.',
+            '끌어내릴 수 없는 키보드 사용자도 ESC로 닫는다.',
             '닫히면 포커스가 sheet를 연 자리로 돌아와 하던 일을 이어 간다.',
           ]}
         ></fff-content-section>
