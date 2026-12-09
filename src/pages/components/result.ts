@@ -24,7 +24,8 @@ const componentProps: ComponentPropItemData[] = [
 const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Feedback',
-    description: '완료·오류·빈 상태처럼 사용자 행동이나 시스템 상태의 결과를 명확하게 전달합니다.',
+    description:
+      '사용자 행동이나 시스템 상태의 결과를 알립니다. 사용자는 결과를 확인한 자리에서 다음 행동으로 넘어갑니다.',
   },
 ]
 

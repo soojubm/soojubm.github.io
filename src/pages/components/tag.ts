@@ -23,7 +23,7 @@ const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Glanceable',
     description:
-      '클릭이나 삭제 같은 인터랙션 없이(Read-only), 컬러·아이콘 등의 시각적 단서로 상태·긴급도나 부가 메타 정보를 화면을 훑는 것만으로 한눈에 파악하게 합니다.',
+      '누르거나 지우는 상호작용이 없는 읽기 전용 정보입니다. 사용자는 화면을 훑는 것만으로 상태·긴급도 같은 부가 정보를 알아봅니다.',
   },
 ]
 

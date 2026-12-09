@@ -141,7 +141,7 @@ const semanticStates: StateCard[] = [
     aliases: ['info', 'done'],
     figure: unimplementedBadge,
     description: '사용처가 없어 정의하지 않았습니다.',
-    note: '성공은 작업이 성공적으로 완료되었음을, 안내는 참고 가능한 보조 정보를, 완료는 더 이상 진행할 것이 없음을 나타냅니다.',
+    note: '성공은 방금 한 작업이 끝났다는 것을, 안내는 알아 두면 좋은 보조 정보를, 완료는 더 할 일이 남지 않았다는 것을 알립니다.',
     tokens: [],
   },
 ]

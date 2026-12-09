@@ -471,7 +471,8 @@ const main = html`
             description="상태 변화·결과·맥락 전환을 전달하는 콘텐츠 모듈은 주변 콘텐츠와 대비를 만들어 사용자의 주의를 끌어옵니다."
           >
             <fff-paragraph>
-              완료·오류·빈 상태를 보여 주는 ${code('fff-result')}가 이 규칙을 따릅니다.
+              완료·오류·빈 상태를 보여 주는 ${code('fff-result')}는 가운데 정렬입니다. 왼쪽 정렬로
+              흐르는 본문 사이에서 정렬이 달라, 결과가 먼저 눈에 들어옵니다.
             </fff-paragraph>
             ${renderAlignmentContrast()}
           </fff-content-section>

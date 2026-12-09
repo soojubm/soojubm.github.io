@@ -25,8 +25,7 @@ const componentProps: ComponentPropItemData[] = [
 const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Interactive - action',
-    description:
-      '누르면 다른 위치로 이동합니다. 상호작용 가능함은 색상·밑줄 같은 일관된 기표로 드러냅니다.',
+    description: '누르면 다른 위치로 이동합니다. 상호작용 가능함은 일관된 기표로 드러냅니다.',
   },
 ]
 

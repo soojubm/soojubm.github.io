@@ -99,7 +99,10 @@ const main = html`
 
     <fff-component-tokens .elements=${['fff-dot']}></fff-component-tokens>
 
-    <fff-component-section heading="StatusDot" description="항목의 상태를 나타냅니다.">
+    <fff-component-section
+      heading="StatusDot"
+      description="실시간으로 바뀌는 항목의 상태를 알립니다. 사용자는 목록을 훑기만 해도 먼저 볼 항목을 골라냅니다."
+    >
       <fff-flex direction="column" gap="6">
         <fff-flex gap="4" align-items="center">
           ${statusVariants.map(
@@ -129,7 +132,10 @@ const main = html`
       </fff-flex>
     </fff-component-section>
 
-    <fff-component-section heading="ProgressDot" description="작업의 진행 단계를 나타냅니다.">
+    <fff-component-section
+      heading="ProgressDot"
+      description="작업이 어느 단계에 있는지 알립니다. 사용자는 목록을 훑으며 같은 단계의 작업을 바로 찾습니다."
+    >
       <fff-flex gap="4" align-items="center">
         <fff-progress-dot variant="todo">시작 전</fff-progress-dot>
         <fff-progress-dot variant="in-progress">진행 중</fff-progress-dot>

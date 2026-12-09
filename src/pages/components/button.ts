@@ -50,7 +50,7 @@ const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Interactive - action',
     description:
-      '버튼은 페이지 내에서 여러 번 반복될 수 없는 최종적인 인터렉션입니다. 단, 전송이 실패하는 경우 여러 번 반복해서 실행할 수 있습니다.',
+      '과업을 마무리하는 최종 행동이라, 한 번 실행하면 같은 화면에서 다시 실행하지 않습니다. 단, 전송에 실패했다면 다시 실행할 수 있습니다.',
   },
   {
     heading: 'Feedback',
