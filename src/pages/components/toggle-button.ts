@@ -85,6 +85,25 @@ const toolbarCode = `<fff-toolbar aria-label="보기 설정">
   <fff-toggle-button-group aria-label="밀도" value="compact" .options=\${densityOptions}></fff-toggle-button-group>
 </fff-toolbar>`
 
+const colorChipOptions = [
+  { value: 'black', label: '블랙', color: 'var(--gray800)' },
+  { value: 'gray', label: '그레이', color: 'var(--gray400)' },
+  { value: 'white', label: '화이트', color: 'var(--gray0)' },
+  { value: 'green', label: '그린', color: 'var(--green800)' },
+  { value: 'red', label: '레드', color: 'var(--red800)' },
+  { value: 'yellow', label: '옐로', color: 'var(--yellow800)' },
+]
+
+const colorChipCode = `<fff-button-group>
+  <fff-color-chip value="black" color="var(--gray800)" aria-label="블랙" pressed></fff-color-chip>
+  <fff-color-chip value="green" color="var(--green800)" aria-label="그린"></fff-color-chip>
+</fff-button-group>
+
+<fff-grid columns="2" gap="6">
+  <fff-color-chip value="black" color="var(--gray800)" pressed>블랙</fff-color-chip>
+  <fff-color-chip value="gray" color="var(--gray400)">그레이</fff-color-chip>
+</fff-grid>`
+
 const exampleCode = `<fff-button-group>
   <fff-toggle-button value="bookmark" icon="bookmark" pressed>북마크</fff-toggle-button>
   <fff-toggle-button value="like" icon="heart">좋아요</fff-toggle-button>
@@ -211,17 +230,33 @@ const main = html`
 
     <fff-component-section
       heading="ColorChip"
-      description="색 하나를 고르는 토글입니다. 면 전체가 색이라 보조기술 사용자를 위해 색 이름을 함께 전합니다."
+      description="색 하나를 고르는 토글입니다. 이름을 화면에 함께 보여 주면 색을 구분하기 어려운 사용자도 이름으로 고를 수 있습니다. 이름을 보여 주지 않을 때는 보조기술 사용자를 위해 색 이름을 따로 전합니다."
     >
-      <fff-button-group>
-        <fff-color-chip
-          value="black"
-          color="var(--gray800)"
-          aria-label="블랙"
-          pressed
-        ></fff-color-chip>
-        <fff-color-chip value="green" color="var(--green800)" aria-label="그린"></fff-color-chip>
-      </fff-button-group>
+      <fff-flex direction="column" gap="6">
+        <fff-button-group>
+          <fff-color-chip
+            value="black"
+            color="var(--gray800)"
+            aria-label="블랙"
+            pressed
+          ></fff-color-chip>
+          <fff-color-chip value="green" color="var(--green800)" aria-label="그린"></fff-color-chip>
+        </fff-button-group>
+        <fff-grid columns="2" gap="6">
+          ${colorChipOptions.map(
+            option => html`
+              <fff-color-chip
+                value=${option.value}
+                color=${option.color}
+                .pressed=${option.value === 'black'}
+              >
+                ${option.label}
+              </fff-color-chip>
+            `,
+          )}
+        </fff-grid>
+      </fff-flex>
+      <fff-component-code .code=${colorChipCode}></fff-component-code>
     </fff-component-section>
 
     <fff-component-section heading="FollowButton">
