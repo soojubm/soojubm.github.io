@@ -27,6 +27,10 @@ const componentReferences: ComponentReferenceItemData[] = [
     href: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/fieldset',
     label: 'MDN - fieldset',
   },
+  {
+    href: 'https://ui.shadcn.com/docs/components/aria/field',
+    label: 'shadcn/ui - Field',
+  },
 ]
 
 const formProps: ComponentPropItemData[] = [
