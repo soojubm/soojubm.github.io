@@ -171,8 +171,10 @@ export const spaces = {
   '8': 'var(--space-8)',
   '12': 'var(--space-12)',
   '16': 'var(--space-16)',
+  '24': 'var(--space-24)',
   subsection: 'var(--space-subsection)',
   section: 'var(--space-section)',
+  'section-large': 'var(--space-section-large)',
 } as const
 
 /** 단계마다 컴포넌트가 소비하는 gap 토큰 하나에 값을 할당한다. `buildAttributeRules('gap', ...)`로 펼친다. */

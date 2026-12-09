@@ -43,7 +43,7 @@ const componentReferences: ComponentReferenceItemData[] = [
 const sectionPatterns = {
   typography: /^font-/,
   size: /^size-/,
-  spaceSemantic: /^space-(section|subsection)$/,
+  spaceSemantic: /^space-(section|section-large|subsection)$/,
   space: /^space-/,
   layout: /^(navbar-height$|layout-)/,
   borderColor: /^border-(.+-)?color$/,

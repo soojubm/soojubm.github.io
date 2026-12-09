@@ -132,7 +132,9 @@
   --space-8: 32px;
   --space-12: 48px;
   --space-16: 64px;
+  --space-24: 96px;
   --space-section: var(--space-16);
+  --space-section-large: var(--space-24);
   --space-subsection: var(--space-8);
 
   --space-1-minus: calc(var(--space-1) * -1);
