@@ -303,25 +303,14 @@ const renderSpacingOverview = () => html`
   </fff-example-stage>
 `
 
-const renderUsageTags = (tags: string[] = []) =>
-  tags.map(
-    tag =>
-      html`
-        <fff-tag>${tag}</fff-tag>
-      `,
-  )
-
 /** 화면 폭을 나타내는 트랙 위에, 본문이 차지하는 너비만큼의 막대를 가운데에 놓는다. */
 const widthExample = (options: {
-  /** 캡션이 가리키는 페이지 성격에 해당하는 용도들. */
-  tags?: string[]
   token: string
   /** 이 너비를 정하는 레이아웃 토큰 이름. */
-  widthToken?: string
+  widthToken: string
   category: number
   tone: TagTone
   maxWidth?: string
-  links: [href: string, label: string][]
 }) => html`
   <fff-flex direction="column" gap="2">
     <div class="width-track">
@@ -345,22 +334,7 @@ const widthExample = (options: {
         </div>
       </div>
     </div>
-    <fff-tag-group>
-      ${options.widthToken
-        ? html`
-            <fff-code-tag>${options.widthToken}</fff-code-tag>
-          `
-        : ''}
-      ${renderUsageTags(options.tags)}
-    </fff-tag-group>
-    <fff-flex gap="3" wrap="wrap">
-      ${options.links.map(
-        ([href, label]) =>
-          html`
-            <fff-link href=${href}>${label}</fff-link>
-          `,
-      )}
-    </fff-flex>
+    <fff-code-tag>${options.widthToken}</fff-code-tag>
   </fff-flex>
 `
 
@@ -441,56 +415,36 @@ const main = html`
             heading="페이지 너비"
             description="너비로 읽기 밀도를 정합니다. 본문 골격은 fff-main의 width로, 떠오르는 overlay는 각 컴포넌트의 width로 지정합니다."
           >
-            <fff-example-stage full-width>
-              <fff-flex direction="column" gap="6">
-                ${widthExample({
-                  tags: ['폼', '인증'],
-                  token: '400px',
-                  widthToken: '--layout-width-narrow',
-                  category: 2,
-                  tone: 'green',
-                  maxWidth: 'var(--layout-width-narrow)',
-                  links: [['./auth.html', 'Auth']],
-                })}
-                ${widthExample({
-                  tags: ['에디토리얼', '설정', '대화'],
-                  token: '640px',
-                  widthToken: '--layout-width-small',
-                  category: 1,
-                  tone: 'blue',
-                  maxWidth: 'var(--layout-width-small)',
-                  links: [
-                    ['./post.html', 'Post'],
-                    ['./setting.html', 'Setting'],
-                    ['./chat.html', 'Chat'],
-                  ],
-                })}
-                ${widthExample({
-                  tags: ['요금제', '상품'],
-                  token: '960px',
-                  widthToken: '--layout-width-large',
-                  category: 4,
-                  tone: 'orange',
-                  maxWidth: 'var(--layout-width-large)',
-                  links: [
-                    ['./pricing.html', 'Pricing'],
-                    ['./product.html', 'Product'],
-                  ],
-                })}
-                ${widthExample({
-                  tags: ['대시보드', '프로필'],
-                  token: '100%',
-                  widthToken: '--layout-width-full',
-                  category: 8,
-                  tone: 'purple',
-                  maxWidth: 'var(--layout-width-full)',
-                  links: [
-                    ['./dashboard.html', 'Dashboard'],
-                    ['./profile.html', 'Profile'],
-                  ],
-                })}
-              </fff-flex>
-            </fff-example-stage>
+            <fff-flex direction="column" gap="6">
+              ${widthExample({
+                token: '400px',
+                widthToken: '--layout-width-narrow',
+                category: 2,
+                tone: 'green',
+                maxWidth: 'var(--layout-width-narrow)',
+              })}
+              ${widthExample({
+                token: '640px',
+                widthToken: '--layout-width-small',
+                category: 1,
+                tone: 'blue',
+                maxWidth: 'var(--layout-width-small)',
+              })}
+              ${widthExample({
+                token: '960px',
+                widthToken: '--layout-width-large',
+                category: 4,
+                tone: 'orange',
+                maxWidth: 'var(--layout-width-large)',
+              })}
+              ${widthExample({
+                token: '100%',
+                widthToken: '--layout-width-full',
+                category: 8,
+                tone: 'purple',
+                maxWidth: 'var(--layout-width-full)',
+              })}
+            </fff-flex>
           </fff-content-section>
 
           <fff-content-section

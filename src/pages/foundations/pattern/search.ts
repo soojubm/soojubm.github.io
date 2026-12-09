@@ -101,28 +101,24 @@ export const searchPanel = html`
         닿을 수 있습니다.
       </fff-paragraph>
       <fff-content-section heading-level="3" heading="전역 검색 × 지역 검색">
-        <fff-surface>
-          <fff-flex justify-content="center" wrap="wrap" gap="6">
-            <fff-figure-card
-              class="do-dont-card"
-              description="서비스 전체를 찾는 전역 검색은 기본 크기 검색 필드를 씁니다. navbar의 검색 시트처럼 검색이 화면의 주 과제인 자리에 놓여 입력 영역이 먼저 눈에 들어옵니다."
-            >
-              <fff-flex slot="figure" stretch class="search-figure">
-                <fff-searchfield placeholder="컴포넌트, 패턴을 검색하세요"></fff-searchfield>
-              </fff-flex>
-              <fff-code-tag slot="tags">전역 검색</fff-code-tag>
-            </fff-figure-card>
-            <fff-figure-card
-              class="do-dont-card"
-              description='현재 화면의 목록·표를 좁히는 지역 검색은 size="small" 검색 필드를 씁니다. 대상 콘텐츠 바로 위 툴바에 다른 컨트롤과 나란히 놓여, 콘텐츠보다 앞서지 않습니다.'
-            >
-              <fff-flex slot="figure" stretch class="search-figure">
-                <fff-searchfield size="small" placeholder="컴포넌트 찾기"></fff-searchfield>
-              </fff-flex>
-              <fff-code-tag slot="tags">지역 검색</fff-code-tag>
-            </fff-figure-card>
-          </fff-flex>
-        </fff-surface>
+        <fff-grid columns="2" column-min-width="16rem" gap="6">
+          <fff-figure-card
+            description="서비스 전체를 찾는 전역 검색은 기본 크기 검색 필드를 씁니다. navbar의 검색 시트처럼 검색이 화면의 주 과제인 자리에 놓여 입력 영역이 먼저 눈에 들어옵니다."
+          >
+            <fff-flex slot="figure" stretch class="search-figure">
+              <fff-searchfield placeholder="컴포넌트, 패턴을 검색하세요"></fff-searchfield>
+            </fff-flex>
+            <fff-code-tag slot="tags">전역 검색</fff-code-tag>
+          </fff-figure-card>
+          <fff-figure-card
+            description='현재 화면의 목록·표를 좁히는 지역 검색은 size="small" 검색 필드를 씁니다. 대상 콘텐츠 바로 위 툴바에 다른 컨트롤과 나란히 놓여, 콘텐츠보다 앞서지 않습니다.'
+          >
+            <fff-flex slot="figure" stretch class="search-figure">
+              <fff-searchfield size="small" placeholder="컴포넌트 찾기"></fff-searchfield>
+            </fff-flex>
+            <fff-code-tag slot="tags">지역 검색</fff-code-tag>
+          </fff-figure-card>
+        </fff-grid>
       </fff-content-section>
 
       <fff-content-section

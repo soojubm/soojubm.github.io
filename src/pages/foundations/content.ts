@@ -1,9 +1,10 @@
 import { html, type TemplateResult } from 'lit'
 
+import type { IconSpecimenRole } from '@/components/domains/component'
+
 import { ICON_CATALOG } from '@/components/common'
 import { code } from '@/components/domains/component'
 import { renderPage } from '@/components/layouts/base-layouts'
-import './content.css'
 
 /** 한 카드로 묶어 보여 줄 짝. 뜻이 서로 맞서는 역할은 나란히 놓아야 대비가 읽힌다. */
 const ROLE_PAIRS = [
@@ -20,64 +21,38 @@ const ROLE_PAIRS = [
   ['TREND_UP', 'TREND_DOWN'],
 ]
 
-/** 역할 하나 이상을 도형으로, 이름을 code-tag로 단다. */
-const renderRoleCard = (roles: [string, string][]) => html`
-  <fff-figure-card>
-    <fff-flex slot="figure" align-items="center" gap="4">
-      ${roles.map(
-        ([, name]) =>
-          html`
-            <fff-icon name=${name}></fff-icon>
-          `,
-      )}
-    </fff-flex>
-    ${roles.map(
-      ([key]) =>
-        html`
-          <fff-code-tag slot="tags">${key}</fff-code-tag>
-        `,
-    )}
-  </fff-figure-card>
-`
-
 /** 카테고리의 역할을 카드 단위로 묶는다. 짝의 뒤쪽 역할은 앞쪽 카드에 합쳐진다. */
 const groupRoles = (icons: Record<string, string>) => {
   const paired = new Set(ROLE_PAIRS.flat())
 
   return Object.entries(icons)
-    .filter(([key]) => !paired.has(key) || ROLE_PAIRS.some(([first]) => first === key))
-    .map(([key, name]): [string, string][] => {
-      const pair = ROLE_PAIRS.find(([first]) => first === key)
-      if (!pair) return [[key, name]]
+    .filter(([role]) => !paired.has(role) || ROLE_PAIRS.some(([first]) => first === role))
+    .map(([role, name]): IconSpecimenRole[] => {
+      const pair = ROLE_PAIRS.find(([first]) => first === role)
+      if (!pair) return [{ role, name }]
 
-      return pair.map((role): [string, string] => [role, icons[role]])
+      return pair.map(pairRole => ({ role: pairRole, name: icons[pairRole] }))
     })
 }
 
-const CODE_TAG_CATEGORIES = ['actions', 'navigations', 'status', 'selection', 'brand', 'setting']
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 
 const renderIconCatalog = () =>
   Object.entries(ICON_CATALOG)
     .filter(([, icons]) => Object.keys(icons).length > 0)
-    .map(([category, icons]) => {
-      const grid = html`
-        <fff-grid columns="6" column-min-width="4rem" gap="6">
-          ${groupRoles(icons).map(renderRoleCard)}
-        </fff-grid>
-      `
-      if (!CODE_TAG_CATEGORIES.includes(category)) {
-        return html`
-          <fff-content-section heading-level="4" heading=${category}>${grid}</fff-content-section>
-        `
-      }
-
-      return html`
-        <fff-flex direction="column" gap="6">
-          <fff-code-tag size="large">${category}</fff-code-tag>
-          ${grid}
-        </fff-flex>
-      `
-    })
+    .map(
+      ([category, icons]) => html`
+        <fff-content-section heading-level="4" heading=${capitalize(category)}>
+          <fff-grid columns="6" column-min-width="4rem" gap="6">
+            ${groupRoles(icons).map(
+              roles => html`
+                <fff-icon-specimen .roles=${roles}></fff-icon-specimen>
+              `,
+            )}
+          </fff-grid>
+        </fff-content-section>
+      `,
+    )
 
 /** 그 밖의 선택 그룹이 따르는 키. 키마다 다른 색 태그로 나타낸다. */
 /** 이름이 어디서 어떻게 전해지는지를 보여 주는 카드. 도형은 실제 컴포넌트로 보인다. */
@@ -296,18 +271,16 @@ const renderDoDontPair = (
   doCard: { description: string; figure: TemplateResult },
   dontCard: { description: string; figure: TemplateResult },
 ) => html`
-  <fff-surface>
-    <fff-flex justify-content="center" wrap="wrap" gap="6">
-      <fff-figure-card class="do-dont-card" description=${doCard.description}>
-        ${doCard.figure}
-        <fff-code-tag slot="tags" tone="green">Do</fff-code-tag>
-      </fff-figure-card>
-      <fff-figure-card class="do-dont-card" description=${dontCard.description}>
-        ${dontCard.figure}
-        <fff-code-tag slot="tags" tone="red">Don't</fff-code-tag>
-      </fff-figure-card>
-    </fff-flex>
-  </fff-surface>
+  <fff-grid columns="2" column-min-width="16rem" gap="6">
+    <fff-figure-card description=${doCard.description}>
+      ${doCard.figure}
+      <fff-code-tag slot="tags" tone="green">Do</fff-code-tag>
+    </fff-figure-card>
+    <fff-figure-card description=${dontCard.description}>
+      ${dontCard.figure}
+      <fff-code-tag slot="tags" tone="red">Don't</fff-code-tag>
+    </fff-figure-card>
+  </fff-grid>
 `
 
 const main = html`
@@ -332,11 +305,10 @@ const main = html`
       <fff-tab-panel value="writing">
         <fff-content-section-list>
           <fff-content-section heading-level="3" heading="콜 투 액션">
-            <fff-example-stage>
-              <fff-flex direction="column" gap="8">
-                <fff-flex justify-content="center" wrap="wrap" gap="6">
+            <fff-content-section-list size="small">
+              <fff-content-section heading-level="4" heading="제목과 같은 동사 쓰기">
+                <fff-grid columns="2" column-min-width="16rem" gap="6">
                   <fff-figure-card
-                    class="do-dont-card"
                     description="트리거 버튼 레이블은 다이얼로그 제목의 동사와 페어링합니다."
                   >
                     <fff-flex slot="figure" direction="column" align-items="center" gap="2">
@@ -347,7 +319,6 @@ const main = html`
                   </fff-figure-card>
 
                   <fff-figure-card
-                    class="do-dont-card"
                     description="버튼과 제목의 동사가 다르면 무엇이 열릴지 다시 해석해야 합니다."
                   >
                     <fff-flex slot="figure" direction="column" align-items="center" gap="2">
@@ -356,12 +327,11 @@ const main = html`
                     </fff-flex>
                     <fff-code-tag slot="tags" tone="red">Don't</fff-code-tag>
                   </fff-figure-card>
-                </fff-flex>
-                <fff-flex justify-content="center" wrap="wrap" gap="6">
-                  <fff-figure-card
-                    class="do-dont-card"
-                    description="실행 결과를 예측할 수 있는 레이블을 씁니다."
-                  >
+                </fff-grid>
+              </fff-content-section>
+              <fff-content-section heading-level="4" heading="결과를 예측할 수 있게 쓰기">
+                <fff-grid columns="2" column-min-width="16rem" gap="6">
+                  <fff-figure-card description="실행 결과를 예측할 수 있는 레이블을 씁니다.">
                     <fff-flex slot="figure" align-items="center" gap="3">
                       <fff-button>장바구니에 담기</fff-button>
                     </fff-flex>
@@ -369,7 +339,6 @@ const main = html`
                   </fff-figure-card>
 
                   <fff-figure-card
-                    class="do-dont-card"
                     description="레이블만으로 결과가 전해지지 않으면 눌러 보기 전에는 알 수 없습니다."
                   >
                     <fff-flex slot="figure" align-items="center" gap="3">
@@ -377,10 +346,11 @@ const main = html`
                     </fff-flex>
                     <fff-code-tag slot="tags" tone="red">Don't</fff-code-tag>
                   </fff-figure-card>
-                </fff-flex>
-                <fff-flex justify-content="center" wrap="wrap" gap="6">
+                </fff-grid>
+              </fff-content-section>
+              <fff-content-section heading-level="4" heading="긍정문으로 묻기">
+                <fff-grid columns="2" column-min-width="16rem" gap="6">
                   <fff-figure-card
-                    class="do-dont-card"
                     description="질문은 긍정문으로 묻고, 실행 레이블은 사용자 시점의 동사로 씁니다."
                   >
                     <fff-flex slot="figure" align-items="center" gap="3">
@@ -392,7 +362,6 @@ const main = html`
                   </fff-figure-card>
 
                   <fff-figure-card
-                    class="do-dont-card"
                     description="부정어 질문에 예·아니오로 답하게 하면 어느 쪽이 실행인지 헷갈립니다."
                   >
                     <fff-flex slot="figure" align-items="center" gap="3">
@@ -402,10 +371,11 @@ const main = html`
                     </fff-flex>
                     <fff-code-tag slot="tags" tone="red">Don't</fff-code-tag>
                   </fff-figure-card>
-                </fff-flex>
-                <fff-flex justify-content="center" wrap="wrap" gap="6">
+                </fff-grid>
+              </fff-content-section>
+              <fff-content-section heading-level="4" heading="사용자 관점으로 이름 짓기">
+                <fff-grid columns="2" column-min-width="16rem" gap="6">
                   <fff-figure-card
-                    class="do-dont-card"
                     description="사용자가 하는 일의 관점에서 받는 쪽으로 이름 짓습니다."
                   >
                     <fff-flex slot="figure" direction="column" align-items="center">
@@ -416,7 +386,6 @@ const main = html`
                   </fff-figure-card>
 
                   <fff-figure-card
-                    class="do-dont-card"
                     description="시스템이 하는 일의 관점에서 보내는 쪽으로 이름 지으면 사용자가 하는 일이 가려집니다."
                   >
                     <fff-flex slot="figure" direction="column" align-items="center">
@@ -425,17 +394,16 @@ const main = html`
                     </fff-flex>
                     <fff-code-tag slot="tags" tone="red">Don't</fff-code-tag>
                   </fff-figure-card>
-                </fff-flex>
-              </fff-flex>
-            </fff-example-stage>
+                </fff-grid>
+              </fff-content-section>
+            </fff-content-section-list>
           </fff-content-section>
 
           <fff-content-section heading-level="3" heading="분류명">
-            <fff-example-stage>
-              <fff-flex direction="column" gap="8">
-                <fff-flex justify-content="center" wrap="wrap" gap="6">
+            <fff-content-section-list size="small">
+              <fff-content-section heading-level="4" heading="나열되는 값은 태그로 나누기">
+                <fff-grid columns="2" column-min-width="16rem" gap="6">
                   <fff-figure-card
-                    class="do-dont-card"
                     description="나열되는 값은 tag로 끊어, 훑는 것만으로 구분됩니다."
                   >
                     <fff-keyword-tag-group
@@ -446,7 +414,6 @@ const main = html`
                   </fff-figure-card>
 
                   <fff-figure-card
-                    class="do-dont-card"
                     description="문장·쉼표·슬래시로 이으면 값의 경계가 흐려져 하나씩 읽어야 구분됩니다."
                   >
                     <fff-flex slot="figure" direction="column" align-items="center" gap="1">
@@ -456,10 +423,11 @@ const main = html`
                     </fff-flex>
                     <fff-code-tag slot="tags" tone="red">Don't</fff-code-tag>
                   </fff-figure-card>
-                </fff-flex>
-                <fff-flex justify-content="center" wrap="wrap" gap="6">
+                </fff-grid>
+              </fff-content-section>
+              <fff-content-section heading-level="4" heading="분류명은 제목 위 캡션으로 나누기">
+                <fff-grid columns="2" column-min-width="16rem" gap="6">
                   <fff-figure-card
-                    class="do-dont-card"
                     description="분류명은 제목 위 캡션으로 나눠, 제목만 훑어도 핵심이 보입니다."
                   >
                     <fff-flex slot="figure" direction="column" align-items="center">
@@ -470,7 +438,6 @@ const main = html`
                   </fff-figure-card>
 
                   <fff-figure-card
-                    class="do-dont-card"
                     description="대시나 괄호로 이으면 두 이름이 한 덩어리로 읽혀 핵심이 묻힙니다."
                   >
                     <fff-flex slot="figure" direction="column" align-items="center" gap="1">
@@ -479,9 +446,9 @@ const main = html`
                     </fff-flex>
                     <fff-code-tag slot="tags" tone="red">Don't</fff-code-tag>
                   </fff-figure-card>
-                </fff-flex>
-              </fff-flex>
-            </fff-example-stage>
+                </fff-grid>
+              </fff-content-section>
+            </fff-content-section-list>
           </fff-content-section>
 
           <fff-content-section
@@ -512,7 +479,7 @@ const main = html`
 
       <fff-tab-panel value="iconography">
         <fff-content-section-list>
-          <fff-content-section-list size="small">
+          <fff-content-section-list>
             <fff-paragraph>
               아이콘은 장식으로 쓰지 않습니다. 좁은 공간에서 레이블을 대신하거나 인접한 시각 정보
               더미에서 상태와 행동 가능성을 분명히 할 때 사용합니다.
