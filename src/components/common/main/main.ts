@@ -17,6 +17,8 @@ export class Main extends LitElement {
       box-sizing: border-box;
       background-color: var(--background-base-color);
       position: relative;
+      /* 본문 안의 sticky 요소가 z-index와 관계없이 navbar·sidebar 같은 앱 chrome 아래에 그려지게 한다. */
+      isolation: isolate;
       /* 본문 바로가기로 이동했을 때 고정된 navbar가 본문 위쪽을 가리지 않게 한다. */
       scroll-margin-top: var(--navbar-height);
       transition: padding-left var(--sidebar-transition-duration) var(--sidebar-transition-easing);
