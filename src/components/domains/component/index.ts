@@ -17,6 +17,7 @@ import '@/components/domains/component/grid-preview'
 import '@/components/domains/component/component-feature-list'
 import '@/components/domains/component/color-token'
 import '@/components/domains/component/figure-card'
+import '@/components/domains/component/icon-specimen'
 import '@/components/domains/component/token-group'
 import '@/components/domains/component/token-item'
 import '@/components/domains/component/term-block'
@@ -29,6 +30,7 @@ import '@/components/domains/component/component-notice'
 
 export type { ComponentFeatureItem } from '@/components/domains/component/component-feature-list'
 export type { ComponentPropItemData } from '@/components/domains/component/component-props'
+export type { IconSpecimenRole } from '@/components/domains/component/icon-specimen'
 export {
   code,
   codeList,
