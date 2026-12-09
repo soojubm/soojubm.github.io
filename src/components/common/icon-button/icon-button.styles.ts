@@ -33,6 +33,13 @@ const iconButtonVariantTokens: AttributeTokens<Exclude<IconButtonVariant, 'secon
 export const iconButtonVariantSkin = (variant: keyof typeof iconButtonVariantTokens) =>
   unsafeCSS(buildDeclarations(iconButtonVariantTokens[variant]))
 
+/* elevated는 테두리가 이미 hover 테두리 색이라 테두리로는 hover가 보이지 않는다. 면 색을 바꿔 알린다. */
+const iconButtonElevatedHoverStyles = css`
+  &:hover:not(:disabled, [aria-pressed='true']) {
+    --icon-button-background-color: var(--interaction-hover-background-color);
+  }
+`
+
 /**
  * close/more/next/prev/to-top-button처럼 elevated 스킨을 그대로 쓰는 계열이 공유하는 스킨.
  * iconButtonStyles의 기본(secondary)값 위에 얹어 쓴다.
@@ -40,6 +47,10 @@ export const iconButtonVariantSkin = (variant: keyof typeof iconButtonVariantTok
 export const iconButtonElevatedSkinStyles = css`
   :host {
     ${iconButtonVariantSkin('elevated')};
+  }
+
+  button {
+    ${iconButtonElevatedHoverStyles};
   }
 `
 
@@ -86,6 +97,10 @@ export const iconButtonStyles = css`
 
   ${unsafeCSS(buildAttributeRules('variant', iconButtonVariantTokens, 'button'))}
   ${unsafeCSS(buildAttributeRules('size', iconButtonSizeTokens))}
+
+  :host([variant='elevated']) button {
+    ${iconButtonElevatedHoverStyles};
+  }
 
   :host([destructive][variant='primary']) button {
     --icon-button-background-color: var(--background-danger-color);
