@@ -73,6 +73,6 @@ export class MenuItemRadioGroup extends LitElement {
     // 행 단위 이벤트는 여기서 끊고 그룹 단위 change로 다시 발행한다.
     event.stopPropagation()
     this.selection.select(option)
-    emit(this, 'change', { value: this.value, name: this.name })
+    emit(this, 'change', { value: this.value })
   }
 }

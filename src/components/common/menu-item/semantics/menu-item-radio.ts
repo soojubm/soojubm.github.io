@@ -41,6 +41,6 @@ export class MenuItemRadio extends withMenuItemPresentation(LitElement) {
     if (this.disabled) return
     if (this.checked) return
     this.checked = true
-    emit(this, 'change', { checked: this.checked, value: this.value, name: this.name })
+    emit(this, 'change', { checked: this.checked })
   }
 }

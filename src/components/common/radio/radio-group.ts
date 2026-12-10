@@ -95,6 +95,6 @@ export class RadioGroup extends LitElement {
 
   private handleOptionChange(option: OptionItem) {
     this.selection.select(option)
-    emit(this, 'change', { value: this.value, name: this.name })
+    emit(this, 'change', { value: this.value })
   }
 }

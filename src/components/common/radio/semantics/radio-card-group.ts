@@ -57,7 +57,7 @@ export class RadioCardGroup extends LitElement {
     event.stopPropagation()
     this.selection.setSelected({ value: cardValue(card) }, card.checked)
     this.syncCards()
-    emit(this, 'change', { value: this.value, name: this.name })
+    emit(this, 'change', { value: this.value })
   }
 
   // 그룹이 소유한 선택 상태와 그룹 상태(name, disabled)를 카드에 되돌린다.

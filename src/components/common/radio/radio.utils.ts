@@ -20,7 +20,7 @@ export function renderRadioInput(host: RadioInputHost, inputId: string, label: u
 
     const target = event.target as HTMLInputElement
     host.checked = target.checked
-    emit(host, 'change', { checked: host.checked, value: host.value })
+    emit(host, 'change', { checked: host.checked })
   }
 
   return html`

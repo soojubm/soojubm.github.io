@@ -53,7 +53,7 @@ const componentProps: ComponentPropItemData[] = [
   ...subComponentPropsOf('fff-menu-item-group'),
   ...subComponentPropsOf('fff-menu-item-radio-group'),
   ...subComponentPropsOf('fff-menu-item-checkbox-group'),
-  { name: 'change', type: 'CustomEvent detail: checked, value', kind: 'event' },
+  { name: 'change', type: 'CustomEvent detail: checked', kind: 'event' },
   { name: 'toggle', type: 'CustomEvent detail: open', kind: 'event' },
 ]
 

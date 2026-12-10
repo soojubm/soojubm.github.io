@@ -31,7 +31,7 @@ const componentReferences: ComponentReferenceItemData[] = [
 const componentProps: ComponentPropItemData[] = [
   ...componentPropsOf('fff-toggle-button'),
   ...subComponentPropsOf('fff-toggle-button-group'),
-  { name: 'change', type: 'CustomEvent detail: pressed, value', kind: 'event' },
+  { name: 'change', type: 'CustomEvent detail: pressed', kind: 'event' },
   { name: 'fff-toggle-button-group change', type: 'CustomEvent detail: value', kind: 'event' },
 ]
 

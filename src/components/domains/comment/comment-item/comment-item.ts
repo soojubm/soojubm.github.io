@@ -71,9 +71,7 @@ export class CommentItem extends LitElement {
     if (!this.replyLabel) return nothing
 
     return html`
-      <fff-button variant="tertiary" @click=${() => this.emitAction('reply')}>
-        ${this.replyLabel}
-      </fff-button>
+      <fff-button variant="tertiary" @click=${this.handleReplyClick}>${this.replyLabel}</fff-button>
     `
   }
 
@@ -90,13 +88,15 @@ export class CommentItem extends LitElement {
     `
   }
 
-  private emitAction(type: string) {
-    emit(this, type)
+  private handleReplyClick() {
+    emit(this, 'reply')
   }
 
   // 메뉴의 action은 여기서 끊고, 댓글 단위의 edit·delete로 다시 알린다.
   private handleMenuAction(event: CustomEvent<{ value: string }>) {
     event.stopPropagation()
-    this.emitAction(event.detail.value)
+
+    if (event.detail.value === 'edit') emit(this, 'edit')
+    if (event.detail.value === 'delete') emit(this, 'delete')
   }
 }

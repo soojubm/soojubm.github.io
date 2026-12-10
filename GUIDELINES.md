@@ -128,7 +128,8 @@ Shadow DOM 등 기술적 제약을 우회하느라 추가 코드가 20줄 이상
 
 - **CustomEvent 이름은 kebab-case로 쓴다.** 같은 의미의 camelCase 이벤트를 중복 발행하지 않는다.
 - **값 변경에는 `input`·`change`를 우선하고, 행동 이벤트에만 구체 이름을 쓴다.**
-- **`detail`의 단일 값은 `value`, 복수 값은 `values`로 전달한다.** boolean 상태는 실제 상태명과 같은 key를 쓴다.
+- **`detail`에는 바뀐 상태나 행동의 대상 값만 싣는다.** 단일 값은 `value`, 복수 값은 `values`, boolean 상태와 파일 목록은 실제 상태명(`checked`·`pressed`·`open`·`files`)을 key로 쓴다. 컴포넌트 자신의 `value`·`name`처럼 사용하는 쪽이 이미 아는 식별 prop은 싣지 않는다.
+- **이벤트는 React 전환 때 `on` + PascalCase 이벤트명의 콜백 prop이 되고, `detail` 객체가 그대로 인자가 된다.** 예: `tab-select` → `onTabSelect({ value })`. 이 변환이 기계적으로 되도록 이벤트 이름은 데이터에서 만들지 않고 고정하며, 같은 계열은 같은 `detail` 모양을 쓴다.
 - **그룹·합성 컴포넌트는 자식의 `change`를 `stopPropagation`으로 끊고 자기 단위의 `change`로 다시 발행한다.**
 - **이벤트 핸들러 메서드는 `handle` + 대상 + 이벤트 종류로 짓는다.** 예: `handleFilesChange`, `handleRemoveClick`.
 
