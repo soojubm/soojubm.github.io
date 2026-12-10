@@ -1,4 +1,12 @@
-import { css } from 'lit'
+import { css, unsafeCSS } from 'lit'
+
+import type { SeparatorLevel } from '@/components/common/separator/separator'
+
+import { buildAttributeRules, type AttributeTokens } from '@/utils'
+
+const separatorLevelTokens: AttributeTokens<Exclude<SeparatorLevel, 'element'>> = {
+  section: { '--separator-margin': 'var(--space-8)' },
+}
 
 export const separatorStyles = css`
   :host {
@@ -9,9 +17,7 @@ export const separatorStyles = css`
     position: relative;
   }
 
-  :host([level='section']) {
-    --separator-margin: var(--space-8);
-  }
+  ${unsafeCSS(buildAttributeRules('level', separatorLevelTokens))}
 
   hr {
     width: 100%;

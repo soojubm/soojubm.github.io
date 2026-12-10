@@ -1,4 +1,8 @@
-import { css } from 'lit'
+import { css, unsafeCSS } from 'lit'
+
+import type { MyChatBubbleStatus } from '@/components/domains/chat/bubbles/my-chat-bubble'
+
+import { buildAttributeRules, type AttributeTokens } from '@/utils'
 
 /**
  * 채팅 버블(ai/participant/my-chat-bubble)은 말풍선 표면과 내부 상태(typing/image)만
@@ -59,6 +63,14 @@ const chatBubbleSurfaceStyles = css`
   }
 `
 
+const myChatBubbleStatusTokens: AttributeTokens<Extract<MyChatBubbleStatus, 'failed'>> = {
+  failed: {
+    '--chat-bubble-background-color': 'var(--background-subtle-color)',
+    '--chat-bubble-border': 'var(--border-danger)',
+    '--chat-bubble-text-color': 'var(--foreground-base-color)',
+  },
+}
+
 export const myChatBubbleStyles = [
   chatBubbleSurfaceStyles,
   css`
@@ -70,11 +82,7 @@ export const myChatBubbleStyles = [
       --chat-bubble-text-color: var(--foreground-on-primary-color);
     }
 
-    :host([status='failed']) {
-      --chat-bubble-background-color: var(--background-subtle-color);
-      --chat-bubble-border: var(--border-danger);
-      --chat-bubble-text-color: var(--foreground-base-color);
-    }
+    ${unsafeCSS(buildAttributeRules('status', myChatBubbleStatusTokens))}
 
     .status {
       display: block;

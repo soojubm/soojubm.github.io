@@ -4,13 +4,13 @@ import { customElement, property } from 'lit/decorators.js'
 import '@/components/common/text/text'
 import '@/components/common/text/semantics/heading'
 import '@/components/common/text/semantics/paragraph'
-import { buildAttributeRules } from '@/utils'
+import { buildAttributeRules, type AttributeTokens } from '@/utils'
 
 export type TextBlockLevel = '1' | '2' | '3' | '4'
 
-const textBlockLevelTokens = {
-  1: { '--text-block-header-gap': 'var(--space-3)' },
-  4: { '--text-block-header-gap': 'var(--space-1)' },
+const textBlockLevelTokens: AttributeTokens<Exclude<TextBlockLevel, '2' | '3'>> = {
+  '1': { '--text-block-header-gap': 'var(--space-3)' },
+  '4': { '--text-block-header-gap': 'var(--space-1)' },
 }
 
 @customElement('fff-text-block')

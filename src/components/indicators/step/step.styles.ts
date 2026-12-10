@@ -1,6 +1,23 @@
-import { css } from 'lit'
+import { css, unsafeCSS } from 'lit'
+
+import type { StepOrientation } from '@/components/indicators/step/step-item'
 
 import { markerShapeStyles } from '@/components/indicators/list-marker/list-marker.styles'
+import { buildAttributeRules, type AttributeTokens } from '@/utils'
+
+const stepOrientationTokens: AttributeTokens<Exclude<StepOrientation, 'horizontal'>> = {
+  vertical: { 'flex-direction': 'column', gap: 'var(--space-3)' },
+}
+
+const stepItemOrientationTokens: AttributeTokens<Exclude<StepOrientation, 'horizontal'>> = {
+  vertical: {
+    display: 'grid',
+    'grid-template-columns': 'auto 1fr',
+    'align-items': 'center',
+    gap: 'var(--space-2)',
+    'text-align': 'left',
+  },
+}
 
 export const stepStyles = css`
   :host {
@@ -25,10 +42,7 @@ export const stepStyles = css`
     left: 0;
   }
 
-  :host([orientation='vertical']) {
-    flex-direction: column;
-    gap: var(--space-3);
-  }
+  ${unsafeCSS(buildAttributeRules('orientation', stepOrientationTokens))}
 
   :host([orientation='vertical'])::before {
     width: var(--border-width);
@@ -68,13 +82,7 @@ export const stepItemStyles = css`
   }
 
   /* 세로 단계는 마커 옆에 라벨을 두고, 딸린 내용은 라벨 아래 같은 열에서 이어진다. */
-  :host([orientation='vertical']) {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    gap: var(--space-2);
-    text-align: left;
-  }
+  ${unsafeCSS(buildAttributeRules('orientation', stepItemOrientationTokens))}
 
   :host([orientation='vertical']) .content {
     grid-column: 2;

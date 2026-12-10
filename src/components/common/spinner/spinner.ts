@@ -1,9 +1,20 @@
-import { LitElement, css, html, nothing } from 'lit'
+import { LitElement, css, html, nothing, unsafeCSS } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
 import '@/components/common/text/text'
+import { buildAttributeRules, type AttributeTokens } from '@/utils'
 
 export type SpinnerVariant = 'element' | 'section'
+
+const spinnerVariantTokens: AttributeTokens<Exclude<SpinnerVariant, 'element'>> = {
+  section: {
+    '--spinner-width': 'var(--size-32)',
+    '--spinner-height': 'var(--size-32)',
+    '--spinner-track-color': 'var(--border-base-color)',
+    '--spinner-indicator-color': 'var(--primary-color)',
+    'flex-direction': 'column',
+  },
+}
 
 @customElement('fff-spinner')
 export class Spinner extends LitElement {
@@ -19,14 +30,7 @@ export class Spinner extends LitElement {
       gap: var(--space-2);
     }
 
-    :host([variant='section']) {
-      --spinner-width: var(--size-32);
-      --spinner-height: var(--size-32);
-      --spinner-track-color: var(--border-base-color);
-      --spinner-indicator-color: var(--primary-color);
-
-      flex-direction: column;
-    }
+    ${unsafeCSS(buildAttributeRules('variant', spinnerVariantTokens))}
 
     .spinner {
       width: var(--spinner-width);

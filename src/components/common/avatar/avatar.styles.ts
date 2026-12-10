@@ -1,6 +1,6 @@
 import { css, unsafeCSS } from 'lit'
 
-import type { AvatarSize, AvatarVariant } from '@/components/common/avatar/avatar'
+import type { AvatarShape, AvatarSize, AvatarVariant } from '@/components/common/avatar/avatar'
 
 import { buildAttributeRules, type AttributeTokens } from '@/utils'
 
@@ -20,6 +20,10 @@ const avatarSizeTokens: AttributeTokens<Exclude<AvatarSize, '40'>> = {
     '--avatar-height': 'var(--size-32)',
     '--avatar-font-size': 'var(--font-size-12)',
   },
+}
+
+const avatarShapeTokens: AttributeTokens<Exclude<AvatarShape, 'square'>> = {
+  circle: { '--avatar-border-radius': 'var(--border-radius-full)' },
 }
 
 const avatarVariantTokens: AttributeTokens<AvatarVariant> = {
@@ -63,9 +67,7 @@ export const avatarStyles = css`
     color: var(--avatar-icon-color);
   }
 
-  :host([shape='circle']) {
-    --avatar-border-radius: var(--border-radius-full);
-  }
+  ${unsafeCSS(buildAttributeRules('shape', avatarShapeTokens))}
 
   ${unsafeCSS(buildAttributeRules('size', avatarSizeTokens))}
 

@@ -4,7 +4,12 @@ import { html, unsafeStatic } from 'lit/static-html.js'
 
 import type { JustifyContent, Space, FlexDirection, FlexWrap } from '@/stylesheets/shared.types'
 
-import { justifyContentTokens, resetStyles, spaceTokens } from '@/stylesheets/shared.styles'
+import {
+  flexDirectionTokens,
+  justifyContentTokens,
+  resetStyles,
+  spaceTokens,
+} from '@/stylesheets/shared.styles'
 import { buildAttributeRules, type AttributeTokens } from '@/utils'
 
 type AlignItems = 'flex-start' | 'center' | 'flex-end' | 'stretch' | 'baseline'
@@ -15,6 +20,11 @@ const flexAlignItemsTokens: AttributeTokens<Exclude<AlignItems, 'stretch'>> = {
   'flex-start': { 'align-items': 'flex-start' },
   'flex-end': { 'align-items': 'flex-end' },
   baseline: { 'align-items': 'baseline' },
+}
+
+const flexWrapTokens: AttributeTokens<Exclude<FlexWrap, 'nowrap'>> = {
+  wrap: { 'flex-wrap': 'wrap' },
+  'wrap-reverse': { 'flex-wrap': 'wrap-reverse' },
 }
 
 @customElement('fff-flex')
@@ -40,16 +50,9 @@ export class Flex extends LitElement {
         display: block;
       }
 
-      :host([direction='column']) {
-        flex-direction: column;
-      }
+      ${unsafeCSS(buildAttributeRules('direction', flexDirectionTokens))}
 
-      :host([wrap='wrap']) {
-        flex-wrap: wrap;
-      }
-      :host([wrap='wrap-reverse']) {
-        flex-wrap: wrap-reverse;
-      }
+      ${unsafeCSS(buildAttributeRules('wrap', flexWrapTokens))}
 
       ${unsafeCSS(buildAttributeRules('justify-content', justifyContentTokens))}
 

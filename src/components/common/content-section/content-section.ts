@@ -1,10 +1,18 @@
-import { LitElement, css, html, nothing, type TemplateResult } from 'lit'
+import { LitElement, css, html, nothing, unsafeCSS, type TemplateResult } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
 import '@/components/common/text/semantics/text-block'
 import '@/components/common/text/semantics/text-list'
+import type { HeadingLevel } from '@/components/common/text/semantics/heading'
 import type { TextBlockLevel } from '@/components/common/text/semantics/text-block'
 import type { ListMarkerVariant } from '@/components/indicators/list-marker/list-marker'
+
+import { buildAttributeRules, type AttributeTokens } from '@/utils'
+
+// 작은 제목에 넓은 간격을 두면 본문이 제목과 떨어져 보인다.
+const contentSectionHeadingLevelTokens: AttributeTokens<Extract<HeadingLevel, 4>> = {
+  4: { gap: 'var(--space-3)' },
+}
 
 @customElement('fff-content-section')
 export class ContentSection extends LitElement {
@@ -15,10 +23,7 @@ export class ContentSection extends LitElement {
       gap: var(--space-6);
     }
 
-    /* 작은 제목에 넓은 간격을 두면 본문이 제목과 떨어져 보인다. */
-    :host([heading-level='4']) {
-      gap: var(--space-3);
-    }
+    ${unsafeCSS(buildAttributeRules('heading-level', contentSectionHeadingLevelTokens))}
 
     .title {
       display: flex;

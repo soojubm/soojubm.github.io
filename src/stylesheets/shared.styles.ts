@@ -1,6 +1,6 @@
 import { css, unsafeCSS } from 'lit'
 
-import type { JustifyContent } from '@/stylesheets/shared.types'
+import type { FlexDirection, JustifyContent } from '@/stylesheets/shared.types'
 import type { AttributeTokens } from '@/utils'
 
 import resetCss from '@/stylesheets/shared/reset.css?raw'
@@ -184,6 +184,10 @@ export const spaceTokens = (customProperty: string) => {
     { [customProperty]: value },
   ])
   return Object.fromEntries(entries)
+}
+
+export const flexDirectionTokens: AttributeTokens<Exclude<FlexDirection, 'row'>> = {
+  column: { 'flex-direction': 'column' },
 }
 
 export const justifyContentTokens: AttributeTokens<Exclude<JustifyContent, 'flex-start'>> = {

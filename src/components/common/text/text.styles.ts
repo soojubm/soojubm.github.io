@@ -18,9 +18,9 @@ export const paragraphSizeToTextSize: Record<ParagraphSize, TextSize> = {
   large: '18',
 }
 
-const textMaxLinesTokens = {
-  2: { '-webkit-line-clamp': '2' },
-  3: { '-webkit-line-clamp': '3' },
+const textMaxLinesTokens: AttributeTokens<Exclude<TextMaxLines, '' | '1'>> = {
+  '2': { '-webkit-line-clamp': '2' },
+  '3': { '-webkit-line-clamp': '3' },
 }
 
 const textMaxLinesStyles = css`
@@ -57,6 +57,10 @@ const textSizeTokens: AttributeTokens<TextSize> = {
   '32': { 'font-size': 'var(--font-size-32)', 'line-height': 'var(--font-line-height-40)' },
 }
 
+const textWeightTokens: AttributeTokens<Exclude<TextWeight, 'medium'>> = {
+  bold: { 'font-weight': 'var(--font-weight-bold)' },
+}
+
 export const textStyles = css`
   :host {
     display: block;
@@ -72,9 +76,7 @@ export const textStyles = css`
 
   ${unsafeCSS(buildAttributeRules('size', textSizeTokens))}
 
-  :host([weight='bold']) {
-    font-weight: var(--font-weight-bold);
-  }
+  ${unsafeCSS(buildAttributeRules('weight', textWeightTokens))}
 
   ${textMaxLinesStyles}
 `

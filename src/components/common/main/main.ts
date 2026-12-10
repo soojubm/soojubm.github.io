@@ -1,7 +1,25 @@
-import { LitElement, css, html } from 'lit'
+import { LitElement, css, html, unsafeCSS } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
 import { MEDIA } from '@/constants'
+import { buildAttributeRules, type AttributeTokens } from '@/utils'
+
+type MainWidth = 'large' | 'small' | 'narrow' | ''
+type MainBackground = 'subtle' | ''
+
+const mainBackgroundTokens: AttributeTokens<Exclude<MainBackground, ''>> = {
+  subtle: {
+    'background-color': 'var(--background-subtle-color)',
+    'box-shadow': '0 0 0 100vmax var(--background-subtle-color)',
+    'clip-path': 'inset(0 -100vmax)',
+  },
+}
+
+const mainWidthTokens: AttributeTokens<Exclude<MainWidth, ''>> = {
+  large: { 'max-width': 'var(--layout-width-large)' },
+  small: { 'max-width': 'var(--layout-width-small)' },
+  narrow: { 'max-width': 'var(--layout-width-narrow)' },
+}
 
 @customElement('fff-main')
 export class Main extends LitElement {
@@ -24,11 +42,7 @@ export class Main extends LitElement {
       transition: padding-left var(--sidebar-transition-duration) var(--sidebar-transition-easing);
     }
 
-    :host([background='subtle']) {
-      background-color: var(--background-subtle-color);
-      box-shadow: 0 0 0 100vmax var(--background-subtle-color);
-      clip-path: inset(0 -100vmax);
-    }
+    ${unsafeCSS(buildAttributeRules('background', mainBackgroundTokens))}
 
     :host([full-width]) {
       --main-padding-left: 0;
@@ -41,18 +55,11 @@ export class Main extends LitElement {
     :host([width='narrow']) {
       --main-padding-left: var(--layout-padding-inline);
 
-      max-width: var(--layout-width-small);
       margin: 0 auto;
       box-sizing: content-box;
     }
 
-    :host([width='large']) {
-      max-width: var(--layout-width-large);
-    }
-
-    :host([width='narrow']) {
-      max-width: var(--layout-width-narrow);
-    }
+    ${unsafeCSS(buildAttributeRules('width', mainWidthTokens))}
 
     :host([layout='chat']) {
       display: flex;
@@ -89,9 +96,9 @@ export class Main extends LitElement {
       }
     }
   `
-  @property({ type: String, reflect: true }) width: 'large' | 'small' | 'narrow' | '' = ''
+  @property({ type: String, reflect: true }) width: MainWidth = ''
   @property({ type: String, reflect: true }) layout: 'chat' | 'split' | '' = ''
-  @property({ type: String, reflect: true }) background: 'subtle' | '' = ''
+  @property({ type: String, reflect: true }) background: MainBackground = ''
   @property({ type: Boolean, attribute: 'full-width', reflect: true }) fullWidth = false
 
   connectedCallback() {

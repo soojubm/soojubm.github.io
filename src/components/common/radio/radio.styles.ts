@@ -1,7 +1,14 @@
-import { css } from 'lit'
+import { css, unsafeCSS } from 'lit'
+
+import type { RadioSize } from '@/components/common/radio/radio'
 
 import { surfaceBaseStyles } from '@/components/common/surface/surface.styles'
 import { disabledStyles, focusRingStyles } from '@/stylesheets/shared.styles'
+import { buildAttributeRules, type AttributeTokens } from '@/utils'
+
+const radioSizeTokens: AttributeTokens<Exclude<RadioSize, 'medium'>> = {
+  large: { '--radio-width': 'var(--size-24)', '--radio-height': 'var(--size-24)' },
+}
 
 export const radioStyles = css`
   :host {
@@ -47,10 +54,7 @@ export const radioStyles = css`
     ${disabledStyles};
   }
 
-  :host([size='large']) {
-    --radio-width: var(--size-24);
-    --radio-height: var(--size-24);
-  }
+  ${unsafeCSS(buildAttributeRules('size', radioSizeTokens))}
 
   /* 선택하면 면 전체가 선택색으로 찼다가 안쪽 링이 자라 점으로 줄어든다. 끝 값은 선택된 규칙의 box-shadow를 그대로 쓴다. */
   @keyframes radiomark {

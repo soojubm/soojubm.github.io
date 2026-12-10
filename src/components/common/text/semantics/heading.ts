@@ -1,8 +1,10 @@
-import { LitElement, css, html } from 'lit'
+import { LitElement, css, html, unsafeCSS } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
 import '@/components/common/text/text'
 import type { TextSize } from '@/components/common/text/text.styles'
+
+import { buildAttributeRules, type AttributeTokens } from '@/utils'
 
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5
 
@@ -15,6 +17,11 @@ const LEVEL_SIZE: Record<HeadingLevel, TextSize> = {
   5: '12',
 }
 
+// 가장 낮은 단계는 그룹 라벨로 쓰여 본문보다 한 단계 물러난다.
+const headingLevelTokens: AttributeTokens<Extract<HeadingLevel, 5>> = {
+  5: { color: 'var(--foreground-subtle-color)' },
+}
+
 @customElement('fff-heading')
 export class Heading extends LitElement {
   static styles = css`
@@ -22,10 +29,7 @@ export class Heading extends LitElement {
       display: block;
     }
 
-    /* 가장 낮은 단계는 그룹 라벨로 쓰여 본문보다 한 단계 물러난다. */
-    :host([level='5']) {
-      color: var(--foreground-subtle-color);
-    }
+    ${unsafeCSS(buildAttributeRules('level', headingLevelTokens))}
   `
   @property({ type: Number, reflect: true }) level: HeadingLevel = 2
 

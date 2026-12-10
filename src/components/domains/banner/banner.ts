@@ -1,4 +1,4 @@
-import { LitElement, css, html } from 'lit'
+import { LitElement, css, html, unsafeCSS } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
 import {
@@ -7,6 +7,13 @@ import {
   surfaceGhostStyles,
 } from '@/components/common/surface/surface.styles'
 import '@/components/common'
+import { buildAttributeRules, type AttributeTokens } from '@/utils'
+
+type BannerVariant = 'primary' | 'ghost'
+
+const bannerVariantTokens: AttributeTokens<Extract<BannerVariant, 'primary'>> = {
+  primary: { '--surface-background-color': 'var(--primary-subtle-color)' },
+}
 
 @customElement('fff-banner')
 export class Banner extends LitElement {
@@ -22,15 +29,13 @@ export class Banner extends LitElement {
       gap: var(--space-6);
     }
 
-    :host([variant='primary']) {
-      --surface-background-color: var(--primary-subtle-color);
-    }
+    ${unsafeCSS(buildAttributeRules('variant', bannerVariantTokens))}
 
     :host([variant='ghost']) {
       ${surfaceGhostStyles};
     }
   `
-  @property({ type: String, reflect: true }) variant?: 'primary' | 'ghost'
+  @property({ type: String, reflect: true }) variant?: BannerVariant
   @property({ type: String }) heading = ''
   @property({ type: String }) description = ''
 

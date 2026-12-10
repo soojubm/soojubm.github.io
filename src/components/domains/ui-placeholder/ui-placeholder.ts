@@ -4,11 +4,11 @@ import { customElement, property } from 'lit/decorators.js'
 import type { Space } from '@/stylesheets/shared.types'
 
 import { spaceTokens } from '@/stylesheets/shared.styles'
-import { buildAttributeRules } from '@/utils'
+import { buildAttributeRules, type AttributeTokens } from '@/utils'
 
 type UiPlaceholderVariant = 'avatar' | 'heading' | 'text' | 'slot'
 
-const variantTokens = {
+const variantTokens: AttributeTokens<UiPlaceholderVariant> = {
   avatar: {
     '--ui-placeholder-width': 'var(--size-48)',
     '--ui-placeholder-height': 'var(--size-48)',

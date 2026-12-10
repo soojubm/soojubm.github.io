@@ -1,6 +1,13 @@
-import { css } from 'lit'
+import { css, unsafeCSS } from 'lit'
+
+import type { CheckboxSize } from '@/components/common/checkbox/checkbox'
 
 import { disabledStyles, focusRingStyles } from '@/stylesheets/shared.styles'
+import { buildAttributeRules, type AttributeTokens } from '@/utils'
+
+const checkboxSizeTokens: AttributeTokens<Exclude<CheckboxSize, 'medium'>> = {
+  large: { '--checkbox-width': 'var(--size-24)', '--checkbox-height': 'var(--size-24)' },
+}
 
 export const checkboxStyles = css`
   :host {
@@ -82,10 +89,7 @@ export const checkboxStyles = css`
     ${disabledStyles};
   }
 
-  :host([size='large']) {
-    --checkbox-width: var(--size-24);
-    --checkbox-height: var(--size-24);
-  }
+  ${unsafeCSS(buildAttributeRules('size', checkboxSizeTokens))}
 
   /* 선택하면 체크 표시가 0에서 커진다. 끝 값은 선택된 규칙의 transform을 그대로 쓴다. */
   @keyframes checkmark {

@@ -1,8 +1,15 @@
-import { LitElement, css, html } from 'lit'
+import { LitElement, css, html, unsafeCSS } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
 import type { MetaItemData, MetaItemLayout } from '@/components/common/meta-item/meta-item'
 import type { FlexDirection } from '@/stylesheets/shared.types'
+
+import { flexDirectionTokens } from '@/stylesheets/shared.styles'
+import { buildAttributeRules, type AttributeTokens } from '@/utils'
+
+const metaItemGroupLayoutTokens: AttributeTokens<Extract<MetaItemLayout, 'horizontal'>> = {
+  horizontal: { gap: 'var(--space-1)' },
+}
 
 @customElement('fff-meta-item-group')
 export class MetaItemGroup extends LitElement {
@@ -13,13 +20,9 @@ export class MetaItemGroup extends LitElement {
       gap: var(--space-2);
     }
 
-    :host([direction='column']) {
-      flex-direction: column;
-    }
+    ${unsafeCSS(buildAttributeRules('direction', flexDirectionTokens))}
 
-    :host([layout='horizontal']) {
-      gap: var(--space-1);
-    }
+    ${unsafeCSS(buildAttributeRules('layout', metaItemGroupLayoutTokens))}
 
     :host([layout='stacked'][align='center']) {
       justify-content: center;

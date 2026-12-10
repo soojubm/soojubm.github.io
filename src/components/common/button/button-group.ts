@@ -3,7 +3,7 @@ import { customElement, property, query } from 'lit/decorators.js'
 
 import type { JustifyContent, FlexDirection } from '@/stylesheets/shared.types'
 
-import { justifyContentTokens } from '@/stylesheets/shared.styles'
+import { flexDirectionTokens, justifyContentTokens } from '@/stylesheets/shared.styles'
 import { buildAttributeRules } from '@/utils'
 
 @customElement('fff-button-group')
@@ -18,9 +18,7 @@ export class ButtonGroup extends LitElement {
       gap: var(--space-2);
     }
 
-    :host([direction='column']) {
-      flex-direction: column;
-    }
+    ${unsafeCSS(buildAttributeRules('direction', flexDirectionTokens))}
 
     ${unsafeCSS(buildAttributeRules('justify-content', justifyContentTokens))}
 

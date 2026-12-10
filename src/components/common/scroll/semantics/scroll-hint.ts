@@ -1,4 +1,4 @@
-import { LitElement, css, html } from 'lit'
+import { LitElement, css, html, unsafeCSS } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
 import type { IconButtonSize } from '@/components/common/icon-button/icon-button'
@@ -8,8 +8,21 @@ import '@/components/common/icon-button/semantics/next-button'
 import { MEDIA_QUERY } from '@/constants'
 import { ResizeController } from '@/controllers/resize-controller'
 import { ScheduleController } from '@/controllers/schedule-controller'
+import { buildAttributeRules, type AttributeTokens } from '@/utils'
 
 type ScrollHintPlacement = 'start' | 'end'
+
+const scrollHintPlacementTokens: AttributeTokens<Exclude<ScrollHintPlacement, 'end'>> = {
+  start: {
+    '--_gradient-direction': 'to left',
+    order: '-999',
+    'justify-content': 'flex-start',
+    'margin-right': 'calc((var(--scroll-hint-width) + var(--scroll-hint-gap)) * -1)',
+    'margin-left': '0',
+    left: '0',
+    right: 'auto',
+  },
+}
 
 @customElement('fff-scroll-hint')
 export class ScrollHint extends LitElement {
@@ -44,16 +57,7 @@ export class ScrollHint extends LitElement {
       );
     }
 
-    :host([placement='start']) {
-      --_gradient-direction: to left;
-
-      order: -999;
-      justify-content: flex-start;
-      margin-right: calc((var(--scroll-hint-width) + var(--scroll-hint-gap)) * -1);
-      margin-left: 0;
-      left: 0;
-      right: auto;
-    }
+    ${unsafeCSS(buildAttributeRules('placement', scrollHintPlacementTokens))}
 
     :host([hidden]) {
       opacity: 0;
