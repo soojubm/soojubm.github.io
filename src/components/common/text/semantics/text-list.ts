@@ -25,6 +25,7 @@ export class TextList extends LitElement {
         gap: var(--space-1);
       }
 
+      /* 들여쓰기는 padding 없이 마커와 gap으로 만든다. */
       .list li {
         display: flex;
         align-items: flex-start;

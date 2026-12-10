@@ -1,6 +1,7 @@
 /* stylelint-disable color-no-hex -- 브라우저 리셋 파일이므로 hex 값 허용 */
 /* 문서와 컴포넌트 shadow root가 함께 쓰는 엘리먼트 리셋.
-   html·body 규칙은 shadow 안에서 매치되지 않을 뿐 리셋의 일부이므로 여기서 갖는다. */
+   html·body 규칙은 shadow 안에서 매치되지 않을 뿐 리셋의 일부이므로 여기서 갖는다.
+   목록 들여쓰기·인용 박스 같은 본문 스타일은 두지 않는다. 그 요소를 그리는 컴포넌트가 정한다. */
 html {
   min-width: 320px;
   height: 100%;
@@ -39,6 +40,15 @@ p,
 input[type='radio'],
 input[type='checkbox'] {
   margin: 0;
+}
+/* 제목 요소는 문서 구조만 맡고 글자 모양은 감싼 텍스트 컴포넌트가 정한다. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font: inherit;
 }
 ul,
 ol,
@@ -81,9 +91,6 @@ em,
 dfn {
   font-style: normal;
 }
-em {
-  color: var(--primary-color);
-}
 abbr,
 ins {
   text-decoration: none;
@@ -102,15 +109,6 @@ select {
   font: inherit;
   color: var(--foreground-base-color);
 }
-select:focus {
-  border: 1px solid;
-}
-select:focus-visible {
-  outline: none;
-}
-select::-ms-expand {
-  display: none;
-}
 
 button {
   padding: 0;
@@ -122,41 +120,31 @@ button {
   cursor: pointer;
 }
 
-button:focus-visible {
-  outline: none;
+input,
+textarea {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
 }
-
-blockquote {
-  padding: var(--space-4);
-  border: var(--border);
-  border-left: 4px solid var(--border-base-color);
-  border-radius: var(--border-radius) 0 0 0;
-  box-sizing: border-box;
+input:is([type='text'], [type='search'], [type='password'], [type='date'], [type='number']),
+textarea {
+  -webkit-appearance: none;
 }
-q {
-  position: relative;
+input[type='number'] {
+  -moz-appearance: textfield;
 }
-q:before {
-  content: '“';
-  display: block;
-  margin-bottom: calc(var(--space-6) * -1);
-  font-size: var(--font-size-32);
-  font-weight: var(--font-weight-bold);
-  line-height: 1;
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button {
+  display: none;
+  -webkit-appearance: none;
 }
-
-ul,
-ol {
-  padding-left: var(--space-4);
-}
-ul li:not(:first-child) {
-  margin: var(--space-1) 0 0;
-}
-ul li::marker {
-  font-size: var(--font-size-12);
-}
-li::marker {
-  width: 24px;
+input::-webkit-search-decoration,
+input::-webkit-search-cancel-button,
+input::-webkit-search-results-button,
+input::-webkit-search-results-decoration {
+  display: none;
 }
 
 ::placeholder {

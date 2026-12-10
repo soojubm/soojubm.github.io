@@ -6,8 +6,6 @@ import { ICON_NAMES } from '@/components/common'
 import { renderPage } from '@/components/layouts/base-layouts'
 import { findSitemapItem } from '@/sitemap'
 
-import './section-heading.css'
-
 const closeProfileSheet = () => {
   document.querySelector<Sheet>('#sheet-profile')?.close()
 }

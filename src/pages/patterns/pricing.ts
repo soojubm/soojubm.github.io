@@ -6,8 +6,6 @@ import type { PricingCard } from '@/components/domains/pricing/pricing-card'
 import { ICON_NAMES } from '@/components/common'
 import { renderPage } from '@/components/layouts/base-layouts'
 
-import './section-heading.css'
-
 type BillingCycle = 'monthly' | 'yearly'
 type PlanName = 'Free' | 'Pro' | 'Team'
 

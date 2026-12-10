@@ -13,68 +13,6 @@ export const resetStyles = css`
     font: inherit;
     color: inherit;
   }
-
-  /* reset.css의 문서 본문용 목록 들여쓰기·간격은 컴포넌트 안에서 되돌린다.
-     인라인된 reset.css 뒤에 와야 하고, 선택자 명시도를 맞춘다. */
-  ul,
-  ol,
-  menu,
-  fieldset,
-  legend {
-    margin: 0;
-    padding: 0;
-  }
-
-  ul li:not(:first-child) {
-    margin: 0;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font: inherit;
-  }
-
-  /* reset.css의 문서 본문용 인용 박스(안쪽 여백·왼쪽 선)는 컴포넌트 안에서 되돌린다. */
-  blockquote {
-    padding: 0;
-    border: none;
-    border-radius: 0;
-  }
-
-  input,
-  textarea {
-    padding: 0;
-    border: none;
-    background: none;
-    font: inherit;
-    color: inherit;
-  }
-
-  input:is([type='text'], [type='search'], [type='password'], [type='date'], [type='number']),
-  textarea {
-    -webkit-appearance: none;
-  }
-
-  input[type='number'] {
-    -moz-appearance: textfield;
-  }
-
-  input::-webkit-inner-spin-button,
-  input::-webkit-outer-spin-button {
-    display: none;
-    -webkit-appearance: none;
-  }
-
-  input::-webkit-search-decoration,
-  input::-webkit-search-cancel-button,
-  input::-webkit-search-results-button,
-  input::-webkit-search-results-decoration {
-    display: none;
-  }
 `
 
 /** 공유 focus 링 선언. --interaction-focus-outline 토큰을 소비하는 선택자 안에 펼쳐 쓴다. */
