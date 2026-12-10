@@ -216,7 +216,7 @@ const main = html`
 
     <fff-component-section
       heading="Copy Button"
-      description="텍스트를 클립보드에 복사합니다. 복사되면 잠시 체크 아이콘으로 바뀝니다."
+      description="텍스트를 클립보드에 복사합니다. 복사되면 잠시 완료 상태로 바뀌어, 따로 알리지 않아도 복사됐음을 전합니다."
     >
       <fff-copy-button tooltip-placement="bottom" value="copied text"></fff-copy-button>
     </fff-component-section>
@@ -237,7 +237,7 @@ const main = html`
     </fff-component-section>
     <fff-component-section
       heading="Share Button"
-      description="콘텐츠를 공유합니다. 무엇을 어떻게 공유할지는 쓰는 곳이 정하므로 누르면 share 이벤트만 발행합니다."
+      description="콘텐츠를 공유합니다. 무엇을 어떻게 공유할지는 사용하는 쪽이 정합니다."
     >
       <fff-share-button tooltip-placement="bottom"></fff-share-button>
     </fff-component-section>

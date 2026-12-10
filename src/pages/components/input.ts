@@ -62,7 +62,7 @@ const main = html`
   <fff-main>
     <fff-page-header
       heading="Input"
-      description="한 줄의 자유 형식 값을 받는 입력 필드입니다. 레이블과 도움말로 입력할 내용을 안내하고 규칙에 어긋나면 필드 곁에 오류를 표시하므로, 사용자는 무엇을 입력해야 하는지 알고 잘못된 부분을 그 자리에서 고칠 수 있습니다."
+      description="한 줄의 자유 형식 값을 받는 입력 필드입니다. 사용자는 무엇을 입력해야 하는지 알고, 잘못된 부분을 그 자리에서 고칠 수 있습니다."
     ></fff-page-header>
 
     <fff-component-aka .items=${['TextInput', 'Input']}></fff-component-aka>
@@ -171,7 +171,7 @@ const main = html`
 
     <fff-component-section
       heading="QuantityField"
-      description="수량 입력 필드. step/count 입력에 사용합니다."
+      description="범위가 정해진 수량을 입력받습니다. 직접 입력하지 않고도 한 단계씩 값을 바꿀 수 있습니다."
     >
       <fff-flex direction="column" gap="3">
         <fff-quantity-field
@@ -190,9 +190,9 @@ const main = html`
 
     <fff-component-section
       heading="PasswordField"
-      description="비밀번호 입력 필드"
+      description="비밀번호를 받는 입력 필드입니다."
       .checks=${[
-        '확인 필드가 있으면 두 번 입력해 오입력을 걸러낼 수 있습습니다. 리빌 버튼은 비밀번호 확인 필드가 없는 폼에서만 씁니다.',
+        '비밀번호를 보여 주는 버튼은 확인 필드가 없는 폼에만 둔다. 확인 필드가 있으면 두 번 입력해 오입력을 걸러낼 수 있다',
       ]}
     >
       <fff-passwordfield

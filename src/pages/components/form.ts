@@ -68,7 +68,7 @@ const main = html`
   <fff-main>
     <fff-page-header
       heading="Form"
-      description="입력 필드를 한 폼으로 묶고 관련된 필드끼리 그룹을 나누는 컴포넌트입니다. 필드마다 레이블·설명·검증 텍스트를 같은 자리에 붙이므로, 사용자는 무엇을 입력하는지와 어디가 잘못됐는지를 훑으며 작성을 마칠 수 있습니다."
+      description="입력 필드를 한 폼으로 묶고 관련된 필드끼리 그룹을 나누는 컴포넌트입니다. 사용자는 어떤 정보를 입력하고 제출하는지 개괄할 수 있습니다."
     ></fff-page-header>
 
     <fff-component-example>
@@ -113,12 +113,12 @@ const main = html`
     <fff-component-anatomy
       style="--component-anatomy-width: 100%"
       .parts=${[
-        '필드 묶음 — 관련된 필드를 묶어 fff-form에 넣습니다(slot: default).',
-        '레이블 — 입력 항목의 이름을 나타냅니다(label).',
-        '컨트롤 — 레이블이 없는 컨트롤 하나를 fff-form-field에 넣습니다(slot: default). Textfield 계열과 Select는 감싸지 않고 필드 묶음에 바로 넣습니다.',
-        '설명 텍스트 — 입력을 돕는 정보를 안내합니다(description).',
-        '검증 텍스트 — 오류나 검증 결과를 전달합니다(validation-text).',
-        '주요 액션 — 저장처럼 폼을 마치는 버튼입니다(primaryAction).',
+        '필드 묶음 — 관련된 필드를 묶어 폼에 넣습니다.',
+        '레이블 — 입력 항목의 이름을 나타냅니다.',
+        '컨트롤 — 레이블이 없는 컨트롤 하나를 필드에 넣습니다. Textfield 계열과 Select는 감싸지 않고 필드 묶음에 바로 넣습니다.',
+        '설명 텍스트 — 입력을 돕는 정보를 안내합니다.',
+        '검증 텍스트 — 오류나 검증 결과를 전달합니다.',
+        '주요 액션 — 저장처럼 폼을 마치는 버튼입니다.',
       ]}
       .markers=${[
         { placement: 'inline-end', offset: '5rem' },

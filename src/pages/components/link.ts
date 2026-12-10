@@ -53,7 +53,7 @@ const main = html`
   <fff-main>
     <fff-page-header
       heading="Link"
-      description="다른 페이지나 위치로 이동시키는 목적지입니다. 색상과 밑줄로 누를 수 있음을 드러내고 주소를 가진 이동으로 동작하므로, 사용자는 어디로 가는지 예상한 채 이동하고 그 위치를 북마크하거나 공유할 수 있습니다."
+      description="다른 페이지나 위치로 이동하는 내비게이션 요소입니다. 주소를 가진 이동이므로, 사용자는 어디로 가는지 예상하고 그 위치를 북마크하거나 공유할 수 있습니다."
     ></fff-page-header>
 
     <fff-component-aka .items=${['Anchor']}></fff-component-aka>
@@ -77,7 +77,7 @@ const main = html`
 
     <fff-component-section
       heading="Read More Paragraph"
-      description="긴 문단을 지정한 글자 수에서 줄이고 더 보기와 접기 버튼으로 전체 내용을 전환합니다. 이어서 문단과 관련된 키워드를 태그로 모아 보여줍니다."
+      description="긴 문단의 앞부분만 보여 주고 원할 때 전체를 펼칩니다. 사용자는 앞부분을 보고 계속 읽을지 정할 수 있습니다."
       .code=${readMoreParagraphCode}
     >
       <fff-flex direction="column" gap="3">
@@ -93,7 +93,7 @@ const main = html`
 
     <fff-component-section
       heading="Link Prompt"
-      description="안내 문구 뒤에 링크를 이어 붙여 도움이나 다음 행동으로 안내합니다. 문구가 상황을 먼저 말하고 링크가 행동을 제안하므로, 사용자는 막혔을 때 어디로 가야 하는지 바로 알 수 있습니다."
+      description="안내 문구와 링크를 한 묶음으로 두어 도움이나 다음 행동으로 이끕니다. 문구가 상황을 말하고 링크가 행동을 제안하므로, 사용자는 막혔을 때 어디로 가야 하는지 알 수 있습니다."
       .code=${linkPromptCode}
     >
       <fff-flex direction="column" gap="2">
@@ -114,7 +114,7 @@ const main = html`
 
     <fff-component-section
       heading="Pager"
-      description="콘텐츠 끝에서 앞뒤 콘텐츠로 이어 가는 이전·다음 링크 카드입니다. 목적지 제목을 카드에 드러내 어디로 가는지 예상한 채 이동하게 하며, 문서·글처럼 순서가 있는 콘텐츠는 이 외형을 공유하고 내비게이션 이름과 링크 문구만 각자 정합니다."
+      description="순서가 있는 콘텐츠에서 이전·다음 콘텐츠로 이어 가는 링크입니다. 목적지의 제목을 보여 주므로, 사용자는 어디로 가는지 알고 이동할 수 있습니다. 내비게이션 이름과 링크 문구는 콘텐츠에 맞게 사용하는 쪽이 정합니다."
       .code=${pagerCode}
     >
       <fff-pager aria-label="문서 이동" .previous=${previousLink} .next=${nextLink}></fff-pager>

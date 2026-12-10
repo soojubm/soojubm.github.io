@@ -43,7 +43,7 @@ const main = html`
   <fff-main>
     <fff-page-header
       heading="Bottom Bar"
-      description="작은 화면 하단에 고정되는 주요 목적지 내비게이션입니다. 최상위 목적지를 아이콘과 레이블로 나란히 두고 현재 위치를 표시하므로, 사용자는 엄지가 닿는 자리에서 한 번의 탭으로 주요 화면 사이를 오갈 수 있습니다."
+      description="서비스의 최상위 목적지 사이를 오가는 내비게이션입니다. 정보 구조의 가장 위 단계를 맡아, 사용자는 지금 어느 영역에 있는지 알고 다른 영역으로 바로 옮겨 갈 수 있습니다."
     ></fff-page-header>
 
     <fff-component-example>

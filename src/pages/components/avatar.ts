@@ -117,19 +117,12 @@ const main = html`
       </fff-tab-panel>
       <fff-tab-panel value="size">
         <fff-component-example>
-          <fff-flex direction="column" gap="6">
-            <fff-flex gap="2" align-items="flex-end">
-              ${[...AVATAR_SIZES].map(
-                size => html`
-                  <fff-avatar
-                    size=${size}
-                    shape="circle"
-                    src="/src/images/soojubm.png"
-                  ></fff-avatar>
-                `,
-              )}
-            </fff-flex>
-            <fff-paragraph>48 이상에서는 아이콘과 이니셜도 한 단계 커집니다.</fff-paragraph>
+          <fff-flex gap="2" align-items="flex-end">
+            ${[...AVATAR_SIZES].map(
+              size => html`
+                <fff-avatar size=${size} shape="circle" src="/src/images/soojubm.png"></fff-avatar>
+              `,
+            )}
           </fff-flex>
         </fff-component-example>
         <fff-component-code .code=${sizeCode}></fff-component-code>

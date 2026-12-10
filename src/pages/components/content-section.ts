@@ -69,7 +69,7 @@ const main = html`
   <fff-main>
     <fff-page-header
       heading="Content Section"
-      description="제목과 본문을 한 구획으로 묶는 컴포넌트입니다. 제목 줄에 '모두 보기' 같은 동작이 필요하거나 구획을 여러 개 쌓을 때 사용합니다. 제목 단계를 문서 구조에 맞게 지정하면 보조기술 사용자가 제목으로 훑으며 구획을 오갈 수 있습니다."
+      description="제목과 본문을 한 구획으로 묶는 컴포넌트입니다. 구획마다 문서 구조 안의 단계를 가지므로, 사용자는 제목 단위로 훑으며 필요한 구획으로 넘어갈 수 있습니다."
     ></fff-page-header>
 
     <fff-component-example>
@@ -139,7 +139,7 @@ const main = html`
 
     <fff-component-section
       heading="Hero Section"
-      description="페이지 최상단에서 가장 먼저 읽히는 제목과 설명을 세웁니다. 사용자는 페이지의 목적과 시작점을 한눈에 알 수 있습니다."
+      description="페이지가 무엇을 다루는지 밝히는 제목과 설명입니다. 사용자는 이 페이지가 찾던 곳인지 바로 판단할 수 있습니다."
       .code=${heroSectionCode}
     >
       <fff-hero-section

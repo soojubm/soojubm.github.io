@@ -45,12 +45,12 @@ const dropAreaProps: ComponentPropItemData[] = [
 const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Input - file',
-    description: '자유 입력 대신 파일을 첨부받고, 첨부한 목록을 보여주며 개별로 제거합니다.',
+    description: '파일을 받습니다. 첨부한 목록을 보여 주고, 파일마다 따로 지울 수 있게 합니다.',
   },
   {
     heading: 'Feedback',
     description:
-      '허용 형식은 accept, 용량은 max-size로 미리 알리고, 선택 결과는 첨부 목록과 상태 텍스트로 전달합니다. 실패는 별도의 에러 메시지로 설명합니다.',
+      '허용 형식과 용량은 고르기 전에 알리고, 첨부에 실패하면 그 이유를 따로 설명합니다.',
   },
 ]
 
@@ -94,7 +94,7 @@ const main = html`
   <fff-main>
     <fff-page-header
       heading="File Uploader"
-      description="파일을 첨부하고 첨부한 목록을 관리하는 입력 컨트롤입니다. 첨부 버튼과 파일 목록을 한 단위로 묶어 허용 형식을 미리 알리고 파일마다 제거할 수 있게 하므로, 사용자는 무엇을 올렸는지 확인하며 제출 전에 첨부를 바로잡을 수 있습니다."
+      description="파일을 첨부하고 첨부한 목록을 관리하는 입력 컨트롤입니다. 사용자는 무엇을 올렸는지 확인하며 제출 전에 첨부를 바로잡을 수 있습니다."
     ></fff-page-header>
 
     <fff-component-example>

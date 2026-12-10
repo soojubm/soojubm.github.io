@@ -50,7 +50,7 @@ const main = html`
   <fff-main>
     <fff-page-header
       heading="Dot"
-      description="색 하나로 정보를 전하는 가장 작은 표시입니다. 글자를 쓰지 않아 행이나 아바타처럼 좁은 자리에 얹을 수 있습니다."
+      description="인접한 정보에 상태를 덧붙이는 시각 정보입니다. 정보 더미에서 가장 낮은 위계를 가져, 주체를 가리지 않고 상태를 함께 전합니다."
     ></fff-page-header>
 
     <fff-component-aka

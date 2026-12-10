@@ -123,7 +123,7 @@ const main = html`
   <fff-main>
     <fff-page-header
       heading="Button"
-      description="양식 제출이나 저장처럼 사용자 여정의 핵심 과업을 실행하는 컨트롤입니다. 레이블로 수행할 행동을 드러내고 누르는 즉시 작업을 실행하므로, 사용자는 지금 무엇을 할 수 있는지 알고 망설임 없이 다음 단계로 나아갈 수 있습니다."
+      description="사용자 여정의 핵심 과업을 실행하는 컨트롤입니다. 화면 안 행동 사이의 위계를 세워, 사용자는 지금 가장 중요한 행동이 무엇인지 알 수 있습니다."
     ></fff-page-header>
 
     <fff-flex direction="column" gap="4">
@@ -203,10 +203,10 @@ const main = html`
     <fff-component-section
       heading="Button Group"
       .checks=${[
-        '항상 primary action에 먼저 포커스되어야 합니다.',
-        '포커스 순서는 tabindex 대신 마크업 순서로 맞추고, 화면에 보이는 배치는 정렬 스타일링으로 따로 잡습니다.',
+        'primary 버튼에 포커스가 가장 먼저 닿게 한다. 키보드 사용자는 보조 액션을 지나지 않고 핵심 행동에 바로 닿는다',
+        '포커스 순서는 마크업 순서로 맞추고, 화면에 보이는 배치는 정렬로 따로 잡는다',
       ]}
-      description="버튼 그룹은 관련된 액션을 묶어 사용자가 선택할 수 있도록 합니다."
+      description="관련된 액션을 한 묶음으로 둡니다."
     >
       <fff-button-group aria-label="상품 정보 묶음">
         <fff-button variant="secondary">취소</fff-button>
@@ -228,8 +228,10 @@ const main = html`
     <fff-component-section
       heading="ShowMoreButton"
       full-width
-      description=""
-      .checks=${['콘텐츠 목록의 너비와 대비되도록 강조하기 위해 full-width로 사용하지 않습니다.']}
+      description="목록의 나머지 항목을 이어서 보여 줍니다."
+      .checks=${[
+        '목록 너비만큼 늘리지 않는다. 목록과 너비가 같으면 목록에 묻혀, 더 볼 항목이 있다는 것을 알아채기 어렵다',
+      ]}
     >
       <fff-grid columns="3">
         <fff-ui-placeholder></fff-ui-placeholder>

@@ -61,12 +61,11 @@ const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Interactive - action',
     description:
-      '명령이 실행되거나 다른 페이지로 이동합니다. 행 안의 버튼·스위치로 조작하는 행은 list-item을 사용하세요.',
+      '명령을 실행하거나 다른 페이지로 이동합니다. 행 안의 버튼·스위치로 조작하는 행은 list-item을 씁니다.',
   },
   {
     heading: 'Interactive - selection',
-    description:
-      '옵션이 선택되거나 켜고 꺼집니다. 하나만 고를 수도, 여러 개를 켜고 끌 수도 있습니다.',
+    description: '옵션을 고르거나 켜고 끕니다.',
   },
 ]
 
@@ -116,7 +115,7 @@ const main = html`
   <fff-main>
     <fff-page-header
       heading="MenuItem"
-      description="메뉴 안에서 실행하거나 선택할 수 있는 행동 하나입니다. 행 전체를 눌러 명령을 실행하거나 선택 여부를 바꾸므로, 사용자는 목록을 훑으며 원하는 명령을 바로 찾아 실행할 수 있습니다."
+      description="메뉴 안에서 명령을 실행하거나 옵션을 선택하는 항목입니다. 사용자는 지금 할 수 있는 명령을 목록에서 비교하고 고를 수 있습니다."
     ></fff-page-header>
 
     <fff-flex direction="column" gap="4">
@@ -193,7 +192,7 @@ const main = html`
       <fff-content-section
         heading-level="3"
         heading="언제 사용하나요"
-        description="메뉴 목록에서 명령을 실행하거나 옵션을 선택할 때 사용합니다."
+        description="사용자가 연 목록에서 대상에 할 명령을 고르거나 옵션을 바꿀 때 사용합니다. 값을 고르는 드롭다운은 Select를, 행 안의 컨트롤로 조작하는 목록은 List Item을 씁니다."
       ></fff-content-section>
 
       <fff-content-section
@@ -208,7 +207,7 @@ const main = html`
 
     <fff-component-section
       heading="MenuItemGroup"
-      description="값을 고르는 드롭다운은 fff-select를 사용하세요."
+      description="관련된 명령을 이름 붙인 한 묶음으로 모읍니다."
     >
       <fff-menu-item-group heading="공유">
         <fff-menu-item-action

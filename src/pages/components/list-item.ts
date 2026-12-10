@@ -61,7 +61,7 @@ const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Structural',
     description:
-      'leading·content·trailing의 고정된 골격으로 반복되는 행의 구조를 잡습니다. 상호작용 없이 레이아웃만 담당하는 표현 전용 행입니다.',
+      '반복되는 행의 구조를 하나로 고정합니다. 상호작용 없이 레이아웃만 맡는 표현 전용 행입니다.',
   },
 ]
 
@@ -310,7 +310,7 @@ const main = html`
       </fff-content-section>
     </fff-component-guide>
 
-    <fff-component-section heading="UserItem" description="사용자 도메인">
+    <fff-component-section heading="UserItem" description="사용자 한 명을 나타내는 행입니다.">
       <fff-list-item-group>
         <fff-user-item
           size="medium"
@@ -340,7 +340,7 @@ const main = html`
 
     <fff-component-section
       heading="SettingItem"
-      description="설정 도메인. 행은 라벨과 설명만 그리고, action 자리에 놓인 스위치·버튼이 조작을 직접 받습니다."
+      description="설정 항목 하나를 나타내는 행입니다. 행 자체는 누를 수 없고, 함께 놓인 스위치나 버튼이 조작을 받습니다."
     >
       <fff-list-item-group>
         <fff-setting-item
@@ -362,14 +362,14 @@ const main = html`
 
     <fff-component-section
       heading="CastList"
-      description="크레딧 도메인. 행 전체가 인물 상세로 가는 링크이고, 명령이 아닌 탐색이라 목록으로 다룹니다."
+      description="작품에 참여한 인물을 나타내는 행입니다. 행 전체가 인물 상세로 가는 링크이고, 명령이 아닌 탐색이라 메뉴가 아닌 목록으로 다룹니다."
     >
       <fff-cast-list .casts=${casts}></fff-cast-list>
     </fff-component-section>
 
     <fff-component-section
       heading="OrderProductItem"
-      description="커머스 도메인. 상품 이미지와 이름, 선택한 옵션, 가격을 한 줄에 같은 위계로 놓아 장바구니·주문서·주문완료가 같은 행을 공유합니다."
+      description="주문할 상품 하나를 나타내는 행입니다. 장바구니·주문서·주문완료가 같은 행을 써서, 사용자는 단계가 바뀌어도 같은 상품을 알아볼 수 있습니다."
     >
       <fff-list-item-group>
         <fff-order-product-item

@@ -40,7 +40,7 @@ const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Representative',
     description:
-      '콘텐츠 본문 대신 그 성격을 대표하는 미리보기 이미지를 보여줍니다. 무엇에 대한 콘텐츠인지 한눈에 알아볼 수 있어야 합니다. 이미지를 불러오지 못하거나 비어 있어도 빈 상태 배경(image-empty-background-color)으로 비율과 형태를 유지하고, alt 텍스트를 반드시 제공합니다.',
+      '콘텐츠의 성격을 대표하는 미리보기 이미지를 보여 줍니다. 무엇에 대한 콘텐츠인지 한눈에 알아볼 수 있어야 합니다. 이미지를 불러오지 못해도 자리를 지켜 주변이 흔들리지 않고, alt 텍스트를 반드시 제공합니다.',
   },
 ]
 
@@ -53,7 +53,7 @@ const main = html`
   <fff-main>
     <fff-page-header
       heading="Image"
-      description="이미지나 미디어를 정해진 비율 안에서 미리 보여줍니다. 콘텐츠의 성격을 빠르게 알아볼 수 있어야 하며, 장식 목적의 반복 사용은 피합니다."
+      description="콘텐츠의 성격을 대표하는 이미지나 미디어를 미리 보여 주는 컴포넌트입니다. 사용자는 콘텐츠를 열기 전에 무엇에 대한 것인지 알아볼 수 있습니다."
     ></fff-page-header>
 
     <fff-component-example full-width contained>
@@ -88,6 +88,14 @@ const main = html`
     <fff-component-tokens .elements=${['fff-image']}></fff-component-tokens>
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
+
+    <fff-component-guide>
+      <fff-text-list
+        .texts=${[
+          '장식 목적으로 반복해 쓰지 않는다. 장식 이미지가 늘어날수록 콘텐츠를 대표하는 이미지가 묻혀, 사용자가 무엇에 대한 콘텐츠인지 알아보기 어렵다.',
+        ]}
+      ></fff-text-list>
+    </fff-component-guide>
 
     <fff-component-section
       heading="Caption"
