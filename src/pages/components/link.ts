@@ -8,8 +8,11 @@ import type {
 } from '@/components/domains/component'
 
 import { ICON_NAMES } from '@/components/common'
-import { componentPropsOf, subComponentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import {
+  componentPropsOf,
+  subComponentPropsOf,
+  renderComponentPage,
+} from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'button.html', label: 'Button' },
@@ -36,18 +39,11 @@ const previousLink: PagerLink = {
 }
 const nextLink: PagerLink = { href: '#', heading: 'Button', description: '다음 문서' }
 
-const pagerCode = `<fff-pager
-  aria-label="문서 이동"
-  .previous=\${previousLink}
-  .next=\${nextLink}
-></fff-pager>`
+const readMoreLinkProps = componentPropsOf('fff-read-more-paragraph')
 
-const linkPromptCode = `<fff-link-prompt icon="text-bubble" message="궁금증이 해결되지 않는다면?" link-label="지금 문의하기" href="#"></fff-link-prompt>`
+const linkPromptSectionProps = componentPropsOf('fff-link-prompt')
 
-const readMoreParagraphCode = `<fff-read-more-paragraph max-length="120" content="긴 문단의 전체 내용"></fff-read-more-paragraph>
-<fff-keyword-tag-group .keywords=\${keywords}></fff-keyword-tag-group>`
-
-const exampleCode = `<fff-link href="#" external>고래잡이</fff-link>`
+const pagerSectionProps = componentPropsOf('fff-pager')
 
 const main = html`
   <fff-main>
@@ -61,7 +57,6 @@ const main = html`
     <fff-component-example>
       <fff-link href="#" external="true">고래잡이</fff-link>
     </fff-component-example>
-    <fff-component-code .code=${exampleCode}></fff-component-code>
 
     <fff-component-props .props=${componentProps}></fff-component-props>
 
@@ -76,9 +71,9 @@ const main = html`
     </fff-component-guide>
 
     <fff-component-section
+      .props=${readMoreLinkProps}
       heading="Read More Paragraph"
       description="긴 문단의 앞부분만 보여 주고 원할 때 전체를 펼칩니다. 사용자는 앞부분을 보고 계속 읽을지 정할 수 있습니다."
-      .code=${readMoreParagraphCode}
     >
       <fff-flex direction="column" gap="3">
         <fff-read-more-paragraph
@@ -92,9 +87,9 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${linkPromptSectionProps}
       heading="Link Prompt"
       description="안내 문구와 링크를 한 묶음으로 두어 도움이나 다음 행동으로 이끕니다. 문구가 상황을 말하고 링크가 행동을 제안하므로, 사용자는 막혔을 때 어디로 가야 하는지 알 수 있습니다."
-      .code=${linkPromptCode}
     >
       <fff-flex direction="column" gap="2">
         <fff-link-prompt
@@ -113,9 +108,9 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${pagerSectionProps}
       heading="Pager"
       description="순서가 있는 콘텐츠에서 이전·다음 콘텐츠로 이어 가는 링크입니다. 목적지의 제목을 보여 주므로, 사용자는 어디로 가는지 알고 이동할 수 있습니다. 내비게이션 이름과 링크 문구는 콘텐츠에 맞게 사용하는 쪽이 정합니다."
-      .code=${pagerCode}
     >
       <fff-pager aria-label="문서 이동" .previous=${previousLink} .next=${nextLink}></fff-pager>
     </fff-component-section>
@@ -126,4 +121,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

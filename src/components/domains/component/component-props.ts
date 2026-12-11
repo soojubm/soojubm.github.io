@@ -1,10 +1,10 @@
-import { LitElement, type PropertyValues, html } from 'lit'
+import { LitElement, html } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
 import '@/components/common'
+import '@/components/domains/component/component-collapse'
 import { componentPropsStyles } from '@/components/domains/component/component.styles'
 import { componentManifest, type ComponentTag } from '@/generated/component-manifest'
-import { uniqueId } from '@/utils'
 
 export interface ComponentPropItemData {
   name: string
@@ -36,38 +36,22 @@ export const subComponentPropsOf = (tag: ComponentTag, written: ComponentPropIte
     .filter(prop => !written.some(({ name }) => name === prop.name))
     .map(prop => ({ ...prop, name: `${tag} ${prop.name}` }))
 
-// 이보다 적은 prop은 접어도 가릴 내용이 없어 처음부터 펼쳐 둔다.
-const COLLAPSIBLE_PROP_COUNT = 3
-
 @customElement('fff-component-props')
 export class ComponentProps extends LitElement {
   static styles = componentPropsStyles
   @property({ attribute: false }) props: ComponentPropItemData[] = []
-  @property({ type: Boolean, reflect: true }) open = false
-  private readonly propsId = uniqueId('component-props')
+  /** 다른 면 안에 담길 때 자기 틀의 여백과 모서리를 없앤다. */
+  @property({ type: Boolean, reflect: true }) flush = false
 
-  willUpdate(changed: PropertyValues<this>) {
-    if (!changed.has('props')) return
-    this.open = this.props.length < COLLAPSIBLE_PROP_COUNT
-  }
-
-  /* eslint-disable lit-a11y/click-events-have-key-events -- 키보드로 펼치는 경로는 안쪽
-     fff-read-more-button이 갖고, 그 click이 올라와 이 핸들러에 닿는다. section의 click은
-     포인터 전용 단축이라 section 자체를 포커스 대상으로 만들지 않는다. */
   render() {
     return html`
-      <section class="component-props component-content-frame" @click=${this.handleClick}>
+      <section class="component-props component-content-frame">
         <div hidden><fff-text as="h2">Props</fff-text></div>
-        <div class="component-props-list" id=${this.propsId}>
-          ${this.props.map(prop => this.renderPropItem(prop))}
-        </div>
-        <div class="component-props-more" aria-hidden=${this.open}>
-          <fff-read-more-button
-            more-label="...펼쳐서 더보기"
-            aria-controls=${this.propsId}
-            aria-expanded=${this.open}
-          ></fff-read-more-button>
-        </div>
+        <fff-component-collapse>
+          <div class="component-props-list">
+            ${this.props.map(prop => this.renderPropItem(prop))}
+          </div>
+        </fff-component-collapse>
       </section>
     `
   }
@@ -95,11 +79,5 @@ export class ComponentProps extends LitElement {
         )}
       </fff-tag-group>
     `
-  }
-
-  /* eslint-enable lit-a11y/click-events-have-key-events */
-
-  private handleClick() {
-    this.open = true
   }
 }

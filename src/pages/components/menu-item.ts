@@ -10,7 +10,7 @@ import type { MenuOptionItem } from '@/types'
 
 import { ICON_NAMES } from '@/components/common'
 import { sharedPropsOf, subComponentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'list-item.html', label: 'List Item' },
@@ -92,24 +92,23 @@ const accessOptions: MenuOptionItem[] = [
   },
 ]
 
-const sizeCode = `<fff-menu-item-group aria-label="크기 메뉴" size="large">
-  <fff-menu-item-action icon="person" label="Small"></fff-menu-item-action>
-  <fff-menu-item-action size="medium" icon="persons" label="Frontend Group" description="..."></fff-menu-item-action>
-</fff-menu-item-group>`
+const menuItemGroupProps = componentPropsOf('fff-menu-item-group')
 
-const leadingCode = `<fff-menu-item-group aria-label="리딩 메뉴">
-  <fff-menu-item-action icon="person" label="아이콘"></fff-menu-item-action>
-  <fff-menu-item-action emoji="🦔" label="이모지"></fff-menu-item-action>
-  <fff-menu-item-action label="리딩 없음"></fff-menu-item-action>
-  <fff-menu-item-action .avatar=\${avatar} label="아바타"></fff-menu-item-action>
-</fff-menu-item-group>`
+const moreItemsProps = componentPropsOf('fff-menu-item-action')
 
-const destructiveCode = `<fff-menu-item-action icon="trash" label="삭제" destructive></fff-menu-item-action>`
+const menuCheckboxGroupProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-menu-item-checkbox-group'),
+  { name: 'change', type: 'CustomEvent detail: values', kind: 'event' },
+]
 
-const disabledCode = `<fff-menu-item-group aria-label="비활성 메뉴">
-  <fff-menu-item-action icon="person" label="프로필"></fff-menu-item-action>
-  <fff-menu-item-action icon="leave" label="로그아웃" disabled></fff-menu-item-action>
-</fff-menu-item-group>`
+const menuRadioGroupProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-menu-item-radio-group'),
+  { name: 'change', type: 'CustomEvent detail: value', kind: 'event' },
+]
+
+const menuSwitchProps = componentPropsOf('fff-menu-item-switch')
+
+const menuLinkProps = componentPropsOf('fff-menu-item-link')
 
 const main = html`
   <fff-main>
@@ -141,7 +140,6 @@ const main = html`
             ></fff-menu-item-action>
           </fff-menu-item-group>
         </fff-component-example>
-        <fff-component-code .code=${sizeCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="leading">
         <fff-component-example>
@@ -155,7 +153,6 @@ const main = html`
             ></fff-menu-item-action>
           </fff-menu-item-group>
         </fff-component-example>
-        <fff-component-code .code=${leadingCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="destructive">
         <fff-component-example>
@@ -165,7 +162,6 @@ const main = html`
             destructive
           ></fff-menu-item-action>
         </fff-component-example>
-        <fff-component-code .code=${destructiveCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="disabled">
         <fff-component-example>
@@ -178,7 +174,6 @@ const main = html`
             ></fff-menu-item-action>
           </fff-menu-item-group>
         </fff-component-example>
-        <fff-component-code .code=${disabledCode}></fff-component-code>
       </fff-tab-panel>
     </fff-flex>
 
@@ -206,6 +201,7 @@ const main = html`
     </fff-component-guide>
 
     <fff-component-section
+      .props=${menuItemGroupProps}
       heading="MenuItemGroup"
       description="관련된 명령을 이름 붙인 한 묶음으로 모읍니다."
     >
@@ -222,6 +218,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${moreItemsProps}
       heading="More"
       description="자주 쓰는 명령만 먼저 보여 주고, 나머지는 더보기로 펼칩니다."
     >
@@ -235,7 +232,7 @@ const main = html`
       </fff-menu-item-group>
     </fff-component-section>
 
-    <fff-component-section heading="MenuItemCheckboxGroup">
+    <fff-component-section .props=${menuCheckboxGroupProps} heading="MenuItemCheckboxGroup">
       <fff-menu-item-checkbox-group
         aria-label="알림 설정"
         .options=${notificationOptions}
@@ -243,7 +240,7 @@ const main = html`
       ></fff-menu-item-checkbox-group>
     </fff-component-section>
 
-    <fff-component-section heading="MenuItemRadioGroup">
+    <fff-component-section .props=${menuRadioGroupProps} heading="MenuItemRadioGroup">
       <fff-menu-item-radio-group
         name="theme"
         value="dark"
@@ -262,7 +259,7 @@ const main = html`
       ></fff-menu-item-radio-group>
     </fff-component-section>
 
-    <fff-component-section heading="MenuItemRadioSwitch">
+    <fff-component-section .props=${menuSwitchProps} heading="MenuItemRadioSwitch">
       <fff-menu-item-switch
         icon=${ICON_NAMES.WIFI}
         label="Wi-Fi"
@@ -271,6 +268,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${menuLinkProps}
       heading="MenuItemLink"
       description="메뉴에서 다른 페이지나 사이트로 이동하는 링크입니다."
     >
@@ -300,4 +298,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

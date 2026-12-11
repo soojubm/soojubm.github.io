@@ -27,7 +27,7 @@
 ## 컴포넌트 페이지 구조
 
 - **섹션 description은 코드 예제가 이미 보여 주는 내용을 되풀이하지 않는다.** 사용한 prop·기본값·구성 요소를 나열하는 설명은 쓰지 않고, 코드만으로 알 수 없는 의도와 사용 조건만 쓴다.
-- **예시마다 `fff-component-code`를 붙인다.** 탭 예제뿐 아니라 sub-component 섹션에도 대표 사용 코드를 둔다.
+- **사용 코드는 손으로 적지 않는다.** 컴포넌트 페이지를 `renderComponentPage`로 렌더하면 `fff-component-example`·`fff-component-section`의 템플릿에서 코드가 만들어진다. 예시에 넣은 마크업이 그대로 코드가 되므로, 사용법이 아닌 요소는 예시 안에 두지 않는다.
 - **섹션은 기반 컴포넌트의 페이지에 둔다.** 아이콘 버튼 계열(ToTopButton 등)은 button이 아니라 icon-button 페이지에 전시한다.
 - **초안 메모와 `TODO`는 본문에 두지 않는다.** 정리되지 않은 조각은 지우거나, 남길 가치가 있으면 `fff-component-notice`로 전시한다.
 - **sub-component는 별도 열기 흐름 없이 섹션 안에 직접 전시한다.**

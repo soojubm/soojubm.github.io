@@ -7,8 +7,7 @@ import type {
   ComponentRelatedItemData,
 } from '@/components/domains/component'
 
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'avatar.html', label: 'Avatar' },
@@ -44,10 +43,7 @@ const componentFeatures: ComponentFeatureItem[] = [
   },
 ]
 
-const exampleCode = `<fff-image src="..." alt="..." ratio="1:1"></fff-image>
-<fff-image src="..." alt="..." ratio="4:3" href="/video/1025"></fff-image>
-<fff-image src="..." alt="..." ratio="16:9"></fff-image>
-<fff-image src="..." alt="..." ratio="full"></fff-image>`
+const imageCaptionProps = componentPropsOf('fff-image')
 
 const main = html`
   <fff-main>
@@ -81,7 +77,6 @@ const main = html`
         </fff-flex>
       </fff-grid>
     </fff-component-example>
-    <fff-component-code .code=${exampleCode}></fff-component-code>
 
     <fff-component-props .props=${componentProps}></fff-component-props>
 
@@ -98,6 +93,7 @@ const main = html`
     </fff-component-guide>
 
     <fff-component-section
+      .props=${imageCaptionProps}
       heading="Caption"
       description="이미지 아래에 짧은 설명을 덧붙입니다. 출처나 촬영 정보처럼 이미지를 보조하는 내용만 넣고, 본문으로 읽을 텍스트는 넣지 않습니다."
     >
@@ -117,4 +113,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

@@ -8,8 +8,7 @@ import type {
 import type { ActionConfig } from '@/types'
 
 import { ICON_NAMES } from '@/components/common'
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'notice.html', label: 'Notice' },
@@ -39,19 +38,6 @@ const secondaryAction: ActionConfig = {
   onClick: () => {},
 }
 
-const exampleCode = `<fff-result
-  avatar-icon="clipboard-check"
-  heading="주문을 확인해주세요."
-  description="..."
-  .primaryAction=\${primaryAction}
-  .secondaryAction=\${secondaryAction}
->
-  <fff-meta-item-group
-    direction="column"
-    .items=\${metaItems}
-  ></fff-meta-item-group>
-</fff-result>`
-
 const main = html`
   <fff-main>
     <fff-page-header
@@ -78,7 +64,6 @@ const main = html`
         ></fff-meta-item-group>
       </fff-result>
     </fff-component-example>
-    <fff-component-code .code=${exampleCode}></fff-component-code>
 
     <fff-component-props .props=${componentProps}></fff-component-props>
 
@@ -98,4 +83,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

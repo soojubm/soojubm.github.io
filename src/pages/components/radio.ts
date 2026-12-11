@@ -8,8 +8,7 @@ import type {
 } from '@/components/domains/component'
 import type { OptionItem } from '@/types'
 
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'checkbox.html', label: 'Checkbox' },
@@ -59,11 +58,10 @@ const membershipOptions: OptionItem[] = [
   { value: 'ultimate', label: '얼티메이트 요금제', disabled: true },
 ]
 
-const sizeCode = `<fff-radio-group name="membership-size-default" value="basic" .options=\${options}></fff-radio-group>
-<fff-radio-group name="membership-size-large" size="large" value="basic" .options=\${options}></fff-radio-group>`
-
-const stateCode = `<fff-radio-group name="membership-option-disabled" value="premium" .options=\${options}></fff-radio-group>
-<fff-radio-group name="membership-disabled" value="premium" disabled .options=\${options}></fff-radio-group>`
+const radioCardProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-radio-card-group'),
+  { name: 'change', type: 'CustomEvent detail: value', kind: 'event' },
+]
 
 const main = html`
   <fff-main>
@@ -97,7 +95,6 @@ const main = html`
             ></fff-radio-group>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${sizeCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="state">
         <fff-component-example>
@@ -117,7 +114,6 @@ const main = html`
             </fff-flex>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${stateCode}></fff-component-code>
       </fff-tab-panel>
     </fff-flex>
 
@@ -128,6 +124,7 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-section
+      .props=${radioCardProps}
       heading="RadioCard"
       description="레이블만으로 부족해 가격·배지·설명을 넣어야 할 때, 면 전체를 선택지로 만듭니다."
     >
@@ -176,4 +173,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

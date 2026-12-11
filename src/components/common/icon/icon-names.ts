@@ -105,6 +105,7 @@ export const ICON_CATALOG = {
     TRANSIENT: 'stopwatch',
     STATEFUL: 'sliders',
     DISCLOSURE: 'angle-down',
+    GROUPABLE: 'list',
   },
 
   etc: {

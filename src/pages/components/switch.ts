@@ -6,8 +6,7 @@ import type {
   ComponentRelatedItemData,
 } from '@/components/domains/component'
 
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'checkbox.html', label: 'Checkbox' },
@@ -27,9 +26,6 @@ const componentFeatures: ComponentFeatureItem[] = [
   },
 ]
 
-const exampleCode = `<fff-switch name="newsletter">뉴스레터 받아보기</fff-switch>
-<fff-switch name="newsletter" checked disabled>Receive weekly newsletter</fff-switch>`
-
 const main = html`
   <fff-main>
     <fff-page-header
@@ -45,7 +41,6 @@ const main = html`
         <fff-switch name="newsletter" checked disabled>Receive weekly newsletter</fff-switch>
       </fff-flex>
     </fff-component-example>
-    <fff-component-code .code=${exampleCode}></fff-component-code>
 
     <fff-component-props .props=${componentProps}></fff-component-props>
 
@@ -92,4 +87,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

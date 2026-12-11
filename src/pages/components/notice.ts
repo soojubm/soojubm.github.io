@@ -6,8 +6,7 @@ import type {
 } from '@/components/domains/component'
 import type { ActionConfig } from '@/types'
 
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'dialog.html', label: 'Dialog' },
@@ -21,18 +20,6 @@ const componentProps: ComponentPropItemData[] = [
 
 const primaryAction: ActionConfig = { label: '갱신하기', onClick: () => {} }
 const secondaryAction: ActionConfig = { label: '나중에', onClick: () => {} }
-
-const variantCode = `<fff-notice variant="info" description="..."></fff-notice>
-<fff-notice variant="warning" description="..."></fff-notice>
-<fff-notice variant="error" description="..."></fff-notice>`
-
-const actionCode = `<fff-notice
-  variant="warning"
-  description="..."
-  .primaryAction=\${primaryAction}
-  .secondaryAction=\${secondaryAction}
-  @dismiss=\${handleDismiss}
-></fff-notice>`
 
 const main = html`
   <fff-main>
@@ -65,7 +52,6 @@ const main = html`
             <fff-notice variant="error" description="인터넷에 연결되어 있지 않습니다."></fff-notice>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${variantCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="action">
         <fff-component-example>
@@ -84,7 +70,6 @@ const main = html`
             ></fff-notice>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${actionCode}></fff-component-code>
       </fff-tab-panel>
     </fff-flex>
 
@@ -98,4 +83,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

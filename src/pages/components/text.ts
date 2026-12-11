@@ -7,8 +7,7 @@ import type {
   ComponentRelatedItemData,
 } from '@/components/domains/component'
 
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'content-section.html', label: 'Content Section' },
@@ -41,26 +40,23 @@ const componentFeatures: ComponentFeatureItem[] = []
 
 const textBlockProps: ComponentPropItemData[] = componentPropsOf('fff-text-block')
 
-const textBlockCode = `<fff-text-block level="3" heading="제목" description="..."></fff-text-block>
+const headingsProps = componentPropsOf('fff-heading')
 
-<fff-text-block level="3" heading="제목" description="..." centered></fff-text-block>`
+const textCaptionProps = componentPropsOf('fff-image')
 
-const sizeCode = `<fff-text size="32">font size 32px</fff-text>
-<fff-text size="24">font size 24px</fff-text>
-<fff-text size="18">font size 18px</fff-text>
-<fff-text size="14">font size 14px</fff-text>
-<fff-text size="12">font size 12px</fff-text>`
+const paragraphProps = componentPropsOf('fff-paragraph')
 
-const weightCode = `<fff-text weight="medium">font weight medium</fff-text>
-<fff-text weight="bold">font weight bold</fff-text>`
+const readMoreTextProps = componentPropsOf('fff-read-more-paragraph')
 
-const colorCode = `<fff-text color="inherit">color inherit</fff-text>
-<fff-text color="light">color light</fff-text>
-<fff-text color="danger">color danger</fff-text>`
+const quotationProps = componentPropsOf('fff-quotation')
 
-const maxLinesCode = `<fff-text as="p" max-lines="1">한 줄에서 말줄임되는 텍스트입니다.</fff-text>
-<fff-text as="p" max-lines="2">두 줄까지 노출되는 텍스트입니다.</fff-text>
-<fff-text as="p" max-lines="3">세 줄까지 노출되는 텍스트입니다.</fff-text>`
+const statusMessageProps = componentPropsOf('fff-status-message')
+
+const metaItemGroupProps = componentPropsOf('fff-meta-item-group')
+
+const textListProps = componentPropsOf('fff-text-list')
+
+const inlineCodeProps = componentPropsOf('fff-code')
 
 const main = html`
   <fff-main>
@@ -90,7 +86,6 @@ const main = html`
             <fff-text size="12">font size 12px</fff-text>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${sizeCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="weight">
         <fff-component-example>
@@ -99,7 +94,6 @@ const main = html`
             <fff-text weight="bold">font weight bold</fff-text>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${weightCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="color">
         <fff-component-example>
@@ -109,7 +103,6 @@ const main = html`
             <fff-text color="danger">color danger</fff-text>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${colorCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="max-lines">
         <fff-component-example>
@@ -132,7 +125,6 @@ const main = html`
             </fff-text>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${maxLinesCode}></fff-component-code>
       </fff-tab-panel>
     </fff-flex>
 
@@ -141,6 +133,7 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-section
+      .props=${headingsProps}
       heading="Headings"
       description="level 5는 그룹 라벨용으로 보조 색을 갖습니다."
     >
@@ -154,9 +147,9 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${textBlockProps}
       heading="Text Block"
       description="제목 바로 아래 설명이 붙는 한 쌍을 놓습니다. 아래에 본문이 이어지거나 제목 줄에 동작이 필요하면 Content Section을 씁니다. 문서 안에서 깊어질수록 제목이 작아져 위계가 드러납니다."
-      .code=${textBlockCode}
     >
       <fff-flex direction="column" gap="6">
         <fff-text-block
@@ -182,9 +175,9 @@ const main = html`
         ></fff-text-block>
       </fff-flex>
     </fff-component-section>
-    <fff-component-props .props=${textBlockProps}></fff-component-props>
 
     <fff-component-section
+      .props=${textCaptionProps}
       heading="Caption"
       description="보조 설명, 메타 정보, 이미지 캡션처럼 낮은 위계의 텍스트입니다."
     >
@@ -192,6 +185,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${paragraphProps}
       heading="Paragraph / ParagraphGroup"
       description="본문(Body). kicker/overline/eyebrow"
     >
@@ -213,7 +207,7 @@ const main = html`
       </fff-paragraph-group>
     </fff-component-section>
 
-    <fff-component-section heading="Read More Paragraph">
+    <fff-component-section .props=${readMoreTextProps} heading="Read More Paragraph">
       <fff-read-more-paragraph
         max-length="100"
         content="이런 생각을 한 건 다들 식탁에 앉은 후였고, 나는 재미있는 고래잡이 이야기를 들을 기대에 부풀었다. 그런데 이거 참 놀랍게도 거의 모두가 깊은 침묵에 잠겼다. 그것도 모자라 다들 난감해하는 눈치였다. 아니, 폭풍우가 몰아치는 가운데 엄청나게 큰 고래, 그것도 생전 처음 보는 고래를 수줍은 기색 없이 잡아 올리고 눈도 깜빡하지 않은 채 사투를 벌여서 죽이는 용맹한 바닷사람들이 직업도 똑같고 취향까지 비슷한 사람들이 모여 앉은 아침 식탁에서는 그린 산맥의 목장을 한 번도 떠나 본 적 없는 양 떼마냥 부끄러워하며 서로를 힐끔거릴 뿐이었다."
@@ -221,6 +215,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${quotationProps}
       heading="Quotation"
       description="다른 곳에서 가져온 글을 본문과 구분해 인용합니다. author를 주면 인용문 아래에 출처를 함께 보여줍니다."
     >
@@ -232,6 +227,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${statusMessageProps}
       heading="Status Message"
       description="시스템 상태를 사용자에게 전달하는 가운데 정렬 메시지 모듈입니다. message는 사용자의 관점에서, description은 시스템을 주어로 서술합니다. Dialog, Result에서 사용합니다."
     >
@@ -241,7 +237,7 @@ const main = html`
       ></fff-status-message>
     </fff-component-section>
 
-    <fff-component-section heading="Meta Item Group">
+    <fff-component-section .props=${metaItemGroupProps} heading="Meta Item Group">
       <fff-meta-item-group
         direction="column"
         .items=${[
@@ -272,6 +268,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${textListProps}
       heading="Text List"
       description="목록은 한 단계로만 씁니다. 중첩된 목록은 내용을 읽기 어렵게 하고, 작은 화면에서는 들여쓴 만큼 글이 좁아집니다."
     >
@@ -304,6 +301,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${inlineCodeProps}
       heading="Code"
       description="본문 속 컴포넌트 이름·속성·토큰처럼 코드로 읽어야 하는 짧은 조각입니다. 여러 줄 스니펫은 Code Block으로 보여줍니다."
     >
@@ -324,4 +322,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

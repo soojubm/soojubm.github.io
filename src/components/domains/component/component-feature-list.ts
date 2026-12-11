@@ -3,7 +3,6 @@ import { customElement, property } from 'lit/decorators.js'
 
 import '@/components/common'
 import { ICON_NAMES } from '@/components/common'
-import { componentContentFrameStyles } from '@/components/domains/component/component.styles'
 
 export interface ComponentFeatureItem {
   heading: string
@@ -27,38 +26,39 @@ const FEATURE_ICONS: Record<string, string> = {
   Transient: ICON_NAMES.TRANSIENT,
   Stateful: ICON_NAMES.STATEFUL,
   Disclosure: ICON_NAMES.DISCLOSURE,
+  Groupable: ICON_NAMES.GROUPABLE,
 }
 
 @customElement('fff-component-feature-list')
 export class ComponentFeatureList extends LitElement {
-  static styles = [
-    componentContentFrameStyles,
-    css`
-      :host {
-        display: block;
-        margin-top: var(--space-4);
-      }
-    `,
-  ]
+  static styles = css`
+    :host {
+      display: block;
+    }
+
+    fff-feature-group {
+      margin-top: var(--space-section);
+    }
+  `
   @property({ attribute: false }) features: ComponentFeatureItem[] = []
 
   render() {
+    if (!this.features.length) return nothing
+
     return html`
-      <div class="component-content-frame">
-        <fff-feature-group columns="2">
-          ${this.features.map(
-            feature => html`
-              <fff-feature
-                heading=${feature.heading}
-                description=${feature.description}
-                icon=${FEATURE_ICONS[feature.heading] ?? ICON_NAMES.INFO}
-              >
-                ${this.renderRules(feature.rules)}
-              </fff-feature>
-            `,
-          )}
-        </fff-feature-group>
-      </div>
+      <fff-feature-group columns="3">
+        ${this.features.map(
+          feature => html`
+            <fff-feature
+              heading=${feature.heading}
+              description=${feature.description}
+              icon=${FEATURE_ICONS[feature.heading] ?? ICON_NAMES.INFO}
+            >
+              ${this.renderRules(feature.rules)}
+            </fff-feature>
+          `,
+        )}
+      </fff-feature-group>
     `
   }
 

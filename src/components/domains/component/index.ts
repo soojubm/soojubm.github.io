@@ -1,5 +1,4 @@
 import '@/components/domains/component/component-example'
-import '@/components/domains/component/component-code'
 import '@/components/domains/component/component-anatomy'
 import '@/components/domains/component/component-props'
 import '@/components/domains/component/component-tokens'
@@ -43,5 +42,6 @@ export {
   sharedPropsOf,
   subComponentPropsOf,
 } from '@/components/domains/component/component-props'
+export { renderComponentPage } from '@/components/domains/component/render-component-page'
 export type { ComponentReferenceItemData } from '@/components/domains/component/component-references'
 export type { ComponentRelatedItemData } from '@/components/domains/component/component-related'

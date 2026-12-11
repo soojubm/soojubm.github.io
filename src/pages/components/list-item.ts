@@ -9,8 +9,11 @@ import type {
 } from '@/components/domains/component'
 
 import { ICON_NAMES } from '@/components/common'
-import { componentPropsOf, subComponentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import {
+  componentPropsOf,
+  subComponentPropsOf,
+  renderComponentPage,
+} from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'avatar.html', label: 'Avatar' },
@@ -65,42 +68,6 @@ const componentFeatures: ComponentFeatureItem[] = [
   },
 ]
 
-const sizeCode = `<fff-list-item-group>
-  <fff-list-item label="Small" .avatar=\${avatar}></fff-list-item>
-  <fff-list-item size="medium" label="Medium" description="..." .avatar=\${avatar}></fff-list-item>
-  <fff-list-item size="large" label="Large" description="..." .avatar=\${avatar}></fff-list-item>
-</fff-list-item-group>`
-
-const leadingCode = `<fff-list-item-group>
-  <fff-list-item icon="person" label="아이콘"></fff-list-item>
-  <fff-list-item emoji="🦔" label="이모지"></fff-list-item>
-  <fff-list-item .avatar=\${avatar} label="아바타"></fff-list-item>
-</fff-list-item-group>
-<fff-list-item-group>
-  <fff-list-item size="medium" label="이메일 주소" description="...">
-    <fff-button slot="trailing">변경</fff-button>
-  </fff-list-item>
-</fff-list-item-group>`
-
-const trailingCode = `<fff-list-item-group>
-  <fff-list-item size="medium" label="수줍이" description="..." .avatar=\${avatar}>
-    <fff-follow-button slot="trailing"></fff-follow-button>
-  </fff-list-item>
-  <fff-list-item icon="bell" label="알림">
-    <fff-accent-tag slot="trailing">신규</fff-accent-tag>
-  </fff-list-item>
-</fff-list-item-group>`
-
-const multilineCode = `<fff-list-item-group>
-  <fff-list-item icon="bell" label="small 행의 라벨이 영역보다 길어져서 두 줄 이상으로 넘어가는 경우">
-    <fff-tag slot="trailing">신규</fff-tag>
-  </fff-list-item>
-  <fff-list-item size="medium" label="medium 행의 라벨이 영역보다 길어져서 두 줄로 넘어가는 경우" description="..." .avatar=\${avatar}>
-    <fff-button slot="trailing">변경</fff-button>
-  </fff-list-item>
-  <fff-list-item size="large" label="large 행의 긴 라벨이 두 줄로 넘어가는 경우" description="..." .avatar=\${avatar}></fff-list-item>
-</fff-list-item-group>`
-
 // 보정 전은 list-item의 보정을 거치지 않은 같은 구조를 직접 그려 보여 준다.
 function renderCorrectionSample() {
   return html`
@@ -126,6 +93,14 @@ function renderCorrectionSample() {
     </fff-figure-card>
   `
 }
+
+const userItemProps = componentPropsOf('fff-user-item')
+
+const settingItemProps = componentPropsOf('fff-setting-item')
+
+const castListProps = componentPropsOf('fff-cast-list')
+
+const orderProductItemProps = componentPropsOf('fff-order-product-item')
 
 const main = html`
   <fff-main>
@@ -168,7 +143,6 @@ const main = html`
             ></fff-list-item>
           </fff-list-item-group>
         </fff-component-example>
-        <fff-component-code .code=${sizeCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="leading">
         <fff-component-example>
@@ -188,7 +162,6 @@ const main = html`
             </fff-list-item-group>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${leadingCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="trailing">
         <fff-component-example>
@@ -206,7 +179,6 @@ const main = html`
             </fff-list-item>
           </fff-list-item-group>
         </fff-component-example>
-        <fff-component-code .code=${trailingCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="multiline">
         <fff-component-example width="narrow">
@@ -241,7 +213,6 @@ const main = html`
             </fff-component-notice>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${multilineCode}></fff-component-code>
       </fff-tab-panel>
     </fff-flex>
 
@@ -310,7 +281,11 @@ const main = html`
       </fff-content-section>
     </fff-component-guide>
 
-    <fff-component-section heading="UserItem" description="사용자 한 명을 나타내는 행입니다.">
+    <fff-component-section
+      .props=${userItemProps}
+      heading="UserItem"
+      description="사용자 한 명을 나타내는 행입니다."
+    >
       <fff-list-item-group>
         <fff-user-item
           size="medium"
@@ -339,6 +314,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${settingItemProps}
       heading="SettingItem"
       description="설정 항목 하나를 나타내는 행입니다. 행 자체는 누를 수 없고, 함께 놓인 스위치나 버튼이 조작을 받습니다."
     >
@@ -361,6 +337,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${castListProps}
       heading="CastList"
       description="작품에 참여한 인물을 나타내는 행입니다. 행 전체가 인물 상세로 가는 링크이고, 명령이 아닌 탐색이라 메뉴가 아닌 목록으로 다룹니다."
     >
@@ -368,6 +345,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${orderProductItemProps}
       heading="OrderProductItem"
       description="주문할 상품 하나를 나타내는 행입니다. 장바구니·주문서·주문완료가 같은 행을 써서, 사용자는 단계가 바뀌어도 같은 상품을 알아볼 수 있습니다."
     >
@@ -394,4 +372,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

@@ -9,8 +9,7 @@ import type { ActionConfig } from '@/types'
 
 import '@/components/domains/component/component-notice'
 import '@/components/domains/ui-placeholder'
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'input.html', label: 'Input' },
@@ -42,21 +41,6 @@ const primaryAction: ActionConfig = {
   label: '저장',
   onClick: () => {},
 }
-
-const formCode = `<fff-form aria-label="프로필" .primaryAction=\${primaryAction}>
-  <fff-form-fieldset aria-label="기본 정보" gap="6">
-    <fff-textfield label="닉네임" description="..." placeholder="수줍이"></fff-textfield>
-    <fff-form-field label="성별">
-      <fff-gender-selector stretch></fff-gender-selector>
-    </fff-form-field>
-  </fff-form-fieldset>
-  <fff-form-fieldset aria-label="선택 정보">
-    <fff-form-field label="관심 주제" optional description="...">
-      <fff-checkbox-group name="topics" .options=\${topicOptions}></fff-checkbox-group>
-    </fff-form-field>
-    <fff-select label="국가" description="..." .options=\${countryOptions}></fff-select>
-  </fff-form-fieldset>
-</fff-form>`
 
 const renderSlot = (label: string) => html`
   <fff-ui-placeholder variant="slot" style="--ui-placeholder-height: var(--size-32)">
@@ -106,7 +90,6 @@ const main = html`
         </fff-form-fieldset>
       </fff-form>
     </fff-component-example>
-    <fff-component-code .code=${formCode}></fff-component-code>
 
     <fff-component-props .props=${formProps}></fff-component-props>
 
@@ -161,4 +144,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

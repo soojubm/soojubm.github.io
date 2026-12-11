@@ -7,8 +7,7 @@ import type {
   ComponentRelatedItemData,
 } from '@/components/domains/component'
 
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'input.html', label: 'Input' },
@@ -42,14 +41,17 @@ const componentFeatures: ComponentFeatureItem[] = [
   },
 ]
 
-const defaultCode = `<fff-textarea placeholder="자유롭게 적어주세요"></fff-textarea>`
+const commentInputProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-comment-input'),
+  { name: 'submit', type: 'CustomEvent detail: value', kind: 'event' },
+]
 
-const labelCode = `<fff-textarea label="자기소개" description="..." maxlength="200" placeholder="자유롭게 적어주세요"></fff-textarea>
-<fff-textarea label="요청 사항" placeholder="직접 입력" optional></fff-textarea>`
-
-const stateCode = `<fff-textarea placeholder="Placeholder"></fff-textarea>
-<fff-textarea placeholder="Disabled" disabled></fff-textarea>
-<fff-textarea value="Invalid" aria-invalid="true"></fff-textarea>`
+const promptInputProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-prompt-input'),
+  { name: 'input', type: 'CustomEvent detail: value', kind: 'event' },
+  { name: 'submit', type: 'CustomEvent detail: value, model', kind: 'event' },
+  { name: 'stop', type: 'CustomEvent', kind: 'event' },
+]
 
 const main = html`
   <fff-main>
@@ -70,15 +72,8 @@ const main = html`
       ></fff-tab-list>
       <fff-tab-panel value="default">
         <fff-component-example>
-          <fff-flex direction="column" gap="6">
-            <fff-textarea placeholder="자유롭게 적어주세요"></fff-textarea>
-            <fff-paragraph>
-              레이블 없이 입력 영역만 보여 줍니다. 주변 제목이나 맥락이 입력 항목을 설명할 때
-              씁니다.
-            </fff-paragraph>
-          </fff-flex>
+          <fff-textarea placeholder="자유롭게 적어주세요"></fff-textarea>
         </fff-component-example>
-        <fff-component-code .code=${defaultCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="label">
         <fff-component-example>
@@ -90,10 +85,8 @@ const main = html`
               placeholder="자유롭게 적어주세요"
             ></fff-textarea>
             <fff-textarea label="요청 사항" placeholder="직접 입력" optional></fff-textarea>
-            <fff-paragraph>텍스트 영역은 기본적으로 필수 입력입니다.</fff-paragraph>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${labelCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="state">
         <fff-component-example>
@@ -103,7 +96,6 @@ const main = html`
             <fff-textarea value="Invalid" aria-invalid="true"></fff-textarea>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${stateCode}></fff-component-code>
       </fff-tab-panel>
     </fff-flex>
 
@@ -113,14 +105,18 @@ const main = html`
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
-    <fff-component-section heading="Comment Input" description="댓글 작성 입력 패턴">
+    <fff-component-section
+      .props=${commentInputProps}
+      heading="Comment Input"
+      description="댓글 작성 입력 패턴"
+    >
       <fff-comment-input
         placeholder="무슨 생각을 하고 계신가요?"
         submit-label="댓글 게시"
       ></fff-comment-input>
     </fff-component-section>
 
-    <fff-component-section heading="Prompt Input" description="">
+    <fff-component-section .props=${promptInputProps} heading="Prompt Input" description="">
       <fff-prompt-input placeholder="Ask me anything..."></fff-prompt-input>
     </fff-component-section>
     <fff-component-related .items=${relatedComponents}></fff-component-related>
@@ -131,4 +127,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

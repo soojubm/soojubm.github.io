@@ -8,8 +8,11 @@ import type {
 import type { PopoverPlacement } from '@/components/overlay/popover/popover'
 import type { SelectVariant } from '@/components/overlay/select/select'
 
-import { componentPropsOf, openStateMethods } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import {
+  componentPropsOf,
+  openStateMethods,
+  renderComponentPage,
+} from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'popover.html', label: 'Popover' },
@@ -47,12 +50,7 @@ const componentFeatures: ComponentFeatureItem[] = [
   },
 ]
 
-const variantCode = `<fff-select aria-label="릴리스 채널" variant="secondary" value="stable" .options=\${options}></fff-select>
-<fff-select aria-label="릴리스 채널" variant="tertiary" value="stable" .options=\${options}></fff-select>`
-
-const placementCode = `<fff-select aria-label="패널 위치" placement="bottom-start" value="bottom-start" .options=\${options}></fff-select>`
-
-const labelCode = `<fff-select label="릴리스 채널" description="..." value="stable" .options=\${options}></fff-select>`
+const sortSelectorProps = componentPropsOf('fff-sort-selector')
 
 const main = html`
   <fff-main>
@@ -88,7 +86,6 @@ const main = html`
             )}
           </fff-button-group>
         </fff-component-example>
-        <fff-component-code .code=${variantCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="placement">
         <fff-component-example>
@@ -105,7 +102,6 @@ const main = html`
             )}
           </fff-button-group>
         </fff-component-example>
-        <fff-component-code .code=${placementCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="label">
         <fff-component-example>
@@ -116,7 +112,6 @@ const main = html`
             .options=${releaseChannelOptions}
           ></fff-select>
         </fff-component-example>
-        <fff-component-code .code=${labelCode}></fff-component-code>
       </fff-tab-panel>
     </fff-flex>
 
@@ -174,6 +169,7 @@ const main = html`
     </fff-component-guide>
 
     <fff-component-section
+      .props=${sortSelectorProps}
       heading="SortSelector"
       description="목록 정렬 옵션은 group으로 펼치지 않습니다. 현재 정렬 상태만 요약해 보여주고, 정렬 목록은 접힌 메뉴로 제공합니다."
     >
@@ -185,4 +181,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

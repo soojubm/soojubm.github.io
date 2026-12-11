@@ -9,8 +9,7 @@ import type {
 } from '@/components/domains/component'
 
 import { ICON_NAMES } from '@/components/common'
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'icon-button.html', label: 'Icon Button' },
@@ -93,31 +92,13 @@ const chipNamingRows = html`
   </tr>
 `
 
-const variantCode = `<fff-button-group>
-  <fff-button variant="primary">primary</fff-button>
-  <fff-button variant="secondary">secondary</fff-button>
-  <fff-button variant="tertiary">tertiary</fff-button>
-</fff-button-group>
-<fff-separator></fff-separator>
-<fff-button variant="primary" destructive>destructive</fff-button>`
+const buttonGroupProps = componentPropsOf('fff-button-group')
 
-const sizeCode = `<fff-button-group>
-  <fff-button variant="primary" size="large">large</fff-button>
-  <fff-button variant="primary">medium</fff-button>
-</fff-button-group>`
+const showMoreProps = componentPropsOf('fff-show-more-button')
 
-const iconCode = `<fff-button-group>
-  <fff-button variant="secondary" icon="arrow-left">이전</fff-button>
-  <fff-button variant="secondary" icon="arrow-right" icon-position="trailing">
-    다음
-  </fff-button>
-</fff-button-group>`
+const addButtonProps = componentPropsOf('fff-add-button')
 
-const stateCode = `<fff-button-group>
-  <fff-button variant="secondary">hovered</fff-button>
-  <fff-button variant="secondary">focused</fff-button>
-  <fff-button variant="secondary" disabled>disabled</fff-button>
-</fff-button-group>`
+const socialAuthProps = componentPropsOf('fff-social-auth-button')
 
 const main = html`
   <fff-main>
@@ -147,7 +128,6 @@ const main = html`
           <fff-separator></fff-separator>
           <fff-button variant="primary" destructive>destructive</fff-button>
         </fff-component-example>
-        <fff-component-code .code=${variantCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="size">
         <fff-component-example>
@@ -156,7 +136,6 @@ const main = html`
             <fff-button variant="primary">medium</fff-button>
           </fff-button-group>
         </fff-component-example>
-        <fff-component-code .code=${sizeCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="icon">
         <fff-component-example>
@@ -167,7 +146,6 @@ const main = html`
             </fff-button>
           </fff-button-group>
         </fff-component-example>
-        <fff-component-code .code=${iconCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="state">
         <fff-component-example>
@@ -177,7 +155,6 @@ const main = html`
             <fff-button variant="secondary" disabled>disabled</fff-button>
           </fff-button-group>
         </fff-component-example>
-        <fff-component-code .code=${stateCode}></fff-component-code>
       </fff-tab-panel>
     </fff-flex>
 
@@ -201,6 +178,7 @@ const main = html`
     </fff-component-guide>
 
     <fff-component-section
+      .props=${buttonGroupProps}
       heading="Button Group"
       .checks=${[
         'primary 버튼에 포커스가 가장 먼저 닿게 한다. 키보드 사용자는 보조 액션을 지나지 않고 핵심 행동에 바로 닿는다',
@@ -226,6 +204,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${showMoreProps}
       heading="ShowMoreButton"
       full-width
       description="목록의 나머지 항목을 이어서 보여 줍니다."
@@ -243,11 +222,16 @@ const main = html`
       </div>
     </fff-component-section>
 
-    <fff-component-section heading="AddButton" description="새 항목을 추가합니다.">
+    <fff-component-section
+      .props=${addButtonProps}
+      heading="AddButton"
+      description="새 항목을 추가합니다."
+    >
       <fff-add-button label="항목 추가"></fff-add-button>
     </fff-component-section>
 
     <fff-component-section
+      .props=${socialAuthProps}
       heading="SocialAuthButton"
       description="외부 계정으로 로그인·가입을 시작합니다."
     >
@@ -278,4 +262,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

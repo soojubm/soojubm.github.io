@@ -7,8 +7,7 @@ import type {
 } from '@/components/domains/component'
 import type { MoreMenuAction } from '@/components/overlay/popover/semantics/more-menu'
 
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const componentReferences: ComponentReferenceItemData[] = [
   {
@@ -39,17 +38,6 @@ const moreMenuActions: MoreMenuAction[] = [
   { value: 'block', label: '차단', destructive: true, onClick: () => alert('clicked') },
 ]
 
-const exampleCode = `<fff-top-bar nav="close" heading="상세 정보"></fff-top-bar>
-<fff-top-bar heading="컬렉션에 추가">
-  <fff-button slot="action" variant="tertiary">완료</fff-button>
-</fff-top-bar>
-<fff-top-bar heading="수줍이님">
-  <fff-button-group slot="action">
-    <fff-button>저장</fff-button>
-    <fff-more-menu .actions=\${moreMenuActions}></fff-more-menu>
-  </fff-button-group>
-</fff-top-bar>`
-
 const main = html`
   <fff-main>
     <fff-page-header
@@ -79,7 +67,6 @@ const main = html`
         두는 액션은 3개까지입니다.
       </fff-text>
     </fff-component-example>
-    <fff-component-code .code=${exampleCode}></fff-component-code>
 
     <fff-component-props .props=${componentProps}></fff-component-props>
 
@@ -101,4 +88,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

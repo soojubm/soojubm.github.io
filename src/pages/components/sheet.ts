@@ -9,8 +9,11 @@ import type {
 import type { ActionConfig } from '@/types'
 
 import { ICON_NAMES } from '@/components/common'
-import { componentPropsOf, openStateMethods } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import {
+  componentPropsOf,
+  openStateMethods,
+  renderComponentPage,
+} from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'dialog.html', label: 'Dialog' },
@@ -70,19 +73,9 @@ const secondaryAction: ActionConfig = { label: '취소', onClick: () => {} }
 const showResultsAction: ActionConfig = { label: '숙소 25개 표시', onClick: () => {} }
 const resetAction: ActionConfig = { label: '초기화', onClick: () => {} }
 
-const exampleCode = `<fff-button aria-controls="bottom-sheet" aria-haspopup="dialog">Bottom</fff-button>
-<fff-sheet
-  id="bottom-sheet"
-  placement="bottom"
-  height="360px"
-  heading="Bottom Sheet"
-  .primaryAction=\${primaryAction}
-  .secondaryAction=\${secondaryAction}
->
-  <fff-paragraph>콘텐츠</fff-paragraph>
-</fff-sheet>`
+const filterSheetProps = componentPropsOf('fff-sheet')
 
-renderPage(sheetPageTemplate())
+renderComponentPage(sheetPageTemplate())
 
 function sheetPageTemplate() {
   return html`
@@ -97,7 +90,6 @@ function sheetPageTemplate() {
       ></fff-component-aka>
 
       <fff-component-example>${sheetExampleTemplate()}</fff-component-example>
-      <fff-component-code .code=${exampleCode}></fff-component-code>
 
       <fff-component-props .props=${componentProps}></fff-component-props>
 
@@ -123,7 +115,7 @@ function sheetPageTemplate() {
         ></fff-content-section>
       </fff-component-guide>
 
-      <fff-component-section heading="Filter" description="샘플">
+      <fff-component-section .props=${filterSheetProps} heading="Filter" description="샘플">
         ${filterSheetTemplate()}
       </fff-component-section>
 

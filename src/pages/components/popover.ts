@@ -8,8 +8,12 @@ import type {
 import type { PopoverPlacement } from '@/components/overlay/popover/popover'
 import type { MoreMenuAction } from '@/components/overlay/popover/semantics/more-menu'
 
-import { code, componentPropsOf, openStateMethods } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import {
+  code,
+  componentPropsOf,
+  openStateMethods,
+  renderComponentPage,
+} from '@/components/domains/component'
 
 const placements: PopoverPlacement[] = ['bottom-start', 'bottom-end', 'top-start', 'top-end']
 
@@ -49,10 +53,12 @@ const panelStyle = [
   '--surface-shadow: var(--material-overlay-shadow)',
 ].join(';')
 
-const triggerCode = `<fff-button aria-controls="menu-popover" aria-haspopup="menu">더보기</fff-button>
-<fff-popover id="menu-popover" placement="bottom-start">
-  ...
-</fff-popover>`
+const moreMenuProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-more-menu'),
+  { name: 'action', type: 'CustomEvent detail: value', kind: 'event' },
+]
+
+const themeSelectorProps = componentPropsOf('fff-theme-selector')
 
 const main = html`
   <fff-main>
@@ -75,8 +81,6 @@ const main = html`
         )}
       </fff-flex>
     </fff-component-example>
-
-    <fff-component-code .code=${triggerCode}></fff-component-code>
 
     <fff-component-props .props=${componentProps}></fff-component-props>
 
@@ -146,6 +150,7 @@ const main = html`
     </fff-component-guide>
 
     <fff-component-section
+      .props=${moreMenuProps}
       heading="MoreMenu"
       description="더보기 버튼으로 여는 명령 목록입니다. 좁은 화면에서는 목록이 sheet로 열립니다."
     >
@@ -153,6 +158,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${themeSelectorProps}
       heading="ThemeSelector"
       description="현재 테마를 아이콘 버튼으로 표시하고, 펼친 패널에서 테마와 모서리 모양을 바꿉니다."
     >
@@ -164,4 +170,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

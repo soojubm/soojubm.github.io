@@ -6,8 +6,7 @@ import type {
   ComponentRelatedItemData,
 } from '@/components/domains/component'
 
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'result.html', label: 'Result' },
@@ -23,11 +22,7 @@ const componentFeatures: ComponentFeatureItem[] = [
   },
 ]
 
-const exampleCode = `<fff-button variant="primary" disabled>
-  <fff-spinner label="저장 중"></fff-spinner>
-  저장
-</fff-button>
-<fff-spinner variant="section" label="불러오는 중"></fff-spinner>`
+const processStatusProps = componentPropsOf('fff-process-status')
 
 const main = html`
   <fff-main>
@@ -50,13 +45,13 @@ const main = html`
       <fff-separator level="section"></fff-separator>
       <fff-spinner variant="section" label="불러오는 중"></fff-spinner>
     </fff-component-example>
-    <fff-component-code .code=${exampleCode}></fff-component-code>
 
     <fff-component-props .props=${componentProps}></fff-component-props>
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-section
+      .props=${processStatusProps}
       heading="ProcessStatus"
       description="진행률을 알 수 없는 작업의 상태를 항목별로 알립니다. 경과 시간처럼 기다릴지 판단할 근거를 글로 주고, 여러 단계가 이어지면 지나온 단계·지금 단계·남은 단계를 한 목록에 두어 어디까지 왔는지 가늠하게 합니다."
     >
@@ -75,4 +70,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

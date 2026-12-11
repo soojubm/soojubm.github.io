@@ -8,8 +8,7 @@ import type {
 } from '@/components/domains/component'
 
 import { ICON_NAMES, type TableColumn } from '@/components/common'
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 import { CATEGORIES } from '@/pages/mocks'
 
 const relatedComponents: ComponentRelatedItemData[] = [
@@ -52,13 +51,6 @@ const publishFilterOptions = [
 const guideTexts = [
   'aria-rowindex는 표의 일부 행만 그릴 때 씁니다. 화면 낭독기는 그려진 행만 세므로, 사용자가 전체에서 몇 번째 행을 듣고 있는지 aria-rowindex로 알려 줍니다.',
 ]
-
-const exampleCode = `<fff-table
-  caption="히라가나 오십음도"
-  height="320px"
-  .columns=\${columns}
-  .rows=\${rows}
-></fff-table>`
 
 const rows = html`
   <tr>
@@ -172,7 +164,6 @@ const main = html`
       ></fff-table>
       <fff-pagination current-page="7" page-count="50"></fff-pagination>
     </fff-component-example>
-    <fff-component-code .code=${exampleCode}></fff-component-code>
 
     <fff-component-props .props=${componentProps}></fff-component-props>
 
@@ -225,4 +216,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

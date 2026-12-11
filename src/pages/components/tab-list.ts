@@ -8,8 +8,11 @@ import type {
 } from '@/components/domains/component'
 
 import { ICON_NAMES } from '@/components/common'
-import { componentPropsOf, subComponentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import {
+  componentPropsOf,
+  subComponentPropsOf,
+  renderComponentPage,
+} from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'pattern.html?tab=disclosure', label: 'Disclosure' },
@@ -83,15 +86,6 @@ const productTabItems = tabItemsOf('product', productTabs)
 const settingsTabs = ['프로필', '계정 보안', '알림 설정', '개인정보 보호', '결제 수단', '연결된 앱']
 
 const settingsTabItems = tabItemsOf('settings', settingsTabs)
-
-const exampleCode = `<fff-tab-list
-  value="daily"
-  variant="pill"
-  .tabs=\${tabs}
-></fff-tab-list>
-<fff-tab-panel value="daily">오늘 생성된 데이터...</fff-tab-panel>
-<fff-tab-panel value="weekly">이번 주 누적 데이터...</fff-tab-panel>
-<fff-tab-panel value="monthly">이번 달 정산 데이터...</fff-tab-panel>`
 
 const main = html`
   <fff-main>
@@ -186,7 +180,6 @@ const main = html`
             </fff-tab-panel>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${exampleCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="overflow">
         <fff-component-example>
@@ -357,4 +350,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

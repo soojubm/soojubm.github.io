@@ -8,8 +8,7 @@ import type {
 } from '@/components/domains/component'
 
 import { ICON_NAMES } from '@/components/common'
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'textarea.html', label: 'Textarea' },
@@ -38,25 +37,36 @@ const componentFeatures: ComponentFeatureItem[] = [
   },
 ]
 
-const sizeCode = `<fff-textfield placeholder="Default"></fff-textfield>
-<fff-textfield size="small" placeholder="Small"></fff-textfield>`
+const datePickerSectionProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-date-picker'),
+  { name: 'input', type: 'CustomEvent detail: value', kind: 'event' },
+  { name: 'change', type: 'CustomEvent detail: value', kind: 'event' },
+]
 
-const labelCode = `<fff-textfield label="이메일" placeholder="name@example.com"></fff-textfield>
-<fff-textfield label="이메일" description="..." placeholder="name@example.com"></fff-textfield>
-<fff-textfield label="배송 메시지" placeholder="직접 입력" optional></fff-textfield>`
+const validationTextProps = componentPropsOf('fff-textfield-validation')
 
-const iconCode = `<fff-textfield placeholder="name@example.com">
-  <fff-icon slot="leading" name="letter"></fff-icon>
-</fff-textfield>
-<fff-textfield type="date" placeholder="YYYY. MM. DD.">
-  <fff-icon slot="trailing" name="calendar"></fff-icon>
-</fff-textfield>`
+const quantityFieldProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-quantity-field'),
+  { name: 'input', type: 'CustomEvent detail: value', kind: 'event' },
+  { name: 'change', type: 'CustomEvent detail: value', kind: 'event' },
+]
 
-const stateCode = `<fff-textfield placeholder="Placeholder"></fff-textfield>
-<fff-textfield placeholder="Disabled" disabled></fff-textfield>
-<fff-textfield value="Invalid" placeholder="Placeholder..." aria-invalid="true" validation-text="이미 등록된 이메일입니다."></fff-textfield>`
+const passwordFieldProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-passwordfield'),
+  { name: 'input', type: 'CustomEvent detail: value', kind: 'event' },
+  { name: 'validation-change', type: 'CustomEvent detail: valid', kind: 'event' },
+]
 
-const datePickerCode = `<fff-date-picker name="date" label="날짜"></fff-date-picker>`
+const searchFieldProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-searchfield'),
+  { name: 'input', type: 'CustomEvent detail: value', kind: 'event' },
+]
+
+const newsletterFieldProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-textfield'),
+  { name: 'input', type: 'CustomEvent detail: value', kind: 'event' },
+  { name: 'validation-change', type: 'CustomEvent detail: valid', kind: 'event' },
+]
 
 const main = html`
   <fff-main>
@@ -85,43 +95,31 @@ const main = html`
             <fff-textfield size="small" placeholder="Small"></fff-textfield>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${sizeCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="label">
         <fff-component-example>
-          <fff-flex direction="column" gap="6">
-            <fff-flex direction="column" gap="3">
-              <fff-textfield label="이메일" placeholder="name@example.com"></fff-textfield>
-              <fff-textfield
-                label="이메일"
-                description="가입 후에는 변경할 수 없어요."
-                placeholder="name@example.com"
-              ></fff-textfield>
-              <fff-textfield label="배송 메시지" placeholder="직접 입력" optional></fff-textfield>
-            </fff-flex>
-            <fff-paragraph>텍스트필드는 기본적으로 필수 입력입니다.</fff-paragraph>
+          <fff-flex direction="column" gap="3">
+            <fff-textfield label="이메일" placeholder="name@example.com"></fff-textfield>
+            <fff-textfield
+              label="이메일"
+              description="가입 후에는 변경할 수 없어요."
+              placeholder="name@example.com"
+            ></fff-textfield>
+            <fff-textfield label="배송 메시지" placeholder="직접 입력" optional></fff-textfield>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${labelCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="icon">
         <fff-component-example>
-          <fff-flex direction="column" gap="6">
-            <fff-flex direction="column" gap="3">
-              <fff-textfield placeholder="name@example.com">
-                <fff-icon slot="leading" name=${ICON_NAMES.MAIL}></fff-icon>
-              </fff-textfield>
-              <fff-textfield type="date" placeholder="YYYY. MM. DD.">
-                <fff-icon slot="trailing" name=${ICON_NAMES.DATE}></fff-icon>
-              </fff-textfield>
-            </fff-flex>
-            <fff-paragraph>
-              입력값의 종류를 알리는 아이콘은 앞쪽에, 입력을 돕는 아이콘이나 단위는 뒤쪽에 둡니다.
-              앞쪽 아이콘이 레이블 역할을 하면 label은 함께 쓰지 않습니다.
-            </fff-paragraph>
+          <fff-flex direction="column" gap="3">
+            <fff-textfield placeholder="name@example.com">
+              <fff-icon slot="leading" name=${ICON_NAMES.MAIL}></fff-icon>
+            </fff-textfield>
+            <fff-textfield type="date" placeholder="YYYY. MM. DD.">
+              <fff-icon slot="trailing" name=${ICON_NAMES.DATE}></fff-icon>
+            </fff-textfield>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${iconCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="state">
         <fff-component-example>
@@ -136,7 +134,6 @@ const main = html`
             ></fff-textfield>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${stateCode}></fff-component-code>
       </fff-tab-panel>
     </fff-flex>
 
@@ -147,14 +144,15 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-section
+      .props=${datePickerSectionProps}
       heading="DatePicker"
       description="날짜를 직접 입력하거나 달력에서 고릅니다. 요일이나 앞뒤 일정을 보며 정해야 하는 날짜에 사용하고, 생년월일처럼 이미 외우고 있는 날짜는 직접 입력받습니다."
-      .code=${datePickerCode}
     >
       <fff-date-picker name="date" label="날짜"></fff-date-picker>
     </fff-component-section>
 
     <fff-component-section
+      .props=${validationTextProps}
       heading="Validation Text"
       description="입력을 돕는 설명과 오류의 이유를 입력 필드 아래에 전달합니다. 테두리 색만으로는 무엇을 고칠지 알 수 없으므로, 검증 텍스트는 스크린리더도 필드와 함께 읽습니다. 다른 시스템에서는 각각 helper text, error message(MUI는 error prop과 helperText)로 부릅니다."
     >
@@ -170,6 +168,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${quantityFieldProps}
       heading="QuantityField"
       description="범위가 정해진 수량을 입력받습니다. 직접 입력하지 않고도 한 단계씩 값을 바꿀 수 있습니다."
     >
@@ -189,6 +188,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${passwordFieldProps}
       heading="PasswordField"
       description="비밀번호를 받는 입력 필드입니다."
       .checks=${[
@@ -202,14 +202,14 @@ const main = html`
       ></fff-passwordfield>
     </fff-component-section>
 
-    <fff-component-section heading="SearchField">
+    <fff-component-section .props=${searchFieldProps} heading="SearchField">
       <fff-flex direction="column" gap="3">
         <fff-searchfield placeholder="궁금한 인물이나 이슈가 있나요?"></fff-searchfield>
         <fff-searchfield size="small" placeholder="작은 검색 필드"></fff-searchfield>
       </fff-flex>
     </fff-component-section>
 
-    <fff-component-section heading="NewsletterField">
+    <fff-component-section .props=${newsletterFieldProps} heading="NewsletterField">
       <fff-form aria-label="뉴스레터 구독">
         <fff-textfield type="email" placeholder="Enter Your Email..">
           <fff-icon slot="leading" name="letter"></fff-icon>
@@ -228,4 +228,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

@@ -13,8 +13,7 @@ import {
   type DotSize,
   type DotTone,
 } from '@/components/common/dot/dot.styles'
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 import { CATEGORIES } from '@/pages/mocks'
 
 const relatedComponents: ComponentRelatedItemData[] = [
@@ -37,14 +36,16 @@ const legendItems: ChartLegendItem[] = Object.values(CATEGORIES).map(({ label, t
   tone,
 }))
 
-const toneCode = `<fff-dot tone="blue"></fff-dot>
-<fff-dot tone="green"></fff-dot>
-<fff-dot tone="gray"></fff-dot>`
+const statusDotProps = componentPropsOf('fff-status-dot')
 
-const sizeCode = `<fff-dot tone="blue" size="16"></fff-dot>
-<fff-dot tone="blue" size="12"></fff-dot>
-<fff-dot tone="blue" size="8"></fff-dot>
-<fff-dot tone="blue" size="6"></fff-dot>`
+const progressDotProps = componentPropsOf('fff-progress-dot')
+
+const currentIndicatorProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-pagination'),
+  { name: 'change', type: 'CustomEvent detail: value', kind: 'event' },
+]
+
+const chartLegendProps = componentPropsOf('fff-chart-legend')
 
 const main = html`
   <fff-main>
@@ -76,22 +77,17 @@ const main = html`
             )}
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${toneCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="size">
         <fff-component-example>
           <fff-flex gap="4" align-items="flex-end">
             ${dotSizeList.map(
               size => html`
-                <fff-flex direction="column" gap="2" align-items="center">
-                  <fff-dot tone="blue" size=${size}></fff-dot>
-                  <fff-caption>${size}</fff-caption>
-                </fff-flex>
+                <fff-dot tone="blue" size=${size}></fff-dot>
               `,
             )}
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${sizeCode}></fff-component-code>
       </fff-tab-panel>
     </fff-flex>
 
@@ -100,6 +96,7 @@ const main = html`
     <fff-component-tokens .elements=${['fff-dot']}></fff-component-tokens>
 
     <fff-component-section
+      .props=${statusDotProps}
       heading="StatusDot"
       description="실시간으로 바뀌는 항목의 상태를 알립니다. 사용자는 목록을 훑기만 해도 먼저 볼 항목을 골라냅니다."
     >
@@ -133,6 +130,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${progressDotProps}
       heading="ProgressDot"
       description="작업이 어느 단계에 있는지 알립니다. 사용자는 목록을 훑으며 같은 단계의 작업을 바로 찾습니다."
     >
@@ -144,11 +142,16 @@ const main = html`
       </fff-flex>
     </fff-component-section>
 
-    <fff-component-section heading="CurrentIndicator" description="현재 항목을 가리킵니다.">
+    <fff-component-section
+      .props=${currentIndicatorProps}
+      heading="CurrentIndicator"
+      description="현재 항목을 가리킵니다."
+    >
       <fff-pagination current-page="2" page-count="5"></fff-pagination>
     </fff-component-section>
 
     <fff-component-section
+      .props=${chartLegendProps}
       heading="ChartLegend"
       description="차트의 각 시리즈가 어떤 값을 나타내는지 보여 줍니다."
     >
@@ -161,4 +164,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

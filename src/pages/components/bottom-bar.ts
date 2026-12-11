@@ -7,8 +7,7 @@ import type {
 } from '@/components/domains/component'
 import type { BottomBarItem } from '@/components/layouts/bottom-bar'
 
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const componentReferences: ComponentReferenceItemData[] = [
   {
@@ -37,8 +36,6 @@ const navItems: BottomBarItem[] = [
   { label: '설정', href: '#', icon: 'gear' },
 ]
 
-const exampleCode = `<fff-bottom-bar .items=\${navItems}></fff-bottom-bar>`
-
 const main = html`
   <fff-main>
     <fff-page-header
@@ -49,7 +46,6 @@ const main = html`
     <fff-component-example>
       <fff-bottom-bar .items=${navItems}></fff-bottom-bar>
     </fff-component-example>
-    <fff-component-code .code=${exampleCode}></fff-component-code>
 
     <fff-component-props .props=${componentProps}></fff-component-props>
 
@@ -72,4 +68,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

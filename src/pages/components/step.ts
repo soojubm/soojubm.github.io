@@ -6,8 +6,7 @@ import type {
 } from '@/components/domains/component'
 import type { StepItemData } from '@/components/indicators/step/step'
 
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'breadcrumb.html', label: 'Breadcrumb' },
@@ -49,9 +48,7 @@ const verticalItems: StepItemData[] = [
   },
 ]
 
-const horizontalCode = `<fff-step .items=\${steps}></fff-step>`
-
-const verticalCode = `<fff-step orientation="vertical" .items=\${verticalSteps}></fff-step>`
+const timelineProps = componentPropsOf('fff-timeline-item')
 
 const main = html`
   <fff-main>
@@ -75,19 +72,18 @@ const main = html`
         <fff-component-example full-width>
           <fff-step .items=${horizontalItems}></fff-step>
         </fff-component-example>
-        <fff-component-code .code=${horizontalCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="vertical">
         <fff-component-example full-width>
           <fff-step orientation="vertical" .items=${verticalItems}></fff-step>
         </fff-component-example>
-        <fff-component-code .code=${verticalCode}></fff-component-code>
       </fff-tab-panel>
     </fff-flex>
 
     <fff-component-props .props=${componentProps}></fff-component-props>
 
     <fff-component-section
+      .props=${timelineProps}
       heading="Timeline"
       description="시점마다 쌓인 지나간 이력을 최근 순으로 보여 줍니다."
     >
@@ -179,4 +175,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

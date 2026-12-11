@@ -6,8 +6,11 @@ import type {
   ComponentRelatedItemData,
 } from '@/components/domains/component'
 
-import { componentPropsOf, subComponentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import {
+  componentPropsOf,
+  subComponentPropsOf,
+  renderComponentPage,
+} from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'radio.html', label: 'Radio' },
@@ -33,13 +36,10 @@ const componentFeatures: ComponentFeatureItem[] = [
   },
 ]
 
-const singleCode = `<fff-checkbox name="remember" value="remember">로그인 상태 유지</fff-checkbox>`
-
-const sizeCode = `<fff-checkbox-group name="size-default" .options=\${options}></fff-checkbox-group>
-<fff-checkbox-group name="size-large" size="large" .options=\${options}></fff-checkbox-group>`
-
-const stateCode = `<fff-checkbox-group name="state" .options=\${options} .values=\${values}></fff-checkbox-group>
-<fff-checkbox indeterminate>Indeterminate</fff-checkbox>`
+const termsProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-terms-agreement'),
+  { name: 'change', type: 'CustomEvent detail: values', kind: 'event' },
+]
 
 const main = html`
   <fff-main>
@@ -78,13 +78,11 @@ const main = html`
             ></fff-checkbox-group>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${sizeCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="single">
         <fff-component-example>
           <fff-checkbox name="remember" value="remember">로그인 상태 유지</fff-checkbox>
         </fff-component-example>
-        <fff-component-code .code=${singleCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="state">
         <fff-component-example>
@@ -102,7 +100,6 @@ const main = html`
             <fff-checkbox indeterminate>Indeterminate</fff-checkbox>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${stateCode}></fff-component-code>
       </fff-tab-panel>
     </fff-flex>
 
@@ -113,6 +110,7 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-section
+      .props=${termsProps}
       heading="TermsAgreement"
       description="약관 목록이 일부만 선택되면 전체 동의 체크박스는 indeterminate로 표시합니다."
     >
@@ -155,4 +153,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

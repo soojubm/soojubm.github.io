@@ -1,10 +1,14 @@
 import { LitElement, css, html, nothing, unsafeCSS } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
-import '@/components/common'
+import type { ComponentPropItemData } from '@/components/domains/component/component-props'
 
+import '@/components/common'
+import '@/components/domains/component/component-props'
+import '@/components/domains/component/component-collapse'
 import {
   componentContentFrameStyles,
+  exampleBoxStyles,
   exampleWidthTokens,
 } from '@/components/domains/component/component.styles'
 import { buildAttributeRules } from '@/utils'
@@ -13,6 +17,7 @@ import { buildAttributeRules } from '@/utils'
 export class ComponentSection extends LitElement {
   static styles = [
     componentContentFrameStyles,
+    exampleBoxStyles,
     css`
       ${unsafeCSS(buildAttributeRules('width', exampleWidthTokens))}
 
@@ -22,19 +27,13 @@ export class ComponentSection extends LitElement {
         gap: var(--space-6);
         margin-top: var(--space-section);
       }
-
-      /* 코드와 전시는 같은 예시의 두 면이라 설명과 떨어진 간격보다 좁게 붙인다. */
-      .example {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-4);
-      }
     `,
   ]
   @property({ type: String }) heading = ''
   @property({ type: String }) description = ''
   @property({ type: String }) code = ''
   @property({ attribute: false }) checks: string[] = []
+  @property({ attribute: false }) props: ComponentPropItemData[] = []
   @property({ type: String, reflect: true }) width: 'narrow' | '' = ''
   @property({ type: Boolean, attribute: 'full-width', reflect: true }) fullWidth = false
 
@@ -46,11 +45,11 @@ export class ComponentSection extends LitElement {
         description=${this.description}
         .texts=${this.checks.length ? this.checks : undefined}
       ></fff-content-section>
-      <div class="example">
+      <div class="box">
         <fff-example-stage aligned>
           <slot></slot>
         </fff-example-stage>
-        ${this.renderCode()}
+        ${this.renderCode()} ${this.renderProps()}
       </div>
     `
   }
@@ -59,9 +58,20 @@ export class ComponentSection extends LitElement {
     if (!this.code) return nothing
 
     return html`
-      <div class="component-content-frame">
-        <fff-code-block variant="plain" .code=${this.code}></fff-code-block>
+      <fff-separator></fff-separator>
+      <div class="box-code">
+        <fff-component-collapse>
+          <fff-code-block variant="plain" .code=${this.code}></fff-code-block>
+        </fff-component-collapse>
       </div>
+    `
+  }
+
+  private renderProps() {
+    if (!this.props.length) return nothing
+
+    return html`
+      <fff-component-props flush .props=${this.props}></fff-component-props>
     `
   }
 }

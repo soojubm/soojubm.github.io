@@ -38,10 +38,10 @@ export class ExampleStage extends LitElement {
       padding: var(--space-8) var(--layout-padding-inline);
     }
 
-    /* 틀만 왼쪽으로 넓히고 내용은 페이지 본문 글자의 왼쪽 선에 맞춘다. */
+    /* 틀만 좌우로 넓히고 내용은 페이지 본문 글자의 선에 맞춘다. */
     :host([aligned]) {
       width: auto;
-      margin-inline-start: calc(var(--layout-padding-inline) * -1 + var(--space-4));
+      margin-inline: calc(var(--layout-padding-inline) * -1 + var(--space-4));
     }
 
     :host([aligned]) .content {
@@ -79,7 +79,7 @@ export class ExampleStage extends LitElement {
   @property({ type: Boolean, reflect: true }) striped = false
   /** 내용이 줄어들지 않고 스테이지 가로를 채운다. */
   @property({ type: Boolean, attribute: 'full-width', reflect: true }) fullWidth = false
-  /** 내용을 본문 글자의 왼쪽 선에 맞추고 틀만 왼쪽으로 넓힌다. */
+  /** 내용을 본문 글자의 선에 맞추고 틀만 좌우로 넓힌다. */
   @property({ type: Boolean, reflect: true }) aligned = false
   /** 스테이지가 스크롤을 만들지 않고, 내용이 스테이지 폭 안에서 스스로 스크롤한다. */
   @property({ type: Boolean, reflect: true }) contained = false

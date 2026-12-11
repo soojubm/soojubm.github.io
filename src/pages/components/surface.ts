@@ -8,8 +8,7 @@ import type {
 } from '@/components/domains/component'
 
 import { ICON_NAMES } from '@/components/common'
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const scrollImages = [
   { src: '/src/images/temp.png', alt: '풍경 샘플' },
@@ -62,36 +61,13 @@ const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Structural',
     description:
-      '화면을 논리적인 단위로 나누고 관련 정보를 하나로 묶습니다. 정보 레이어의 상하 관계까지 드러내며, 그 깊이의 변화는 영역을 누를 수 있는지 알려 주는 기표로도 작동합니다.',
+      '화면을 논리적인 단위로 나누고 관련 정보를 하나로 묶습니다. 정보 레이어의 상하 관계까지 드러내며, 그 깊이의 변화는 영역을 누를 수 있는지 알려 주는 기표로도 작동합니다. 요소 사이에 여백만 필요한 곳에는 레이아웃 컴포넌트를 씁니다.',
   },
 ]
 
-const variantCode = `<fff-surface variant="ghost">
-  <fff-text-block level="3" heading="ghost" description="..."></fff-text-block>
-</fff-surface>
-<fff-surface variant="outlined">
-  <fff-text-block level="3" heading="outlined" description="..."></fff-text-block>
-</fff-surface>
-<fff-surface variant="filled">
-  <fff-text-block level="3" heading="filled" description="..."></fff-text-block>
-</fff-surface>
-<fff-surface variant="elevated">
-  <fff-text-block level="3" heading="elevated" description="..."></fff-text-block>
-</fff-surface>`
+const scrollAreaProps = componentPropsOf('fff-scroll')
 
-const radiusCode = `<fff-surface radius="default">
-  <fff-text-block level="3" heading="default radius" description="..."></fff-text-block>
-</fff-surface>
-<fff-surface radius="large">
-  <fff-text-block level="3" heading="large radius" description="..."></fff-text-block>
-</fff-surface>`
-
-const bleedCode = `<fff-surface variant="paper" radius="large" bleed="narrow">
-  <fff-text-block level="3" heading="narrow" description="..."></fff-text-block>
-</fff-surface>
-<fff-surface variant="filled" bleed="full">
-  <fff-text-block level="3" heading="full" description="..."></fff-text-block>
-</fff-surface>`
+const marqueeProps = componentPropsOf('fff-marquee')
 
 const main = html`
   <fff-main>
@@ -158,7 +134,6 @@ const main = html`
             </fff-surface>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${variantCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="radius">
         <fff-component-example>
@@ -179,7 +154,6 @@ const main = html`
             </fff-surface>
           </fff-grid>
         </fff-component-example>
-        <fff-component-code .code=${radiusCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="bleed">
         <fff-component-example>
@@ -200,7 +174,6 @@ const main = html`
             </fff-surface>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${bleedCode}></fff-component-code>
       </fff-tab-panel>
     </fff-flex>
 
@@ -211,18 +184,6 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-guide>
-      <fff-text-block
-        level="3"
-        heading="언제 사용하나요"
-        description="관련된 콘텐츠를 하나의 영역으로 묶어 배경과 시각적으로 분리해야 할 때 사용합니다. 명도 대비나 그림자로 영역의 층위를 드러내야 하거나, 그 배경 변화 자체가 클릭 가능 여부를 알리는 기표로 쓰여야 하는 경우에 적합합니다. 단순히 요소 사이 여백만 필요하다면 surface 대신 레이아웃 컴포넌트를 사용하세요."
-      ></fff-text-block>
-
-      <fff-text-block
-        level="3"
-        heading="좁은 화면에서는 어떻게 보이나요"
-        description="페이지 좌우 여백 안에 놓인 섹션 단위 면에는 bleed를 사용합니다. 좁은 화면에서 면이 화면 가장자리까지 넓어지고 내용은 본문과 같은 위치에 남아, 바깥 여백 때문에 내용이 좁아지는 일을 막습니다."
-      ></fff-text-block>
-
       <fff-content-section
         heading-level="3"
         heading="시각보정이 필요해요"
@@ -322,6 +283,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${scrollAreaProps}
       heading="Scroll Area"
       description="내용이 프레임을 넘칠 때 그 안에서 스크롤되는 영역입니다."
     >
@@ -369,6 +331,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${marqueeProps}
       heading="Marquee"
       description="콘텐츠를 가로로 끊김 없이 반복해 흘려보내는 영역입니다. 모션 줄이기를 켠 환경에서는 움직이지 않습니다."
     >
@@ -399,4 +362,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

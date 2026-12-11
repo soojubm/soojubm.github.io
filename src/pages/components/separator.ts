@@ -6,8 +6,7 @@ import type {
   ComponentRelatedItemData,
 } from '@/components/domains/component'
 
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'list-item.html', label: 'List Item' },
@@ -27,8 +26,7 @@ const componentFeatures: ComponentFeatureItem[] = [
   },
 ]
 
-const exampleCode = `<fff-separator level="element">또는</fff-separator>
-<fff-separator level="section"></fff-separator>`
+const bulletProps = componentPropsOf('fff-bullet')
 
 const main = html`
   <fff-main>
@@ -52,7 +50,6 @@ const main = html`
         </div>
       </fff-grid>
     </fff-component-example>
-    <fff-component-code .code=${exampleCode}></fff-component-code>
 
     <fff-component-props .props=${componentProps}></fff-component-props>
 
@@ -72,6 +69,7 @@ const main = html`
     </fff-component-guide>
 
     <fff-component-section
+      .props=${bulletProps}
       heading="Bullet"
       description="단어 사이의 구분선입니다. 콤마·콜론·슬래시·따옴표·괄호처럼 항목을 나열하는 맥락에 쓰며, 텍스트를 드래그해 복사할 때 선택되지 않습니다."
     >
@@ -90,4 +88,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

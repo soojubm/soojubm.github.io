@@ -24,12 +24,10 @@ export const componentContentFrameStyles = css`
 
   .component-content-frame {
     ${surfaceBaseStyles};
-    --component-content-margin-inline-start: calc(
-      var(--layout-padding-inline) * -1 + var(--space-4)
-    );
+    --component-content-margin-inline: calc(var(--layout-padding-inline) * -1 + var(--space-4));
     --component-content-padding-block: var(--space-8);
     --component-content-padding-inline: calc(var(--layout-padding-inline) - var(--space-4));
-    --component-content-margin: 0 0 0 var(--component-content-margin-inline-start);
+    --component-content-margin: 0 var(--component-content-margin-inline);
     --surface-padding: var(--component-content-padding-block)
       var(--component-content-padding-inline);
     --surface-border-radius: var(--border-radius-large);
@@ -50,6 +48,44 @@ export const componentContentFrameStyles = css`
   }
 `
 
+/** 예시·코드·prop을 한 면에 쌓는 틀. 정렬과 여백은 다른 예시 면과 맞춘다. */
+export const exampleBoxStyles = css`
+  .box {
+    ${surfaceBaseStyles};
+    --surface-padding: 0;
+    --surface-border-radius: var(--border-radius-large);
+    --box-padding-inline: calc(var(--layout-padding-inline) - var(--space-4));
+
+    width: auto;
+    margin-inline: calc(var(--layout-padding-inline) * -1 + var(--space-4));
+    overflow: hidden;
+  }
+
+  .box fff-example-stage {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .box fff-separator {
+    /* 위아래 간격은 맞닿는 영역의 여백이 맡는다. */
+    --separator-margin: 0;
+  }
+
+  .box-code {
+    padding: var(--space-6) var(--box-padding-inline);
+  }
+
+  @media ${MEDIA.default} {
+    .box {
+      ${surfaceBleedStyles};
+      --surface-border-radius: var(--border-radius-large);
+      --box-padding-inline: var(--layout-padding-inline);
+    }
+  }
+`
+
 export const componentPropsStyles = [
   componentContentFrameStyles,
   css`
@@ -59,11 +95,7 @@ export const componentPropsStyles = [
       gap: var(--space-3);
     }
     .component-props {
-      height: 9.5rem;
-      overflow: hidden;
       background-color: var(--background-subtle-color);
-      position: relative;
-      cursor: pointer;
       --surface-border: var(--border-transparent);
       --component-content-padding-block: var(--space-6);
     }
@@ -72,21 +104,11 @@ export const componentPropsStyles = [
       flex-direction: column;
       gap: var(--space-2);
     }
-    .component-props-more {
-      display: flex;
-      padding: var(--space-3) var(--component-content-padding-inline) var(--space-8);
-      background-color: inherit;
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-    }
-    :host([open]) .component-props {
-      height: auto;
-      cursor: default;
-    }
-    :host([open]) .component-props-more {
-      display: none;
+    :host([flush]) .component-props {
+      --component-content-margin: 0;
+      --surface-border-radius: 0;
+      width: 100%;
+      margin: 0;
     }
   `,
 ]

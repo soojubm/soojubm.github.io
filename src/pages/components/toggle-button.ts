@@ -9,8 +9,11 @@ import type {
 import type { OptionItem } from '@/types'
 
 import { ICON_NAMES, type FilterOption } from '@/components/common'
-import { componentPropsOf, subComponentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import {
+  componentPropsOf,
+  subComponentPropsOf,
+  renderComponentPage,
+} from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'button.html', label: 'Button' },
@@ -80,11 +83,6 @@ const genreOptions: FilterOption[] = [
   { value: 'music', label: '음악' },
 ]
 
-const toolbarCode = `<fff-toolbar aria-label="보기 설정">
-  <fff-toggle-button-group aria-label="보기" value="grid" .options=\${viewOptions}></fff-toggle-button-group>
-  <fff-toggle-button-group aria-label="밀도" value="compact" .options=\${densityOptions}></fff-toggle-button-group>
-</fff-toolbar>`
-
 const colorChipOptions = [
   { value: 'black', label: '블랙', color: 'var(--gray800)' },
   { value: 'gray', label: '그레이', color: 'var(--gray400)' },
@@ -94,21 +92,28 @@ const colorChipOptions = [
   { value: 'yellow', label: '옐로', color: 'var(--yellow800)' },
 ]
 
-const colorChipCode = `<fff-button-group>
-  <fff-color-chip value="black" color="var(--gray800)" aria-label="블랙" pressed></fff-color-chip>
-  <fff-color-chip value="green" color="var(--green800)" aria-label="그린"></fff-color-chip>
-</fff-button-group>
+const toggleGroupProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-toggle-button-group'),
+  { name: 'change', type: 'CustomEvent detail: value', kind: 'event' },
+]
 
-<fff-grid columns="2" gap="6">
-  <fff-color-chip value="black" color="var(--gray800)" pressed>블랙</fff-color-chip>
-  <fff-color-chip value="gray" color="var(--gray400)">그레이</fff-color-chip>
-</fff-grid>`
+const toolbarSectionProps = componentPropsOf('fff-toolbar')
 
-const exampleCode = `<fff-button-group>
-  <fff-toggle-button value="bookmark" icon="bookmark" pressed>북마크</fff-toggle-button>
-  <fff-toggle-button value="like" icon="heart">좋아요</fff-toggle-button>
-  <fff-toggle-button value="disabled" disabled>비활성</fff-toggle-button>
-</fff-button-group>`
+const filterGroupProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-filter-button-group'),
+  { name: 'change', type: 'CustomEvent detail: values', kind: 'event' },
+]
+
+const viewModeSwitcherProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-view-mode-switcher'),
+  { name: 'change', type: 'CustomEvent detail: value', kind: 'event' },
+]
+
+const colorChipSectionProps = componentPropsOf('fff-color-chip')
+
+const followButtonProps = componentPropsOf('fff-follow-button')
+
+const bookmarkButtonProps = componentPropsOf('fff-bookmark-button')
 
 const main = html`
   <fff-main>
@@ -131,7 +136,6 @@ const main = html`
         <fff-toggle-button value="disabled" disabled>비활성</fff-toggle-button>
       </fff-button-group>
     </fff-component-example>
-    <fff-component-code .code=${exampleCode}></fff-component-code>
 
     <fff-component-props .props=${componentProps}></fff-component-props>
 
@@ -156,7 +160,7 @@ const main = html`
       ></fff-content-section>
     </fff-component-guide>
 
-    <fff-component-section heading="ToggleButtonGroup">
+    <fff-component-section .props=${toggleGroupProps} heading="ToggleButtonGroup">
       <fff-flex direction="column" gap="4">
         <fff-toggle-button-group
           hidden-label
@@ -182,6 +186,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${toolbarSectionProps}
       heading="Toolbar"
       description="여러 ToggleButtonGroup을 하나의 도구 막대로 묶습니다. Tab 한 번으로 들어와 방향키로 그룹을 넘나들므로, 설정이 여러 개여도 키보드 사용자가 막대 전체를 한 번에 지나칠 수 있습니다. 보조기술에는 막대가 도구 막대(toolbar)로, 안의 묶음이 각자 이름을 가진 그룹(group)으로 전달되어 버튼이 어떤 설정에 속하는지 알 수 있습니다."
     >
@@ -197,10 +202,10 @@ const main = html`
           .options=${densityOptions}
         ></fff-toggle-button-group>
       </fff-toolbar>
-      <fff-component-code .code=${toolbarCode}></fff-component-code>
     </fff-component-section>
 
     <fff-component-section
+      .props=${filterGroupProps}
       heading="FilterButtonGroup"
       description="콘텐츠 필터링을 위한 옵션 버튼입니다. 그룹으로 묶어 단일 선택 또는 다중 선택을 지원합니다."
     >
@@ -222,6 +227,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${viewModeSwitcherProps}
       heading="ViewModeSwitcher"
       description="그리드/목록 보기처럼 화면 표시 방식을 전환하는 아이콘 전용 세그먼트 컨트롤입니다."
     >
@@ -229,6 +235,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${colorChipSectionProps}
       heading="ColorChip"
       description="색 하나를 고르는 토글입니다. 이름을 화면에 함께 보여 주면 색을 구분하기 어려운 사용자도 이름으로 고를 수 있습니다. 이름을 보여 주지 않을 때는 보조기술 사용자를 위해 색 이름을 따로 전합니다."
     >
@@ -256,17 +263,16 @@ const main = html`
           )}
         </fff-grid>
       </fff-flex>
-      <fff-component-code .code=${colorChipCode}></fff-component-code>
     </fff-component-section>
 
-    <fff-component-section heading="FollowButton">
+    <fff-component-section .props=${followButtonProps} heading="FollowButton">
       <fff-button-group>
         <fff-follow-button></fff-follow-button>
         <fff-follow-button pressed></fff-follow-button>
       </fff-button-group>
     </fff-component-section>
 
-    <fff-component-section heading="BookmarkButton">
+    <fff-component-section .props=${bookmarkButtonProps} heading="BookmarkButton">
       <fff-button-group>
         <fff-bookmark-button shape="star"></fff-bookmark-button>
         <fff-bookmark-button shape="star" pressed></fff-bookmark-button>
@@ -285,4 +291,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

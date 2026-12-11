@@ -7,8 +7,7 @@ import type {
 
 import '@/components/domains/ui-placeholder'
 import { ICON_NAMES } from '@/components/common'
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'text.html', label: 'Text' },
@@ -34,36 +33,15 @@ const gridProps: ComponentPropItemData[] = [
   { name: 'slot: default', type: 'HTMLElement', optional: true },
 ]
 
-const exampleCode = `<fff-content-section
-  heading-level="3"
-  heading="섹션 제목"
-  description="..."
-  .texts=\${texts}
->
-  <!-- 선택: 제목 줄의 동작 -->
-  <fff-link slot="action" href="./post.html">모두 보기</fff-link>
-  <!-- 설명 아래에 이어지는 본문 -->
-</fff-content-section>`
+const iconHeaderProps = componentPropsOf('fff-content-section')
 
-const iconHeaderCode = `<fff-flex direction="column" gap="2">
-  <h3 style="font: inherit">
-    <fff-list-item
-      .avatar=\${{ variant: 'tertiary' }}
-      size="medium"
-      icon=\${ICON_NAMES.USER}
-      label="계정 정보"
-      description="로그인에 사용하는 이메일과 비밀번호"
-    ></fff-list-item>
-  </h3>
-  <!-- 본문 -->
-</fff-flex>`
+const contentSectionListProps = componentPropsOf('fff-content-section-list')
 
-const heroSectionCode = `<fff-hero-section
-  heading="Hero Title"
-  description="..."
-  .primaryAction=\${{ label: '콜 투 액션' }}
-  .secondaryAction=\${{ label: '더 알아보기' }}
-></fff-hero-section>`
+const heroProps = componentPropsOf('fff-hero-section')
+
+const flexSectionProps = componentPropsOf('fff-flex')
+
+const gridSectionProps = componentPropsOf('fff-grid')
 
 const main = html`
   <fff-main>
@@ -85,14 +63,13 @@ const main = html`
         </fff-ui-placeholder>
       </fff-content-section>
     </fff-component-example>
-    <fff-component-code .code=${exampleCode}></fff-component-code>
 
     <fff-component-props .props=${contentSectionProps}></fff-component-props>
 
     <fff-component-section
+      .props=${iconHeaderProps}
       heading="아이콘 헤더"
       description="설정 화면처럼 아이콘으로 구획을 찾는 곳에서 씁니다. 헤더를 제목 태그로 감싸야 보조기술 사용자가 구획 단위로 건너뛸 수 있습니다."
-      .code=${iconHeaderCode}
     >
       <fff-flex direction="column" gap="2">
         <h3 style="font: inherit">
@@ -111,6 +88,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${contentSectionListProps}
       heading="ContentSectionList"
       description="구획을 쌓을 때 사이 간격을 맡습니다. 한 구획 안의 하위 구획은 간격을 좁혀 같은 묶음으로 읽히게 합니다."
     >
@@ -138,9 +116,9 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${heroProps}
       heading="Hero Section"
       description="페이지가 무엇을 다루는지 밝히는 제목과 설명입니다. 사용자는 이 페이지가 찾던 곳인지 바로 판단할 수 있습니다."
-      .code=${heroSectionCode}
     >
       <fff-hero-section
         heading="Hero Title"
@@ -151,6 +129,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      .props=${flexSectionProps}
       heading="Flex"
       description="배치만 맡는 유틸리티 컴포넌트입니다. 자식을 가로나 세로 한 줄로 놓습니다."
     >
@@ -159,6 +138,7 @@ const main = html`
     <fff-component-props .props=${flexProps}></fff-component-props>
 
     <fff-component-section
+      .props=${gridSectionProps}
       heading="Grid"
       description="배치만 맡는 유틸리티 컴포넌트입니다. 반복되는 항목을 열 단위로 놓습니다."
     >
@@ -172,4 +152,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

@@ -7,8 +7,7 @@ import type {
   ComponentRelatedItemData,
 } from '@/components/domains/component'
 
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'link.html', label: 'Link' },
@@ -25,8 +24,6 @@ const breadcrumbItems: BreadcrumbItem[] = [
   { label: '현재 페이지' },
 ]
 
-const exampleCode = `<fff-breadcrumb .items=\${breadcrumbItems}></fff-breadcrumb>`
-
 const main = html`
   <fff-main>
     <fff-page-header
@@ -37,7 +34,6 @@ const main = html`
     <fff-component-example>
       <fff-breadcrumb .items=${breadcrumbItems}></fff-breadcrumb>
     </fff-component-example>
-    <fff-component-code .code=${exampleCode}></fff-component-code>
 
     <fff-component-props .props=${componentProps}></fff-component-props>
 
@@ -60,4 +56,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

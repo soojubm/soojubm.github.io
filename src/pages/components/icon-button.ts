@@ -7,8 +7,7 @@ import type {
 } from '@/components/domains/component'
 
 import { ICON_NAMES } from '@/components/common'
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'button.html', label: 'Button' },
@@ -31,24 +30,42 @@ const componentFeatures: ComponentFeatureItem[] = [
   },
 ]
 
-const variantCode = `<fff-button-group>
-  <fff-icon-button variant="primary" icon="arrow-right" aria-label="Primary"></fff-icon-button>
-  <fff-icon-button variant="secondary" icon="arrow-right" aria-label="Secondary"></fff-icon-button>
-  <fff-icon-button variant="tertiary" icon="arrow-right" aria-label="Tertiary"></fff-icon-button>
-  <fff-icon-button variant="elevated" icon="arrow-right" aria-label="Elevated"></fff-icon-button>
-  <fff-icon-button variant="primary" destructive icon="trash" aria-label="Destructive"></fff-icon-button>
-</fff-button-group>`
+const hamburgerProps = componentPropsOf('fff-hamburger-button')
 
-const sizeCode = `<fff-button-group>
-  <fff-icon-button icon="times" size="medium" aria-label="medium"></fff-icon-button>
-  <fff-icon-button icon="times" size="small" aria-label="small"></fff-icon-button>
-</fff-button-group>`
+const moreProps = componentPropsOf('fff-more-button')
 
-const stateCode = `<fff-button-group>
-  <fff-icon-button variant="primary" icon="arrow-right" aria-label="다음" disabled></fff-icon-button>
-  <fff-icon-button icon="heart" aria-label="좋아요" disabled></fff-icon-button>
-  <fff-icon-button variant="elevated" icon="arrow-left" aria-label="이전" disabled></fff-icon-button>
-</fff-button-group>`
+const prevNextProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-prev-button'),
+  { name: 'prev', type: 'CustomEvent', kind: 'event' },
+  { name: 'next', type: 'CustomEvent', kind: 'event' },
+]
+
+const closeProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-close-button'),
+  { name: 'close', type: 'CustomEvent', kind: 'event' },
+]
+
+const dismissProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-dismiss-button'),
+  { name: 'dismiss', type: 'CustomEvent', kind: 'event' },
+]
+
+const deleteProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-delete-button'),
+  { name: 'delete', type: 'CustomEvent', kind: 'event' },
+]
+
+const copyProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-copy-button'),
+  { name: 'copy', type: 'CustomEvent detail: value', kind: 'event' },
+]
+
+const clearProps = componentPropsOf('fff-clear-button')
+
+const shareProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-share-button'),
+  { name: 'share', type: 'CustomEvent', kind: 'event' },
+]
 
 const main = html`
   <fff-main>
@@ -103,7 +120,6 @@ const main = html`
             ></fff-icon-button>
           </fff-button-group>
         </fff-component-example>
-        <fff-component-code .code=${variantCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="size">
         <fff-component-example>
@@ -120,7 +136,6 @@ const main = html`
                 aria-label="small"
               ></fff-icon-button>
             </fff-button-group>
-            <fff-paragraph>small은 콘텐츠 사이에 촘촘히 놓이는 보조 액션에 씁니다.</fff-paragraph>
             <fff-component-notice heading="아이콘은 크기 단계에 없는 tiny를 쓴다">
               컴포넌트 크기 단계는 small·medium·large지만,
               <fff-code>fff-icon</fff-code>
@@ -129,7 +144,6 @@ const main = html`
             </fff-component-notice>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${sizeCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="state">
         <fff-component-example>
@@ -156,7 +170,6 @@ const main = html`
             ></fff-icon-button>
           </fff-button-group>
         </fff-component-example>
-        <fff-component-code .code=${stateCode}></fff-component-code>
       </fff-tab-panel>
     </fff-flex>
 
@@ -177,17 +190,26 @@ const main = html`
       </fff-paragraph-group>
     </fff-component-guide>
 
-    <fff-component-section heading="HamburgerButton" description="내비게이션 메뉴를 여닫습니다.">
+    <fff-component-section
+      heading="HamburgerButton"
+      .props=${hamburgerProps}
+      description="내비게이션 메뉴를 여닫습니다."
+    >
       <fff-hamburger-button aria-controls="hamburger-menu-example"></fff-hamburger-button>
       <div id="hamburger-menu-example" hidden></div>
     </fff-component-section>
 
-    <fff-component-section heading="MoreButton" description="추가 액션 메뉴를 엽니다.">
+    <fff-component-section
+      heading="MoreButton"
+      .props=${moreProps}
+      description="추가 액션 메뉴를 엽니다."
+    >
       <fff-more-button></fff-more-button>
     </fff-component-section>
 
     <fff-component-section
       heading="PrevButton, NextButton"
+      .props=${prevNextProps}
       description="이전·다음 항목으로 이동합니다."
     >
       <fff-button-group>
@@ -196,12 +218,17 @@ const main = html`
       </fff-button-group>
     </fff-component-section>
 
-    <fff-component-section heading="Close Button" description="레이어를 닫습니다.">
+    <fff-component-section
+      heading="Close Button"
+      .props=${closeProps}
+      description="레이어를 닫습니다."
+    >
       <fff-close-button tooltip-placement="bottom"></fff-close-button>
     </fff-component-section>
 
     <fff-component-section
       heading="Dismiss Button"
+      .props=${dismissProps}
       description="배너·알림·토스트를 화면에서 치웁니다. 콘텐츠 자체는 지우지 않습니다."
     >
       <fff-dismiss-button tooltip-placement="bottom"></fff-dismiss-button>
@@ -209,6 +236,7 @@ const main = html`
 
     <fff-component-section
       heading="Delete Button / Remove Button"
+      .props=${deleteProps}
       description="항목을 영구 삭제합니다. 다이얼로그로 확인하므로 버튼은 눈에 띄지 않게 둡니다."
     >
       <fff-delete-button tooltip-placement="bottom"></fff-delete-button>
@@ -216,27 +244,25 @@ const main = html`
 
     <fff-component-section
       heading="Copy Button"
+      .props=${copyProps}
       description="텍스트를 클립보드에 복사합니다. 복사되면 잠시 완료 상태로 바뀌어, 따로 알리지 않아도 복사됐음을 전합니다."
     >
       <fff-copy-button tooltip-placement="bottom" value="copied text"></fff-copy-button>
     </fff-component-section>
 
-    <fff-component-section heading="Clear Button" description="검색 입력값을 지웁니다.">
-      <fff-flex direction="column" gap="4">
-        <fff-clear-button aria-label="입력 지우기" tooltip-placement="bottom"></fff-clear-button>
-        <fff-component-notice heading="크기 단계에 없는 16을 쓴다">
-          아이콘 버튼의 크기 단계는 32·24지만,
-          <fff-code>fff-clear-button</fff-code>
-          은 입력 필드 높이 안에 놓여야 해서 16을 쓴다. 쓰는 곳이 이 컴포넌트 하나뿐이라 단계로
-          올리지 않는다
-        </fff-component-notice>
-      </fff-flex>
+    <fff-component-section
+      heading="Clear Button"
+      .props=${clearProps}
+      description="검색 입력값을 지웁니다."
+    >
+      <fff-clear-button aria-label="입력 지우기"></fff-clear-button>
     </fff-component-section>
     <fff-component-section heading="ToTopButton" description="페이지의 최상단으로 스크롤합니다.">
       <fff-to-top-button></fff-to-top-button>
     </fff-component-section>
     <fff-component-section
       heading="Share Button"
+      .props=${shareProps}
       description="콘텐츠를 공유합니다. 무엇을 어떻게 공유할지는 사용하는 쪽이 정합니다."
     >
       <fff-share-button tooltip-placement="bottom"></fff-share-button>
@@ -247,4 +273,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

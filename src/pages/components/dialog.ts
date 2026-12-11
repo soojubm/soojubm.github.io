@@ -7,8 +7,11 @@ import type {
 } from '@/components/domains/component'
 import type { Dialog } from '@/components/overlay/dialog/dialog'
 
-import { componentPropsOf, openStateMethods } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import {
+  componentPropsOf,
+  openStateMethods,
+  renderComponentPage,
+} from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'sheet.html', label: 'Sheet' },
@@ -35,15 +38,6 @@ const componentFeatures: ComponentFeatureItem[] = [
       '다이얼로그는 modal이라 열린 동안 뒤 화면을 조작할 수 없고, 확인이 필요한 작업이므로 배경 클릭으로는 닫히지 않습니다. 다른 다이얼로그 위에 겹쳐 열지 않습니다.',
   },
 ]
-
-const exampleCode = `<fff-button aria-controls="dialog-confirm" aria-haspopup="dialog">Confirm</fff-button>
-<fff-dialog
-  id="dialog-confirm"
-  heading="페이지를 나가시겠어요?"
-  description="..."
-  .primaryAction=\${primaryAction}
-  .secondaryAction=\${secondaryAction}
-></fff-dialog>`
 
 const closeDialog = (id: string) => () => {
   document.querySelector<Dialog>(`#${id}`)?.close()
@@ -79,7 +73,6 @@ const main = html`
         .secondaryAction=${{ label: '나가기', onClick: closeDialog('dialog-confirm') }}
       ></fff-dialog>
     </fff-component-example>
-    <fff-component-code .code=${exampleCode}></fff-component-code>
 
     <fff-component-props .props=${componentProps}></fff-component-props>
 
@@ -105,4 +98,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

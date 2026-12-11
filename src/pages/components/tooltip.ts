@@ -8,8 +8,7 @@ import type {
 } from '@/components/domains/component'
 
 import { ICON_NAMES } from '@/components/common'
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'popover.html', label: 'Popover' },
@@ -48,16 +47,6 @@ const componentFeatures: ComponentFeatureItem[] = [
   },
 ]
 
-const defaultCode = `<fff-tooltip content="...">
-  <fff-icon slot="trigger" name="question-circle" role="img" aria-label="해임건의 요건 도움말" tabindex="0"></fff-icon>
-</fff-tooltip>`
-
-const placementCode = `<fff-button-group>
-  <fff-icon-button icon="person" aria-label="좌측 정렬" tooltip-placement="bottom-start"></fff-icon-button>
-  <fff-icon-button icon="person" aria-label="가운데 정렬" tooltip-placement="bottom"></fff-icon-button>
-  <fff-icon-button icon="person" aria-label="우측 정렬" tooltip-placement="bottom-end"></fff-icon-button>
-</fff-button-group>`
-
 const main = html`
   <fff-main>
     <fff-page-header
@@ -90,7 +79,6 @@ const main = html`
             ></fff-icon>
           </fff-tooltip>
         </fff-component-example>
-        <fff-component-code .code=${defaultCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="placement">
         <fff-component-example>
@@ -112,7 +100,6 @@ const main = html`
             ></fff-icon-button>
           </fff-button-group>
         </fff-component-example>
-        <fff-component-code .code=${placementCode}></fff-component-code>
       </fff-tab-panel>
     </fff-flex>
     <fff-component-props .props=${componentProps}></fff-component-props>
@@ -161,4 +148,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

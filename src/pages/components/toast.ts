@@ -6,8 +6,11 @@ import type {
   ComponentRelatedItemData,
 } from '@/components/domains/component'
 
-import { componentPropsOf, openStateMethods } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import {
+  componentPropsOf,
+  openStateMethods,
+  renderComponentPage,
+} from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'notice.html', label: 'Notice' },
@@ -32,9 +35,6 @@ const componentFeatures: ComponentFeatureItem[] = [
   },
 ]
 
-const exampleCode = `<fff-button aria-controls="toast-saved">토스트 띄우기</fff-button>
-<fff-toast id="toast-saved">저장되었습니다.</fff-toast>`
-
 const main = html`
   <fff-main>
     <fff-page-header
@@ -48,7 +48,6 @@ const main = html`
       <fff-button aria-controls="toast-saved">토스트 띄우기</fff-button>
       <fff-toast id="toast-saved">저장되었습니다.</fff-toast>
     </fff-component-example>
-    <fff-component-code .code=${exampleCode}></fff-component-code>
 
     <fff-component-props .props=${componentProps}></fff-component-props>
 
@@ -79,4 +78,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main)
+renderComponentPage(main)

@@ -1,7 +1,6 @@
 import { html } from 'lit'
 
 import type {
-  ComponentFeatureItem,
   ComponentPropItemData,
   ComponentRelatedItemData,
 } from '@/components/domains/component'
@@ -12,9 +11,9 @@ import {
   AVATAR_VARIANTS,
   ICON_NAMES,
   type AvatarItem,
+  type StatusDotVariant,
 } from '@/components/common'
-import { componentPropsOf } from '@/components/domains/component'
-import { renderPage } from '@/components/layouts/base-layouts'
+import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'list-item.html', label: 'List Item' },
@@ -24,14 +23,6 @@ const relatedComponents: ComponentRelatedItemData[] = [
 
 const componentProps: ComponentPropItemData[] = [...componentPropsOf('fff-avatar')]
 
-const componentFeatures: ComponentFeatureItem[] = [
-  {
-    heading: 'Representative',
-    description:
-      '사용자·브랜드·객체를 시각적으로 대변합니다. 식별 정보에 상태 메타 데이터를 결합하면 하나의 독립된 정보 노출 단위로도 기능합니다. 이미지를 불러오지 못해도 대체 표현으로 정체성을 유지하고, alt 텍스트 또는 aria-label을 반드시 제공합니다.',
-  },
-]
-
 const groupAvatars: AvatarItem[] = [
   { name: '수줍이', src: '/src/images/soojubm.png' },
   { name: 'Min Ji' },
@@ -39,24 +30,11 @@ const groupAvatars: AvatarItem[] = [
   {},
 ]
 
-const variantCode = AVATAR_VARIANTS.map(
-  variant => `<fff-avatar variant="${variant}" size="40" icon="person-circle"></fff-avatar>`,
-).join('\n')
+const avatarStatuses: StatusDotVariant[] = ['online', 'live', 'new', 'unread']
 
-const sizeCode = [...AVATAR_SIZES]
-  .map(
-    size => `<fff-avatar size="${size}" shape="circle" src="/src/images/soojubm.png"></fff-avatar>`,
-  )
-  .join('\n')
+const userAvatarProps = componentPropsOf('fff-user-avatar')
 
-const shapeCode = `<fff-avatar size="40" shape="circle" src="..."></fff-avatar>
-<fff-avatar size="40" icon="simple-icons:github"></fff-avatar>`
-
-const fallbackCode = `<fff-avatar size="40"></fff-avatar>
-<fff-avatar size="40">MM</fff-avatar>
-<fff-avatar size="40">
-  <span aria-hidden="true" style="font-size: var(--font-size-24)">🦔</span>
-</fff-avatar>`
+const avatarGroupProps = componentPropsOf('fff-avatar-group')
 
 const toOptions = (values: readonly string[]) => values.map(value => ({ value, label: value }))
 const avatarTokenVariants = toOptions(AVATAR_VARIANTS)
@@ -100,6 +78,7 @@ const main = html`
           { value: 'variant', label: 'Variant' },
           { value: 'size', label: 'Size' },
           { value: 'shape', label: 'Shape' },
+          { value: 'status', label: 'Status' },
           { value: 'fallback', label: 'Fallback' },
         ]}
       ></fff-tab-list>
@@ -113,7 +92,6 @@ const main = html`
             )}
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${variantCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="size">
         <fff-component-example>
@@ -125,33 +103,36 @@ const main = html`
             )}
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${sizeCode}></fff-component-code>
       </fff-tab-panel>
       <fff-tab-panel value="shape">
         <fff-component-example>
-          <fff-flex direction="column" gap="6">
-            <fff-flex gap="2">
-              <fff-avatar size="40" shape="circle" src="/src/images/soojubm.png"></fff-avatar>
-              <fff-avatar size="40" icon=${ICON_NAMES.GITHUB}></fff-avatar>
-            </fff-flex>
-            <fff-paragraph>
-              사람을 나타내면 circle을, 아이콘이나 조직·브랜드를 나타내면 기본값인 square를 씁니다.
-            </fff-paragraph>
+          <fff-flex gap="2">
+            <fff-avatar size="40" shape="circle" src="/src/images/soojubm.png"></fff-avatar>
+            <fff-avatar size="40" icon=${ICON_NAMES.GITHUB}></fff-avatar>
           </fff-flex>
         </fff-component-example>
-        <fff-component-code .code=${shapeCode}></fff-component-code>
+      </fff-tab-panel>
+      <fff-tab-panel value="status">
+        <fff-component-example>
+          <fff-flex gap="2">
+            ${avatarStatuses.map(
+              status => html`
+                <fff-avatar
+                  size="40"
+                  shape="circle"
+                  status=${status}
+                  src="/src/images/soojubm.png"
+                ></fff-avatar>
+              `,
+            )}
+            <fff-avatar size="40" status="online" icon=${ICON_NAMES.GITHUB}></fff-avatar>
+          </fff-flex>
+        </fff-component-example>
       </fff-tab-panel>
       <fff-tab-panel value="fallback">
         <fff-component-example>
-          <fff-flex gap="2">
-            <fff-avatar size="40"></fff-avatar>
-            <fff-avatar size="40">MM</fff-avatar>
-            <fff-avatar size="40">
-              <span aria-hidden="true" style="font-size: var(--font-size-24)">🦔</span>
-            </fff-avatar>
-          </fff-flex>
+          <fff-avatar size="40"></fff-avatar>
         </fff-component-example>
-        <fff-component-code .code=${fallbackCode}></fff-component-code>
       </fff-tab-panel>
     </fff-flex>
 
@@ -190,11 +171,37 @@ const main = html`
       </fff-token-group>
     </fff-component-tokens>
 
-    <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
+    <fff-grid columns="3" gap="8" style="margin-top: var(--space-section)">
+      <fff-figure-card
+        description="사용자·브랜드·객체를 시각적으로 대변합니다. 이미지를 불러오지 못해도 대체 표현으로 정체성을 유지합니다."
+      >
+        <fff-icon slot="figure" size="large" name=${ICON_NAMES.REPRESENTATIVE}></fff-icon>
+        <fff-text slot="tags" size="14" style="font-family: var(--font-family-code)">
+          Representative
+        </fff-text>
+      </fff-figure-card>
+
+      <fff-figure-card
+        description="접속 여부처럼 대상의 지금 상태를 함께 나타냅니다. 식별 정보에 상태 메타 데이터를 결합하면 하나의 독립된 정보 노출 단위로도 기능합니다."
+      >
+        <fff-icon slot="figure" size="large" name=${ICON_NAMES.STATEFUL}></fff-icon>
+        <fff-text slot="tags" size="14" style="font-family: var(--font-family-code)">
+          Stateful
+        </fff-text>
+      </fff-figure-card>
+
+      <fff-figure-card description="하나의 대상에 여럿이 함께할 때 묶어 씁니다.">
+        <fff-icon slot="figure" size="large" name=${ICON_NAMES.GROUPABLE}></fff-icon>
+        <fff-text slot="tags" size="14" style="font-family: var(--font-family-code)">
+          Groupable
+        </fff-text>
+      </fff-figure-card>
+    </fff-grid>
 
     <fff-component-section
       heading="UserAvatar"
-      description="사람을 대표하는 아바타입니다. 원형을 고정하고 이름의 앞 글자로 폴백하며, 접속 중이면 우하단에 점을 띄워 지금 닿을 수 있는 상대인지 보여 줍니다."
+      description="사람을 대표하는 아바타입니다."
+      .props=${userAvatarProps}
     >
       <fff-flex gap="2" align-items="flex-end">
         <fff-user-avatar
@@ -216,7 +223,8 @@ const main = html`
 
     <fff-component-section
       heading="AvatarGroup"
-      description="최대 3개를 겹쳐 표시하고 초과 인원은 숫자로 대체합니다."
+      description="여러 사람을 함께 보여 줄 때 씁니다."
+      .props=${avatarGroupProps}
     >
       <fff-avatar-group .avatars=${groupAvatars} label="수줍이 외 3명"></fff-avatar-group>
     </fff-component-section>
@@ -227,4 +235,4 @@ const main = html`
   </fff-main>
 `
 
-renderPage(main, { initialize: syncAvatarTokens })
+renderComponentPage(main, { initialize: syncAvatarTokens })
