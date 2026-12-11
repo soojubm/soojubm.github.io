@@ -2,6 +2,8 @@ import { LitElement, html, css, nothing } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
 import '@/components/common'
+import { surfaceBleedStyles } from '@/components/common/surface/surface.styles'
+import { MEDIA } from '@/constants'
 
 export interface ComponentReferenceItemData {
   href: string
@@ -26,10 +28,26 @@ export class ComponentReferences extends LitElement {
       gap: var(--space-3);
     }
 
+    fff-surface {
+      --surface-padding: var(--space-4) calc(var(--layout-padding-inline) - var(--space-4));
+
+      width: auto;
+      margin-inline: calc(var(--layout-padding-inline) * -1 + var(--space-4));
+    }
+
     .references-links {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-1) var(--space-4);
+    }
+
+    @media ${MEDIA.default} {
+      fff-surface {
+        --surface-padding: var(--space-4) var(--layout-padding-inline);
+
+        ${surfaceBleedStyles};
+        width: auto;
+      }
     }
   `
   @property({ type: String }) heading = 'References'
@@ -51,7 +69,7 @@ export class ComponentReferences extends LitElement {
     return html`
       <div class="references-body">
         <fff-heading>${this.heading}</fff-heading>
-        <fff-surface variant="filled" radius="large" style="padding-inline: 1.25rem">
+        <fff-surface variant="filled" radius="large">
           ${this.groups.map((group, index) => this.renderGroup(group, index))}
         </fff-surface>
       </div>

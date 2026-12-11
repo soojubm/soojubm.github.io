@@ -38,7 +38,7 @@ export class ComponentFeatureList extends LitElement {
     }
 
     fff-grid {
-      margin-top: var(--space-section);
+      margin-top: var(--space-8);
     }
 
     fff-text[slot='tags'] {
