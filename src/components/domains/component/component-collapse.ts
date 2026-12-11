@@ -18,11 +18,11 @@ export class ComponentCollapse extends LitElement {
     .content {
       align-self: stretch;
       max-height: calc(var(--size-80) * 1.5);
-      overflow: hidden;
     }
 
     /* 면 색이 달라도 이어지는 내용이 있음이 보이도록 아래를 흐린다. */
     :host(:not([open])) .content.clipped {
+      overflow: hidden;
       mask-image: linear-gradient(to bottom, black 50%, transparent);
     }
 
@@ -66,7 +66,9 @@ export class ComponentCollapse extends LitElement {
   private measure() {
     if (this.open || !this.content) return
 
-    this.clipped = this.content.scrollHeight > this.content.clientHeight
+    // 낮은 내용 밖으로 나오는 복사 버튼까지 잘림으로 세지 않도록 접기 높이와 비교한다.
+    const collapsedHeight = parseFloat(getComputedStyle(this.content).maxHeight)
+    this.clipped = this.content.scrollHeight > collapsedHeight
   }
 
   private handleSlotChange() {
