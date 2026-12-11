@@ -8,7 +8,6 @@ import type {
 } from '@/components/domains/component'
 import type { ActionConfig } from '@/types'
 
-import { ICON_NAMES } from '@/components/common'
 import {
   componentPropsOf,
   openStateMethods,
@@ -70,10 +69,6 @@ const componentFeatures: ComponentFeatureItem[] = [
 
 const primaryAction: ActionConfig = { label: '저장', onClick: () => {} }
 const secondaryAction: ActionConfig = { label: '취소', onClick: () => {} }
-const showResultsAction: ActionConfig = { label: '숙소 25개 표시', onClick: () => {} }
-const resetAction: ActionConfig = { label: '초기화', onClick: () => {} }
-
-const filterSheetProps = componentPropsOf('fff-sheet')
 
 renderComponentPage(sheetPageTemplate())
 
@@ -100,24 +95,26 @@ function sheetPageTemplate() {
       <fff-component-guide>
         <fff-content-section
           heading-level="3"
-          heading="안전마진도 고려해야 하나요?"
+          heading="안전마진을 고려하세요"
           description="패널이 닿은 화면 변에는 노치·홈 인디케이터 영역만큼 여백이 더해집니다. footer 유무와 상관없이 같은 여백이 유지되므로, footer나 사용하는 쪽에서 따로 두지 않습니다."
-        ></fff-content-section>
+        >
+          <fff-surface radius="large">
+            <fff-flex justify-content="center">
+              <fff-bottom-sheet-preview safe-area></fff-bottom-sheet-preview>
+            </fff-flex>
+          </fff-surface>
+        </fff-content-section>
 
         <fff-content-section
           heading-level="3"
           heading="접근성"
           .texts=${[
-            '열리면 포커스가 sheet로 옮겨 가고 닫기 전까지 뒤 화면에는 닿지 않아, 키보드 사용자가 가려진 화면을 헤매지 않는다.',
-            '끌어내릴 수 없는 키보드 사용자도 ESC로 닫는다.',
-            '닫히면 포커스가 sheet를 연 자리로 돌아와 하던 일을 이어 간다.',
+            'sheet가 열리면 키보드 포커스도 sheet 안으로 들어옵니다. 닫기 전에는 뒤 화면으로 넘어가지 않아, 가려진 곳에서 길을 잃지 않습니다.',
+            '키보드로는 ESC를 눌러 닫습니다. 끌어내릴 수 없어도 닫을 방법이 있습니다.',
+            '닫으면 포커스가 sheet를 열었던 자리로 돌아와, 하던 일을 바로 이어 갈 수 있습니다.',
           ]}
         ></fff-content-section>
       </fff-component-guide>
-
-      <fff-component-section .props=${filterSheetProps} heading="Filter" description="샘플">
-        ${filterSheetTemplate()}
-      </fff-component-section>
 
       <fff-component-related .items=${relatedComponents}></fff-component-related>
 
@@ -165,67 +162,6 @@ function sheetExampleTemplate() {
     </fff-sheet>
     <fff-sheet id="right-sheet" placement="right" heading="Right Sheet">
       <fff-paragraph>오른쪽 패널 콘텐츠</fff-paragraph>
-    </fff-sheet>
-  `
-}
-
-function filterSheetTemplate() {
-  return html`
-    <fff-icon-button
-      icon=${ICON_NAMES.FILTER}
-      aria-label="필터"
-      aria-controls="filter-sheet"
-      aria-haspopup="dialog"
-    ></fff-icon-button>
-    <fff-sheet
-      placement="bottom"
-      id="filter-sheet"
-      heading="필터"
-      .primaryAction=${showResultsAction}
-      .secondaryAction=${resetAction}
-    >
-      <fff-form aria-label="필터">
-        <fff-form-fieldset aria-label="필터" gap="6">
-          <fff-menu-item-switch
-            size="medium"
-            icon=${ICON_NAMES.DATE}
-            label="즉시 예약"
-            value="instant"
-            description="호스트 승인을 기다릴 필요 없이 예약할 수 있는 숙소"
-          ></fff-menu-item-switch>
-          <fff-form-field label="예산">
-            <fff-radio-group
-              name="budget"
-              .options=${[
-                { value: '50000', label: '50,000원 미만' },
-                { value: '100000', label: '100,000원 미만' },
-                { value: '150000', label: '150,000원 미만' },
-              ]}
-            ></fff-radio-group>
-          </fff-form-field>
-          <fff-form-field label="평수">
-            <fff-toggle-button-group
-              .options=${[
-                { value: '10', label: '10평 미만' },
-                { value: '20', label: '20평' },
-                { value: '30', label: '30평' },
-              ]}
-            ></fff-toggle-button-group>
-          </fff-form-field>
-          <fff-form-field
-            label="접근성 편의"
-            description="호스트가 제공하고 에어비앤비에서 검토한 정보입니다."
-          >
-            <fff-checkbox-group
-              .options=${[
-                { value: 'no-stairs', label: '게스트 출입구에 계단이나 문턱 없음' },
-                { value: 'entrance-width', label: '너비 81cm 이상의 게스트 출입구' },
-                { value: 'parking', label: '휠체어 접근 가능 주차 공간' },
-              ]}
-            ></fff-checkbox-group>
-          </fff-form-field>
-        </fff-form-fieldset>
-      </fff-form>
     </fff-sheet>
   `
 }

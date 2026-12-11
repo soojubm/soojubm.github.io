@@ -67,6 +67,10 @@ const componentFeatures: ComponentFeatureItem[] = [
     heading: 'Interactive - selection',
     description: '옵션을 고르거나 켜고 끕니다.',
   },
+  {
+    heading: 'Groupable',
+    description: '서로 관련된 명령이나 옵션이 여럿일 때 묶어 씁니다.',
+  },
 ]
 
 const notificationOptions: MenuOptionItem[] = [
@@ -184,12 +188,6 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-guide>
-      <fff-content-section
-        heading-level="3"
-        heading="언제 사용하나요"
-        description="사용자가 연 목록에서 대상에 할 명령을 고르거나 옵션을 바꿀 때 사용합니다. 값을 고르는 드롭다운은 Select를, 행 안의 컨트롤로 조작하는 목록은 List Item을 씁니다."
-      ></fff-content-section>
-
       <fff-content-section
         heading-level="3"
         heading="접근성"

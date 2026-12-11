@@ -9,6 +9,7 @@ import type { ActionConfig } from '@/types'
 
 import '@/components/domains/component/component-notice'
 import '@/components/domains/ui-placeholder'
+import { ICON_NAMES } from '@/components/common'
 import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
 const relatedComponents: ComponentRelatedItemData[] = [
@@ -39,6 +40,11 @@ const formProps: ComponentPropItemData[] = [
 
 const primaryAction: ActionConfig = {
   label: '저장',
+  onClick: () => {},
+}
+
+const showResultsAction: ActionConfig = {
+  label: '숙소 25개 표시',
   onClick: () => {},
 }
 
@@ -126,6 +132,51 @@ const main = html`
         ${renderSlot('slot: default — 필드 묶음')}
       </fff-form>
     </fff-component-anatomy>
+
+    <fff-component-section heading="Filter">
+      <fff-form aria-label="필터" .primaryAction=${showResultsAction}>
+        <fff-form-fieldset aria-label="필터" gap="6">
+          <fff-menu-item-switch
+            size="medium"
+            icon=${ICON_NAMES.DATE}
+            label="즉시 예약"
+            value="instant"
+            description="호스트 승인을 기다릴 필요 없이 예약할 수 있는 숙소"
+          ></fff-menu-item-switch>
+          <fff-form-field label="예산">
+            <fff-radio-group
+              name="budget"
+              .options=${[
+                { value: '50000', label: '50,000원 미만' },
+                { value: '100000', label: '100,000원 미만' },
+                { value: '150000', label: '150,000원 미만' },
+              ]}
+            ></fff-radio-group>
+          </fff-form-field>
+          <fff-form-field label="평수">
+            <fff-toggle-button-group
+              .options=${[
+                { value: '10', label: '10평 미만' },
+                { value: '20', label: '20평' },
+                { value: '30', label: '30평' },
+              ]}
+            ></fff-toggle-button-group>
+          </fff-form-field>
+          <fff-form-field
+            label="접근성 편의"
+            description="호스트가 제공하고 에어비앤비에서 검토한 정보입니다."
+          >
+            <fff-checkbox-group
+              .options=${[
+                { value: 'no-stairs', label: '게스트 출입구에 계단이나 문턱 없음' },
+                { value: 'entrance-width', label: '너비 81cm 이상의 게스트 출입구' },
+                { value: 'parking', label: '휠체어 접근 가능 주차 공간' },
+              ]}
+            ></fff-checkbox-group>
+          </fff-form-field>
+        </fff-form-fieldset>
+      </fff-form>
+    </fff-component-section>
 
     <fff-component-section heading="제출과 검증">
       <fff-component-notice variant="todo" heading="제출 흐름과 필드 검증 연결을 만들지 않았다">

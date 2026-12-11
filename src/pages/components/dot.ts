@@ -3,6 +3,7 @@ import { html } from 'lit'
 import type { AvatarSize } from '@/components/common/avatar/avatar'
 import type { ChartLegendItem } from '@/components/domains/chart/chart-legend'
 import type {
+  ComponentFeatureItem,
   ComponentPropItemData,
   ComponentRelatedItemData,
 } from '@/components/domains/component'
@@ -22,6 +23,13 @@ const relatedComponents: ComponentRelatedItemData[] = [
 ]
 
 const componentProps: ComponentPropItemData[] = [...componentPropsOf('fff-dot')]
+
+const componentFeatures: ComponentFeatureItem[] = [
+  {
+    heading: 'Stateful',
+    description: '접속 여부나 새 소식처럼 대상의 지금 상태를 나타냅니다.',
+  },
+]
 
 const tones = Object.keys(dotToneColors) as DotTone[]
 
@@ -94,6 +102,8 @@ const main = html`
     <fff-component-props .props=${componentProps}></fff-component-props>
 
     <fff-component-tokens .elements=${['fff-dot']}></fff-component-tokens>
+
+    <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-section
       .props=${statusDotProps}

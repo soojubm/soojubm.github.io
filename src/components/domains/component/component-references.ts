@@ -17,6 +17,7 @@ export class ComponentReferences extends LitElement {
   static styles = css`
     :host {
       display: block;
+      padding-bottom: var(--space-section);
     }
 
     .references-body {
@@ -29,13 +30,6 @@ export class ComponentReferences extends LitElement {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-1) var(--space-4);
-    }
-
-    .component-references {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-      padding: var(--space-section) 0;
     }
   `
   @property({ type: String }) heading = 'References'

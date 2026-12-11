@@ -187,10 +187,7 @@ const renderBadge = (badge?: string) => {
   if (!badge) return nothing
 
   return html`
-    <fff-tag slot="badge">
-      <span aria-hidden="true">🔥</span>
-      ${badge}
-    </fff-tag>
+    <fff-most-popular-tag slot="badge">${badge}</fff-most-popular-tag>
   `
 }
 

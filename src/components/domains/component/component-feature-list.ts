@@ -3,6 +3,7 @@ import { customElement, property } from 'lit/decorators.js'
 
 import '@/components/common'
 import { ICON_NAMES } from '@/components/common'
+import '@/components/domains/component/figure-card'
 
 export interface ComponentFeatureItem {
   heading: string
@@ -36,8 +37,12 @@ export class ComponentFeatureList extends LitElement {
       display: block;
     }
 
-    fff-feature-group {
+    fff-grid {
       margin-top: var(--space-section);
+    }
+
+    fff-text[slot='tags'] {
+      font-family: var(--font-family-code);
     }
   `
   @property({ attribute: false }) features: ComponentFeatureItem[] = []
@@ -46,19 +51,21 @@ export class ComponentFeatureList extends LitElement {
     if (!this.features.length) return nothing
 
     return html`
-      <fff-feature-group columns="3">
+      <fff-grid columns="3" gap="8">
         ${this.features.map(
           feature => html`
-            <fff-feature
-              heading=${feature.heading}
-              description=${feature.description}
-              icon=${FEATURE_ICONS[feature.heading] ?? ICON_NAMES.INFO}
-            >
+            <fff-figure-card description=${feature.description}>
+              <fff-icon
+                slot="figure"
+                size="large"
+                name=${FEATURE_ICONS[feature.heading] ?? ICON_NAMES.INFO}
+              ></fff-icon>
+              <fff-text slot="tags" as="h3" size="14">${feature.heading}</fff-text>
               ${this.renderRules(feature.rules)}
-            </fff-feature>
+            </fff-figure-card>
           `,
         )}
-      </fff-feature-group>
+      </fff-grid>
     `
   }
 

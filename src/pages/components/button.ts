@@ -240,6 +240,12 @@ const main = html`
         <fff-social-auth-button provider="google"></fff-social-auth-button>
         <fff-social-auth-button provider="apple"></fff-social-auth-button>
       </fff-flex>
+      <fff-separator></fff-separator>
+      <fff-flex gap="2">
+        <fff-social-auth-button provider="facebook" compact></fff-social-auth-button>
+        <fff-social-auth-button provider="google" compact></fff-social-auth-button>
+        <fff-social-auth-button provider="apple" compact></fff-social-auth-button>
+      </fff-flex>
     </fff-component-section>
 
     <fff-table

@@ -227,10 +227,7 @@ const main = html`
         <article aria-setsize="3" aria-posinset="1">
           <fff-flex direction="column" gap="3">
             <fff-flex as="header" direction="column" gap="3">
-              <fff-tag>
-                <span aria-hidden="true">🔥</span>
-                Most Popular
-              </fff-tag>
+              <fff-most-popular-tag></fff-most-popular-tag>
               <fff-user-item
                 size="medium"
                 icon=${ICON_NAMES.USER}

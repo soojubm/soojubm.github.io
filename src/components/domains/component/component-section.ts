@@ -71,6 +71,7 @@ export class ComponentSection extends LitElement {
     if (!this.props.length) return nothing
 
     return html`
+      <fff-separator></fff-separator>
       <fff-component-props flush .props=${this.props}></fff-component-props>
     `
   }

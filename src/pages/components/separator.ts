@@ -22,7 +22,7 @@ const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Structural',
     description:
-      '정보와 정보 사이에 경계를 세워, 복잡한 화면을 논리적인 단위로 나누고 구조화합니다.',
+      '정보와 정보 사이에 경계를 세워, 복잡한 화면을 논리적인 단위로 나눕니다. 같은 맥락 안에서는 선 없이 간격으로만 구분합니다.',
   },
 ]
 

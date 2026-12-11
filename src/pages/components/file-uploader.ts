@@ -91,11 +91,6 @@ const attachmentListProps: ComponentPropItemData[] = [
   { name: 'retry', type: 'CustomEvent', kind: 'event' },
 ]
 
-const dropAreaSectionProps: ComponentPropItemData[] = [
-  ...componentPropsOf('fff-drop-area'),
-  { name: 'change', type: 'CustomEvent detail: files', kind: 'event' },
-]
-
 const main = html`
   <fff-main>
     <fff-page-header
@@ -145,7 +140,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
-      .props=${dropAreaSectionProps}
+      .props=${dropAreaProps}
       heading="Drag and Drop Area"
       description="파일을 끌어다 놓아 첨부하는 영역입니다. 끌어다 놓기 어려운 환경에서는 영역을 눌러 고릅니다."
     >
@@ -157,9 +152,6 @@ const main = html`
       ></fff-drop-area>
       <div aria-live="polite"></div>
     </fff-component-section>
-
-    <fff-component-props .props=${dropAreaProps}></fff-component-props>
-
     <fff-component-related .items=${relatedComponents}></fff-component-related>
 
     <fff-component-references .items=${componentReferences}></fff-component-references>

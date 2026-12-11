@@ -95,8 +95,6 @@ export const componentPropsStyles = [
       gap: var(--space-3);
     }
     .component-props {
-      background-color: var(--background-subtle-color);
-      --surface-border: var(--border-transparent);
       --component-content-padding-block: var(--space-6);
     }
     .component-props-list {
@@ -106,6 +104,7 @@ export const componentPropsStyles = [
     }
     :host([flush]) .component-props {
       --component-content-margin: 0;
+      --surface-border: var(--border-transparent);
       --surface-border-radius: 0;
       width: 100%;
       margin: 0;

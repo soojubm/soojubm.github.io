@@ -39,11 +39,14 @@ const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Representative',
     description:
-      '콘텐츠의 성격을 대표하는 미리보기 이미지를 보여 줍니다. 무엇에 대한 콘텐츠인지 한눈에 알아볼 수 있어야 합니다. 이미지를 불러오지 못해도 자리를 지켜 주변이 흔들리지 않고, alt 텍스트를 반드시 제공합니다.',
+      '콘텐츠의 성격을 대표하는 미리보기 이미지를 보여 줍니다. 무엇에 대한 콘텐츠인지 한눈에 알아볼 수 있어야 합니다.',
+  },
+  {
+    heading: 'Interactive - action',
+    description:
+      '대표 이미지를 눌러 상세 페이지로 이동하거나, 이미지를 크게 보며 상세 정보를 확인합니다.',
   },
 ]
-
-const imageCaptionProps = componentPropsOf('fff-image')
 
 const main = html`
   <fff-main>
@@ -84,16 +87,7 @@ const main = html`
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
-    <fff-component-guide>
-      <fff-text-list
-        .texts=${[
-          '장식 목적으로 반복해 쓰지 않는다. 장식 이미지가 늘어날수록 콘텐츠를 대표하는 이미지가 묻혀, 사용자가 무엇에 대한 콘텐츠인지 알아보기 어렵다.',
-        ]}
-      ></fff-text-list>
-    </fff-component-guide>
-
     <fff-component-section
-      .props=${imageCaptionProps}
       heading="Caption"
       description="이미지 아래에 짧은 설명을 덧붙입니다. 출처나 촬영 정보처럼 이미지를 보조하는 내용만 넣고, 본문으로 읽을 텍스트는 넣지 않습니다."
     >

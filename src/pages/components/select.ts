@@ -48,6 +48,11 @@ const componentFeatures: ComponentFeatureItem[] = [
     description:
       '여러 옵션 중 하나만 선택할 수 있으며, 선택된 값은 트리거에 보입니다. 옵션을 고르면 목록이 닫히고 값이 바로 반영됩니다.',
   },
+  {
+    heading: 'Disclosure',
+    description:
+      '선택지를 접어 두었다가 누르면 펼칩니다. 좁은 자리에도 둘 수 있지만, 열기 전에는 어떤 선택지가 있는지 보이지 않습니다.',
+  },
 ]
 
 const sortSelectorProps = componentPropsOf('fff-sort-selector')
@@ -151,11 +156,17 @@ const main = html`
         </fff-grid>
       </fff-content-section>
 
-      <fff-text-block
-        level="3"
+      <fff-content-section
+        heading-level="3"
         heading="좁은 화면에서는 어떻게 보이나요"
         description="좁은 화면에서는 목록이 화면 아래의 bottom sheet로 열립니다."
-      ></fff-text-block>
+      >
+        <fff-surface radius="large">
+          <fff-flex justify-content="center">
+            <fff-bottom-sheet-preview></fff-bottom-sheet-preview>
+          </fff-flex>
+        </fff-surface>
+      </fff-content-section>
 
       <fff-content-section
         heading-level="3"

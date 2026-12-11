@@ -135,7 +135,7 @@ const main = html`
     <fff-component-section
       .props=${headingsProps}
       heading="Headings"
-      description="level 5는 그룹 라벨용으로 보조 색을 갖습니다."
+      description="level 5는 메뉴나 사이드바처럼 여러 항목을 묶는 이름에 씁니다. 글을 여는 제목은 level 4까지 씁니다."
     >
       <fff-flex direction="column" gap="3">
         <fff-heading level="1">페이지 레벨의 타이틀</fff-heading>
@@ -149,7 +149,7 @@ const main = html`
     <fff-component-section
       .props=${textBlockProps}
       heading="Text Block"
-      description="제목 바로 아래 설명이 붙는 한 쌍을 놓습니다. 아래에 본문이 이어지거나 제목 줄에 동작이 필요하면 Content Section을 씁니다. 문서 안에서 깊어질수록 제목이 작아져 위계가 드러납니다."
+      description="제목과 설명을 한 쌍으로 묶습니다. 본문이 이어지거나 동작이 필요하면 Content Section을 씁니다."
     >
       <fff-flex direction="column" gap="6">
         <fff-text-block

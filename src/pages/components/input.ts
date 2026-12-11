@@ -62,12 +62,6 @@ const searchFieldProps: ComponentPropItemData[] = [
   { name: 'input', type: 'CustomEvent detail: value', kind: 'event' },
 ]
 
-const newsletterFieldProps: ComponentPropItemData[] = [
-  ...componentPropsOf('fff-textfield'),
-  { name: 'input', type: 'CustomEvent detail: value', kind: 'event' },
-  { name: 'validation-change', type: 'CustomEvent detail: valid', kind: 'event' },
-]
-
 const main = html`
   <fff-main>
     <fff-page-header
@@ -209,7 +203,7 @@ const main = html`
       </fff-flex>
     </fff-component-section>
 
-    <fff-component-section .props=${newsletterFieldProps} heading="NewsletterField">
+    <fff-component-section heading="NewsletterField">
       <fff-form aria-label="뉴스레터 구독">
         <fff-textfield type="email" placeholder="Enter Your Email..">
           <fff-icon slot="leading" name="letter"></fff-icon>

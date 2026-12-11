@@ -33,15 +33,9 @@ const gridProps: ComponentPropItemData[] = [
   { name: 'slot: default', type: 'HTMLElement', optional: true },
 ]
 
-const iconHeaderProps = componentPropsOf('fff-content-section')
-
 const contentSectionListProps = componentPropsOf('fff-content-section-list')
 
 const heroProps = componentPropsOf('fff-hero-section')
-
-const flexSectionProps = componentPropsOf('fff-flex')
-
-const gridSectionProps = componentPropsOf('fff-grid')
 
 const main = html`
   <fff-main>
@@ -67,7 +61,6 @@ const main = html`
     <fff-component-props .props=${contentSectionProps}></fff-component-props>
 
     <fff-component-section
-      .props=${iconHeaderProps}
       heading="아이콘 헤더"
       description="설정 화면처럼 아이콘으로 구획을 찾는 곳에서 씁니다. 헤더를 제목 태그로 감싸야 보조기술 사용자가 구획 단위로 건너뛸 수 있습니다."
     >
@@ -129,22 +122,20 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
-      .props=${flexSectionProps}
+      .props=${flexProps}
       heading="Flex"
       description="배치만 맡는 유틸리티 컴포넌트입니다. 자식을 가로나 세로 한 줄로 놓습니다."
     >
       <fff-flex-preview></fff-flex-preview>
     </fff-component-section>
-    <fff-component-props .props=${flexProps}></fff-component-props>
 
     <fff-component-section
-      .props=${gridSectionProps}
+      .props=${gridProps}
       heading="Grid"
       description="배치만 맡는 유틸리티 컴포넌트입니다. 반복되는 항목을 열 단위로 놓습니다."
     >
       <fff-grid-preview></fff-grid-preview>
     </fff-component-section>
-    <fff-component-props .props=${gridProps}></fff-component-props>
 
     <fff-component-related .items=${relatedComponents}></fff-component-related>
 

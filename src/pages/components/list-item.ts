@@ -66,6 +66,10 @@ const componentFeatures: ComponentFeatureItem[] = [
     description:
       '반복되는 행의 구조를 하나로 고정합니다. 상호작용 없이 레이아웃만 맡는 표현 전용 행입니다.',
   },
+  {
+    heading: 'Groupable',
+    description: '같은 성격의 행이 여럿일 때 하나의 목록으로 묶어 씁니다.',
+  },
 ]
 
 // 보정 전은 list-item의 보정을 거치지 않은 같은 구조를 직접 그려 보여 준다.

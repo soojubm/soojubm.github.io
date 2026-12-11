@@ -24,11 +24,17 @@ const componentFeatures: ComponentFeatureItem[] = [
     description:
       '누르거나 지우는 상호작용이 없는 읽기 전용 정보입니다. 사용자는 화면을 훑는 것만으로 상태·긴급도 같은 부가 정보를 알아봅니다.',
   },
+  {
+    heading: 'Groupable',
+    description: '하나의 대상을 여러 갈래로 부연할 때 묶어 씁니다.',
+  },
+  {
+    heading: 'Stateful',
+    description: '검토 중·완료처럼 대상의 지금 상태를 나타냅니다.',
+  },
 ]
 
 const tones = Object.keys(tagToneStyles)
-
-const mostPopularTagProps = componentPropsOf('fff-tag')
 
 const keywordTagGroupProps = componentPropsOf('fff-keyword-tag-group')
 
@@ -95,14 +101,10 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-section
-      .props=${mostPopularTagProps}
       heading="MostPopularTag"
-      description="구체 레벨. 가장 인기있는 태그"
+      description="여러 항목 가운데 가장 인기 있는 하나를 알립니다."
     >
-      <fff-tag>
-        <span aria-hidden="true">🔥</span>
-        Most Popular
-      </fff-tag>
+      <fff-most-popular-tag></fff-most-popular-tag>
     </fff-component-section>
 
     <fff-component-section .props=${keywordTagGroupProps} heading="KeywordTagGroup" description="">

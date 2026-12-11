@@ -32,18 +32,10 @@ const main = html`
     ></fff-page-header>
 
     <fff-component-example>
-      <fff-button-group>
-        <fff-button variant="primary" disabled>
-          <fff-spinner label="저장 중"></fff-spinner>
-          저장
-        </fff-button>
-        <fff-button disabled>
-          <fff-spinner label="불러오는 중"></fff-spinner>
-          불러오기
-        </fff-button>
-      </fff-button-group>
-      <fff-separator level="section"></fff-separator>
-      <fff-spinner variant="section" label="불러오는 중"></fff-spinner>
+      <fff-flex gap="8" align-items="center">
+        <fff-spinner></fff-spinner>
+        <fff-spinner variant="section" label="불러오는 중"></fff-spinner>
+      </fff-flex>
     </fff-component-example>
 
     <fff-component-props .props=${componentProps}></fff-component-props>

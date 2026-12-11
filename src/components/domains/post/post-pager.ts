@@ -13,6 +13,7 @@ export class PostPager extends LitElement {
   static styles = css`
     :host {
       display: block;
+      padding-top: var(--space-section);
     }
   `
   @property({ attribute: false }) previous?: PostPagerItem

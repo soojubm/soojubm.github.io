@@ -119,20 +119,6 @@ export const SITEMAP_SECTIONS: SitemapSection[] = [
       },
       {
         type: 'group',
-        id: 'overlays',
-        title: 'Overlays',
-        icon: ICON_NAMES.COMMENT,
-        items: [
-          { id: 'tooltip', name: 'Tooltip' },
-          { id: 'popover', name: 'Popover', badge: 'pattern' },
-          { id: 'select', name: 'Select' },
-          { id: 'sheet', name: 'Sheet', badge: 'pattern' },
-          { id: 'dialog', name: 'Dialog' },
-          { id: 'toast', name: 'Toast' },
-        ],
-      },
-      {
-        type: 'group',
         id: 'actions',
         title: 'Actions',
         icon: ICON_NAMES.MOUSE_BUTTON,
@@ -170,6 +156,20 @@ export const SITEMAP_SECTIONS: SitemapSection[] = [
           { id: 'input', name: 'Input' },
           { id: 'textarea', name: 'Textarea' },
           { id: 'file-uploader', name: 'File Uploader' },
+        ],
+      },
+      {
+        type: 'group',
+        id: 'overlays',
+        title: 'Overlays',
+        icon: ICON_NAMES.COMMENT,
+        items: [
+          { id: 'tooltip', name: 'Tooltip' },
+          { id: 'popover', name: 'Popover', badge: 'pattern' },
+          { id: 'select', name: 'Select' },
+          { id: 'sheet', name: 'Sheet', badge: 'pattern' },
+          { id: 'dialog', name: 'Dialog' },
+          { id: 'toast', name: 'Toast' },
         ],
       },
       {

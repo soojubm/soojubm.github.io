@@ -1,6 +1,7 @@
 import { html } from 'lit'
 
 import type {
+  ComponentFeatureItem,
   ComponentPropItemData,
   ComponentRelatedItemData,
 } from '@/components/domains/component'
@@ -22,6 +23,23 @@ const relatedComponents: ComponentRelatedItemData[] = [
 ]
 
 const componentProps: ComponentPropItemData[] = [...componentPropsOf('fff-avatar')]
+
+const componentFeatures: ComponentFeatureItem[] = [
+  {
+    heading: 'Representative',
+    description:
+      '사용자·브랜드·객체를 시각적으로 대변합니다. 이미지를 불러오지 못해도 대체 표현으로 정체성을 유지합니다.',
+  },
+  {
+    heading: 'Stateful',
+    description:
+      '접속 여부처럼 대상의 지금 상태를 함께 나타냅니다. 식별 정보에 상태 메타 데이터를 결합하면 하나의 독립된 정보 노출 단위로도 기능합니다.',
+  },
+  {
+    heading: 'Groupable',
+    description: '하나의 대상에 여럿이 함께할 때 묶어 씁니다.',
+  },
+]
 
 const groupAvatars: AvatarItem[] = [
   { name: '수줍이', src: '/src/images/soojubm.png' },
@@ -171,32 +189,7 @@ const main = html`
       </fff-token-group>
     </fff-component-tokens>
 
-    <fff-grid columns="3" gap="8" style="margin-top: var(--space-section)">
-      <fff-figure-card
-        description="사용자·브랜드·객체를 시각적으로 대변합니다. 이미지를 불러오지 못해도 대체 표현으로 정체성을 유지합니다."
-      >
-        <fff-icon slot="figure" size="large" name=${ICON_NAMES.REPRESENTATIVE}></fff-icon>
-        <fff-text slot="tags" size="14" style="font-family: var(--font-family-code)">
-          Representative
-        </fff-text>
-      </fff-figure-card>
-
-      <fff-figure-card
-        description="접속 여부처럼 대상의 지금 상태를 함께 나타냅니다. 식별 정보에 상태 메타 데이터를 결합하면 하나의 독립된 정보 노출 단위로도 기능합니다."
-      >
-        <fff-icon slot="figure" size="large" name=${ICON_NAMES.STATEFUL}></fff-icon>
-        <fff-text slot="tags" size="14" style="font-family: var(--font-family-code)">
-          Stateful
-        </fff-text>
-      </fff-figure-card>
-
-      <fff-figure-card description="하나의 대상에 여럿이 함께할 때 묶어 씁니다.">
-        <fff-icon slot="figure" size="large" name=${ICON_NAMES.GROUPABLE}></fff-icon>
-        <fff-text slot="tags" size="14" style="font-family: var(--font-family-code)">
-          Groupable
-        </fff-text>
-      </fff-figure-card>
-    </fff-grid>
+    <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-section
       heading="UserAvatar"
