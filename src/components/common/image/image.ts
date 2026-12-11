@@ -2,7 +2,7 @@ import { LitElement, html, css, nothing, unsafeCSS } from 'lit'
 import { customElement, property, state } from 'lit/decorators.js'
 
 import '@/components/common/text/semantics/caption'
-import { focusRingStyles, resetStyles } from '@/stylesheets/shared.styles'
+import { resetStyles } from '@/stylesheets/shared.styles'
 import { buildAttributeRules, type AttributeTokens } from '@/utils'
 
 export type ImageRatio = '1:1' | '16:9' | '4:3' | 'full'
@@ -42,9 +42,6 @@ export class Image extends LitElement {
       a:hover .image-wrapper {
         --image-border: var(--border);
       }
-      /* a:focus-visible {
-      ${focusRingStyles}
-    } */
 
       .image-wrapper {
         width: 100%;

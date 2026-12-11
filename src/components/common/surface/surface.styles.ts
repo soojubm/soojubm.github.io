@@ -1,7 +1,7 @@
 import { css, unsafeCSS } from 'lit'
 
 import { MEDIA } from '@/constants'
-import { buildAttributeRules, type AttributeTokens } from '@/utils'
+import { buildAttributeRules, buildDeclarations, type AttributeTokens } from '@/utils'
 
 export type SurfaceVariant = 'ghost' | 'paper' | 'outlined' | 'filled' | 'elevated'
 export type SurfaceRadius = 'default' | 'large'
@@ -36,31 +36,13 @@ const surfaceVariants: Record<SurfaceVariant, Record<string, string>> = {
 }
 
 /** filled variant의 선언. variant 속성 없이 자기 요소에 직접 면을 쓰는 컴포넌트가 가져다 쓴다. */
-export const surfaceFilledStyles = css`
-  ${unsafeCSS(
-    Object.entries(surfaceFilledTokens)
-      .map(([name, value]) => `${name}: ${value};`)
-      .join(' '),
-  )}
-`
+export const surfaceFilledStyles = unsafeCSS(buildDeclarations(surfaceFilledTokens))
 
 /** ghost variant의 선언. variant 속성 없이 자기 요소에 직접 면을 쓰는 컴포넌트가 가져다 쓴다. */
-export const surfaceGhostStyles = css`
-  ${unsafeCSS(
-    Object.entries(surfaceVariants.ghost)
-      .map(([name, value]) => `${name}: ${value};`)
-      .join(' '),
-  )}
-`
+export const surfaceGhostStyles = unsafeCSS(buildDeclarations(surfaceVariants.ghost))
 
 /** elevated variant의 선언. variant 속성 없이 자기 요소에 직접 면을 쓰는 컴포넌트가 가져다 쓴다. */
-export const surfaceElevatedStyles = css`
-  ${unsafeCSS(
-    Object.entries(surfaceElevatedTokens)
-      .map(([name, value]) => `${name}: ${value};`)
-      .join(' '),
-  )}
-`
+export const surfaceElevatedStyles = unsafeCSS(buildDeclarations(surfaceElevatedTokens))
 
 /**
  * surface 면 선언. 면을 맡을 선택자는 사용부가 정한다.
@@ -97,13 +79,9 @@ const surfaceRadiusTokens: AttributeTokens<SurfaceRadius> = {
   large: { '--surface-border-radius': 'var(--border-radius-large)' },
 }
 
-const surfaceRadiusStyles = css`
-  ${unsafeCSS(buildAttributeRules('radius', surfaceRadiusTokens))};
-`
+const surfaceRadiusStyles = unsafeCSS(buildAttributeRules('radius', surfaceRadiusTokens))
 
-const surfaceVariantStyles = css`
-  ${unsafeCSS(buildAttributeRules('variant', surfaceVariants))};
-`
+const surfaceVariantStyles = unsafeCSS(buildAttributeRules('variant', surfaceVariants))
 
 /**
  * 면을 페이지 좌우 여백 밖 화면 가장자리까지 넓히고 좌우 테두리·radius를 걷는 선언.
@@ -146,9 +124,7 @@ const surfaceBleedTokens: AttributeTokens<Extract<SurfaceBleed, 'full'>> = {
  * 너비를 늘리지 않고 그림자와 clip-path로 면만 번지게 하므로 가로 스크롤이 생기지 않는다.
  * 위아래 여백은 구획 간격 토큰으로 정해지고, radius·테두리는 걷는다. variant가 정한 값을 덮어쓰므로 뒤에 둔다.
  */
-const surfaceBleedFullStyles = css`
-  ${unsafeCSS(buildAttributeRules('bleed', surfaceBleedTokens))}
-`
+const surfaceBleedFullStyles = unsafeCSS(buildAttributeRules('bleed', surfaceBleedTokens))
 
 /** 제목이 들어간 면은 text-block 아래에 마진을 조금 더 준다. padding은 사용처가 --surface-padding으로 정하므로 건드리지 않는다. */
 const surfaceTextBlockStyles = css`
