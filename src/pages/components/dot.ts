@@ -22,7 +22,7 @@ const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'avatar.html', label: 'Avatar' },
 ]
 
-const componentProps: ComponentPropItemData[] = [...componentPropsOf('fff-dot')]
+const componentProps = componentPropsOf('fff-dot')
 
 const componentFeatures: ComponentFeatureItem[] = [
   {

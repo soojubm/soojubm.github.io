@@ -1,10 +1,6 @@
 import { html } from 'lit'
 
-import type {
-  ComponentFeatureItem,
-  ComponentPropItemData,
-  ComponentRelatedItemData,
-} from '@/components/domains/component'
+import type { ComponentFeatureItem, ComponentRelatedItemData } from '@/components/domains/component'
 
 import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
@@ -13,7 +9,7 @@ const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'step.html', label: 'Step' },
 ]
 
-const componentProps: ComponentPropItemData[] = [...componentPropsOf('fff-spinner')]
+const componentProps = componentPropsOf('fff-spinner')
 
 const componentFeatures: ComponentFeatureItem[] = [
   {

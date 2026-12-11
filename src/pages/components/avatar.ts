@@ -1,10 +1,6 @@
 import { html } from 'lit'
 
-import type {
-  ComponentFeatureItem,
-  ComponentPropItemData,
-  ComponentRelatedItemData,
-} from '@/components/domains/component'
+import type { ComponentFeatureItem, ComponentRelatedItemData } from '@/components/domains/component'
 
 import {
   AVATAR_SHAPES,
@@ -22,7 +18,7 @@ const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'dot.html', label: 'Dot' },
 ]
 
-const componentProps: ComponentPropItemData[] = [...componentPropsOf('fff-avatar')]
+const componentProps = componentPropsOf('fff-avatar')
 
 const componentFeatures: ComponentFeatureItem[] = [
   {

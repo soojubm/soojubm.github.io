@@ -51,7 +51,6 @@ export class ComponentProps extends LitElement {
   render() {
     return html`
       <section class="component-props component-content-frame">
-        <div hidden><fff-text as="h2">Props</fff-text></div>
         <fff-component-collapse>
           <div class="component-props-list">
             ${this.props.map(prop => this.renderPropItem(prop))}

@@ -1,11 +1,7 @@
 import '@/components/common'
 import { html } from 'lit'
 
-import type {
-  ComponentFeatureItem,
-  ComponentPropItemData,
-  ComponentRelatedItemData,
-} from '@/components/domains/component'
+import type { ComponentFeatureItem, ComponentRelatedItemData } from '@/components/domains/component'
 
 import { ICON_NAMES, type TableColumn } from '@/components/common'
 import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
@@ -16,7 +12,7 @@ const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'surface.html', label: 'Surface' },
 ]
 
-const componentProps: ComponentPropItemData[] = [...componentPropsOf('fff-table')]
+const componentProps = componentPropsOf('fff-table')
 
 const componentFeatures: ComponentFeatureItem[] = [
   {

@@ -2,7 +2,6 @@ import { html } from 'lit'
 
 import type {
   ComponentFeatureItem,
-  ComponentPropItemData,
   ComponentReferenceItemData,
   ComponentRelatedItemData,
 } from '@/components/domains/component'
@@ -55,7 +54,7 @@ const componentReferences: ComponentReferenceItemData[] = [
   },
 ]
 
-const componentProps: ComponentPropItemData[] = [...componentPropsOf('fff-surface')]
+const componentProps = componentPropsOf('fff-surface')
 
 const componentFeatures: ComponentFeatureItem[] = [
   {

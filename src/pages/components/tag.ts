@@ -1,10 +1,6 @@
 import { html } from 'lit'
 
-import type {
-  ComponentFeatureItem,
-  ComponentPropItemData,
-  ComponentRelatedItemData,
-} from '@/components/domains/component'
+import type { ComponentFeatureItem, ComponentRelatedItemData } from '@/components/domains/component'
 
 import { ICON_NAMES } from '@/components/common'
 import { tagToneStyles } from '@/components/common/tag/tag.styles'
@@ -16,7 +12,7 @@ const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'button.html', label: 'Button' },
 ]
 
-const componentProps: ComponentPropItemData[] = [...componentPropsOf('fff-tag')]
+const componentProps = componentPropsOf('fff-tag')
 
 const componentFeatures: ComponentFeatureItem[] = [
   {

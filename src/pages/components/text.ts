@@ -34,7 +34,7 @@ const componentReferences: ComponentReferenceItemData[] = [
   },
 ]
 
-const componentProps: ComponentPropItemData[] = [...componentPropsOf('fff-text')]
+const componentProps = componentPropsOf('fff-text')
 
 const componentFeatures: ComponentFeatureItem[] = []
 

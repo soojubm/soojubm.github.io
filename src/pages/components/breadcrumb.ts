@@ -1,11 +1,7 @@
 import { html } from 'lit'
 
 import type { BreadcrumbItem } from '@/components/common'
-import type {
-  ComponentFeatureItem,
-  ComponentPropItemData,
-  ComponentRelatedItemData,
-} from '@/components/domains/component'
+import type { ComponentFeatureItem, ComponentRelatedItemData } from '@/components/domains/component'
 
 import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
@@ -14,7 +10,7 @@ const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'top-bar.html', label: 'Top Bar' },
 ]
 
-const componentProps: ComponentPropItemData[] = [...componentPropsOf('fff-breadcrumb')]
+const componentProps = componentPropsOf('fff-breadcrumb')
 
 const componentFeatures: ComponentFeatureItem[] = []
 

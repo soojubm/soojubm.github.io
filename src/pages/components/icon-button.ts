@@ -15,7 +15,7 @@ const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'content.html?tab=iconography', label: 'Iconography' },
 ]
 
-const componentProps: ComponentPropItemData[] = [...componentPropsOf('fff-icon-button')]
+const componentProps = componentPropsOf('fff-icon-button')
 
 const componentFeatures: ComponentFeatureItem[] = [
   {

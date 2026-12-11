@@ -1,9 +1,6 @@
 import { html } from 'lit'
 
-import type {
-  ComponentPropItemData,
-  ComponentRelatedItemData,
-} from '@/components/domains/component'
+import type { ComponentRelatedItemData } from '@/components/domains/component'
 import type { StepItemData } from '@/components/indicators/step/step'
 
 import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
@@ -13,7 +10,7 @@ const relatedComponents: ComponentRelatedItemData[] = [
   { href: 'loading.html', label: 'Loading' },
 ]
 
-const componentProps: ComponentPropItemData[] = [...componentPropsOf('fff-step')]
+const componentProps = componentPropsOf('fff-step')
 
 const horizontalItems: StepItemData[] = [
   { label: '장바구니', active: true, ariaCurrent: 'step' },
