@@ -17,7 +17,6 @@ export const tabsStyles = css`
     --tablist-border-color: var(--border-base-color);
     --tablist-border-width: var(--border-width);
     --tablist-pill-indicator-background-color: var(--interaction-selected-background-color);
-    --tablist-pill-border: var(--border-transparent);
     --tablist-pill-indicator-border: var(--border-selected);
   }
 
@@ -51,17 +50,12 @@ export const tabsStyles = css`
   }
 
   /* ==========================================================
-     2) Pill 형태 (알약/배경 상자 스타일)
+     2) Pill 형태 (선택 탭 채움 스타일)
      ========================================================== */
   :host([variant='pill']) {
-    background-color: var(--background-subtle-color);
-    border: var(--tablist-pill-border);
-    border-radius: var(--border-radius);
-    padding: var(--space-1);
-
     & .indicator {
       height: var(--size-32);
-      top: var(--space-1);
+      top: 0;
       background-color: var(--tablist-pill-indicator-background-color);
       border: var(--tablist-pill-indicator-border);
       border-radius: var(--border-radius);
