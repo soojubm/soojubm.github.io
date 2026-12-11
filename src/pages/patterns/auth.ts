@@ -155,7 +155,7 @@ const main = html`
           description="${codeLength}자리 인증 코드를 입력해주세요."
         >
           <fff-form aria-label="이메일 인증">
-            <fff-flex aria-label="인증 코드" gap="2" stretch>
+            <fff-flex role="group" aria-label="인증 코드" gap="2" stretch>
               ${codeIndexes.map(
                 index => html`
                   <fff-textfield type="number" name="code${index}"></fff-textfield>

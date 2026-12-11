@@ -96,14 +96,4 @@ export class Flex extends LitElement {
     // eslint-disable-next-line lit/binding-positions, lit/no-invalid-html -- lit/static-html의 태그 자리 바인딩이라 정상이다.
     return html`<${tag} class="flex"><slot></slot></${tag}>`
   }
-
-  /** 기본 as="div"의 group role은 host attribute로 반영한다. */
-  protected willUpdate() {
-    if (this.as === 'div') {
-      this.setAttribute('role', 'group')
-      return
-    }
-
-    this.removeAttribute('role')
-  }
 }
