@@ -3,6 +3,7 @@ import { html } from 'lit'
 
 import { renderPage } from '@/components/layouts/base-layouts'
 
+import { cardPanel } from './pattern/card'
 import { collectionPanel } from './pattern/collection'
 import { commercePanel } from './pattern/commerce'
 import { conversationPanel } from './pattern/conversation'
@@ -29,10 +30,12 @@ const main = html`
           { value: 'collection', label: 'Collection' },
           { value: 'conversation', label: 'Conversation' },
           { value: 'commerce', label: 'Commerce' },
+          { value: 'card', label: 'Card' },
         ]}
       ></fff-tab-list>
 
       ${disclosurePanel} ${searchPanel} ${collectionPanel} ${conversationPanel} ${commercePanel}
+      ${cardPanel}
     </fff-page-body>
   </fff-main>
 `
