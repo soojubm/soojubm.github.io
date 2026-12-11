@@ -103,9 +103,10 @@ const main = html`
       </fff-tab-panel>
     </fff-flex>
 
-    <fff-component-props .props=${componentProps}></fff-component-props>
-
-    <fff-component-tokens .elements=${['fff-checkbox']}></fff-component-tokens>
+    <fff-component-props
+      .props=${componentProps}
+      .tokenElements=${['fff-checkbox']}
+    ></fff-component-props>
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 

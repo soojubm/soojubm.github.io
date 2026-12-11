@@ -1,9 +1,12 @@
-import { LitElement, html } from 'lit'
+import { LitElement, html, nothing } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
 import '@/components/common'
 import '@/components/domains/component/component-collapse'
 import { componentPropsStyles } from '@/components/domains/component/component.styles'
+import '@/components/domains/component/token-group'
+import '@/components/domains/component/token-item'
+import { hostTokenNames } from '@/components/domains/component/token-values'
 import { componentManifest, type ComponentTag } from '@/generated/component-manifest'
 
 export interface ComponentPropItemData {
@@ -40,6 +43,8 @@ export const subComponentPropsOf = (tag: ComponentTag, written: ComponentPropIte
 export class ComponentProps extends LitElement {
   static styles = componentPropsStyles
   @property({ attribute: false }) props: ComponentPropItemData[] = []
+  /** 공개 토큰을 prop 아래에 카드로 보여 줄 컴포넌트 태그. */
+  @property({ attribute: false }) tokenElements: string[] = []
   /** 다른 면 안에 담길 때 자기 틀의 여백과 모서리를 없앤다. */
   @property({ type: Boolean, reflect: true }) flush = false
 
@@ -52,7 +57,24 @@ export class ComponentProps extends LitElement {
             ${this.props.map(prop => this.renderPropItem(prop))}
           </div>
         </fff-component-collapse>
+        ${this.renderTokens()}
       </section>
+    `
+  }
+
+  private renderTokens() {
+    const items = this.tokenElements.flatMap(tagName =>
+      hostTokenNames(tagName).map(
+        name =>
+          html`
+            <fff-token-item element=${tagName} key=${name}></fff-token-item>
+          `,
+      ),
+    )
+    if (!items.length) return nothing
+
+    return html`
+      <fff-token-group aria-label="토큰">${items}</fff-token-group>
     `
   }
 

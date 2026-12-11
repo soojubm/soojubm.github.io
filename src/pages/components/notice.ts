@@ -73,9 +73,10 @@ const main = html`
       </fff-tab-panel>
     </fff-flex>
 
-    <fff-component-props .props=${componentProps}></fff-component-props>
-
-    <fff-component-tokens .elements=${['fff-notice']}></fff-component-tokens>
+    <fff-component-props
+      .props=${componentProps}
+      .tokenElements=${['fff-notice']}
+    ></fff-component-props>
 
     <fff-component-related .items=${relatedComponents}></fff-component-related>
 

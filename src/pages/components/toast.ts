@@ -49,9 +49,10 @@ const main = html`
       <fff-toast id="toast-saved">저장되었습니다.</fff-toast>
     </fff-component-example>
 
-    <fff-component-props .props=${componentProps}></fff-component-props>
-
-    <fff-component-tokens .elements=${['fff-toast']}></fff-component-tokens>
+    <fff-component-props
+      .props=${componentProps}
+      .tokenElements=${['fff-toast']}
+    ></fff-component-props>
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 

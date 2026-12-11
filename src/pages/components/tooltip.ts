@@ -102,9 +102,10 @@ const main = html`
         </fff-component-example>
       </fff-tab-panel>
     </fff-flex>
-    <fff-component-props .props=${componentProps}></fff-component-props>
-
-    <fff-component-tokens .elements=${['fff-tooltip-bubble']}></fff-component-tokens>
+    <fff-component-props
+      .props=${componentProps}
+      .tokenElements=${['fff-tooltip-bubble']}
+    ></fff-component-props>
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 

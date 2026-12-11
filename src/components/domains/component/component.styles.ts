@@ -96,6 +96,10 @@ export const componentPropsStyles = [
     }
     .component-props {
       --component-content-padding-block: var(--space-6);
+
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
     }
     .component-props-list {
       display: flex;

@@ -81,9 +81,10 @@ const main = html`
       </fff-grid>
     </fff-component-example>
 
-    <fff-component-props .props=${componentProps}></fff-component-props>
-
-    <fff-component-tokens .elements=${['fff-image']}></fff-component-tokens>
+    <fff-component-props
+      .props=${componentProps}
+      .tokenElements=${['fff-image']}
+    ></fff-component-props>
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 

@@ -47,9 +47,10 @@ const main = html`
       <fff-bottom-bar .items=${navItems}></fff-bottom-bar>
     </fff-component-example>
 
-    <fff-component-props .props=${componentProps}></fff-component-props>
-
-    <fff-component-tokens .elements=${['fff-bottom-bar']}></fff-component-tokens>
+    <fff-component-props
+      .props=${componentProps}
+      .tokenElements=${['fff-bottom-bar']}
+    ></fff-component-props>
 
     <fff-component-guide>
       <fff-content-section heading-level="3" heading="아이폰 듀오 대응">

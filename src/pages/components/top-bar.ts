@@ -68,9 +68,10 @@ const main = html`
       </fff-text>
     </fff-component-example>
 
-    <fff-component-props .props=${componentProps}></fff-component-props>
-
-    <fff-component-tokens .elements=${['fff-top-bar']}></fff-component-tokens>
+    <fff-component-props
+      .props=${componentProps}
+      .tokenElements=${['fff-top-bar']}
+    ></fff-component-props>
 
     <fff-component-guide>
       <fff-text-block
