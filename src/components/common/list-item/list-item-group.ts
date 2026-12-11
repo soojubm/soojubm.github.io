@@ -6,8 +6,6 @@ import type { Space } from '@/stylesheets/shared.types'
 import { spaces } from '@/stylesheets/shared.styles'
 import { buildAttributeRules, type AttributeTokens } from '@/utils'
 
-export type ListItemGroupRole = 'list' | 'group'
-
 /** 행 사이 간격은 space 단계 중 이 셋만 쓴다. 기본 3은 :host가 선언한다. */
 type ListItemGroupGap = Extract<Space, '0' | '2' | '3'>
 
@@ -27,7 +25,6 @@ export class ListItemGroup extends LitElement {
 
     ${unsafeCSS(buildAttributeRules('gap', listItemGroupGapTokens))}
   `
-  @property({ type: String, reflect: true }) role: ListItemGroupRole = 'list'
   @property({ type: String, reflect: true }) gap: ListItemGroupGap = '3'
   @queryAssignedElements({ flatten: true }) private slotElements!: HTMLElement[]
 
@@ -37,10 +34,13 @@ export class ListItemGroup extends LitElement {
     `
   }
 
+  connectedCallback() {
+    super.connectedCallback()
+    this.setAttribute('role', 'list')
+  }
+
   // list는 자식이 listitem일 때만 목록으로 읽힌다. 행은 표현 전용이라 자기 role을 갖지 않으므로 그룹이 채운다.
   private handleSlotChange() {
-    if (this.role !== 'list') return
-
     this.slotElements.forEach(element => {
       if (element.hasAttribute('role')) return
 
