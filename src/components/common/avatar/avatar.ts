@@ -1,6 +1,8 @@
 import { LitElement, html, nothing } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
+import '@/components/common/dot/semantics/status-dot'
+import type { StatusDotVariant } from '@/components/common/dot/semantics/status-dot'
 import '@/components/common/icon/icon'
 import type { IconSize } from '@/components/common/icon/icon.styles'
 import type { ComponentVariant } from '@/stylesheets/shared.types'
@@ -27,19 +29,25 @@ export class Avatar extends LitElement {
   @property({ type: String, reflect: true, useDefault: true }) shape: AvatarShape = 'square'
   @property({ type: String }) src?: string
   @property({ type: String }) icon?: IconName
+  @property({ type: String }) status?: StatusDotVariant
   @property({ type: String, attribute: 'aria-label' }) ariaLabel = ''
 
   render() {
     return html`
-      ${this.renderImage()} ${this.renderIcon()} ${this.renderFallback()}
+      ${this.renderImage()} ${this.renderIcon()} ${this.renderFallback()} ${this.renderStatus()}
     `
   }
 
   protected updated(changedProperties: Map<string, unknown>) {
-    if (!changedProperties.has('ariaLabel')) return
+    if (!changedProperties.has('ariaLabel') && !changedProperties.has('status')) return
 
-    if (this.ariaLabel) this.setAttribute('role', 'img')
-    else this.removeAttribute('role')
+    if (!this.ariaLabel) {
+      this.removeAttribute('role')
+      return
+    }
+
+    // img는 안의 내용을 읽지 않으므로, 상태가 있으면 점의 이름까지 읽히는 group으로 둔다.
+    this.setAttribute('role', this.status ? 'group' : 'img')
   }
 
   private renderImage() {
@@ -65,6 +73,14 @@ export class Avatar extends LitElement {
       <slot>
         <fff-icon name=${ICON_NAMES.PROFILE} size=${this.iconSize} aria-hidden="true"></fff-icon>
       </slot>
+    `
+  }
+
+  private renderStatus() {
+    if (!this.status) return nothing
+
+    return html`
+      <fff-status-dot variant=${this.status}></fff-status-dot>
     `
   }
 

@@ -2,6 +2,7 @@ import { css, unsafeCSS } from 'lit'
 
 import type { AvatarShape, AvatarSize, AvatarVariant } from '@/components/common/avatar/avatar'
 
+import { dotSizeTokens } from '@/components/common/dot/dot.styles'
 import { buildAttributeRules, type AttributeTokens } from '@/utils'
 
 const avatarSizeTokens: AttributeTokens<Exclude<AvatarSize, '40'>> = {
@@ -20,6 +21,12 @@ const avatarSizeTokens: AttributeTokens<Exclude<AvatarSize, '40'>> = {
     '--avatar-height': 'var(--size-32)',
     '--avatar-font-size': 'var(--font-size-12)',
   },
+}
+
+/** 상태 점은 아바타가 클수록 커지며, 점이 정한 크기 단계 안에서 고른다. */
+const avatarStatusSizeTokens: AttributeTokens<Extract<AvatarSize, '80' | '48'>> = {
+  '80': dotSizeTokens['16'],
+  '48': dotSizeTokens['12'],
 }
 
 const avatarShapeTokens: AttributeTokens<Exclude<AvatarShape, 'square'>> = {
@@ -79,4 +86,20 @@ export const avatarStyles = css`
     border-radius: var(--avatar-border-radius);
     object-fit: cover;
   }
+
+  /* 둥근 모서리의 45° 지점에 점의 중심을 얹는다. 모서리에서 반지름의 29.3%가 그 지점이다. */
+  fff-status-dot {
+    outline: calc(var(--border-width) * 2) solid var(--background-base-color);
+    position: absolute;
+    inset-inline-end: calc(var(--avatar-border-radius) * 0.293 - var(--dot-width) / 2);
+    inset-block-end: calc(var(--avatar-border-radius) * 0.293 - var(--dot-height) / 2);
+  }
+
+  /* 원은 반지름이 크기의 절반이라 비율로 잡는다. */
+  :host([shape='circle']) fff-status-dot {
+    inset-inline-end: calc(14.6% - var(--dot-width) / 2);
+    inset-block-end: calc(14.6% - var(--dot-height) / 2);
+  }
+
+  ${unsafeCSS(buildAttributeRules('size', avatarStatusSizeTokens, 'fff-status-dot'))}
 `

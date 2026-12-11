@@ -1,18 +1,18 @@
 import { LitElement, css, unsafeCSS } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
-import { dotStyles, dotToneTokens } from '@/components/common/dot/dot.styles'
-import { type TagTone } from '@/components/common/tag/tag.styles'
+import { dotStyles } from '@/components/common/dot/dot.styles'
 import { buildAttributeRules } from '@/utils'
 
-const statusDotToneMap = {
-  live: 'red',
-  online: 'green',
-  new: 'gold',
-  unread: 'blue',
-} as const satisfies Record<string, TagTone>
+// 작은 점 하나로 상태를 알려야 해서, 배경용 tone이 아니라 진한 색을 쓴다.
+const statusDotColors = {
+  live: 'var(--red800)',
+  online: 'var(--green800)',
+  new: 'var(--accent-color)',
+  unread: 'var(--blue800)',
+} as const
 
-export type StatusDotVariant = keyof typeof statusDotToneMap
+export type StatusDotVariant = keyof typeof statusDotColors
 
 /** variant가 곧 의미이므로 읽히는 이름도 함께 갖는다. */
 const statusDotLabels: Record<StatusDotVariant, string> = {
@@ -23,7 +23,10 @@ const statusDotLabels: Record<StatusDotVariant, string> = {
 }
 
 const variantTokens = Object.fromEntries(
-  Object.entries(statusDotToneMap).map(([variant, tone]) => [variant, dotToneTokens(tone)]),
+  Object.entries(statusDotColors).map(([variant, color]) => [
+    variant,
+    { '--dot-background-color': color },
+  ]),
 )
 
 @customElement('fff-status-dot')
