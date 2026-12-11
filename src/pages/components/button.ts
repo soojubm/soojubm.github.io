@@ -56,6 +56,10 @@ const componentFeatures: ComponentFeatureItem[] = [
     description:
       '결과가 화면 변화로 드러나면 그 변화가 곧 피드백입니다. 로그인한 뒤 홈으로 이동해 피드가 보이면, 사용자는 따로 알리지 않아도 로그인됐다는 것을 압니다.',
   },
+  {
+    heading: 'Groupable',
+    description: '관련된 행동이 여럿일 때 묶어 씁니다.',
+  },
 ]
 
 const chipNamingRows = html`
@@ -186,7 +190,7 @@ const main = html`
       ]}
       description="관련된 액션을 한 묶음으로 둡니다."
     >
-      <fff-button-group aria-label="상품 정보 묶음">
+      <fff-button-group>
         <fff-button variant="secondary">취소</fff-button>
         <fff-button variant="primary">저장</fff-button>
       </fff-button-group>
@@ -241,11 +245,11 @@ const main = html`
         <fff-social-auth-button provider="apple"></fff-social-auth-button>
       </fff-flex>
       <fff-separator></fff-separator>
-      <fff-flex gap="2">
+      <fff-button-group>
         <fff-social-auth-button provider="facebook" compact></fff-social-auth-button>
         <fff-social-auth-button provider="google" compact></fff-social-auth-button>
         <fff-social-auth-button provider="apple" compact></fff-social-auth-button>
-      </fff-flex>
+      </fff-button-group>
     </fff-component-section>
 
     <fff-table
