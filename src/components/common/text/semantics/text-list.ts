@@ -16,7 +16,7 @@ export class TextList extends LitElement {
       /* text-block 설명과 같은 너비로 제한해 한 줄이 길어지지 않게 한다 */
       :host {
         display: block;
-        max-width: 560px;
+        max-width: var(--layout-width-small);
       }
 
       .list {

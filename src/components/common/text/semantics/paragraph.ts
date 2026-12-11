@@ -11,8 +11,8 @@ import {
 import { buildAttributeRules, type AttributeTokens } from '@/utils'
 
 const paragraphMaxWidthTokens: AttributeTokens<ParagraphSize> = {
-  small: { 'max-width': '560px' },
-  medium: { 'max-width': '560px' },
+  small: { 'max-width': 'var(--layout-width-small)' },
+  medium: { 'max-width': 'var(--layout-width-small)' },
   large: { 'max-width': '800px' },
 }
 

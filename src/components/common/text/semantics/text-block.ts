@@ -37,7 +37,7 @@ export class TextBlock extends LitElement {
     }
     /* level 1 설명은 fff-paragraph가 size별로 너비를 정하므로, 그 외 레벨의 fff-text만 제한한다 */
     header > fff-text {
-      max-width: 560px;
+      max-width: var(--layout-width-small);
     }
   `
   @property({ type: String }) heading = ''
