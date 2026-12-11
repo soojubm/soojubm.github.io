@@ -637,6 +637,30 @@ const main = html`
             </fff-grid>
           </fff-content-section>
 
+          <fff-content-section heading-level="3" heading="list와 group">
+            <fff-grid columns="2" column-min-width="16rem" gap="6">
+              <fff-figure-card
+                description="같은 종류의 항목을 나열할 때 쓰며, 스크린리더 사용자는 항목 수를 듣고 하나씩 옮겨 다닌다"
+              >
+                <fff-list-item-group slot="figure" gap="0">
+                  <fff-list-item label="수줍이"></fff-list-item>
+                  <fff-list-item label="김하늘"></fff-list-item>
+                </fff-list-item-group>
+                <fff-code-tag slot="tags">role="list"</fff-code-tag>
+              </fff-figure-card>
+              <fff-figure-card
+                description="묶음 이름을 알아야 안의 항목을 이해할 때 이름과 함께 쓰며, 줄 이름이 없으면 role도 두지 않는다"
+              >
+                <fff-button-group slot="figure" role="group" aria-label="답변 평가">
+                  <fff-button>좋음</fff-button>
+                  <fff-button>나쁨</fff-button>
+                </fff-button-group>
+                <fff-code-tag slot="tags">role="group"</fff-code-tag>
+                <fff-code-tag slot="tags" tone="blue">aria-label</fff-code-tag>
+              </fff-figure-card>
+            </fff-grid>
+          </fff-content-section>
+
           <fff-content-section heading-level="3" heading="팝업을 여는 트리거">
             <fff-content-section-list
               size="small"
