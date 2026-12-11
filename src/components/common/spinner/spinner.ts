@@ -55,7 +55,7 @@ export class Spinner extends LitElement {
     }
   `
   @property({ type: String, reflect: true }) variant: SpinnerVariant = 'element'
-  @property({ type: String }) label = '로딩 중'
+  @property({ type: String }) label?: string = '로딩 중'
 
   render() {
     return html`
