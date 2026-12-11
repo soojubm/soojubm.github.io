@@ -106,23 +106,17 @@ export const componentPropsStyles = [
       flex-direction: column;
       gap: var(--space-2);
     }
+    .component-tokens {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
     :host([flush]) .component-props {
       --component-content-margin: 0;
       --surface-border: var(--border-transparent);
       --surface-border-radius: 0;
       width: 100%;
       margin: 0;
-    }
-  `,
-]
-
-export const componentTokensStyles = [
-  componentContentFrameStyles,
-  css`
-    :host {
-      --component-content-max-width: none;
-      display: block;
-      margin-top: var(--space-4);
     }
   `,
 ]

@@ -1,5 +1,7 @@
-import { LitElement, html, nothing } from 'lit'
-import { customElement, property } from 'lit/decorators.js'
+import { LitElement, html, nothing, type PropertyValues } from 'lit'
+import { customElement, property, state } from 'lit/decorators.js'
+
+import type { OptionItem } from '@/types'
 
 import '@/components/common'
 import '@/components/domains/component/component-collapse'
@@ -39,14 +41,54 @@ export const subComponentPropsOf = (tag: ComponentTag, written: ComponentPropIte
     .filter(prop => !written.some(({ name }) => name === prop.name))
     .map(prop => ({ ...prop, name: `${tag} ${prop.name}` }))
 
+interface TokenStateOption {
+  name: string
+  options: OptionItem[]
+  value: string
+}
+
+const isComponentTag = (tag: string): tag is ComponentTag => tag in componentManifest
+
+// manifest의 type은 `'a' | 'b' = 'a'` 꼴이라 따옴표를 벗겨 값으로 쓴다.
+const unquote = (text = '') => text.trim().replace(/^'(.*)'$/, '$1')
+
+const tokenStateOf = (tags: string[], name: string): TokenStateOption | undefined => {
+  const prop = tags
+    .filter(isComponentTag)
+    .flatMap(tag => componentManifest[tag])
+    .find(item => item.name === name)
+  if (!prop) return undefined
+
+  const [typeText, defaultText] = prop.type.split(' = ')
+  const values = typeText.split(' | ').map(value => unquote(value))
+  const options = values.map(value => ({ value, label: value }))
+  return { name, options, value: unquote(defaultText) }
+}
+
 @customElement('fff-component-props')
 export class ComponentProps extends LitElement {
   static styles = componentPropsStyles
   @property({ attribute: false }) props: ComponentPropItemData[] = []
   /** 공개 토큰을 prop 아래에 카드로 보여 줄 컴포넌트 태그. */
   @property({ attribute: false }) tokenElements: string[] = []
+  /** 토큰 카드 위에 토글로 두는 prop 이름. 값을 고르면 그 값에서 바뀌는 토큰이 하이라이트된다. 값과 기본값은 선언에서 읽는다. */
+  @property({ attribute: false }) tokenStates: string[] = []
   /** 다른 면 안에 담길 때 자기 틀의 여백과 모서리를 없앤다. */
   @property({ type: Boolean, reflect: true }) flush = false
+  @state() private tokenState: Record<string, string> = {}
+  private tokenStateOptions: TokenStateOption[] = []
+
+  protected willUpdate(changed: PropertyValues<this>) {
+    if (!changed.has('tokenElements') && !changed.has('tokenStates')) return
+
+    // 기본값도 reflect되는 속성이라, 토글은 기본값에서 시작해야 카드가 실제로 먹은 값을 보여 준다.
+    this.tokenStateOptions = this.tokenStates.flatMap(
+      name => tokenStateOf(this.tokenElements, name) ?? [],
+    )
+    this.tokenState = Object.fromEntries(
+      this.tokenStateOptions.map(({ name, value }) => [name, value]),
+    )
+  }
 
   render() {
     return html`
@@ -66,15 +108,49 @@ export class ComponentProps extends LitElement {
       hostTokenNames(tagName).map(
         name =>
           html`
-            <fff-token-item element=${tagName} key=${name}></fff-token-item>
+            <fff-token-item
+              element=${tagName}
+              key=${name}
+              .state=${this.tokenState}
+            ></fff-token-item>
           `,
       ),
     )
     if (!items.length) return nothing
 
     return html`
-      <fff-token-group aria-label="토큰">${items}</fff-token-group>
+      <div class="component-tokens">
+        ${this.renderTokenStates()}
+        <fff-token-group aria-label="토큰">${items}</fff-token-group>
+      </div>
     `
+  }
+
+  private renderTokenStates() {
+    if (!this.tokenStateOptions.length) return nothing
+
+    return html`
+      <fff-toolbar aria-label="토큰 상태">
+        ${this.tokenStateOptions.map(
+          ({ name, options }) => html`
+            <fff-toggle-button-group
+              aria-label=${name}
+              value=${this.tokenState[name]}
+              .options=${options}
+              @change=${(event: CustomEvent<{ value: string }>) =>
+                this.handleTokenStateChange(name, event)}
+            ></fff-toggle-button-group>
+          `,
+        )}
+      </fff-toolbar>
+    `
+  }
+
+  private handleTokenStateChange(name: string, event: CustomEvent<{ value: string }>) {
+    // 토큰 카드만 바꾸는 문서 안의 상태라 페이지로 알리지 않는다.
+    event.stopPropagation()
+
+    this.tokenState = { ...this.tokenState, [name]: event.detail.value }
   }
 
   private renderPropItem({ name, type, kind, optional, usedBy = [] }: ComponentPropItemData) {

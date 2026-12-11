@@ -3,7 +3,6 @@ import { html } from 'lit'
 import type { ComponentFeatureItem, ComponentRelatedItemData } from '@/components/domains/component'
 
 import {
-  AVATAR_SHAPES,
   AVATAR_SIZES,
   AVATAR_VARIANTS,
   ICON_NAMES,
@@ -49,33 +48,6 @@ const avatarStatuses: StatusDotVariant[] = ['online', 'live', 'new', 'unread']
 const userAvatarProps = componentPropsOf('fff-user-avatar')
 
 const avatarGroupProps = componentPropsOf('fff-avatar-group')
-
-const toOptions = (values: readonly string[]) => values.map(value => ({ value, label: value }))
-const avatarTokenVariants = toOptions(AVATAR_VARIANTS)
-const avatarTokenShapes = toOptions(AVATAR_SHAPES)
-const avatarTokenSizes = toOptions(AVATAR_SIZES)
-
-// select를 고르면 토큰 카드가 그 variant·size에서 먹는 값으로 바뀐다.
-const syncAvatarTokens = () => {
-  const variant = document.querySelector<HTMLElement & { value: string }>('#avatar-token-variant')
-  const size = document.querySelector<HTMLElement & { value: string }>('#avatar-token-size')
-  const shape = document.querySelector<HTMLElement & { value: string }>('#avatar-token-shape')
-  const items = document.querySelectorAll<HTMLElement & { state: Record<string, string> }>(
-    'fff-token-item[element="fff-avatar"]',
-  )
-  const update = () => {
-    items.forEach(item => {
-      item.state = {
-        variant: variant?.value ?? '',
-        size: size?.value ?? '',
-        shape: shape?.value ?? '',
-      }
-    })
-  }
-  variant?.addEventListener('change', update)
-  size?.addEventListener('change', update)
-  shape?.addEventListener('change', update)
-}
 
 const main = html`
   <fff-main>
@@ -150,40 +122,11 @@ const main = html`
       </fff-tab-panel>
     </fff-flex>
 
-    <fff-component-props .props=${componentProps}></fff-component-props>
-
-    <fff-component-tokens>
-      <fff-toolbar aria-label="토큰 상태">
-        <fff-toggle-button-group
-          id="avatar-token-variant"
-          aria-label="variant"
-          value="primary"
-          .options=${avatarTokenVariants}
-        ></fff-toggle-button-group>
-        <fff-toggle-button-group
-          id="avatar-token-size"
-          aria-label="size"
-          value="40"
-          .options=${avatarTokenSizes}
-        ></fff-toggle-button-group>
-        <fff-toggle-button-group
-          id="avatar-token-shape"
-          aria-label="shape"
-          value="square"
-          .options=${avatarTokenShapes}
-        ></fff-toggle-button-group>
-      </fff-toolbar>
-
-      <fff-token-group aria-label="avatar 토큰">
-        <fff-token-item element="fff-avatar" key="avatar-width"></fff-token-item>
-        <fff-token-item element="fff-avatar" key="avatar-height"></fff-token-item>
-        <fff-token-item element="fff-avatar" key="avatar-background-color"></fff-token-item>
-        <fff-token-item element="fff-avatar" key="avatar-icon-color"></fff-token-item>
-        <fff-token-item element="fff-avatar" key="avatar-border"></fff-token-item>
-        <fff-token-item element="fff-avatar" key="avatar-border-radius"></fff-token-item>
-        <fff-token-item element="fff-avatar" key="avatar-font-size"></fff-token-item>
-      </fff-token-group>
-    </fff-component-tokens>
+    <fff-component-props
+      .props=${componentProps}
+      .tokenElements=${['fff-avatar']}
+      .tokenStates=${['variant', 'size', 'shape']}
+    ></fff-component-props>
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
@@ -224,4 +167,4 @@ const main = html`
   </fff-main>
 `
 
-renderComponentPage(main, { initialize: syncAvatarTokens })
+renderComponentPage(main)
