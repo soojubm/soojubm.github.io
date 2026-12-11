@@ -108,12 +108,22 @@ const toTemplateText = (template: TemplateResult) => {
   return restoreLines(toMarkup(template, held).trim(), held)
 }
 
+// section의 탭은 예시를 골라 보는 문서 장치라, 탭 목록과 패널 태그를 벗기고 내용만 남긴다.
+const removeSectionTabs = (body: string) => {
+  if (!body.includes('slot="tabs"')) return body
+
+  return body
+    .replace(/<fff-tab-list\b[^>]*><\/fff-tab-list>/g, '')
+    .replace(/<\/?fff-tab-panel\b[^>]*>/g, '')
+}
+
 const toExampleCode = (body: string, held: string[]) => {
   // 안내 상자와 자체 코드를 보여 주는 미리보기는 사용 코드가 아니다.
-  const usage = body.replace(
+  const withoutPreviews = body.replace(
     /<fff-(component-notice|flex-preview|grid-preview)\b.*?<\/fff-\1>/gs,
     '',
   )
+  const usage = removeSectionTabs(withoutPreviews)
   if (!usage.trim()) return ''
 
   const code = restoreLines(unwrapLayout(dedent(usage)), held)

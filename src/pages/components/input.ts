@@ -151,15 +151,26 @@ const main = html`
       heading="Validation Text"
       description="입력을 돕는 설명과 오류의 이유를 입력 필드 아래에 전달합니다. 테두리 색만으로는 무엇을 고칠지 알 수 없으므로, 검증 텍스트는 스크린리더도 필드와 함께 읽습니다. 다른 시스템에서는 각각 helper text, error message(MUI는 error prop과 helperText)로 부릅니다."
     >
-      <fff-textfield
-        label="닉네임"
-        required
-        minlength="2"
-        description="2자 이상 입력하세요."
-      ></fff-textfield>
-      <fff-flex direction="column" gap="2">
+      <fff-tab-list
+        slot="tabs"
+        value="description"
+        variant="pill"
+        .tabs=${[
+          { value: 'description', label: 'Description' },
+          { value: 'error', label: 'Error' },
+        ]}
+      ></fff-tab-list>
+      <fff-tab-panel value="description">
+        <fff-textfield
+          label="닉네임"
+          required
+          minlength="2"
+          description="2자 이상 입력하세요."
+        ></fff-textfield>
+      </fff-tab-panel>
+      <fff-tab-panel value="error">
         <fff-textfield-validation>올바른 이메일 형식으로 입력하세요.</fff-textfield-validation>
-      </fff-flex>
+      </fff-tab-panel>
     </fff-component-section>
 
     <fff-component-section

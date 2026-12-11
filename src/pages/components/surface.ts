@@ -285,47 +285,46 @@ const main = html`
       heading="Scroll Area"
       description="내용이 프레임을 넘칠 때 그 안에서 스크롤되는 영역입니다."
     >
-      <fff-flex direction="column" gap="4">
-        <fff-tab-list
-          value="row"
-          variant="pill"
-          .tabs=${[
-            { value: 'row', label: 'Row' },
-            { value: 'column', label: 'Column' },
-          ]}
-        ></fff-tab-list>
-        <fff-tab-panel value="row">
-          <fff-flex direction="column" gap="6">
-            <fff-scroll gap="3" hide-scrollbar>
-              ${scrollImages.map(
-                ({ src, alt }) => html`
-                  <fff-image ratio="1:1" src=${src} alt=${alt} style="width: 220px"></fff-image>
-                `,
-              )}
-            </fff-scroll>
-            <fff-paragraph>트랙패드나 가로 휠이 없어도 넘길 수 있습니다.</fff-paragraph>
-          </fff-flex>
-        </fff-tab-panel>
-        <fff-tab-panel value="column">
-          <fff-scroll direction="column" gap="3" style="max-height: calc(var(--size-80) * 3)">
-            <fff-surface>
-              <fff-text weight="bold">Surface 1</fff-text>
-            </fff-surface>
-            <fff-surface>
-              <fff-text weight="bold">Surface 2</fff-text>
-            </fff-surface>
-            <fff-surface>
-              <fff-text weight="bold">Surface 3</fff-text>
-            </fff-surface>
-            <fff-surface>
-              <fff-text weight="bold">Surface 4</fff-text>
-            </fff-surface>
-            <fff-surface>
-              <fff-text weight="bold">Surface 5</fff-text>
-            </fff-surface>
+      <fff-tab-list
+        slot="tabs"
+        value="row"
+        variant="pill"
+        .tabs=${[
+          { value: 'row', label: 'Row' },
+          { value: 'column', label: 'Column' },
+        ]}
+      ></fff-tab-list>
+      <fff-tab-panel value="row">
+        <fff-flex direction="column" gap="6">
+          <fff-scroll gap="3" hide-scrollbar>
+            ${scrollImages.map(
+              ({ src, alt }) => html`
+                <fff-image ratio="1:1" src=${src} alt=${alt} style="width: 220px"></fff-image>
+              `,
+            )}
           </fff-scroll>
-        </fff-tab-panel>
-      </fff-flex>
+          <fff-paragraph>트랙패드나 가로 휠이 없어도 넘길 수 있습니다.</fff-paragraph>
+        </fff-flex>
+      </fff-tab-panel>
+      <fff-tab-panel value="column">
+        <fff-scroll direction="column" gap="3" style="max-height: calc(var(--size-80) * 3)">
+          <fff-surface>
+            <fff-text weight="bold">Surface 1</fff-text>
+          </fff-surface>
+          <fff-surface>
+            <fff-text weight="bold">Surface 2</fff-text>
+          </fff-surface>
+          <fff-surface>
+            <fff-text weight="bold">Surface 3</fff-text>
+          </fff-surface>
+          <fff-surface>
+            <fff-text weight="bold">Surface 4</fff-text>
+          </fff-surface>
+          <fff-surface>
+            <fff-text weight="bold">Surface 5</fff-text>
+          </fff-surface>
+        </fff-scroll>
+      </fff-tab-panel>
     </fff-component-section>
 
     <fff-component-section
@@ -333,7 +332,16 @@ const main = html`
       heading="Marquee"
       description="콘텐츠를 가로로 끊김 없이 반복해 흘려보내는 영역입니다. 모션 줄이기를 켠 환경에서는 움직이지 않습니다."
     >
-      <fff-flex direction="column" gap="4">
+      <fff-tab-list
+        slot="tabs"
+        value="text"
+        variant="pill"
+        .tabs=${[
+          { value: 'text', label: 'Text' },
+          { value: 'image', label: 'Image' },
+        ]}
+      ></fff-tab-list>
+      <fff-tab-panel value="text">
         <fff-marquee gap="6" speed="64" pause-on-hover>
           <fff-paragraph>짧은 문장</fff-paragraph>
           <fff-paragraph>
@@ -342,6 +350,8 @@ const main = html`
           <fff-paragraph>문장이 끊김 없이 이어서 흐릅니다.</fff-paragraph>
           <fff-paragraph>화면 폭이 달라져도 빈틈 없이 이어집니다.</fff-paragraph>
         </fff-marquee>
+      </fff-tab-panel>
+      <fff-tab-panel value="image">
         <fff-marquee gap="3" height="120px" speed="72" pause-on-hover>
           ${scrollImages.slice(0, 4).map(
             ({ src, alt }) => html`
@@ -349,7 +359,7 @@ const main = html`
             `,
           )}
         </fff-marquee>
-      </fff-flex>
+      </fff-tab-panel>
     </fff-component-section>
 
     <fff-component-related .items=${relatedComponents}></fff-component-related>

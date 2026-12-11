@@ -150,19 +150,33 @@ const main = html`
       heading="CodeTag"
       description="토큰·속성 이름처럼 코드로 읽어야 하는 조각을 태그로 보여 줍니다. 톤은 Tag와 같아, 이름의 자리마다 색을 나눠 칠할 수 있습니다. 문장 속 코드 조각은 fff-code를 씁니다."
     >
-      <fff-code-tag size="large">avatar.background-color</fff-code-tag>
-      <fff-separator></fff-separator>
-      <fff-tag-group>
-        <fff-code-tag>default</fff-code-tag>
-        <fff-code-tag tone="blue">blue</fff-code-tag>
-        <fff-code-tag tone="orange">orange</fff-code-tag>
-        <fff-code-tag tone="green">green</fff-code-tag>
-      </fff-tag-group>
-      <fff-separator></fff-separator>
-      <fff-tag-group>
-        <fff-code-tag tone="green">Do</fff-code-tag>
-        <fff-code-tag tone="red">Don't</fff-code-tag>
-      </fff-tag-group>
+      <fff-tab-list
+        slot="tabs"
+        value="tone"
+        variant="pill"
+        .tabs=${[
+          { value: 'tone', label: 'Tone' },
+          { value: 'large', label: 'Large' },
+          { value: 'usage', label: "Do & Don't" },
+        ]}
+      ></fff-tab-list>
+      <fff-tab-panel value="tone">
+        <fff-tag-group>
+          <fff-code-tag>default</fff-code-tag>
+          <fff-code-tag tone="blue">blue</fff-code-tag>
+          <fff-code-tag tone="orange">orange</fff-code-tag>
+          <fff-code-tag tone="green">green</fff-code-tag>
+        </fff-tag-group>
+      </fff-tab-panel>
+      <fff-tab-panel value="large">
+        <fff-code-tag size="large">avatar.background-color</fff-code-tag>
+      </fff-tab-panel>
+      <fff-tab-panel value="usage">
+        <fff-tag-group>
+          <fff-code-tag tone="green">Do</fff-code-tag>
+          <fff-code-tag tone="red">Don't</fff-code-tag>
+        </fff-tag-group>
+      </fff-tab-panel>
     </fff-component-section>
 
     <fff-component-related .items=${relatedComponents}></fff-component-related>

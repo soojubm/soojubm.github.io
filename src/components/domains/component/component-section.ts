@@ -45,6 +45,7 @@ export class ComponentSection extends LitElement {
         description=${this.description}
         .texts=${this.checks.length ? this.checks : undefined}
       ></fff-content-section>
+      <slot name="tabs"></slot>
       <div class="box">
         <fff-example-stage aligned>
           <slot></slot>

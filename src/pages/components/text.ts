@@ -238,33 +238,47 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section .props=${metaItemGroupProps} heading="Meta Item Group">
-      <fff-meta-item-group
-        direction="column"
-        .items=${[
-          { label: '상품 금액', value: '₩ 16,000' },
-          { label: '배송비', value: '무료' },
-          { label: '총 결제 금액', value: '₩ 16,000' },
+      <fff-tab-list
+        slot="tabs"
+        value="column"
+        variant="pill"
+        .tabs=${[
+          { value: 'column', label: 'Column' },
+          { value: 'inline', label: 'Inline' },
+          { value: 'stacked', label: 'Stacked' },
         ]}
-      ></fff-meta-item-group>
-      <fff-separator></fff-separator>
-      <fff-meta-item-group
-        layout="inline"
-        .items=${[
-          { label: '국가', value: '미국' },
-          { label: '언어', value: '영어' },
-          { label: '장르', value: '드라마' },
-          { label: '러닝타임', value: '103분' },
-        ]}
-      ></fff-meta-item-group>
-      <fff-separator></fff-separator>
-      <fff-meta-item-group
-        layout="stacked"
-        .items=${[
-          { label: '리뷰 116개', value: '⭐ 4.8' },
-          { label: '토마토미터', value: '🍅 97%' },
-          { label: '등급', value: '18세 이상' },
-        ]}
-      ></fff-meta-item-group>
+      ></fff-tab-list>
+      <fff-tab-panel value="column">
+        <fff-meta-item-group
+          direction="column"
+          .items=${[
+            { label: '상품 금액', value: '₩ 16,000' },
+            { label: '배송비', value: '무료' },
+            { label: '총 결제 금액', value: '₩ 16,000' },
+          ]}
+        ></fff-meta-item-group>
+      </fff-tab-panel>
+      <fff-tab-panel value="inline">
+        <fff-meta-item-group
+          layout="inline"
+          .items=${[
+            { label: '국가', value: '미국' },
+            { label: '언어', value: '영어' },
+            { label: '장르', value: '드라마' },
+            { label: '러닝타임', value: '103분' },
+          ]}
+        ></fff-meta-item-group>
+      </fff-tab-panel>
+      <fff-tab-panel value="stacked">
+        <fff-meta-item-group
+          layout="stacked"
+          .items=${[
+            { label: '리뷰 116개', value: '⭐ 4.8' },
+            { label: '토마토미터', value: '🍅 97%' },
+            { label: '등급', value: '18세 이상' },
+          ]}
+        ></fff-meta-item-group>
+      </fff-tab-panel>
     </fff-component-section>
 
     <fff-component-section

@@ -191,21 +191,35 @@ const main = html`
       ]}
       description="관련된 액션을 한 묶음으로 둡니다."
     >
-      <fff-button-group>
-        <fff-button variant="secondary">취소</fff-button>
-        <fff-button variant="primary">저장</fff-button>
-      </fff-button-group>
-      <fff-separator></fff-separator>
-      <fff-button-group>
-        <fff-button variant="tertiary">건너뛰기</fff-button>
-        <fff-button variant="secondary">이전</fff-button>
-        <fff-button variant="primary">다음</fff-button>
-      </fff-button-group>
-      <fff-separator></fff-separator>
-      <fff-button-group>
-        <fff-button variant="primary" href="#">지금 가입하기</fff-button>
-        <fff-button variant="tertiary">더 알아보기</fff-button>
-      </fff-button-group>
+      <fff-tab-list
+        slot="tabs"
+        value="confirm"
+        variant="pill"
+        .tabs=${[
+          { value: 'confirm', label: 'Confirm' },
+          { value: 'step', label: 'Step' },
+          { value: 'cta', label: 'CTA' },
+        ]}
+      ></fff-tab-list>
+      <fff-tab-panel value="confirm">
+        <fff-button-group>
+          <fff-button variant="secondary">취소</fff-button>
+          <fff-button variant="primary">저장</fff-button>
+        </fff-button-group>
+      </fff-tab-panel>
+      <fff-tab-panel value="step">
+        <fff-button-group>
+          <fff-button variant="tertiary">건너뛰기</fff-button>
+          <fff-button variant="secondary">이전</fff-button>
+          <fff-button variant="primary">다음</fff-button>
+        </fff-button-group>
+      </fff-tab-panel>
+      <fff-tab-panel value="cta">
+        <fff-button-group>
+          <fff-button variant="primary" href="#">지금 가입하기</fff-button>
+          <fff-button variant="tertiary">더 알아보기</fff-button>
+        </fff-button-group>
+      </fff-tab-panel>
     </fff-component-section>
 
     <fff-component-section
@@ -240,17 +254,29 @@ const main = html`
       heading="SocialAuthButton"
       description="외부 계정으로 로그인·가입을 시작합니다."
     >
-      <fff-flex direction="column" gap="2">
-        <fff-social-auth-button provider="facebook"></fff-social-auth-button>
-        <fff-social-auth-button provider="google"></fff-social-auth-button>
-        <fff-social-auth-button provider="apple"></fff-social-auth-button>
-      </fff-flex>
-      <fff-separator></fff-separator>
-      <fff-button-group>
-        <fff-social-auth-button provider="facebook" compact></fff-social-auth-button>
-        <fff-social-auth-button provider="google" compact></fff-social-auth-button>
-        <fff-social-auth-button provider="apple" compact></fff-social-auth-button>
-      </fff-button-group>
+      <fff-tab-list
+        slot="tabs"
+        value="default"
+        variant="pill"
+        .tabs=${[
+          { value: 'default', label: 'Default' },
+          { value: 'compact', label: 'Compact' },
+        ]}
+      ></fff-tab-list>
+      <fff-tab-panel value="default">
+        <fff-flex direction="column" gap="2">
+          <fff-social-auth-button provider="facebook"></fff-social-auth-button>
+          <fff-social-auth-button provider="google"></fff-social-auth-button>
+          <fff-social-auth-button provider="apple"></fff-social-auth-button>
+        </fff-flex>
+      </fff-tab-panel>
+      <fff-tab-panel value="compact">
+        <fff-button-group>
+          <fff-social-auth-button provider="facebook" compact></fff-social-auth-button>
+          <fff-social-auth-button provider="google" compact></fff-social-auth-button>
+          <fff-social-auth-button provider="apple" compact></fff-social-auth-button>
+        </fff-button-group>
+      </fff-tab-panel>
     </fff-component-section>
 
     <fff-table
