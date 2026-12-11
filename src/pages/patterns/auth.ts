@@ -10,17 +10,18 @@ const codeIndexes = Array.from({ length: codeLength }, (_, index) => index + 1)
 
 const main = html`
   <fff-main width="small">
-    <fff-tabs
-      variant="text"
-      search-param="tab"
-      .tabs=${[
-        { value: 'sign-in', label: '로그인' },
-        { value: 'sign-up', label: '회원가입' },
-        { value: 'reset-request', label: '재설정' },
-        { value: 'new-password', label: '새 비밀번호' },
-        { value: 'verification', label: '인증' },
-      ]}
-    >
+    <fff-flex direction="column" gap="3" align-items="center">
+      <fff-tab-list
+        variant="text"
+        search-param="tab"
+        .tabs=${[
+          { value: 'sign-in', label: '로그인' },
+          { value: 'sign-up', label: '회원가입' },
+          { value: 'reset-request', label: '재설정' },
+          { value: 'new-password', label: '새 비밀번호' },
+          { value: 'verification', label: '인증' },
+        ]}
+      ></fff-tab-list>
       <!-- 로그인 -->
       <fff-tab-panel value="sign-in">
         <fff-auth-layout
@@ -170,7 +171,7 @@ const main = html`
           </fff-form>
         </fff-auth-layout>
       </fff-tab-panel>
-    </fff-tabs>
+    </fff-flex>
   </fff-main>
 `
 
