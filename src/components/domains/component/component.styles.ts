@@ -75,6 +75,7 @@ export const exampleBoxStyles = css`
 
   .box-code {
     padding: var(--space-6) var(--box-padding-inline);
+    background-color: var(--background-surface-color);
   }
 
   @media ${MEDIA.default} {
@@ -99,7 +100,7 @@ export const componentPropsStyles = [
 
       display: flex;
       flex-direction: column;
-      gap: var(--space-6);
+      gap: var(--space-4);
     }
     .component-props-list {
       display: flex;

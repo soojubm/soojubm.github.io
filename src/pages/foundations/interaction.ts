@@ -108,13 +108,6 @@ const dataIcon = (name: string) => html`
   <fff-icon name=${name}></fff-icon>
 `
 
-const semanticFigure = (name: string, text: string) => html`
-  <fff-flex align="center" gap="1">
-    <fff-icon name=${name}></fff-icon>
-    <fff-text>${text}</fff-text>
-  </fff-flex>
-`
-
 const unimplementedBadge = html`
   <fff-code-tag class="cue-badge" size="small" tone="orange">unimplemented</fff-code-tag>
 `
@@ -124,15 +117,15 @@ const semanticStates: StateCard[] = [
     state: 'warning',
     selectors: [],
     description: '진행 전에 사용자의 주의가 필요한 상태입니다.',
-    figure: semanticFigure(ICON_NAMES.WARNING, '주의'),
+    figure: dataIcon(ICON_NAMES.WARNING),
     tokens: ['foreground-warning-color'],
   },
   {
     state: 'error',
     selectors: ['aria-invalid'],
-    figure: semanticFigure(ICON_NAMES.ERROR, '위험'),
+    figure: dataIcon(ICON_NAMES.ERROR),
     description:
-      '오류, 실패, 수정이 필요한 상태를 나타냅니다. 입력값이 유효하지 않으면 aria-invalid로 표시합니다.',
+      '오류, 실패, 수정이 필요한 상태입니다. 입력값이 유효하지 않으면 aria-invalid로 표시합니다.',
     tokens: ['foreground-danger-color'],
   },
   {
@@ -382,7 +375,7 @@ const main = html`
           <fff-content-section
             heading-level="3"
             heading="데이터 상태"
-            description="데이터를 요청한 뒤 화면이 거치는 상태입니다."
+            description="데이터를 요청하고 결과를 받기까지 사용자에게 보이는 상태입니다."
           >
             <fff-grid columns="4" gap="6">${dataStates.map(renderStateCard)}</fff-grid>
           </fff-content-section>

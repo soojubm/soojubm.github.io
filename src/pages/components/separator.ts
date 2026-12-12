@@ -22,7 +22,7 @@ const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Structural',
     description:
-      '정보와 정보 사이에 경계를 세워, 복잡한 화면을 논리적인 단위로 나눕니다. 같은 맥락 안에서는 선 없이 간격으로만 구분합니다.',
+      '서로 다른 맥락의 정보 사이에 경계를 세워, 어디서 내용이 바뀌는지 알 수 있게 합니다. 같은 맥락 안에서는 선 없이 간격으로만 구분합니다.',
   },
 ]
 
@@ -32,7 +32,7 @@ const main = html`
   <fff-main>
     <fff-page-header
       heading="Separator"
-      description="서로 다른 맥락 사이에 긋는 경계선입니다. 요소 사이에는 좁은 간격으로, 섹션 사이에는 넓은 간격으로 선을 두어 내용을 나누므로, 사용자는 화면이 의미 단위로 정돈되어 있다는 인상 속에서 흐름을 따라 읽을 수 있습니다."
+      description="서로 다른 맥락 사이에 긋는 경계선입니다. 요소 사이에는 좁은 간격으로, 섹션 사이에는 넓은 간격으로 선을 두어 내용을 나누므로, 사용자는 내용이 주제별로 나뉘어 있다는 인상 속에서 흐름을 따라 읽을 수 있습니다."
     ></fff-page-header>
 
     <fff-component-example>

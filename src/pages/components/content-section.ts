@@ -126,7 +126,7 @@ const main = html`
     <fff-component-section
       .props=${flexProps}
       heading="Flex"
-      description="배치만 맡는 유틸리티 컴포넌트입니다. 자식을 가로나 세로 한 줄로 놓습니다."
+      description="자식을 가로나 세로 한 줄로 놓는 레이아웃입니다."
     >
       <fff-flex-preview></fff-flex-preview>
     </fff-component-section>
@@ -134,7 +134,7 @@ const main = html`
     <fff-component-section
       .props=${gridProps}
       heading="Grid"
-      description="배치만 맡는 유틸리티 컴포넌트입니다. 반복되는 항목을 열 단위로 놓습니다."
+      description="반복되는 항목을 열로 나누어 놓는 레이아웃입니다."
     >
       <fff-grid-preview></fff-grid-preview>
     </fff-component-section>

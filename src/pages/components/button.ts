@@ -63,7 +63,7 @@ const componentFeatures: ComponentFeatureItem[] = [
   },
   {
     heading: 'Groupable',
-    description: '관련된 행동이 여럿일 때 묶어 씁니다.',
+    description: '같은 결정에 속한 행동이 여럿일 때 묶어 씁니다.',
   },
 ]
 
@@ -196,7 +196,7 @@ const main = html`
         'primary 버튼에 먼저 포커스한다. 키보드 사용자는 보조 액션을 지나지 않고 핵심 행동에 바로 닿는다',
         '포커스 순서는 마크업 순서로 맞추고, 화면에 보이는 배치는 정렬로 따로 잡는다',
       ]}
-      description="관련된 액션을 한 묶음으로 둡니다."
+      description="같은 결정에 속한 액션을 한 묶음으로 둡니다."
     >
       <fff-tab-list
         slot="tabs"

@@ -60,7 +60,7 @@ const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Structural',
     description:
-      '화면을 논리적인 단위로 나누고 관련 정보를 하나로 묶습니다. 요소 사이에 여백만 필요한 곳에는 레이아웃 컴포넌트를 씁니다.',
+      '같은 주제의 정보를 하나의 면으로 묶어 다른 정보와 구분합니다. 요소 사이에 여백만 필요한 곳에는 레이아웃 컴포넌트를 씁니다.',
   },
   {
     heading: 'Hierarchical',
@@ -77,7 +77,7 @@ const main = html`
   <fff-main>
     <fff-page-header
       heading="Surface"
-      description="콘텐츠가 놓이는 기본 바탕이자, 정보의 논리적 구조를 시각적 깊이로 표현하는 기반입니다. 요소 사이에 층위를 만들므로, 사용자는 화면의 구조와 지금 다루는 정보의 중요도를 함께 받아들입니다."
+      description="콘텐츠가 놓이는 면입니다. 요소 사이에 층위를 만들므로, 사용자는 어떤 정보가 한 묶음인지와 무엇이 더 중요한지를 인상으로 받아들입니다."
     ></fff-page-header>
 
     <fff-component-aka

@@ -113,7 +113,7 @@ const main = html`
   <fff-main>
     <fff-page-header
       heading="Table"
-      description="표와 관련된 컴포넌트 및 패턴들."
+      description="행과 열로 데이터를 정리하는 컴포넌트입니다. 사용자는 같은 항목의 값을 나란히 비교하고 원하는 값을 찾을 수 있습니다."
     ></fff-page-header>
     <fff-component-example full-width contained>
       <header

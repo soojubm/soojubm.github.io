@@ -1,6 +1,7 @@
 import { html } from 'lit'
 
 import type {
+  ComponentFeatureItem,
   ComponentPropItemData,
   ComponentReferenceItemData,
   ComponentRelatedItemData,
@@ -43,14 +44,16 @@ const formProps: ComponentPropItemData[] = [
   { name: 'slot: default', type: 'HTMLElement', optional: true },
 ]
 
-const primaryAction: ActionConfig = {
-  label: '저장',
-  onClick: () => {},
-}
+const componentFeatures: ComponentFeatureItem[] = [
+  {
+    heading: 'Structural',
+    description:
+      '입력 필드를 주제별 그룹으로 나누고 제출 액션을 한 자리에 모읍니다. 사용자는 입력할 정보를 그룹 단위로 훑고, 다 채운 뒤 어디서 제출하는지 헤매지 않습니다.',
+  },
+]
 
-const showResultsAction: ActionConfig = {
-  label: '숙소 25개 표시',
-  onClick: () => {},
+const primaryAction: Pick<ActionConfig, 'label'> = {
+  label: '저장',
 }
 
 const renderSlot = (label: string) => html`
@@ -63,17 +66,19 @@ const main = html`
   <fff-main>
     <fff-page-header
       heading="Form"
-      description="입력 필드를 한 폼으로 묶고 관련된 필드끼리 그룹을 나누는 컴포넌트입니다. 사용자는 어떤 정보를 입력하고 제출하는지 개괄할 수 있습니다."
+      description="입력 필드를 한 폼으로 묶고 같은 주제의 필드끼리 그룹을 나누는 컴포넌트입니다. 사용자는 제출하기 전에 어떤 정보를 입력해야 하는지 한눈에 볼 수 있습니다."
     ></fff-page-header>
 
     <fff-component-example>
       <fff-form aria-label="프로필" .primaryAction=${primaryAction}>
+        <fff-menu-item-switch
+          size="medium"
+          icon=${ICON_NAMES.DATE}
+          label="즉시 예약"
+          value="instant"
+          description="호스트 승인을 기다릴 필요 없이 예약할 수 있는 숙소"
+        ></fff-menu-item-switch>
         <fff-form-fieldset aria-label="기본 정보" gap="6">
-          <fff-textfield
-            label="닉네임"
-            description="서비스에서 다른 사용자에게 보이는 이름입니다."
-            placeholder="수줍이"
-          ></fff-textfield>
           <fff-form-field label="성별">
             <fff-gender-selector stretch></fff-gender-selector>
           </fff-form-field>
@@ -104,11 +109,13 @@ const main = html`
 
     <fff-component-props .props=${formProps}></fff-component-props>
 
+    <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
+
     <fff-component-anatomy
       style="--component-anatomy-width: 100%"
       .parts=${[
         '필드 묶음 — 관련된 필드를 묶어 폼에 넣습니다.',
-        '레이블 — 입력 항목의 이름을 나타냅니다.',
+        '레이블 — 입력 항목의 이름입니다.',
         '컨트롤 — 레이블이 없는 컨트롤 하나를 필드에 넣습니다. Textfield 계열과 Select는 감싸지 않고 필드 묶음에 바로 넣습니다.',
         '설명 텍스트 — 입력을 돕는 정보를 안내합니다.',
         '검증 텍스트 — 오류나 검증 결과를 전달합니다.',
@@ -137,51 +144,6 @@ const main = html`
         ${renderSlot('slot: default — 필드 묶음')}
       </fff-form>
     </fff-component-anatomy>
-
-    <fff-component-section heading="Filter">
-      <fff-form aria-label="필터" .primaryAction=${showResultsAction}>
-        <fff-form-fieldset aria-label="필터" gap="6">
-          <fff-menu-item-switch
-            size="medium"
-            icon=${ICON_NAMES.DATE}
-            label="즉시 예약"
-            value="instant"
-            description="호스트 승인을 기다릴 필요 없이 예약할 수 있는 숙소"
-          ></fff-menu-item-switch>
-          <fff-form-field label="예산">
-            <fff-radio-group
-              name="budget"
-              .options=${[
-                { value: '50000', label: '50,000원 미만' },
-                { value: '100000', label: '100,000원 미만' },
-                { value: '150000', label: '150,000원 미만' },
-              ]}
-            ></fff-radio-group>
-          </fff-form-field>
-          <fff-form-field label="평수">
-            <fff-toggle-button-group
-              .options=${[
-                { value: '10', label: '10평 미만' },
-                { value: '20', label: '20평' },
-                { value: '30', label: '30평' },
-              ]}
-            ></fff-toggle-button-group>
-          </fff-form-field>
-          <fff-form-field
-            label="접근성 편의"
-            description="호스트가 제공하고 에어비앤비에서 검토한 정보입니다."
-          >
-            <fff-checkbox-group
-              .options=${[
-                { value: 'no-stairs', label: '게스트 출입구에 계단이나 문턱 없음' },
-                { value: 'entrance-width', label: '너비 81cm 이상의 게스트 출입구' },
-                { value: 'parking', label: '휠체어 접근 가능 주차 공간' },
-              ]}
-            ></fff-checkbox-group>
-          </fff-form-field>
-        </fff-form-fieldset>
-      </fff-form>
-    </fff-component-section>
 
     <fff-component-section
       heading="제출과 검증"
