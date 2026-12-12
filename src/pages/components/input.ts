@@ -26,7 +26,7 @@ const componentReferences: ComponentReferenceItemData[] = [
 const componentProps: ComponentPropItemData[] = [
   ...componentPropsOf('fff-textfield'),
   { name: 'input', type: 'CustomEvent detail: value', kind: 'event' },
-  { name: 'validation-change', type: 'CustomEvent detail: valid', kind: 'event' },
+  { name: 'validation-change', type: 'CustomEvent detail: valid, validationText', kind: 'event' },
 ]
 
 const componentFeatures: ComponentFeatureItem[] = [
@@ -54,7 +54,7 @@ const quantityFieldProps: ComponentPropItemData[] = [
 const passwordFieldProps: ComponentPropItemData[] = [
   ...componentPropsOf('fff-passwordfield'),
   { name: 'input', type: 'CustomEvent detail: value', kind: 'event' },
-  { name: 'validation-change', type: 'CustomEvent detail: valid', kind: 'event' },
+  { name: 'validation-change', type: 'CustomEvent detail: valid, validationText', kind: 'event' },
 ]
 
 const searchFieldProps: ComponentPropItemData[] = [

@@ -35,6 +35,11 @@ const componentReferences: ComponentReferenceItemData[] = [
 
 const formProps: ComponentPropItemData[] = [
   ...componentPropsOf('fff-form'),
+  {
+    name: 'submit',
+    type: 'CustomEvent<{ values: Record<string, string | string[] | boolean> }>',
+    kind: 'event',
+  },
   { name: 'slot: default', type: 'HTMLElement', optional: true },
 ]
 
@@ -178,13 +183,57 @@ const main = html`
       </fff-form>
     </fff-component-section>
 
-    <fff-component-section heading="제출과 검증">
-      <fff-component-notice variant="todo" heading="제출 흐름과 필드 검증 연결을 만들지 않았다">
-        지금의
-        <fff-code>fff-form</fff-code>
-        은 폼 영역의 의미와 간격만 맡습니다. 제출 시 필드 값을 모으고 검증 결과를 필드에 나눠 주는
-        동작은 아직 정하지 않았습니다.
-      </fff-component-notice>
+    <fff-component-section
+      heading="제출과 검증"
+      description="저장 버튼을 누르거나 입력창에서 Enter를 누르면 모든 필드를 한꺼번에 검증합니다. 통과하지 못한 필드가 있으면 첫 번째 필드로 포커스가 이동하고, 모두 통과해야 입력값이 전달됩니다."
+    >
+      <fff-form aria-label="가입 정보" .primaryAction=${primaryAction}>
+        <fff-textfield
+          name="email"
+          type="email"
+          label="이메일"
+          placeholder="soojubm@gmail.com"
+          required
+        ></fff-textfield>
+        <fff-passwordfield
+          name="password"
+          label="비밀번호"
+          minlength="8"
+          required
+        ></fff-passwordfield>
+        <fff-select
+          name="country"
+          label="국가"
+          .options=${[
+            { value: 'kr', label: '대한민국' },
+            { value: 'jp', label: '일본' },
+          ]}
+        ></fff-select>
+        <fff-form-field label="요금제">
+          <fff-radio-group
+            name="plan"
+            required
+            .options=${[
+              { value: 'basic', label: '베이직' },
+              { value: 'premium', label: '프리미엄' },
+            ]}
+          ></fff-radio-group>
+        </fff-form-field>
+        <fff-form-field label="관심 주제">
+          <fff-checkbox-group
+            name="topics"
+            required
+            .options=${[
+              { value: 'tech', label: '기술' },
+              { value: 'design', label: '디자인' },
+            ]}
+          ></fff-checkbox-group>
+        </fff-form-field>
+        <fff-textarea name="bio" label="소개" minlength="10" required></fff-textarea>
+        <fff-form-field>
+          <fff-checkbox name="terms" required>이용약관에 동의합니다</fff-checkbox>
+        </fff-form-field>
+      </fff-form>
     </fff-component-section>
     <fff-component-related .items=${relatedComponents}></fff-component-related>
     <fff-component-references .items=${componentReferences}></fff-component-references>

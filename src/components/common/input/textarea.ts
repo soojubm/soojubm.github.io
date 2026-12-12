@@ -6,8 +6,10 @@ import type { AriaInvalid } from '@/types'
 
 import { textfieldStyles } from '@/components/common/input/input.styles'
 import {
+  getFieldError,
   renderFieldDescription,
   renderFieldLabel,
+  renderFieldValidation,
 } from '@/components/common/input/semantics/textfield.helpers'
 import { TextareaAutoHeightController } from '@/controllers/textarea-auto-height-controller'
 import { resetStyles } from '@/stylesheets/shared.styles'
@@ -65,12 +67,16 @@ export class Textarea extends LitElement {
   @property({ type: Number }) rows = 2
   /** 입력할 수 있는 글자 수. 지정하면 입력한 글자 수를 함께 보여 준다. */
   @property({ type: Number }) maxLength?: number
+  @property({ type: Number }) minLength?: number
+  @property({ type: Boolean }) required = false
+  @property({ type: String, attribute: 'validation-text' }) validationText?: string
   @property({ type: Boolean }) optional = false
   @property({ type: Boolean, reflect: true }) disabled = false
   @property({ type: String, attribute: 'aria-invalid' }) ariaInvalid: AriaInvalid = null
   @query('textarea') private textarea!: HTMLTextAreaElement
   @queryAll('slot') private actionSlots!: NodeListOf<HTMLSlotElement>
   @state() private hasActions = false
+  @state() private validityText = ''
   private textareaId = uniqueId('textarea')
   private autoHeight = new TextareaAutoHeightController(this, {
     getTextarea: () => this.textarea,
@@ -81,7 +87,10 @@ export class Textarea extends LitElement {
   render() {
     return html`
       ${renderFieldLabel(this.textareaId, this.label, this.optional)}
-      <div class="textarea-control" aria-invalid=${ifDefined(this.ariaInvalid ?? undefined)}>
+      <div
+        class="textarea-control"
+        aria-invalid=${ifDefined(this.resolvedAriaInvalid ?? undefined)}
+      >
         <slot name="leading" hidden @slotchange=${this.handleSlotChange}></slot>
         <textarea
           id=${this.textareaId}
@@ -91,13 +100,15 @@ export class Textarea extends LitElement {
           name=${ifDefined(this.name || undefined)}
           placeholder=${ifDefined(this.placeholder || undefined)}
           ?disabled=${this.disabled}
-          aria-invalid=${ifDefined(this.ariaInvalid ?? undefined)}
-          aria-describedby=${this.description ? this.descriptionId : nothing}
+          aria-invalid=${ifDefined(this.resolvedAriaInvalid ?? undefined)}
+          aria-describedby=${this.describedBy || nothing}
           @input=${this.handleTextareaInput}
+          @focusout=${this.validate}
         ></textarea>
         <slot name="trailing" hidden @slotchange=${this.handleSlotChange}></slot>
       </div>
       ${this.renderFooter()}
+      ${renderFieldValidation(this.validationId, this.resolvedValidationText)}
     `
   }
 
@@ -108,6 +119,19 @@ export class Textarea extends LitElement {
 
   resizeToContent() {
     this.autoHeight.resizeToContent()
+  }
+
+  validate() {
+    const validityText = getFieldError(this.value, {
+      required: this.required,
+      minLength: this.minLength,
+      maxLength: this.maxLength,
+    })
+    if (validityText === this.validityText) return !validityText
+
+    this.validityText = validityText
+    emit(this, 'validation-change', { valid: !validityText, validationText: validityText })
+    return !validityText
   }
 
   private renderFooter() {
@@ -134,6 +158,29 @@ export class Textarea extends LitElement {
     return `${this.textareaId}-description`
   }
 
+  private get validationId() {
+    return `${this.textareaId}-validation`
+  }
+
+  private get resolvedValidationText() {
+    return this.validationText || this.validityText
+  }
+
+  private get resolvedAriaInvalid(): AriaInvalid {
+    if (this.ariaInvalid) return this.ariaInvalid
+    if (this.validityText) return 'true'
+    return null
+  }
+
+  private get describedBy() {
+    return [
+      this.description && this.descriptionId,
+      this.resolvedValidationText && this.validationId,
+    ]
+      .filter(Boolean)
+      .join(' ')
+  }
+
   // 액션 슬롯이 채워지면 액션 줄이 높이를 보태므로 입력 영역은 1줄에서 시작한다.
   private get visibleRows() {
     if (this.hasActions) return 1
@@ -145,6 +192,7 @@ export class Textarea extends LitElement {
     const target = event.target as HTMLTextAreaElement
     event.stopPropagation()
     this.value = target.value
+    if (this.validityText) this.validate()
     this.resizeToContent()
     emit(this, 'input', { value: this.value })
   }

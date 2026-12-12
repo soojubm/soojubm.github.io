@@ -13,6 +13,7 @@ import {
   inputVisuallyHiddenStyles,
 } from '@/components/common/input/input.styles'
 import { MultipleSelection } from '@/controllers/multiple-selection'
+import { RequiredValidation } from '@/controllers/required-validation'
 import { resetStyles } from '@/stylesheets/shared.styles'
 import { emit, uniqueId } from '@/utils'
 import '@/components/common/text'
@@ -29,6 +30,7 @@ export class CheckboxGroup extends LitElement {
   @property({ attribute: false }) options: OptionItem[] = []
   @property({ attribute: false }) values: string[] = []
   @property({ type: String }) name?: string
+  @property({ type: Boolean }) required = false
   @property({ type: String, reflect: true }) size: CheckboxSize = 'medium'
   @property({ type: String }) label?: string
   @property({ type: Boolean, reflect: true, attribute: 'hide-label' }) hideLabel = false
@@ -42,6 +44,10 @@ export class CheckboxGroup extends LitElement {
       this.values = values
     },
     getOptions: () => this.options,
+  })
+  private requiredValidation = new RequiredValidation(this, {
+    isRequired: () => this.required,
+    isEmpty: () => this.values.length === 0,
   })
 
   render() {
@@ -58,6 +64,10 @@ export class CheckboxGroup extends LitElement {
         )}
       </fieldset>
     `
+  }
+
+  validate() {
+    return this.requiredValidation.validate()
   }
 
   private renderLegend() {
@@ -90,6 +100,7 @@ export class CheckboxGroup extends LitElement {
 
   private handleOptionChange(option: OptionItem) {
     this.selection.select(option)
+    this.requiredValidation.revalidate()
     this.dispatchValueChange()
   }
 

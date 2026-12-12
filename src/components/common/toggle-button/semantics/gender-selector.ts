@@ -20,6 +20,7 @@ export class GenderSelector extends LitElement {
     }
   `
   @property({ type: String }) value: Gender = 'other'
+  @property({ type: String }) name = ''
   @property({ type: Boolean, reflect: true }) stretch = false
   @property({ type: String, attribute: 'aria-label' }) ariaLabel = ''
   @property({ type: String, attribute: 'aria-description' }) ariaDescription = ''

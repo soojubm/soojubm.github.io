@@ -93,7 +93,7 @@ export interface FieldRules {
 export type FieldValidator = (value: string) => string | undefined
 
 // 브라우저 검증에 기대지 않고 필드가 규칙을 직접 판정한다. 먼저 어긋난 규칙의 문구를 돌려준다.
-const getFieldError = (value: string, rules: FieldRules) => {
+export const getFieldError = (value: string, rules: FieldRules) => {
   if (!value) return rules.required ? '필수 입력 항목입니다.' : ''
 
   const isInvalidEmail = rules.type === 'email' && !EMAIL_PATTERN.test(value)
@@ -244,7 +244,7 @@ export const withTextfieldState = <T extends Constructor<LitElement>>(Base: T) =
       if (validityText === this.validityText) return !validityText
 
       this.validityText = validityText
-      emit(this, 'validation-change', { valid: !validityText })
+      emit(this, 'validation-change', { valid: !validityText, validationText: validityText })
       return !validityText
     }
   }

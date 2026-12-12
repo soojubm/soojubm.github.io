@@ -8,6 +8,13 @@ import './auth.css'
 const codeLength = 6
 const codeIndexes = Array.from({ length: codeLength }, (_, index) => index + 1)
 
+const confirmPasswordText = '비밀번호가 일치하지 않습니다.'
+
+const validatePasswordConfirm = (value: string) => {
+  const password = document.querySelector<HTMLElement & { value: string }>('[name="newPassword"]')
+  if (value !== password?.value) return confirmPasswordText
+}
+
 const main = html`
   <fff-main width="small">
     <fff-flex direction="column" gap="3" align-items="center">
@@ -34,11 +41,13 @@ const main = html`
           <fff-form aria-label="로그인">
             <fff-form-fieldset aria-label="로그인 정보">
               <fff-textfield
+                name="email"
                 type="email"
                 label="이메일"
                 placeholder="soojubm@gmail.com"
+                required
               ></fff-textfield>
-              <fff-passwordfield label="비밀번호" placeholder="8자리 이상">
+              <fff-passwordfield name="password" label="비밀번호" placeholder="8자리 이상" required>
                 <fff-link slot="link" href="#">비밀번호를 잊으셨나요?</fff-link>
               </fff-passwordfield>
               <fff-checkbox name="remember">로그인 상태 유지</fff-checkbox>
@@ -71,18 +80,36 @@ const main = html`
           <fff-form aria-label="회원가입">
             <fff-form-fieldset aria-label="필수입력">
               <fff-textfield
+                name="email"
                 type="email"
                 label="이메일"
                 placeholder="soojubm@gmail.com"
+                required
               ></fff-textfield>
-              <fff-passwordfield label="비밀번호" placeholder="8자리 이상"></fff-passwordfield>
+              <fff-passwordfield
+                name="password"
+                label="비밀번호"
+                placeholder="8자리 이상"
+                minlength="8"
+                required
+              ></fff-passwordfield>
             </fff-form-fieldset>
 
             <fff-form-fieldset aria-label="선택입력">
-              <fff-textfield label="닉네임" placeholder="수줍이" optional></fff-textfield>
-              <fff-textfield label="출생년도" placeholder="출생년도" optional></fff-textfield>
+              <fff-textfield
+                name="nickname"
+                label="닉네임"
+                placeholder="수줍이"
+                optional
+              ></fff-textfield>
+              <fff-textfield
+                name="birthYear"
+                label="출생년도"
+                placeholder="출생년도"
+                optional
+              ></fff-textfield>
               <fff-form-field label="성별" optional>
-                <fff-gender-selector stretch></fff-gender-selector>
+                <fff-gender-selector name="gender" stretch></fff-gender-selector>
               </fff-form-field>
             </fff-form-fieldset>
 
@@ -97,14 +124,14 @@ const main = html`
               <fff-terms-agreement
                 name="terms"
                 .options=${[
-                  { value: 'terms', label: '이용약관 동의' },
-                  { value: 'privacy', label: '개인정보처리방침에 동의합니다.' },
+                  { value: 'terms', label: '이용약관 동의', required: true },
+                  { value: 'privacy', label: '개인정보처리방침에 동의합니다.', required: true },
                   { value: 'marketing', label: '[선택] 광고성 정보 수신 동의' },
                 ]}
               ></fff-terms-agreement>
             </fff-form-fieldset>
 
-            <fff-button variant="primary" size="large" full-width type="submit" disabled>
+            <fff-button variant="primary" size="large" full-width type="submit">
               이메일 주소로 가입
             </fff-button>
           </fff-form>
@@ -119,7 +146,13 @@ const main = html`
         >
           <fff-form aria-label="비밀번호 재설정 요청">
             <fff-form-fieldset aria-label="재설정 메일 요청">
-              <fff-textfield label="이메일 주소" placeholder="soojubm@gmail.com"></fff-textfield>
+              <fff-textfield
+                name="email"
+                type="email"
+                label="이메일 주소"
+                placeholder="soojubm@gmail.com"
+                required
+              ></fff-textfield>
               <fff-button type="submit" variant="primary" size="large">재설정 메일 받기</fff-button>
             </fff-form-fieldset>
             <fff-link-prompt
@@ -139,8 +172,18 @@ const main = html`
         >
           <fff-form aria-label="새 비밀번호 설정">
             <fff-form-fieldset aria-label="새 비밀번호">
-              <fff-passwordfield label="새 비밀번호"></fff-passwordfield>
-              <fff-passwordfield label="새 비밀번호 확인"></fff-passwordfield>
+              <fff-passwordfield
+                name="newPassword"
+                label="새 비밀번호"
+                minlength="8"
+                required
+              ></fff-passwordfield>
+              <fff-passwordfield
+                name="newPasswordConfirm"
+                label="새 비밀번호 확인"
+                required
+                .validator=${validatePasswordConfirm}
+              ></fff-passwordfield>
             </fff-form-fieldset>
 
             <fff-button type="submit" variant="primary" size="large">비밀번호 변경</fff-button>
@@ -159,7 +202,7 @@ const main = html`
             <fff-flex role="group" aria-label="인증 코드" gap="2" stretch>
               ${codeIndexes.map(
                 index => html`
-                  <fff-textfield type="number" name="code${index}"></fff-textfield>
+                  <fff-textfield type="number" name="code${index}" required></fff-textfield>
                 `,
               )}
             </fff-flex>

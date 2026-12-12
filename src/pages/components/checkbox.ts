@@ -22,6 +22,7 @@ const componentProps: ComponentPropItemData[] = [
   ...subComponentPropsOf('fff-checkbox-group'),
   { name: 'change', type: 'CustomEvent detail: checked', kind: 'event' },
   { name: 'fff-checkbox-group change', type: 'CustomEvent detail: values', kind: 'event' },
+  { name: 'validation-change', type: 'CustomEvent detail: valid, validationText', kind: 'event' },
 ]
 
 const componentFeatures: ComponentFeatureItem[] = [
@@ -38,6 +39,7 @@ const componentFeatures: ComponentFeatureItem[] = [
 
 const termsProps: ComponentPropItemData[] = [
   ...componentPropsOf('fff-terms-agreement'),
+  { name: 'validation-change', type: 'CustomEvent detail: valid, validationText', kind: 'event' },
   { name: 'change', type: 'CustomEvent detail: values', kind: 'event' },
 ]
 
@@ -120,7 +122,7 @@ const main = html`
       <fff-terms-agreement
         name="terms"
         .options=${[
-          { value: 'terms5', label: '이용약관 동의 (필수)' },
+          { value: 'terms5', label: '이용약관 동의 (필수)', required: true },
           { value: 'terms6', label: '개인정보 수집/이용 동의' },
           { value: 'terms7', label: '개인정보 제3자 제공 동의' },
         ]}

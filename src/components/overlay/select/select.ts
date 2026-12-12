@@ -54,6 +54,7 @@ export class Select extends withOpenState(LitElement) {
   ]
   @property({ attribute: false }) options: OptionItem[] = []
   @property({ type: String }) value = ''
+  @property({ type: String }) name = ''
   /** 트리거 버튼의 variant. 배경 없이 본문에 얹을 때 tertiary를 쓴다. */
   @property({ type: String, reflect: true }) variant: SelectVariant = 'secondary'
   @property({ type: String }) placement: PopoverPlacement = 'bottom-start'

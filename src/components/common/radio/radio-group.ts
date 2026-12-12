@@ -12,6 +12,7 @@ import {
   inputVisuallyHiddenStyles,
 } from '@/components/common/input/input.styles'
 import { radioStyles } from '@/components/common/radio/radio.styles'
+import { RequiredValidation } from '@/controllers/required-validation'
 import { SingleSelection } from '@/controllers/single-selection'
 import { resetStyles } from '@/stylesheets/shared.styles'
 import { emit, uniqueId } from '@/utils'
@@ -31,6 +32,7 @@ export class RadioGroup extends LitElement {
   @property({ type: String }) name = ''
   @property({ type: String, reflect: true }) size: RadioSize = 'medium'
   @property({ type: Boolean }) disabled = false
+  @property({ type: Boolean }) required = false
   @property({ type: String }) label?: string
   @property({ type: Boolean, reflect: true, attribute: 'hide-label' }) hideLabel = false
   @property({ type: String, attribute: 'aria-label' }) ariaLabel = ''
@@ -43,6 +45,10 @@ export class RadioGroup extends LitElement {
     setValue: value => {
       this.value = value
     },
+  })
+  private requiredValidation = new RequiredValidation(this, {
+    isRequired: () => this.required,
+    isEmpty: () => this.selection.isEmpty(),
   })
 
   render() {
@@ -63,6 +69,10 @@ export class RadioGroup extends LitElement {
         )}
       </fieldset>
     `
+  }
+
+  validate() {
+    return this.requiredValidation.validate()
   }
 
   private renderLegend() {
@@ -95,6 +105,7 @@ export class RadioGroup extends LitElement {
 
   private handleOptionChange(option: OptionItem) {
     this.selection.select(option)
+    this.requiredValidation.revalidate()
     emit(this, 'change', { value: this.value })
   }
 }

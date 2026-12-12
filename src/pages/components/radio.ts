@@ -37,6 +37,7 @@ const groupProps = componentPropsOf('fff-radio-group')
 const componentProps: ComponentPropItemData[] = [
   ...groupProps,
   { name: 'change', type: 'CustomEvent detail: value', kind: 'event' },
+  { name: 'validation-change', type: 'CustomEvent detail: valid, validationText', kind: 'event' },
 ]
 
 const componentFeatures: ComponentFeatureItem[] = [
