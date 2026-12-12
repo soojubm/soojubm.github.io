@@ -10,7 +10,6 @@ export class ComponentPager extends LitElement {
   static styles = css`
     :host {
       display: block;
-      margin-inline: calc(var(--layout-padding-inline) * -1 + var(--space-4));
     }
   `
   private docs = findAdjacentDocs(getCurrentPageId())

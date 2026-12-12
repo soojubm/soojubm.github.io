@@ -152,9 +152,10 @@ const main = html`
       ></fff-drop-area>
       <div aria-live="polite"></div>
     </fff-component-section>
-    <fff-component-related .items=${relatedComponents}></fff-component-related>
-
-    <fff-component-references .items=${componentReferences}></fff-component-references>
+    <fff-component-related
+      .items=${relatedComponents}
+      .references=${componentReferences}
+    ></fff-component-related>
 
     <fff-component-pager></fff-component-pager>
   </fff-main>

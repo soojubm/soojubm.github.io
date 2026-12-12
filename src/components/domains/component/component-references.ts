@@ -2,8 +2,6 @@ import { LitElement, html, css, nothing } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
 import '@/components/common'
-import { surfaceBleedStyles } from '@/components/common/surface/surface.styles'
-import { MEDIA } from '@/constants'
 
 export interface ComponentReferenceItemData {
   href: string
@@ -18,8 +16,13 @@ const isAbsoluteUrl = (href: string) => /^https?:\/\//.test(href)
 export class ComponentReferences extends LitElement {
   static styles = css`
     :host {
-      display: block;
+      display: flex;
+      flex-direction: column;
       padding-bottom: var(--space-section);
+    }
+
+    fff-surface {
+      flex: 1;
     }
 
     .references-body {
@@ -28,26 +31,19 @@ export class ComponentReferences extends LitElement {
       gap: var(--space-3);
     }
 
-    fff-surface {
-      --surface-padding: var(--space-4) calc(var(--layout-padding-inline) - var(--space-4));
+    fff-heading {
+      font-family: var(--font-family-code);
+    }
 
-      width: auto;
-      margin-inline: calc(var(--layout-padding-inline) * -1 + var(--space-4));
+    .references-groups {
+      display: flex;
+      flex-direction: column;
     }
 
     .references-links {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-1) var(--space-4);
-    }
-
-    @media ${MEDIA.default} {
-      fff-surface {
-        --surface-padding: var(--space-4) var(--layout-padding-inline);
-
-        ${surfaceBleedStyles};
-        width: auto;
-      }
     }
   `
   @property({ type: String }) heading = 'References'
@@ -67,12 +63,14 @@ export class ComponentReferences extends LitElement {
     if (this.groups.length === 0) return nothing
 
     return html`
-      <div class="references-body">
-        <fff-heading>${this.heading}</fff-heading>
-        <fff-surface variant="filled" radius="large">
-          ${this.groups.map((group, index) => this.renderGroup(group, index))}
-        </fff-surface>
-      </div>
+      <fff-surface variant="filled" radius="large">
+        <div class="references-body">
+          <fff-heading level="3">${this.heading}</fff-heading>
+          <div class="references-groups">
+            ${this.groups.map((group, index) => this.renderGroup(group, index))}
+          </div>
+        </div>
+      </fff-surface>
     `
   }
 

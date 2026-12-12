@@ -120,9 +120,10 @@ const main = html`
     <fff-component-section .props=${promptInputProps} heading="Prompt Input" description="">
       <fff-prompt-input placeholder="Ask me anything..."></fff-prompt-input>
     </fff-component-section>
-    <fff-component-related .items=${relatedComponents}></fff-component-related>
-
-    <fff-component-references .items=${componentReferences}></fff-component-references>
+    <fff-component-related
+      .items=${relatedComponents}
+      .references=${componentReferences}
+    ></fff-component-related>
 
     <fff-component-pager></fff-component-pager>
   </fff-main>

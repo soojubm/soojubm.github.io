@@ -117,9 +117,10 @@ function sheetPageTemplate() {
         ></fff-content-section>
       </fff-component-guide>
 
-      <fff-component-related .items=${relatedComponents}></fff-component-related>
-
-      <fff-component-references .items=${componentReferences}></fff-component-references>
+      <fff-component-related
+        .items=${relatedComponents}
+        .references=${componentReferences}
+      ></fff-component-related>
 
       <fff-component-pager></fff-component-pager>
     </fff-main>
