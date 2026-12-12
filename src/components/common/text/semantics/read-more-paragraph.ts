@@ -23,10 +23,11 @@ export class ReadMoreParagraph extends LitElement {
       display: inline;
     }
   `
-  @property({ type: String }) content = ''
   @property({ type: Number, attribute: 'max-length' }) maxLength = 100
   @state() private expanded = false
   @query('fff-read-more-button') private trigger?: HTMLElement
+  // 자식 텍스트를 읽어 잘라 보여 주므로 slot 없이 자식 노드의 변경을 관찰한다.
+  private contentObserver = new MutationObserver(() => this.requestUpdate())
   private readonly contentId = uniqueId('read-more-content')
   private disclosure = new DisclosureController(this, {
     open: () => this.expanded,
@@ -36,12 +37,21 @@ export class ReadMoreParagraph extends LitElement {
     getTrigger: () => this.trigger ?? undefined,
   })
 
+  connectedCallback() {
+    super.connectedCallback()
+    this.contentObserver.observe(this, { childList: true, characterData: true, subtree: true })
+  }
+
+  disconnectedCallback() {
+    this.contentObserver.disconnect()
+    super.disconnectedCallback()
+  }
+
   render() {
-    const truncated = this.content.length > this.maxLength
+    const content = (this.textContent ?? '').replace(/\s+/g, ' ').trim()
+    const truncated = content.length > this.maxLength
     const displayText =
-      truncated && !this.expanded
-        ? this.content.slice(0, this.maxLength).trimEnd() + '...'
-        : this.content
+      truncated && !this.expanded ? content.slice(0, this.maxLength).trimEnd() + '...' : content
 
     return html`
       <fff-paragraph>

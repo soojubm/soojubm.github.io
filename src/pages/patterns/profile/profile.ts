@@ -38,10 +38,10 @@ const main = html`
           <fff-follow-button></fff-follow-button>
           <fff-button variant="secondary">메시지</fff-button>
         </fff-button-group>
-        <fff-read-more-paragraph
-          max-length="100"
-          content="Sometimes at night, I find myself behind the computer. When I finally blink, a mess of code is drawing random structures on the screen. I spend the rest of the night staring."
-        ></fff-read-more-paragraph>
+        <fff-read-more-paragraph max-length="100">
+          Sometimes at night, I find myself behind the computer. When I finally blink, a mess of
+          code is drawing random structures on the screen. I spend the rest of the night staring.
+        </fff-read-more-paragraph>
         <fff-keyword-tag-group .keywords=${TOPICS}></fff-keyword-tag-group>
         <fff-flex direction="column" gap="1">
           <fff-meta-item-group

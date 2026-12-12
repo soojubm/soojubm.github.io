@@ -122,10 +122,10 @@ export const disclosurePanel = html`
               </fff-paragraph>
             </fff-faq-item>
           </fff-faq-list>
-          <fff-read-more-paragraph
-            max-length="80"
-            content="접힌 자리에 앞부분이 남아 있어, 사용자는 이 문단을 계속 읽을지 여기서 멈출지 본문을 보고 정합니다. 훑어 고르는 목록과 달리 문장이 이어지므로 트리거는 문단 끝에 이어 붙습니다."
-          ></fff-read-more-paragraph>
+          <fff-read-more-paragraph max-length="80">
+            접힌 자리에 앞부분이 남아 있어, 사용자는 이 문단을 계속 읽을지 여기서 멈출지 본문을 보고
+            정합니다. 훑어 고르는 목록과 달리 문장이 이어지므로 트리거는 문단 끝에 이어 붙습니다.
+          </fff-read-more-paragraph>
           <div role="list">
             <fff-sidebar-section icon=${ICON_NAMES.BOOK} label="Foundations" open>
               <fff-sidebar-page-link
