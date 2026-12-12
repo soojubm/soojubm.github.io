@@ -93,6 +93,7 @@ const main = html`
     <fff-component-props
       .props=${componentProps}
       .tokenElements=${['fff-tag']}
+      .tokenStates=${['tone']}
     ></fff-component-props>
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>

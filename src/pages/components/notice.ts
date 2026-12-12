@@ -76,6 +76,7 @@ const main = html`
     <fff-component-props
       .props=${componentProps}
       .tokenElements=${['fff-notice']}
+      .tokenStates=${['variant']}
     ></fff-component-props>
 
     <fff-component-related .items=${relatedComponents}></fff-component-related>

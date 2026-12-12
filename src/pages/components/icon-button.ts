@@ -168,6 +168,7 @@ const main = html`
     <fff-component-props
       .props=${componentProps}
       .tokenElements=${['fff-icon-button']}
+      .tokenStates=${['variant', 'size']}
     ></fff-component-props>
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
