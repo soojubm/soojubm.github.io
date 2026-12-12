@@ -173,8 +173,8 @@ const main = html`
 
       <fff-content-section
         heading-level="3"
-        heading="첫 페이지와 마지막 페이지로는 어떻게 이동하나요?"
-        description="더블 화살표 아이콘 대신 첫 페이지와 마지막 페이지 번호를 그대로 보여 줍니다. 마지막 페이지 번호만 봐도 사용자가 전체 콘텐츠 분량을 가늠할 수 있습니다."
+        heading="첫 페이지와 마지막 페이지 번호를 그대로 보여 준다"
+        description="마지막 페이지 번호만 봐도 사용자가 전체 콘텐츠 분량을 가늠할 수 있어 더블 화살표 아이콘은 쓰지 않습니다."
       >
         <fff-grid columns="2" gap="6">
           <fff-figure-card

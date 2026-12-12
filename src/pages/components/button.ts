@@ -183,8 +183,8 @@ const main = html`
       </fff-paragraph-group>
       <fff-text-block
         level="3"
-        heading="비활성화된 버튼을 두나요?"
-        description="두지 않습니다. 불완전한 폼도 제출하게 두고 오류 메시지로 무엇이 잘못됐는지 알립니다."
+        heading="불완전한 폼도 제출하게 둔다"
+        description="비활성화된 버튼은 두지 않고, 오류 메시지로 무엇이 잘못됐는지 알립니다."
       ></fff-text-block>
     </fff-component-guide>
 
@@ -193,7 +193,7 @@ const main = html`
       .props=${buttonGroupProps}
       heading="Button Group"
       .checks=${[
-        'primary 버튼에 포커스가 가장 먼저 닿게 한다. 키보드 사용자는 보조 액션을 지나지 않고 핵심 행동에 바로 닿는다',
+        'primary 버튼에 먼저 포커스한다. 키보드 사용자는 보조 액션을 지나지 않고 핵심 행동에 바로 닿는다',
         '포커스 순서는 마크업 순서로 맞추고, 화면에 보이는 배치는 정렬로 따로 잡는다',
       ]}
       description="관련된 액션을 한 묶음으로 둡니다."

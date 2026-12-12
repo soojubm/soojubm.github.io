@@ -52,8 +52,8 @@ const main = html`
     <fff-component-guide>
       <fff-content-section
         heading-level="3"
-        heading="레이블은 어디에 두나요?"
-        description="레이블은 스위치 오른쪽에 둡니다. 왼쪽에 두면 사용자가 스위치를 먼저 조작한 뒤에야 무엇을 바꾸는지 알게 됩니다."
+        heading="레이블은 스위치 오른쪽에 둔다"
+        description="왼쪽에 두면 사용자가 스위치를 먼저 조작한 뒤에야 무엇을 바꾸는지 알게 됩니다."
       >
         <fff-grid columns="2" gap="6">
           <fff-figure-card description="스위치 오른쪽의 레이블이 바로 무엇을 켜고 끄는지 알려 준다">

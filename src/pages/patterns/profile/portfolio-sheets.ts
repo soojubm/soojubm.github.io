@@ -60,7 +60,7 @@ export const flatSitemapSheet = html`
     <fff-flex direction="column" gap="3">
       <fff-text-block
         level="3"
-        heading="사이트맵을 만들고 유지하는 이유는 무엇일까요?"
+        heading="사이트맵을 만들고 유지하는 이유"
         description="필요 이상으로 사이트가 복잡해지지 않도록 하기 위해서에요. A Flat Architecture means that users (and search engine crawlers) can reach any page on your site in 4 clicks or less."
       ></fff-text-block>
       <fff-keyword-tag-group

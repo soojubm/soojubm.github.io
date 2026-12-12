@@ -219,7 +219,7 @@ const main = html`
     <fff-component-guide>
       <fff-content-section
         heading-level="3"
-        heading="menu-item과는 어떤 차이가 있나요?"
+        heading="menu-item과의 차이"
         description="list-item은 행의 골격만 그립니다. menu-item 계열은 이 골격을 바탕으로, 눌러서 명령을 실행하는 행입니다."
         .texts=${[
           html`

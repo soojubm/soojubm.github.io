@@ -103,8 +103,8 @@ const main = html`
 
       <fff-content-section
         heading-level="3"
-        heading="트리거를 가리키는 화살표를 두나요?"
-        description="사용자가 직접 연 패널이라 어디에서 나왔는지 이미 분명하므로 화살표를 두지 않습니다."
+        heading="트리거를 가리키는 화살표를 두지 않는다"
+        description="사용자가 직접 연 패널이라 어디에서 나왔는지 이미 분명하기 때문입니다."
       >
         <fff-grid columns="2" gap="6">
           <fff-figure-card description="트리거 바로 아래에 붙여 열어 출처를 전한다">

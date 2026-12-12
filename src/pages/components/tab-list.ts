@@ -293,7 +293,7 @@ const main = html`
       </fff-content-section>
       <fff-content-section
         heading-level="3"
-        heading="탭과 필터는 어떻게 나누나요?"
+        heading="탭과 필터의 구분"
         description="탭은 다른 뷰로 넘어가는 내비게이션이라 한 단계로만 둡니다. 같은 목록을 거르는 카테고리와 패널 안의 하위 구분은 필터로 나눕니다."
       >
         <fff-grid columns="1" gap="6">
