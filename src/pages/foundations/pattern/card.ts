@@ -5,6 +5,7 @@ import '@/components/domains/media-card'
 import '@/components/domains/portfolio-item'
 import '@/components/domains/post'
 import '@/components/domains/pricing'
+import '@/components/domains/stream-card'
 import { html } from 'lit'
 
 import { ICON_NAMES } from '@/components/common'
@@ -78,6 +79,18 @@ export const cardPanel = html`
             author="Beach House"
             datetime="2026년 11월 14일"
           ></fff-review-item>
+        </fff-grid>
+      </fff-content-section>
+
+      <fff-content-section heading-level="3" heading="Stream">
+        <fff-grid columns="3">
+          <fff-stream-card
+            thumbnail="/src/images/arko-main.jpg"
+            channel="듀단."
+            heading="메이플 쇼케이스 다시보기 ㄷㄷ"
+            .avatar=${{ src: '/src/images/soojubm.png' }}
+            .keywords=${['한국어', '메이플스토리', 'CC', '듀단']}
+          ></fff-stream-card>
         </fff-grid>
       </fff-content-section>
 
