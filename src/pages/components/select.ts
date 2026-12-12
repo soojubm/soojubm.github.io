@@ -180,6 +180,7 @@ const main = html`
     </fff-component-guide>
 
     <fff-component-section
+      category="semantic"
       .props=${sortSelectorProps}
       heading="SortSelector"
       description="목록 정렬 옵션은 group으로 펼치지 않습니다. 현재 정렬 상태만 요약해 보여주고, 정렬 목록은 접힌 메뉴로 제공합니다."

@@ -107,6 +107,7 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-section
+      category="semantic"
       .props=${attachmentListProps}
       heading="AttachmentItemList"
       description="미리보기가 의미 있는 이미지는 썸네일로, 그 외 파일은 유형과 크기로 표현합니다."
@@ -140,6 +141,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${dropAreaProps}
       heading="Drag and Drop Area"
       description="파일을 끌어다 놓아 첨부하는 영역입니다. 끌어다 놓기 어려운 환경에서는 영역을 눌러 고릅니다."

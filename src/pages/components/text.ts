@@ -133,6 +133,7 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-section
+      category="semantic"
       .props=${headingsProps}
       heading="Headings"
       description="level 5는 메뉴나 사이드바처럼 여러 항목을 묶는 이름에 씁니다. 글을 여는 제목은 level 4까지 씁니다."
@@ -147,6 +148,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${textBlockProps}
       heading="Text Block"
       description="제목과 설명을 한 쌍으로 묶습니다. 본문이 이어지거나 동작이 필요하면 Content Section을 씁니다."
@@ -177,6 +179,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${textCaptionProps}
       heading="Caption"
       description="보조 설명, 메타 정보, 이미지 캡션처럼 낮은 위계의 텍스트입니다."
@@ -185,6 +188,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${paragraphProps}
       heading="Paragraph / ParagraphGroup"
       description="본문(Body). kicker/overline/eyebrow"
@@ -207,7 +211,11 @@ const main = html`
       </fff-paragraph-group>
     </fff-component-section>
 
-    <fff-component-section .props=${readMoreTextProps} heading="Read More Paragraph">
+    <fff-component-section
+      category="semantic"
+      .props=${readMoreTextProps}
+      heading="Read More Paragraph"
+    >
       <fff-read-more-paragraph max-length="100">
         이런 생각을 한 건 다들 식탁에 앉은 후였고, 나는 재미있는 고래잡이 이야기를 들을 기대에
         부풀었다. 그런데 이거 참 놀랍게도 거의 모두가 깊은 침묵에 잠겼다. 그것도 모자라 다들
@@ -219,6 +227,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${quotationProps}
       heading="Quotation"
       description="다른 곳에서 가져온 글을 본문과 구분해 인용합니다. author를 주면 인용문 아래에 출처를 함께 보여줍니다."
@@ -231,6 +240,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${statusMessageProps}
       heading="Status Message"
       description="시스템 상태를 사용자에게 전달하는 가운데 정렬 메시지 모듈입니다. message는 사용자의 관점에서, description은 시스템을 주어로 서술합니다. Dialog, Result에서 사용합니다."
@@ -241,7 +251,11 @@ const main = html`
       ></fff-status-message>
     </fff-component-section>
 
-    <fff-component-section .props=${metaItemGroupProps} heading="Meta Item Group">
+    <fff-component-section
+      category="semantic"
+      .props=${metaItemGroupProps}
+      heading="Meta Item Group"
+    >
       <fff-tab-list
         slot="tabs"
         value="column"
@@ -286,6 +300,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${textListProps}
       heading="Text List"
       description="목록은 한 단계로만 씁니다. 중첩된 목록은 내용을 읽기 어렵게 하고, 작은 화면에서는 들여쓴 만큼 글이 좁아집니다."
@@ -319,6 +334,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${inlineCodeProps}
       heading="Code"
       description="본문 속 컴포넌트 이름·속성·토큰처럼 코드로 읽어야 하는 짧은 조각입니다. 여러 줄 스니펫은 Code Block으로 보여줍니다."

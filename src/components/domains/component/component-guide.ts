@@ -9,6 +9,7 @@ export class ComponentGuide extends LitElement {
       flex-direction: column;
       gap: var(--space-section);
       margin-top: var(--space-section);
+      scroll-margin-top: calc(var(--navbar-height) + var(--layout-main-space-top));
     }
   `
 

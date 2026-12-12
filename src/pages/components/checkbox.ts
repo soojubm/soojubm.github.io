@@ -112,6 +112,7 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-section
+      category="semantic"
       .props=${termsProps}
       heading="TermsAgreement"
       description="약관 목록이 일부만 선택되면 전체 동의 체크박스는 indeterminate로 표시합니다."

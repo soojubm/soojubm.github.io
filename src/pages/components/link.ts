@@ -72,6 +72,7 @@ const main = html`
     </fff-component-guide>
 
     <fff-component-section
+      category="semantic"
       .props=${readMoreLinkProps}
       heading="Read More Paragraph"
       description="긴 문단의 앞부분만 보여 주고 원할 때 전체를 펼칩니다. 사용자는 앞부분을 보고 계속 읽을지 정할 수 있습니다."
@@ -93,6 +94,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${linkPromptSectionProps}
       heading="Link Prompt"
       description="안내 문구와 링크를 한 묶음으로 두어 도움이나 다음 행동으로 이끕니다. 문구가 상황을 말하고 링크가 행동을 제안하므로, 사용자는 막혔을 때 어디로 가야 하는지 알 수 있습니다."
@@ -114,6 +116,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${pagerSectionProps}
       heading="Pager"
       description="순서가 있는 콘텐츠에서 이전·다음 콘텐츠로 이어 가는 링크입니다. 목적지의 제목을 보여 주므로, 사용자는 어디로 가는지 알고 이동할 수 있습니다. 내비게이션 이름과 링크 문구는 콘텐츠에 맞게 사용하는 쪽이 정합니다."

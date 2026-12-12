@@ -151,6 +151,7 @@ const main = html`
     </fff-component-guide>
 
     <fff-component-section
+      category="semantic"
       .props=${moreMenuProps}
       heading="MoreMenu"
       description="더보기 버튼으로 여는 명령 목록입니다. 좁은 화면에서는 목록이 sheet로 열립니다."
@@ -159,6 +160,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${themeSelectorProps}
       heading="ThemeSelector"
       description="현재 테마를 아이콘 버튼으로 표시하고, 펼친 패널에서 테마와 모서리 모양을 바꿉니다."

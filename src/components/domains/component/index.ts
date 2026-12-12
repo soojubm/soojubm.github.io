@@ -25,6 +25,7 @@ import '@/components/domains/component/token-swatches'
 import '@/components/domains/component/type-specimen'
 import '@/components/domains/component/component-usage'
 import '@/components/domains/component/component-notice'
+import '@/components/domains/component/component-toc'
 
 export type { ComponentFeatureItem } from '@/components/domains/component/component-feature-list'
 export type { ComponentPropItemData } from '@/components/domains/component/component-props'

@@ -200,6 +200,7 @@ const main = html`
     </fff-component-guide>
 
     <fff-component-section
+      category="semantic"
       .props=${menuItemGroupProps}
       heading="MenuItemGroup"
       description="관련된 명령을 이름 붙인 한 묶음으로 모읍니다."
@@ -217,6 +218,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${moreItemsProps}
       heading="More"
       description="자주 쓰는 명령만 먼저 보여 주고, 나머지는 더보기로 펼칩니다."
@@ -231,7 +233,11 @@ const main = html`
       </fff-menu-item-group>
     </fff-component-section>
 
-    <fff-component-section .props=${menuCheckboxGroupProps} heading="MenuItemCheckboxGroup">
+    <fff-component-section
+      category="semantic"
+      .props=${menuCheckboxGroupProps}
+      heading="MenuItemCheckboxGroup"
+    >
       <fff-menu-item-checkbox-group
         aria-label="알림 설정"
         .options=${notificationOptions}
@@ -239,7 +245,11 @@ const main = html`
       ></fff-menu-item-checkbox-group>
     </fff-component-section>
 
-    <fff-component-section .props=${menuRadioGroupProps} heading="MenuItemRadioGroup">
+    <fff-component-section
+      category="semantic"
+      .props=${menuRadioGroupProps}
+      heading="MenuItemRadioGroup"
+    >
       <fff-menu-item-radio-group
         name="theme"
         value="dark"
@@ -258,7 +268,11 @@ const main = html`
       ></fff-menu-item-radio-group>
     </fff-component-section>
 
-    <fff-component-section .props=${menuSwitchProps} heading="MenuItemRadioSwitch">
+    <fff-component-section
+      category="semantic"
+      .props=${menuSwitchProps}
+      heading="MenuItemRadioSwitch"
+    >
       <fff-menu-item-switch
         icon=${ICON_NAMES.WIFI}
         label="Wi-Fi"
@@ -267,6 +281,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${menuLinkProps}
       heading="MenuItemLink"
       description="메뉴에서 다른 페이지나 사이트로 이동하는 링크입니다."

@@ -107,6 +107,7 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-section
+      category="semantic"
       .props=${commentInputProps}
       heading="Comment Input"
       description="댓글 작성 입력 패턴"
@@ -117,7 +118,12 @@ const main = html`
       ></fff-comment-input>
     </fff-component-section>
 
-    <fff-component-section .props=${promptInputProps} heading="Prompt Input" description="">
+    <fff-component-section
+      category="semantic"
+      .props=${promptInputProps}
+      heading="Prompt Input"
+      description=""
+    >
       <fff-prompt-input placeholder="Ask me anything..."></fff-prompt-input>
     </fff-component-section>
     <fff-component-related

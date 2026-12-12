@@ -70,6 +70,7 @@ const main = html`
     </fff-component-guide>
 
     <fff-component-section
+      category="semantic"
       .props=${bulletProps}
       heading="Bullet"
       description="단어 사이의 구분선입니다. 콤마·콜론·슬래시·따옴표·괄호처럼 항목을 나열하는 맥락에 쓰며, 텍스트를 드래그해 복사할 때 선택되지 않습니다."

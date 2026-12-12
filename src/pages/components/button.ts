@@ -189,6 +189,7 @@ const main = html`
     </fff-component-guide>
 
     <fff-component-section
+      category="semantic"
       .props=${buttonGroupProps}
       heading="Button Group"
       .checks=${[
@@ -229,6 +230,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${showMoreProps}
       heading="ShowMoreButton"
       full-width
@@ -248,6 +250,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${addButtonProps}
       heading="AddButton"
       description="새 항목을 추가합니다."
@@ -256,6 +259,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${socialAuthProps}
       heading="SocialAuthButton"
       description="외부 계정으로 로그인·가입을 시작합니다."

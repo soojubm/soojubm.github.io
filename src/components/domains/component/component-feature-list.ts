@@ -36,6 +36,7 @@ export class ComponentFeatureList extends LitElement {
   static styles = css`
     :host {
       display: block;
+      scroll-margin-top: calc(var(--navbar-height) + var(--layout-main-space-top));
     }
 
     fff-grid {

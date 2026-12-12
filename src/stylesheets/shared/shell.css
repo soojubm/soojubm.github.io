@@ -76,10 +76,11 @@ body:has(fff-sidebar[open][layout='tree']) {
   );
 }
 
-/* 목차가 보이면 fff-main은 그 폭만큼 오른쪽을 비운다. 숨겨진 목차는 비우지 않는다 */
+/* 목차가 보이면 fff-main은 그 폭만큼 오른쪽을 비운다. 숨겨진 목차는 비우지 않는다.
+   예시 면이 오른쪽 padding으로 번져 나오는 폭(padding-inline - space-4)까지 더해, 면과 목차 사이에 간격이 남게 한다 */
 body:has(fff-component-toc:not([hidden])) {
   --toc-content-shift: calc(
-    var(--layout-toc-width) + var(--layout-padding-inline) + var(--space-12)
+    var(--layout-toc-width) + var(--layout-padding-inline) * 2 - var(--space-4) + var(--space-12)
   );
 }
 

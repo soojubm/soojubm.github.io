@@ -131,6 +131,7 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-section
+      category="semantic"
       heading="UserAvatar"
       description="사람을 대표하는 아바타입니다."
       .props=${userAvatarProps}
@@ -154,6 +155,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       heading="AvatarGroup"
       description="여러 사람을 함께 보여 줄 때 씁니다."
       .props=${avatarGroupProps}

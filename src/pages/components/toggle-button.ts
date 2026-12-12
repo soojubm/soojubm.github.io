@@ -161,7 +161,11 @@ const main = html`
       ></fff-content-section>
     </fff-component-guide>
 
-    <fff-component-section .props=${toggleGroupProps} heading="ToggleButtonGroup">
+    <fff-component-section
+      category="semantic"
+      .props=${toggleGroupProps}
+      heading="ToggleButtonGroup"
+    >
       <fff-tab-list
         slot="tabs"
         value="label"
@@ -201,6 +205,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${toolbarSectionProps}
       heading="Toolbar"
       description="여러 ToggleButtonGroup을 하나의 도구 막대로 묶습니다. Tab 한 번으로 들어와 방향키로 그룹을 넘나들므로, 설정이 여러 개여도 키보드 사용자가 막대 전체를 한 번에 지나칠 수 있습니다. 보조기술에는 막대가 도구 막대(toolbar)로, 안의 묶음이 각자 이름을 가진 그룹(group)으로 전달되어 버튼이 어떤 설정에 속하는지 알 수 있습니다."
@@ -220,6 +225,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${filterGroupProps}
       heading="FilterButtonGroup"
       description="콘텐츠 필터링을 위한 옵션 버튼입니다. 그룹으로 묶어 단일 선택 또는 다중 선택을 지원합니다."
@@ -250,6 +256,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${viewModeSwitcherProps}
       heading="ViewModeSwitcher"
       description="그리드/목록 보기처럼 화면 표시 방식을 전환하는 아이콘 전용 세그먼트 컨트롤입니다."
@@ -258,6 +265,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${colorChipSectionProps}
       heading="ColorChip"
       description="색 하나를 고르는 토글입니다. 이름을 화면에 함께 보여 주면 색을 구분하기 어려운 사용자도 이름으로 고를 수 있습니다. 이름을 보여 주지 않을 때는 보조기술 사용자를 위해 색 이름을 따로 전합니다."
@@ -299,11 +307,15 @@ const main = html`
       </fff-tab-panel>
     </fff-component-section>
 
-    <fff-component-section .props=${followButtonProps} heading="FollowButton">
+    <fff-component-section category="semantic" .props=${followButtonProps} heading="FollowButton">
       <fff-follow-button></fff-follow-button>
     </fff-component-section>
 
-    <fff-component-section .props=${bookmarkButtonProps} heading="BookmarkButton">
+    <fff-component-section
+      category="semantic"
+      .props=${bookmarkButtonProps}
+      heading="BookmarkButton"
+    >
       <fff-button-group>
         <fff-bookmark-button shape="star"></fff-bookmark-button>
         <fff-bookmark-button shape="star" pressed></fff-bookmark-button>

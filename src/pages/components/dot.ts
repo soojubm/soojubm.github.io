@@ -108,6 +108,7 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-section
+      category="semantic"
       .props=${statusDotProps}
       heading="StatusDot"
       description="실시간으로 바뀌는 항목의 상태를 알립니다. 사용자는 목록을 훑기만 해도 먼저 볼 항목을 골라냅니다."
@@ -153,6 +154,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${progressDotProps}
       heading="ProgressDot"
       description="작업이 어느 단계에 있는지 알립니다. 사용자는 목록을 훑으며 같은 단계의 작업을 바로 찾습니다."
@@ -166,6 +168,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${currentIndicatorProps}
       heading="CurrentIndicator"
       description="현재 항목을 가리킵니다."
@@ -174,6 +177,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${chartLegendProps}
       heading="ChartLegend"
       description="차트의 각 시리즈가 어떤 값을 나타내는지 보여 줍니다."

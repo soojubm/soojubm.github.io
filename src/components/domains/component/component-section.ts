@@ -26,11 +26,14 @@ export class ComponentSection extends LitElement {
         flex-direction: column;
         gap: var(--space-6);
         margin-top: var(--space-section);
+        /* 목차로 이동했을 때 고정된 navbar가 제목을 가리지 않게 한다. */
+        scroll-margin-top: calc(var(--navbar-height) + var(--layout-main-space-top));
       }
     `,
   ]
   @property({ type: String }) heading = ''
   @property({ type: String }) description = ''
+  @property({ type: String }) category: 'semantic' | '' = ''
   @property({ type: String }) code = ''
   @property({ attribute: false }) checks: string[] = []
   @property({ attribute: false }) props: ComponentPropItemData[] = []

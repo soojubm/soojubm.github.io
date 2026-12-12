@@ -2,6 +2,7 @@ import { unsafeCSS } from 'lit'
 
 const BREAKPOINT = {
   wide: '1560px',
+  laptop: '1439px',
   default: '1200px',
   narrow: '800px',
   compact: '480px',
@@ -9,6 +10,7 @@ const BREAKPOINT = {
 
 export const MEDIA_QUERY = {
   wide: `(max-width: ${BREAKPOINT.wide})`,
+  laptop: `(max-width: ${BREAKPOINT.laptop})`,
   default: `(max-width: ${BREAKPOINT.default})`,
   narrow: `(max-width: ${BREAKPOINT.narrow})`,
   compact: `(max-width: ${BREAKPOINT.compact})`,
@@ -17,6 +19,7 @@ export const MEDIA_QUERY = {
 
 export const MEDIA = {
   wide: unsafeCSS(MEDIA_QUERY.wide),
+  laptop: unsafeCSS(MEDIA_QUERY.laptop),
   default: unsafeCSS(MEDIA_QUERY.default),
   narrow: unsafeCSS(MEDIA_QUERY.narrow),
   compact: unsafeCSS(MEDIA_QUERY.compact),

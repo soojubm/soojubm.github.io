@@ -285,6 +285,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${scrollAreaProps}
       heading="Scroll Area"
       description="내용이 프레임을 넘칠 때 그 안에서 스크롤되는 영역입니다."
@@ -332,6 +333,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${marqueeProps}
       heading="Marquee"
       description="콘텐츠를 가로로 끊김 없이 반복해 흘려보내는 영역입니다. 모션 줄이기를 켠 환경에서는 움직이지 않습니다."

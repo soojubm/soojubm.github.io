@@ -1,4 +1,4 @@
-import { nothing, type TemplateResult } from 'lit'
+import { html, nothing, type TemplateResult } from 'lit'
 
 import { renderPage, type LayoutOptions } from '@/components/layouts/base-layouts'
 
@@ -153,5 +153,9 @@ export const renderComponentPage = (
     options.initialize?.()
   }
 
-  renderPage(content, { ...options, initialize })
+  const page = html`
+    ${content}
+    <fff-component-toc></fff-component-toc>
+  `
+  renderPage(page, { ...options, initialize })
 }

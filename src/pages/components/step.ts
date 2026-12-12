@@ -80,6 +80,7 @@ const main = html`
     <fff-component-props .props=${componentProps}></fff-component-props>
 
     <fff-component-section
+      category="semantic"
       .props=${timelineProps}
       heading="Timeline"
       description="시점마다 쌓인 지나간 이력을 최근 순으로 보여 줍니다."

@@ -81,6 +81,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${contentSectionListProps}
       heading="ContentSectionList"
       description="구획을 쌓을 때 사이 간격을 맡습니다. 한 구획 안의 하위 구획은 간격을 좁혀 같은 묶음으로 읽히게 합니다."
@@ -109,6 +110,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${heroProps}
       heading="Hero Section"
       description="페이지가 무엇을 다루는지 밝히는 제목과 설명입니다. 사용자는 이 페이지가 찾던 곳인지 바로 판단할 수 있습니다."

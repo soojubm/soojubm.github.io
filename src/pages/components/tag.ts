@@ -99,19 +99,26 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-section
+      category="semantic"
       heading="MostPopularTag"
       description="여러 항목 가운데 가장 인기 있는 하나를 알립니다."
     >
       <fff-most-popular-tag></fff-most-popular-tag>
     </fff-component-section>
 
-    <fff-component-section .props=${keywordTagGroupProps} heading="KeywordTagGroup" description="">
+    <fff-component-section
+      category="semantic"
+      .props=${keywordTagGroupProps}
+      heading="KeywordTagGroup"
+      description=""
+    >
       <fff-keyword-tag-group
         .keywords=${['keyword1', 'keyword2', 'keyword3']}
       ></fff-keyword-tag-group>
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${accentTagProps}
       heading="AccentTag"
       description="단일 엘리먼트에 시각적 강조를 부여하는 작은 라벨형 컴포넌트입니다. 리스트나 카드 안에서 특정 항목 하나를 다른 항목들과 구분 짓거나 콘텐츠의 상태·속성을 짧은 텍스트로 표시할 때 사용합니다."
@@ -123,7 +130,12 @@ const main = html`
       </fff-tag-group>
     </fff-component-section>
 
-    <fff-component-section .props=${categoryTagProps} heading="CategoryTag" description="">
+    <fff-component-section
+      category="semantic"
+      .props=${categoryTagProps}
+      heading="CategoryTag"
+      description=""
+    >
       <fff-tag-group>
         ${Object.values(CATEGORIES).map(
           ({ label, tone }) => html`
@@ -133,7 +145,12 @@ const main = html`
       </fff-tag-group>
     </fff-component-section>
 
-    <fff-component-section .props=${statusTagProps} heading="StatusTag" description="">
+    <fff-component-section
+      category="semantic"
+      .props=${statusTagProps}
+      heading="StatusTag"
+      description=""
+    >
       <fff-tag-group>
         <fff-status-tag variant="success">success</fff-status-tag>
         <fff-status-tag variant="warning">warning</fff-status-tag>
@@ -143,6 +160,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${codeTagProps}
       heading="CodeTag"
       description="토큰·속성 이름처럼 코드로 읽어야 하는 조각을 태그로 보여 줍니다. 톤은 Tag와 같아, 이름의 자리마다 색을 나눠 칠할 수 있습니다. 문장 속 코드 조각은 fff-code를 씁니다."

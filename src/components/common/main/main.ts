@@ -26,11 +26,13 @@ export class Main extends LitElement {
   static styles = css`
     :host {
       --main-padding-left: var(--sidebar-content-shift);
+      --main-padding-right: var(--toc-content-shift);
 
       display: block;
       min-height: calc(100vh - var(--navbar-height));
       max-width: var(--layout-width-full);
       padding: var(--layout-main-space-top) var(--layout-padding-inline) calc(var(--space-4) * 6);
+      padding-right: var(--main-padding-right);
       padding-left: var(--main-padding-left);
       box-sizing: border-box;
       background-color: var(--background-base-color);

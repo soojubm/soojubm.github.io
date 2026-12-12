@@ -276,6 +276,7 @@ const main = html`
     </fff-component-guide>
 
     <fff-component-section
+      category="semantic"
       .props=${userItemProps}
       heading="UserItem"
       description="사용자 한 명을 나타내는 행입니다."
@@ -308,6 +309,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${settingItemProps}
       heading="SettingItem"
       description="설정 항목 하나를 나타내는 행입니다. 행 자체는 누를 수 없고, 함께 놓인 스위치나 버튼이 조작을 받습니다."
@@ -331,6 +333,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${castListProps}
       heading="CastList"
       description="작품에 참여한 인물을 나타내는 행입니다. 행 전체가 인물 상세로 가는 링크이고, 명령이 아닌 탐색이라 메뉴가 아닌 목록으로 다룹니다."
@@ -339,6 +342,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${orderProductItemProps}
       heading="OrderProductItem"
       description="주문할 상품 하나를 나타내는 행입니다. 장바구니·주문서·주문완료가 같은 행을 써서, 사용자는 단계가 바뀌어도 같은 상품을 알아볼 수 있습니다."

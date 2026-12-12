@@ -139,6 +139,7 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-section
+      category="semantic"
       .props=${datePickerSectionProps}
       heading="DatePicker"
       description="날짜를 직접 입력하거나 달력에서 고릅니다. 요일이나 앞뒤 일정을 보며 정해야 하는 날짜에 사용하고, 생년월일처럼 이미 외우고 있는 날짜는 직접 입력받습니다."
@@ -147,6 +148,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${validationTextProps}
       heading="Validation Text"
       description="입력을 돕는 설명과 오류의 이유를 입력 필드 아래에 전달합니다. 테두리 색만으로는 무엇을 고칠지 알 수 없으므로, 검증 텍스트는 스크린리더도 필드와 함께 읽습니다. 다른 시스템에서는 각각 helper text, error message(MUI는 error prop과 helperText)로 부릅니다."
@@ -174,6 +176,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${quantityFieldProps}
       heading="QuantityField"
       description="범위가 정해진 수량을 입력받습니다. 직접 입력하지 않고도 한 단계씩 값을 바꿀 수 있습니다."
@@ -194,6 +197,7 @@ const main = html`
     </fff-component-section>
 
     <fff-component-section
+      category="semantic"
       .props=${passwordFieldProps}
       heading="PasswordField"
       description="비밀번호를 받는 입력 필드입니다."
@@ -208,7 +212,7 @@ const main = html`
       ></fff-passwordfield>
     </fff-component-section>
 
-    <fff-component-section .props=${searchFieldProps} heading="SearchField">
+    <fff-component-section category="semantic" .props=${searchFieldProps} heading="SearchField">
       <fff-flex direction="column" gap="3">
         <fff-searchfield placeholder="궁금한 인물이나 이슈가 있나요?"></fff-searchfield>
         <fff-searchfield size="small" placeholder="작은 검색 필드"></fff-searchfield>
