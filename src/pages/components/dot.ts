@@ -184,9 +184,7 @@ const main = html`
     >
       <fff-chart-legend .items=${legendItems}></fff-chart-legend>
     </fff-component-section>
-
     <fff-component-related .items=${relatedComponents}></fff-component-related>
-
     <fff-component-pager></fff-component-pager>
   </fff-main>
 `

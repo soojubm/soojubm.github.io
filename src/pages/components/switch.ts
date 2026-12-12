@@ -81,9 +81,7 @@ const main = html`
         ]}
       ></fff-content-section>
     </fff-component-guide>
-
     <fff-component-related .items=${relatedComponents}></fff-component-related>
-
     <fff-component-pager></fff-component-pager>
   </fff-main>
 `

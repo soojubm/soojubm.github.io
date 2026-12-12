@@ -168,7 +168,6 @@ const main = html`
       <fff-theme-selector></fff-theme-selector>
     </fff-component-section>
     <fff-component-related .items=${relatedComponents}></fff-component-related>
-
     <fff-component-pager></fff-component-pager>
   </fff-main>
 `

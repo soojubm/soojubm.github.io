@@ -188,7 +188,6 @@ const main = html`
       <fff-sort-selector></fff-sort-selector>
     </fff-component-section>
     <fff-component-related .items=${relatedComponents}></fff-component-related>
-
     <fff-component-pager></fff-component-pager>
   </fff-main>
 `

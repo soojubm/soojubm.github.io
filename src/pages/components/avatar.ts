@@ -162,9 +162,7 @@ const main = html`
     >
       <fff-avatar-group .avatars=${groupAvatars} label="수줍이 외 3명"></fff-avatar-group>
     </fff-component-section>
-
     <fff-component-related .items=${relatedComponents}></fff-component-related>
-
     <fff-component-pager></fff-component-pager>
   </fff-main>
 `

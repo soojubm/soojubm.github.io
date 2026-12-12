@@ -80,12 +80,8 @@ const main = html`
         description="사용자가 목록이나 이전 단계에서 한 화면 깊이 들어왔을 때 씁니다. 화면 위를 덮는 작업 공간에서는 Top Bar 대신 Sheet의 제목 줄을 씁니다."
       ></fff-text-block>
     </fff-component-guide>
-
-    <fff-component-related
-      .items=${relatedComponents}
-      .references=${componentReferences}
-    ></fff-component-related>
-
+    <fff-component-related .items=${relatedComponents}></fff-component-related>
+    <fff-component-references .items=${componentReferences}></fff-component-references>
     <fff-component-pager></fff-component-pager>
   </fff-main>
 `

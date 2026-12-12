@@ -60,12 +60,8 @@ const main = html`
         </fff-component-notice>
       </fff-content-section>
     </fff-component-guide>
-
-    <fff-component-related
-      .items=${relatedComponents}
-      .references=${componentReferences}
-    ></fff-component-related>
-
+    <fff-component-related .items=${relatedComponents}></fff-component-related>
+    <fff-component-references .items=${componentReferences}></fff-component-references>
     <fff-component-pager></fff-component-pager>
   </fff-main>
 `

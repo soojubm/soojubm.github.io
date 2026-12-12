@@ -140,12 +140,8 @@ const main = html`
         코치마크·투어팁처럼 대상을 가리키는 화살표가 있는 안내는 아직 만들지 않았습니다.
       </fff-component-notice>
     </fff-component-section>
-
-    <fff-component-related
-      .items=${relatedComponents}
-      .references=${componentReferences}
-    ></fff-component-related>
-
+    <fff-component-related .items=${relatedComponents}></fff-component-related>
+    <fff-component-references .items=${componentReferences}></fff-component-references>
     <fff-component-pager></fff-component-pager>
   </fff-main>
 `

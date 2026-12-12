@@ -193,9 +193,7 @@ const main = html`
         </fff-tag-group>
       </fff-tab-panel>
     </fff-component-section>
-
     <fff-component-related .items=${relatedComponents}></fff-component-related>
-
     <fff-component-pager></fff-component-pager>
   </fff-main>
 `

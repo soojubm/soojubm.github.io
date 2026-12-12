@@ -123,9 +123,7 @@ const main = html`
     >
       <fff-pager aria-label="문서 이동" .previous=${previousLink} .next=${nextLink}></fff-pager>
     </fff-component-section>
-
     <fff-component-related .items=${relatedComponents}></fff-component-related>
-
     <fff-component-pager></fff-component-pager>
   </fff-main>
 `

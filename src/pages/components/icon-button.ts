@@ -264,7 +264,6 @@ const main = html`
       <fff-share-button tooltip-placement="bottom"></fff-share-button>
     </fff-component-section>
     <fff-component-related .items=${relatedComponents}></fff-component-related>
-
     <fff-component-pager></fff-component-pager>
   </fff-main>
 `

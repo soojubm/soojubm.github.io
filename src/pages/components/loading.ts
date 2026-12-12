@@ -52,9 +52,7 @@ const main = html`
         ]}
       ></fff-process-status>
     </fff-component-section>
-
     <fff-component-related .items=${relatedComponents}></fff-component-related>
-
     <fff-component-pager></fff-component-pager>
   </fff-main>
 `

@@ -16,34 +16,13 @@ const isAbsoluteUrl = (href: string) => /^https?:\/\//.test(href)
 export class ComponentReferences extends LitElement {
   static styles = css`
     :host {
-      display: flex;
-      flex-direction: column;
+      display: block;
       padding-bottom: var(--space-section);
-    }
-
-    fff-surface {
-      flex: 1;
-    }
-
-    .references-body {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-    }
-
-    fff-heading {
-      font-family: var(--font-family-code);
     }
 
     .references-groups {
       display: flex;
       flex-direction: column;
-    }
-
-    .references-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-1) var(--space-4);
     }
   `
   @property({ type: String }) heading = 'References'
@@ -63,14 +42,14 @@ export class ComponentReferences extends LitElement {
     if (this.groups.length === 0) return nothing
 
     return html`
-      <fff-surface variant="filled" radius="large">
-        <div class="references-body">
-          <fff-heading level="3">${this.heading}</fff-heading>
+      <fff-flex direction="column" gap="2">
+        <fff-heading level="2">${this.heading}</fff-heading>
+        <fff-surface variant="filled" radius="large">
           <div class="references-groups">
             ${this.groups.map((group, index) => this.renderGroup(group, index))}
           </div>
-        </div>
-      </fff-surface>
+        </fff-surface>
+      </fff-flex>
     `
   }
 
@@ -81,7 +60,7 @@ export class ComponentReferences extends LitElement {
             <fff-separator></fff-separator>
           `
         : null}
-      <div class="references-links">${group.map(item => this.renderLink(item))}</div>
+      <fff-button-group>${group.map(item => this.renderLink(item))}</fff-button-group>
     `
   }
 

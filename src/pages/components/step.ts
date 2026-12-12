@@ -166,9 +166,7 @@ const main = html`
         </fff-timeline-item>
       </fff-timeline>
     </fff-component-section>
-
     <fff-component-related .items=${relatedComponents}></fff-component-related>
-
     <fff-component-pager></fff-component-pager>
   </fff-main>
 `

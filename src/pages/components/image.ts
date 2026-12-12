@@ -98,12 +98,8 @@ const main = html`
         caption="제주 협재 해변, 2024년 봄"
       ></fff-image>
     </fff-component-section>
-
-    <fff-component-related
-      .items=${relatedComponents}
-      .references=${componentReferences}
-    ></fff-component-related>
-
+    <fff-component-related .items=${relatedComponents}></fff-component-related>
+    <fff-component-references .items=${componentReferences}></fff-component-references>
     <fff-component-pager></fff-component-pager>
   </fff-main>
 `

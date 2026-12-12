@@ -186,12 +186,8 @@ const main = html`
         동작은 아직 정하지 않았습니다.
       </fff-component-notice>
     </fff-component-section>
-
-    <fff-component-related
-      .items=${relatedComponents}
-      .references=${componentReferences}
-    ></fff-component-related>
-
+    <fff-component-related .items=${relatedComponents}></fff-component-related>
+    <fff-component-references .items=${componentReferences}></fff-component-references>
     <fff-component-pager></fff-component-pager>
   </fff-main>
 `
