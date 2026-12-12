@@ -172,17 +172,6 @@ const main = html`
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
-    <fff-component-guide>
-      <fff-paragraph-group>
-        <fff-paragraph>
-          Toggled states. Buttons can swap icons based on data states.
-          <br />
-          There are several icons within our library that have a “Filled” counterpart to indicate
-          whether a state is toggled on. The “Outlined” version indicates it is toggled off.
-        </fff-paragraph>
-      </fff-paragraph-group>
-    </fff-component-guide>
-
     <fff-component-section
       heading="HamburgerButton"
       .props=${hamburgerProps}

@@ -198,7 +198,7 @@ const resultStates: StateCard[] = [
     state: 'pressed',
     selectors: ['aria-pressed'],
     description:
-      '토글 버튼이 눌려 켜진 상태를 유지하고 있음을 표시. 단독 토글 버튼과 토글 버튼 그룹의 각 버튼에 모두 쓰입니다.',
+      '토글 버튼이 눌려 켜진(toggled) 상태를 유지하고 있음을 표시. 단독 토글 버튼과 토글 버튼 그룹의 각 버튼에 모두 쓰입니다.',
     tokens: [],
   },
   {
