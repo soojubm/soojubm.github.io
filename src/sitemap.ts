@@ -153,6 +153,7 @@ export const SITEMAP_SECTIONS: SitemapSection[] = [
           { id: 'checkbox', name: 'Checkbox' },
           { id: 'radio', name: 'Radio' },
           { id: 'switch', name: 'Switch' },
+          { id: 'slider', name: 'Slider' },
           { id: 'input', name: 'Input' },
           { id: 'textarea', name: 'Textarea' },
           { id: 'file-uploader', name: 'File Uploader' },
