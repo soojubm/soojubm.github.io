@@ -1,10 +1,10 @@
-# React 시험 (button)
+# React 시험 (button, icon-button)
 
-Lit 구현을 React로 다시 쓸 때의 변환 규칙을 `button` 하나로 시험한 폴더다. 스타일은 vanilla-extract를 쓴다.
+Lit 구현을 React로 다시 쓸 때의 변환 규칙을 `button`과 `icon-button`(icon, tooltip 포함)으로 시험한 폴더다. 스타일은 vanilla-extract를 쓴다.
 
 ```bash
 npm --prefix react install
-npm --prefix react run dev      # http://localhost:9300/button.html
+npm --prefix react run dev      # http://localhost:9300/button.html, icon-button.html
 npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으로 견준다
 ```
 
@@ -25,7 +25,9 @@ npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으�
 
 ## 아직 옮기지 않은 것
 
-- `icon`·`iconPosition`: 아이콘 컴포넌트가 먼저 필요하다.
+- `button`의 `icon`·`iconPosition`: 이제 `Icon`이 있어 옮길 수 있다.
+- `icon-button`의 `aria-haspopup`·`aria-expanded`·`aria-controls`는 `ButtonHTMLAttributes`로 그대로 통과하지만 비교 테스트는 아직 없다.
+- `Icon`의 `size`: 데모가 쓰지 않아 비교하지 않았다.
 - `aria-current`의 현재 위치 점(`fff-current-indicator`).
 
 ## 비교 테스트 (`e2e/compare/button.spec.ts`)
@@ -33,4 +35,5 @@ npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으�
 - 같은 라벨의 버튼을 역할과 이름으로 찾아 계산된 스타일이 같은지 본다.
 - React 버튼을 Lit 버튼과 같은 화면 좌표에 놓고 같은 영역의 픽셀이 같은지 본다.
 - hover 테두리, 키보드 포커스 링, 클릭·Enter·Space, disabled를 견준다.
+- icon-button은 아이콘을 글자색으로 채운 칸으로 바꿔 픽셀까지 견준다. 말풍선은 문서 위치가 서로 달라 트리거 기준 상대 위치·크기와 스타일을 견주고, `bottom`·`bottom-start` 정렬과 hover·포커스·설명 연결을 본다.
 - 글꼴은 앱 초기화(`applyFont`)가 정하는 값이라 Lit 페이지의 `--font-family`를 읽어 React에 맞춘다.

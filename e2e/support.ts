@@ -80,9 +80,9 @@ const ICON_STUBS = {
   box: '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 1 1"><rect width="1" height="1"/></svg>',
 } as const
 
-type IconStub = keyof typeof ICON_STUBS
+export type IconStub = keyof typeof ICON_STUBS
 
-const stubIcons = (page: Page, stub: IconStub) =>
+export const stubIcons = (page: Page, stub: IconStub) =>
   page.route('https://api.iconify.design/**', route =>
     route.fulfill({
       headers: { 'access-control-allow-origin': '*', 'content-type': 'image/svg+xml' },
