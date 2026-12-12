@@ -1,14 +1,18 @@
 import { css, LitElement } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
-import { literal } from 'lit/static-html.js'
 
 import { menuItemHostStyles, menuItemStyles } from '@/components/common/menu-item/menu-item.styles'
 import {
   renderMenuItemCheckedRow,
   withMenuItemPresentation,
 } from '@/components/common/menu-item/menu-item.utils'
+import {
+  radioCheckedStyles,
+  radioIndicatorStyles,
+  radioKeyframes,
+  radioTokenStyles,
+} from '@/components/common/radio/radio.styles'
 import { emit } from '@/utils'
-import '@/components/common/radio'
 
 @customElement('fff-menu-item-radio')
 export class MenuItemRadio extends withMenuItemPresentation(LitElement) {
@@ -21,6 +25,17 @@ export class MenuItemRadio extends withMenuItemPresentation(LitElement) {
       div[role] {
         ${menuItemStyles}
       }
+
+      .indicator {
+        ${radioTokenStyles}
+        ${radioIndicatorStyles}
+      }
+
+      [aria-checked='true'] .indicator {
+        ${radioCheckedStyles}
+      }
+
+      ${radioKeyframes}
     `,
   ]
   @property({ type: Boolean }) disabled = false
@@ -32,7 +47,6 @@ export class MenuItemRadio extends withMenuItemPresentation(LitElement) {
   render() {
     return renderMenuItemCheckedRow(this, {
       role: 'radio',
-      control: literal`fff-radio`,
       activate: this.activate,
     })
   }

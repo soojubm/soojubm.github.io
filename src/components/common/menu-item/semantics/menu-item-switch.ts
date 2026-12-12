@@ -1,6 +1,5 @@
 import { css, LitElement } from 'lit'
 import { customElement, state } from 'lit/decorators.js'
-import { literal } from 'lit/static-html.js'
 
 import type { MenuItemGroup } from '@/components/common/menu-item/menu-item-group'
 
@@ -10,7 +9,12 @@ import {
   withMenuItemPresentation,
   withMenuItemToggleState,
 } from '@/components/common/menu-item/menu-item.utils'
-import '@/components/common/switch'
+import {
+  switchCheckedStyles,
+  switchThumbStyles,
+  switchTokenStyles,
+  switchTrackStyles,
+} from '@/components/common/switch/switch.styles'
 
 @customElement('fff-menu-item-switch')
 export class MenuItemSwitch extends withMenuItemToggleState(withMenuItemPresentation(LitElement)) {
@@ -22,6 +26,20 @@ export class MenuItemSwitch extends withMenuItemToggleState(withMenuItemPresenta
 
       div[role] {
         ${menuItemStyles}
+      }
+
+      .indicator {
+        ${switchTokenStyles}
+        position: relative;
+        ${switchTrackStyles}
+      }
+
+      .indicator::after {
+        ${switchThumbStyles}
+      }
+
+      [aria-checked='true'] .indicator {
+        ${switchCheckedStyles}
       }
     `,
   ]
@@ -36,7 +54,6 @@ export class MenuItemSwitch extends withMenuItemToggleState(withMenuItemPresenta
   render() {
     return renderMenuItemCheckedRow(this, {
       role: this.rowRole,
-      control: literal`fff-switch`,
       activate: this.activate,
     })
   }

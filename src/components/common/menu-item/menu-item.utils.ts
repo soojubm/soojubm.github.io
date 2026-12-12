@@ -1,7 +1,6 @@
 import { LitElement, html } from 'lit'
 import { property } from 'lit/decorators.js'
 import { ifDefined } from 'lit/directives/if-defined.js'
-import { html as staticHtml, type StaticValue } from 'lit/static-html.js'
 
 import type { IconName } from '@/components/common/icon/icon-names'
 import type {
@@ -57,22 +56,21 @@ export type MenuItemCheckedRowRole = 'checkbox' | 'radio' | 'switch' | 'menuitem
 
 interface MenuItemCheckedRowOptions {
   role: MenuItemCheckedRowRole
-  /** 트레일링에 놓을 컨트롤 태그. 예: literal`fff-checkbox` */
-  control: StaticValue
   activate: () => void
 }
 
 /**
  * checked 상태를 가진 행(checkbox·radio·switch)을 그린다.
- * 행이 role·checked·키보드 활성화를 소유하고, control은 같은 상태를 보여 주기만 한다.
+ * 행이 role·checked·키보드 활성화를 소유하고, 트레일링 .indicator는 같은 상태를 모양으로만 보여 준다.
+ * .indicator의 모양은 각 컴포넌트가 해당 컨트롤의 공유 스타일로 입힌다.
  */
 export function renderMenuItemCheckedRow(
   props: MenuItemPresentation & { disabled: boolean; checked: boolean },
-  { role, control, activate }: MenuItemCheckedRowOptions,
+  { role, activate }: MenuItemCheckedRowOptions,
 ) {
-  // 행이 상호작용을 소유하므로 내부 컨트롤은 시각 표시 전용(inert)이다.
-
-  const trailing = staticHtml`<${control} slot="trailing" inert aria-hidden="true" .checked=${props.checked} ?disabled=${props.disabled}></${control}>`
+  const trailing = html`
+    <span slot="trailing" class="indicator"></span>
+  `
 
   return html`
     <div
@@ -112,7 +110,7 @@ export interface MenuItemToggleState {
 
 /**
  * menu-item-checkbox·menu-item-switch가 공유하는 checked 상태와 토글 배선.
- * 트레일링 컨트롤(fff-checkbox/fff-switch)만 각 컴포넌트가 소유한다.
+ * 트레일링 표시의 모양만 각 컴포넌트가 소유한다.
  */
 export const withMenuItemToggleState = <T extends Constructor<LitElement>>(Base: T) => {
   class MenuItemToggleStateElement extends Base {

@@ -10,13 +10,48 @@ const radioSizeTokens: AttributeTokens<Exclude<RadioSize, 'medium'>> = {
   large: { '--radio-width': 'var(--size-24)', '--radio-height': 'var(--size-24)' },
 }
 
+/** 라디오 모양 토큰의 기본값. 사용하는 쪽이 토큰을 둘 선택자 안에 펼친다. */
+export const radioTokenStyles = css`
+  --radio-width: var(--size-16);
+  --radio-height: var(--size-16);
+  --radio-border: var(--border);
+  --radio-border-radius: var(--border-radius-full);
+  --radio-background-color: var(--background-base-color);
+`
+
+/** 라디오 원의 모양. 입력 없이 모양만 담으므로 사용하는 쪽이 원 선택자 안에 펼친다. */
+export const radioIndicatorStyles = css`
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  width: var(--radio-width);
+  height: var(--radio-height);
+  border: var(--radio-border);
+  box-sizing: border-box;
+  border-radius: var(--radio-border-radius);
+  background: var(--radio-background-color);
+`
+
+/** 선택된 원. 면 전체가 선택색으로 찼다가 안쪽 링이 자라 점으로 줄어든다. 사용하는 쪽이 선택 상태의 원 선택자 안에 펼친다. */
+export const radioCheckedStyles = css`
+  --radio-background-color: var(--interaction-selected-foreground-color);
+  --radio-border: var(--border-selected);
+  animation: radiomark var(--transition-duration) ease-out;
+  box-shadow: 0 0 0 calc(var(--radio-width) / 4) var(--background-base-color) inset;
+`
+
+/** radioCheckedStyles의 애니메이션. 끝 값은 선택된 규칙의 box-shadow를 그대로 쓴다. */
+export const radioKeyframes = css`
+  @keyframes radiomark {
+    from {
+      box-shadow: 0 0 0 0 var(--background-base-color) inset;
+    }
+  }
+`
+
 export const radioStyles = css`
   :host {
-    --radio-width: var(--size-16);
-    --radio-height: var(--size-16);
-    --radio-border: var(--border);
-    --radio-border-radius: var(--border-radius-full);
-    --radio-background-color: var(--background-base-color);
+    ${radioTokenStyles}
   }
 
   label {
@@ -26,24 +61,13 @@ export const radioStyles = css`
   }
 
   label > .indicator {
-    display: inline-flex;
-    align-items: center;
     cursor: pointer;
-    position: relative;
     user-select: none;
-    width: var(--radio-width);
-    height: var(--radio-height);
-    border: var(--radio-border);
-    box-sizing: border-box;
-    border-radius: var(--radio-border-radius);
-    background: var(--radio-background-color);
+    ${radioIndicatorStyles}
   }
 
   input[type='radio']:checked + label > .indicator {
-    --radio-background-color: var(--interaction-selected-foreground-color);
-    --radio-border: var(--border-selected);
-    animation: radiomark var(--transition-duration) ease-out;
-    box-shadow: 0 0 0 calc(var(--radio-width) / 4) var(--background-base-color) inset;
+    ${radioCheckedStyles}
   }
 
   input:focus-visible + label > .indicator {
@@ -56,12 +80,7 @@ export const radioStyles = css`
 
   ${unsafeCSS(buildAttributeRules('size', radioSizeTokens))}
 
-  /* 선택하면 면 전체가 선택색으로 찼다가 안쪽 링이 자라 점으로 줄어든다. 끝 값은 선택된 규칙의 box-shadow를 그대로 쓴다. */
-  @keyframes radiomark {
-    from {
-      box-shadow: 0 0 0 0 var(--background-base-color) inset;
-    }
-  }
+  ${radioKeyframes}
 `
 
 export const radioCardStyles = css`
