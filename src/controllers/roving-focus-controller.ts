@@ -1,9 +1,9 @@
 import type { ReactiveController, ReactiveControllerHost } from 'lit'
 
+import { resolveTabStop, targetIndexForKey, type Orientation } from '@/controllers/roving-focus'
 import { getDeepActiveElement } from '@/utils'
 
 type Host = ReactiveControllerHost & HTMLElement
-export type Orientation = 'horizontal' | 'vertical'
 
 interface RovingFocusControllerOptions {
   // 포커스를 순회할 항목들을 DOM 순서대로 반환한다. 비활성 항목도 포함해 인덱스를 정렬한다.
@@ -18,34 +18,6 @@ interface RovingFocusControllerOptions {
   onFocusMove?: (index: number) => void
   // true를 돌려주는 동안 tab stop과 방향키를 바깥 컨트롤러에 맡긴다. toolbar 안의 그룹이 넘긴다.
   disabled?: () => boolean
-}
-
-// 방향키를 이동 방향(+1/-1)으로 좁힌다. 방향과 무관한 키는 undefined.
-function directionFor(key: string, orientation: Orientation): 1 | -1 | undefined {
-  const forward = orientation === 'vertical' ? 'ArrowDown' : 'ArrowRight'
-  const backward = orientation === 'vertical' ? 'ArrowUp' : 'ArrowLeft'
-
-  if (key === forward) return 1
-  if (key === backward) return -1
-  return undefined
-}
-
-// 비활성 항목을 건너뛰며 방향으로 다음 포커스 가능한 인덱스를 찾는다. 순환하지 않으면 경계에서 멈춘다.
-function nextFocusableIndex(
-  from: number,
-  step: 1 | -1,
-  isFocusable: (index: number) => boolean,
-  length: number,
-  wrap: boolean,
-): number {
-  for (let offset = 1; offset <= length; offset++) {
-    const index = from + step * offset
-    if (!wrap && (index < 0 || index >= length)) return from
-
-    const candidate = (index + length) % length
-    if (isFocusable(candidate)) return candidate
-  }
-  return from
 }
 
 /**
@@ -81,17 +53,11 @@ export class RovingFocusController implements ReactiveController {
   }
 
   private resolveTabStop(items: HTMLElement[]) {
-    const focusable = (index: number) => this.isFocusable(items[index])
-
-    // 포커스가 그룹 안에 있으면 그 항목이, 밖에 있으면 기준 항목이 tab stop이다.
     // 마지막으로 키보드로 옮긴 항목을 기억하지 않으므로 클릭으로 고른 항목과 어긋나지 않는다.
     const focused = items.indexOf(getDeepActiveElement() as HTMLElement)
-    if (focused >= 0 && focusable(focused)) return focused
-
     const active = this.options.getActiveIndex?.() ?? -1
-    if (active >= 0 && focusable(active)) return active
 
-    return items.findIndex((_, index) => focusable(index))
+    return resolveTabStop(this.focusableFlags(items), focused, active)
   }
 
   private get orientation(): Orientation {
@@ -99,9 +65,10 @@ export class RovingFocusController implements ReactiveController {
     return typeof orientation === 'function' ? orientation() : orientation
   }
 
-  private isFocusable(item: HTMLElement | undefined) {
-    if (!item) return false
-    return !item.hasAttribute('disabled') && item.getAttribute('aria-disabled') !== 'true'
+  private focusableFlags(items: HTMLElement[]) {
+    return items.map(
+      item => !item.hasAttribute('disabled') && item.getAttribute('aria-disabled') !== 'true',
+    )
   }
 
   // 목록 표면이 열릴 때 쓴다.
@@ -131,20 +98,14 @@ export class RovingFocusController implements ReactiveController {
     this.options.onFocusMove?.(target)
   }
 
-  // 키를 목표 인덱스로 해석한다. 처리 대상이 아니면 undefined.
   private targetIndex(event: KeyboardEvent, items: HTMLElement[]): number | undefined {
-    const isFocusable = (index: number) => this.isFocusable(items[index])
-    const { wrap: wrapOption = false } = this.options
-    const wrap = typeof wrapOption === 'function' ? wrapOption() : wrapOption
-    const next = (from: number, step: 1 | -1) =>
-      nextFocusableIndex(from, step, isFocusable, items.length, wrap)
+    const { wrap = false } = this.options
 
-    if (event.key === 'Home') return next(-1, 1)
-    if (event.key === 'End') return next(items.length, -1)
-
-    const step = directionFor(event.key, this.orientation)
-    if (step === undefined) return undefined
-
-    return next(this.resolveTabStop(items), step)
+    return targetIndexForKey(event.key, {
+      orientation: this.orientation,
+      wrap: typeof wrap === 'function' ? wrap() : wrap,
+      focusable: this.focusableFlags(items),
+      tabStop: this.resolveTabStop(items),
+    })
   }
 }

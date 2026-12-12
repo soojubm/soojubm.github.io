@@ -21,7 +21,7 @@ Shadow DOM 등 기술적 제약을 우회하느라 추가 코드가 20줄 이상
 
 - 코드 수정 후 Prettier를 실행한다.
 - 컴포넌트 prop을 바꾸면 `npm run manifest`로 prop 문서를 생성한다.
-- CI(`.github/workflows/webpack.yml`)와 같은 검사를 실행한다: `npm run typecheck && npm run lint && npm run lint:css && npm run check:docs`. 빌드 설정이나 번들에 영향이 있으면 `npm run build`까지 실행한다.
+- CI(`.github/workflows/webpack.yml`)와 같은 검사를 실행한다: `npm run typecheck && npm run lint && npm run lint:css && npm run check:docs && npm test`. 빌드 설정이나 번들에 영향이 있으면 `npm run build`까지 실행한다.
 
 ## 코드 규칙
 

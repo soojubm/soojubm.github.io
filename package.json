@@ -11,9 +11,10 @@
     "manifest": "node scripts/build-component-manifest.mjs",
     "remove": "rm -r node_modules",
     "stat": "npx webpack --mode production --json artifacts/webpack-stats.json",
-    "lint": "eslint \"{src,scripts,e2e}/**/*.{js,mjs,ts}\" index.ts playwright.config.ts webpack.config.js",
+    "lint": "eslint \"{src,scripts,e2e}/**/*.{js,mjs,ts}\" index.ts playwright.config.ts vitest.config.mjs webpack.config.js",
     "typecheck": "tsc --noEmit",
     "check:docs": "node scripts/check-docs.mjs",
+    "test": "vitest run",
     "e2e": "playwright test",
     "e2e:update": "playwright test --update-snapshots",
     "lint:css": "stylelint \"src/**/*.css\" \"src/**/*.ts\""
@@ -53,6 +54,7 @@
     "ts-loader": "^9.6.0",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
     "webpack": "^5.107.2",
     "webpack-cli": "^5.1.4",
     "webpack-dev-server": "^5.2.4"
