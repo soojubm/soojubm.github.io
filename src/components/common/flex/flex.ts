@@ -1,6 +1,6 @@
 import { LitElement, css, unsafeCSS } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
-import { html, unsafeStatic } from 'lit/static-html.js'
+import { html, literal, type StaticValue } from 'lit/static-html.js'
 
 import type { JustifyContent, Space, FlexDirection, FlexWrap } from '@/stylesheets/shared.types'
 
@@ -20,6 +20,14 @@ const flexAlignItemsTokens: AttributeTokens<Exclude<AlignItems, 'stretch'>> = {
   'flex-start': { 'align-items': 'flex-start' },
   'flex-end': { 'align-items': 'flex-end' },
   baseline: { 'align-items': 'baseline' },
+}
+
+// div는 host가 곧 flex 컨테이너라 감쌀 태그가 없다. 목록에 없는 값도 div로 그린다.
+const FLEX_TAGS: Partial<Record<FlexAs, StaticValue>> = {
+  header: literal`header`,
+  section: literal`section`,
+  footer: literal`footer`,
+  nav: literal`nav`,
 }
 
 const flexWrapTokens: AttributeTokens<Exclude<FlexWrap, 'nowrap'>> = {
@@ -86,13 +94,13 @@ export class Flex extends LitElement {
   @property({ type: Boolean, reflect: true }) stretch = false
 
   render() {
-    if (this.as === 'div') {
+    const tag = FLEX_TAGS[this.as]
+    if (!tag) {
       return html`
         <slot></slot>
       `
     }
 
-    const tag = unsafeStatic(this.as)
     // eslint-disable-next-line lit/binding-positions, lit/no-invalid-html -- lit/static-html의 태그 자리 바인딩이라 정상이다.
     return html`<${tag} class="flex"><slot></slot></${tag}>`
   }
