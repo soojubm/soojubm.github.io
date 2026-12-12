@@ -27,3 +27,4 @@ export const MEDIA = {
 
 export const THEME_STORAGE_KEY = 'theme'
 export const LARGE_TEXT_STORAGE_KEY = 'large-text'
+export const FONT_STORAGE_KEY = 'font'

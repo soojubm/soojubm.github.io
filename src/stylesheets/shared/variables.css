@@ -119,6 +119,7 @@
   --foreground-on-primary-color: var(--gray0);
   --foreground-on-danger-color: var(--gray0);
 
+  --size-8: 8px;
   --size-16: 16px;
   --size-24: 24px;
   --size-32: 32px;
@@ -229,6 +230,15 @@
     --transition-duration: 0s;
     --transition-duration-open: 0s;
   }
+}
+
+[data-font='pretendard'] {
+  --font-family: 'Gothic A1 Latin', 'Pretendard', system-ui, sans-serif;
+}
+
+/* 산돌고딕 Neo는 macOS·iOS에 내장된 Apple SD Gothic Neo다. 웹폰트를 불러오지 않는다. */
+[data-font='sd-gothic-neo'] {
+  --font-family: 'Gothic A1 Latin', 'Apple SD Gothic Neo', 'AppleSDGothicNeo', system-ui, sans-serif;
 }
 
 .shape-square {

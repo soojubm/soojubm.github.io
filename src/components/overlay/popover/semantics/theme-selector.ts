@@ -51,6 +51,7 @@ export class ThemeSelector extends LitElement {
         <fff-separator></fff-separator>
         <fff-flex direction="column" gap="2">
           <fff-radius-picker></fff-radius-picker>
+          <fff-font-picker></fff-font-picker>
           <fff-color-picker></fff-color-picker>
         </fff-flex>
       </fff-popover>

@@ -2,6 +2,7 @@ import './src/components'
 
 import { findSitemapItem } from './src/sitemap'
 import { getCurrentPageId } from './src/utils'
+import { applyFont, getPreferredFont } from './src/utils/font'
 import { applyLargeText } from './src/utils/large-text'
 import { applyTheme } from './src/utils/theme'
 
@@ -12,12 +13,13 @@ document.addEventListener('DOMContentLoaded', initializePage)
 function initializePage() {
   applyTheme()
   applyLargeText()
+  applyFont()
   applyWindowsFont()
   updateDocumentTitle()
 }
 
 function applyWindowsFont() {
-  if (!/Windows/i.test(navigator.userAgent)) return
+  if (!/Windows/i.test(navigator.userAgent) || getPreferredFont() !== 'default') return
 
   document.documentElement.style.setProperty('--font-family', WINDOWS_FONT_FAMILY)
 }
