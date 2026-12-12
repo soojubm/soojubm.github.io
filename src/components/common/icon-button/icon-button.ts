@@ -29,8 +29,9 @@ export class IconButton extends LitElement {
         --icon-button-background-color: var(--interaction-selected-background-color);
       }
 
-      /* 현재 위치는 아래 점 대신 색으로 알린다. 아이콘 버튼은 세로로도 쌓여, 점이 다음 버튼과 겹친다 */
-      :host button[aria-current]:not([aria-current='false']) {
+      /* 현재 위치는 아래 점 대신 색으로 알린다. 아이콘 버튼은 세로로도 쌓여, 점이 다음 버튼과 겹친다.
+         primary는 면 색이 선택 글자색과 같거나 비슷해 아이콘이 묻히므로 뺀다. */
+      :host(:not([variant='primary'])) button[aria-current]:not([aria-current='false']) {
         --icon-button-text-color: var(--interaction-selected-foreground-color);
       }
     `,
