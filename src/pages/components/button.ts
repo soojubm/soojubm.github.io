@@ -57,6 +57,11 @@ const componentFeatures: ComponentFeatureItem[] = [
       '결과가 화면 변화로 드러나면 그 변화가 곧 피드백입니다. 로그인한 뒤 홈으로 이동해 피드가 보이면, 사용자는 따로 알리지 않아도 로그인됐다는 것을 압니다.',
   },
   {
+    heading: 'Hierarchical',
+    description:
+      '같은 화면의 행동 사이에 중요도 순서를 세웁니다. 가장 중요한 행동 하나만 primary로 두어, 사용자는 무엇부터 눌러야 하는지 알 수 있습니다.',
+  },
+  {
     heading: 'Groupable',
     description: '관련된 행동이 여럿일 때 묶어 씁니다.',
   },

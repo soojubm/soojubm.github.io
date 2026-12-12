@@ -28,6 +28,7 @@ const FEATURE_ICONS: Record<string, string> = {
   Stateful: ICON_NAMES.STATEFUL,
   Disclosure: ICON_NAMES.DISCLOSURE,
   Groupable: ICON_NAMES.GROUPABLE,
+  Hierarchical: ICON_NAMES.HIERARCHICAL,
 }
 
 @customElement('fff-component-feature-list')

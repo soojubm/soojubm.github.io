@@ -106,6 +106,7 @@ export const ICON_CATALOG = {
     STATEFUL: 'sliders',
     DISCLOSURE: 'angle-down',
     GROUPABLE: 'list',
+    HIERARCHICAL: 'flag',
   },
 
   etc: {
