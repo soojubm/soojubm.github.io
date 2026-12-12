@@ -121,8 +121,7 @@ const main = html`
         variant="pill"
         .tabs=${[
           { value: 'size', label: 'Size' },
-          { value: 'leading', label: 'Leading' },
-          { value: 'trailing', label: 'Trailing' },
+          { value: 'leading-trailing', label: 'Leading / Trailing' },
           { value: 'multiline', label: 'Multiline' },
         ]}
       ></fff-tab-list>
@@ -148,40 +147,30 @@ const main = html`
           </fff-list-item-group>
         </fff-component-example>
       </fff-tab-panel>
-      <fff-tab-panel value="leading">
+      <fff-tab-panel value="leading-trailing">
         <fff-component-example>
           <fff-flex direction="column" gap="6">
             <fff-list-item-group>
               <fff-list-item icon=${ICON_NAMES.USER} label="아이콘"></fff-list-item>
-              <fff-list-item emoji="🦔" label="이모지"></fff-list-item>
               <fff-list-item
                 .avatar=${{ src: '/src/images/soojubm.png', shape: 'circle' }}
                 label="아바타"
               ></fff-list-item>
             </fff-list-item-group>
             <fff-list-item-group>
-              <fff-list-item size="medium" label="이메일 주소" description="soojubm@gmail.com">
+              <fff-list-item
+                size="medium"
+                icon=${ICON_NAMES.MAIL}
+                label="이메일 주소"
+                description="soojubm@gmail.com"
+              >
                 <fff-button slot="trailing">변경</fff-button>
+              </fff-list-item>
+              <fff-list-item icon=${ICON_NAMES.NOTIFICATION} label="알림">
+                <fff-accent-tag slot="trailing">신규</fff-accent-tag>
               </fff-list-item>
             </fff-list-item-group>
           </fff-flex>
-        </fff-component-example>
-      </fff-tab-panel>
-      <fff-tab-panel value="trailing">
-        <fff-component-example>
-          <fff-list-item-group>
-            <fff-list-item
-              size="medium"
-              label="수줍이"
-              description="UI Designer"
-              .avatar=${{ src: '/src/images/soojubm.png', shape: 'circle' }}
-            >
-              <fff-follow-button slot="trailing"></fff-follow-button>
-            </fff-list-item>
-            <fff-list-item icon=${ICON_NAMES.NOTIFICATION} label="알림">
-              <fff-accent-tag slot="trailing">신규</fff-accent-tag>
-            </fff-list-item>
-          </fff-list-item-group>
         </fff-component-example>
       </fff-tab-panel>
       <fff-tab-panel value="multiline">
