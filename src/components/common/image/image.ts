@@ -2,7 +2,7 @@ import { LitElement, html, css, nothing, unsafeCSS } from 'lit'
 import { customElement, property, state } from 'lit/decorators.js'
 
 import '@/components/common/text/semantics/caption'
-import { resetStyles } from '@/stylesheets/shared.styles'
+import { focusRingStyles, resetStyles } from '@/stylesheets/shared.styles'
 import { buildAttributeRules, type AttributeTokens } from '@/utils'
 
 export type ImageRatio = '1:1' | '16:9' | '4:3' | 'full'
@@ -63,7 +63,13 @@ export class Image extends LitElement {
       a {
         display: block;
         width: 100%;
+        /* 포커스 링이 이미지의 둥근 모서리를 따라가게 한다. */
+        border-radius: var(--image-border-radius);
         transition: all var(--transition-duration) var(--transition-easing);
+      }
+
+      a:focus-visible {
+        ${focusRingStyles};
       }
     `,
   ]
