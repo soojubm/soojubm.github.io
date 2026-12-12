@@ -1,7 +1,5 @@
 import { LitElement, html, nothing, type PropertyValues } from 'lit'
-import { customElement, property, state } from 'lit/decorators.js'
-
-import type { OptionItem } from '@/types'
+import { customElement, property } from 'lit/decorators.js'
 
 import '@/components/common'
 import '@/components/domains/component/component-collapse'
@@ -41,28 +39,20 @@ export const subComponentPropsOf = (tag: ComponentTag, written: ComponentPropIte
     .filter(prop => !written.some(({ name }) => name === prop.name))
     .map(prop => ({ ...prop, name: `${tag} ${prop.name}` }))
 
-interface TokenStateOption {
-  name: string
-  options: OptionItem[]
-  value: string
-}
-
 const isComponentTag = (tag: string): tag is ComponentTag => tag in componentManifest
 
 // manifest의 type은 `'a' | 'b' = 'a'` 꼴이라 따옴표를 벗겨 값으로 쓴다.
 const unquote = (text = '') => text.trim().replace(/^'(.*)'$/, '$1')
 
-const tokenStateOf = (tags: string[], name: string): TokenStateOption | undefined => {
+const defaultValueOf = (tags: string[], name: string): [string, string][] => {
   const prop = tags
     .filter(isComponentTag)
     .flatMap(tag => componentManifest[tag])
     .find(item => item.name === name)
-  if (!prop) return undefined
+  if (!prop) return []
 
-  const [typeText, defaultText] = prop.type.split(' = ')
-  const values = typeText.split(' | ').map(value => unquote(value))
-  const options = values.map(value => ({ value, label: value }))
-  return { name, options, value: unquote(defaultText) }
+  const [, defaultText] = prop.type.split(' = ')
+  return [[name, unquote(defaultText)]]
 }
 
 @customElement('fff-component-props')
@@ -71,22 +61,18 @@ export class ComponentProps extends LitElement {
   @property({ attribute: false }) props: ComponentPropItemData[] = []
   /** 공개 토큰을 prop 아래에 카드로 보여 줄 컴포넌트 태그. */
   @property({ attribute: false }) tokenElements: string[] = []
-  /** 토큰 카드 위에 토글로 두는 prop 이름. 값을 고르면 그 값에서 바뀌는 토큰이 하이라이트된다. 값과 기본값은 선언에서 읽는다. */
+  /** 토큰 카드가 기본값 기준으로 값을 보여 줄 prop 이름. 기본값은 선언에서 읽는다. */
   @property({ attribute: false }) tokenStates: string[] = []
   /** 다른 면 안에 담길 때 자기 틀의 여백과 모서리를 없앤다. */
   @property({ type: Boolean, reflect: true }) flush = false
-  @state() private tokenState: Record<string, string> = {}
-  private tokenStateOptions: TokenStateOption[] = []
+  private tokenState: Record<string, string> = {}
 
   protected willUpdate(changed: PropertyValues<this>) {
     if (!changed.has('tokenElements') && !changed.has('tokenStates')) return
 
-    // 기본값도 reflect되는 속성이라, 토글은 기본값에서 시작해야 카드가 실제로 먹은 값을 보여 준다.
-    this.tokenStateOptions = this.tokenStates.flatMap(
-      name => tokenStateOf(this.tokenElements, name) ?? [],
-    )
+    // 기본값도 reflect되는 속성이라, 기본값 기준이어야 카드가 실제로 먹은 값을 보여 준다.
     this.tokenState = Object.fromEntries(
-      this.tokenStateOptions.map(({ name, value }) => [name, value]),
+      this.tokenStates.flatMap(name => defaultValueOf(this.tokenElements, name)),
     )
   }
 
@@ -120,37 +106,9 @@ export class ComponentProps extends LitElement {
 
     return html`
       <div class="component-tokens">
-        ${this.renderTokenStates()}
         <fff-token-group aria-label="토큰">${items}</fff-token-group>
       </div>
     `
-  }
-
-  private renderTokenStates() {
-    if (!this.tokenStateOptions.length) return nothing
-
-    return html`
-      <fff-toolbar aria-label="토큰 상태">
-        ${this.tokenStateOptions.map(
-          ({ name, options }) => html`
-            <fff-toggle-button-group
-              aria-label=${name}
-              value=${this.tokenState[name]}
-              .options=${options}
-              @change=${(event: CustomEvent<{ value: string }>) =>
-                this.handleTokenStateChange(name, event)}
-            ></fff-toggle-button-group>
-          `,
-        )}
-      </fff-toolbar>
-    `
-  }
-
-  private handleTokenStateChange(name: string, event: CustomEvent<{ value: string }>) {
-    // 토큰 카드만 바꾸는 문서 안의 상태라 페이지로 알리지 않는다.
-    event.stopPropagation()
-
-    this.tokenState = { ...this.tokenState, [name]: event.detail.value }
   }
 
   private renderPropItem({ name, type, kind, optional, usedBy = [] }: ComponentPropItemData) {
