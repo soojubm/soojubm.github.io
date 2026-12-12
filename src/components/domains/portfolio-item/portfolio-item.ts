@@ -24,7 +24,7 @@ export class PortfolioItem extends LitElement {
       display: flex;
       flex-direction: column;
       width: 100%;
-      gap: var(--space-3);
+      gap: var(--space-2);
       position: relative;
       transform: var(--portfolio-item-transform);
       transition: transform var(--transition-duration) var(--transition-easing);
@@ -105,7 +105,8 @@ export class PortfolioItem extends LitElement {
         <fff-more-button class="action"></fff-more-button>
         ${this.renderImage()}
         <div class="content">
-          ${this.renderTextBlock()} ${this.renderDatetime()} ${this.renderKeywords()}
+          ${this.renderLabel()} ${this.renderDescription()} ${this.renderDatetime()}
+          ${this.renderKeywords()}
           <slot></slot>
         </div>
       </article>
@@ -128,15 +129,19 @@ export class PortfolioItem extends LitElement {
     `
   }
 
-  private renderTextBlock() {
+  private renderLabel() {
     if (!this.label) return nothing
 
     return html`
-      <fff-text-block
-        level="4"
-        heading=${this.label}
-        description=${this.description}
-      ></fff-text-block>
+      <fff-heading level="4">${this.label}</fff-heading>
+    `
+  }
+
+  private renderDescription() {
+    if (!this.description) return nothing
+
+    return html`
+      <fff-caption>${this.description}</fff-caption>
     `
   }
 
