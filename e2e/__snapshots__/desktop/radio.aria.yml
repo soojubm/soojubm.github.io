@@ -1,0 +1,252 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components" [expanded]
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - heading "Visual Information" [level=5]
+  - list "Visual Information":
+    - listitem:
+      - link "Avatar":
+        - /url: avatar.html
+    - listitem:
+      - link "Dot":
+        - /url: dot.html
+    - listitem:
+      - link "Text":
+        - /url: text.html
+    - listitem:
+      - link "Tag":
+        - /url: tag.html
+    - listitem:
+      - link "Image":
+        - /url: image.html
+  - heading "Structures" [level=5]
+  - list "Structures":
+    - listitem:
+      - link "Surface":
+        - /url: surface.html
+    - listitem:
+      - link "Separator":
+        - /url: separator.html
+    - listitem:
+      - link "List Item":
+        - /url: list-item.html
+    - listitem:
+      - link "Table":
+        - /url: table.html
+    - listitem:
+      - link "Content Section":
+        - /url: content-section.html
+  - heading "Actions" [level=5]
+  - list "Actions":
+    - listitem:
+      - link "Button":
+        - /url: button.html
+    - listitem:
+      - link "Icon Button":
+        - /url: icon-button.html
+    - listitem:
+      - link "Toggle Button":
+        - /url: toggle-button.html
+    - listitem:
+      - link "Menu Item":
+        - /url: menu-item.html
+    - listitem:
+      - link "Link":
+        - /url: link.html
+  - heading "Navigation" [level=5]
+  - list "Navigation":
+    - listitem:
+      - link "Tab List":
+        - /url: tab-list.html
+    - listitem:
+      - link "Top Bar":
+        - /url: top-bar.html
+    - listitem:
+      - link "Bottom Bar":
+        - /url: bottom-bar.html
+    - listitem:
+      - link "Breadcrumb":
+        - /url: breadcrumb.html
+    - listitem:
+      - link "Step":
+        - /url: step.html
+  - heading "Forms" [level=5]
+  - list "Forms":
+    - listitem:
+      - link "Form":
+        - /url: form.html
+    - listitem:
+      - link "Checkbox":
+        - /url: checkbox.html
+    - listitem:
+      - link "Radio":
+        - /url: radio.html
+    - listitem:
+      - link "Switch":
+        - /url: switch.html
+    - listitem:
+      - link "Slider":
+        - /url: slider.html
+    - listitem:
+      - link "Input":
+        - /url: input.html
+    - listitem:
+      - link "Textarea":
+        - /url: textarea.html
+    - listitem:
+      - link "File Uploader":
+        - /url: file-uploader.html
+  - heading "Overlays" [level=5]
+  - list "Overlays":
+    - listitem:
+      - link "Tooltip":
+        - /url: tooltip.html
+    - listitem:
+      - link "Popover":
+        - /url: popover.html
+    - listitem:
+      - link "Select":
+        - /url: select.html
+    - listitem:
+      - link "Sheet":
+        - /url: sheet.html
+    - listitem:
+      - link "Dialog":
+        - /url: dialog.html
+    - listitem:
+      - link "Toast":
+        - /url: toast.html
+  - heading "Feedback" [level=5]
+  - list "Feedback":
+    - listitem:
+      - link "Notice":
+        - /url: notice.html
+    - listitem:
+      - link "Loading":
+        - /url: loading.html
+    - listitem:
+      - link "Result":
+        - /url: result.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "RadioGroup" [level=1]
+  - paragraph: 옵션 목록에서 하나만 고르는 선택 컨트롤입니다. 한 옵션을 고르면 그룹 안의 다른 선택이 해제되므로, 사용자는 모든 선택지를 한눈에 비교한 뒤 서로 배타적인 옵션 중 하나를 확실하게 고를 수 있습니다.
+  - tablist:
+    - tab "Size" [selected]
+    - tab "State"
+  - tabpanel "Size":
+    - radiogroup:
+      - radio "베이직 요금제" [checked]
+      - paragraph: 베이직 요금제
+      - radio "프리미엄 요금제"
+      - paragraph: 프리미엄 요금제
+    - radiogroup:
+      - radio "베이직 요금제" [checked]
+      - paragraph: 베이직 요금제
+      - radio "프리미엄 요금제"
+      - paragraph: 프리미엄 요금제
+    - separator
+    - code: "<fff-radio-group name=\"membership-size-default\" value=\"basic\" .options=${[{ value: 'basic', label: '베이직 요금제' }, { value: 'premium', label: '프리미엄 요금제' }]} ></fff-radio-group> <fff-radio-group name=\"membership-size-large\" size=\"large\" value=\"basic\" .options=${[{ value: 'basic', label: '베이직 요금제' }, { value: 'premium', label: '프리미엄 요금제' }]} ></fff-radio-group>"
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - tabpanel "State":
+    - radiogroup:
+      - radio "베이직 요금제"
+      - paragraph: 베이직 요금제
+      - radio "프리미엄 요금제" [checked]
+      - paragraph: 프리미엄 요금제
+      - radio "얼티메이트 요금제" [disabled]
+      - paragraph: 얼티메이트 요금제
+    - radiogroup:
+      - radio "베이직 요금제" [disabled]
+      - paragraph: 베이직 요금제
+      - radio "프리미엄 요금제" [checked] [disabled]
+      - paragraph: 프리미엄 요금제
+    - separator
+    - code: "<fff-radio-group name=\"membership-option-disabled\" value=\"premium\" .options=${[ { value: 'basic', label: '베이직 요금제' }, { value: 'premium', label: '프리미엄 요금제' }, { value: 'ultimate', label: '얼티메이트 요금제', disabled: true }, ]} ></fff-radio-group> <fff-radio-group name=\"membership-disabled\" value=\"premium\" disabled .options=${[{ value: 'basic', label: '베이직 요금제' }, { value: 'premium', label: '프리미엄 요금제' }]} ></fff-radio-group>"
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - text: "options OptionItem[] value? string name? string size 'medium' 'large' disabled boolean label? string hide-label boolean aria-label? string aria-description? string aria-invalid? 'true' 'false' 'grammar' 'spelling' @change CustomEvent detail: value"
+  - button "...펼쳐서 더보기"
+  - toolbar "토큰 상태":
+    - group "size":
+      - button "medium" [pressed]
+      - button "large"
+  - group "토큰":
+    - paragraph: radio-width
+    - paragraph: /size-\d+/
+    - paragraph: radio-height
+    - paragraph: /size-\d+/
+    - paragraph: radio-border
+    - paragraph: border
+    - paragraph: radio-border-radius
+    - paragraph: border-radius-full
+    - paragraph: radio-background-color
+    - paragraph: background-base-color
+  - heading "Interactive - selection" [level=3]
+  - text: 여러 선택지 중 하나만 고르며, 그룹이 단일 선택을 보장합니다. 미리 선택된 기본값은 편향된 데이터를 모을 위험이 있으니, 기본값을 꼭 두어야 하면 첫 번째 옵션으로 둡니다.
+  - heading "Glanceable" [level=3]
+  - text: 옵션을 세로로 늘어놓아 목록을 쉽게 훑게 합니다. 옵션은 5개까지 두고, 그보다 많으면 Select나 가로로 스크롤되는 칩을 씁니다.
+  - heading "RadioCard" [level=2]
+  - text: 레이블만으로 부족해 가격·배지·설명을 넣어야 할 때, 면 전체를 선택지로 만듭니다.
+  - group:
+    - radio /Standard License 개인·사내 프로젝트에 사용할 수 있습니다\. ₩ \d+,\d+ 460P 적립/ [checked]
+    - heading "Standard License" [level=4]
+    - text: /개인·사내 프로젝트에 사용할 수 있습니다\. ₩ \d+,\d+ 460P 적립/
+    - radio /Extended License 재판매·배포용 제품에 포함할 수 있습니다\. ₩ \d+,\d+ 2,760P 적립/
+    - heading "Extended License" [level=4]
+    - text: /재판매·배포용 제품에 포함할 수 있습니다\. ₩ \d+,\d+ 2,760P 적립/
+  - separator
+  - code: /<fff-radio-card-group name="license" value="standard"> <fff-radio-card value="standard" checked> <fff-text-block level="4" heading="Standard License" description="개인·사내 프로젝트에 사용할 수 있습니다\." ><\/fff-text-block> <fff-flex align-items="center" gap="2"> <fff-text>₩ \d+,\d+<\/fff-text> <fff-tag>460P 적립<\/fff-tag> <\/fff-flex> <\/fff-radio-card> <fff-radio-card value="extended"> <fff-text-block level="4" heading="Extended License" description="재판매·배포용 제품에 포함할 수 있습니다\." ><\/fff-text-block> <fff-flex align-items="center" gap="2"> <fff-text>₩ \d+,\d+<\/fff-text> <fff-tag>2,760P 적립<\/fff-tag> <\/fff-flex> <\/fff-radio-card> <\/fff-radio-card-group>/
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: "value? string name? string disabled boolean legend? string @change CustomEvent detail: value"
+  - button "...펼쳐서 더보기"
+  - heading "접근성" [level=3]
+  - list:
+    - listitem:
+      - img
+      - text: 그룹에 이름을 주면 보조기술 사용자가 무엇을 고르는지 알 수 있다.
+  - text: Tab Key
+  - paragraph: 그룹에 한 번만 들어오고, 다음 입력으로 넘어갈 때도 그룹을 한 번에 건너뛴다.
+  - text: Arrow Keys
+  - paragraph: 항목을 옮기면 그 항목이 바로 선택된다.
+  - heading "Related" [level=2]
+  - link "# Checkbox":
+    - /url: checkbox.html
+  - link "# Switch":
+    - /url: switch.html
+  - link "# Menu Item":
+    - /url: menu-item.html
+  - heading "References" [level=2]
+  - link "Chakra UI - Radio Card":
+    - /url: https://www.chakra-ui.com/docs/components/radio-card
+  - link "Carbon - Selectable Tile":
+    - /url: https://carbondesignsystem.com/components/tile/usage/
+  - link "Lightning - Visual Picker":
+    - /url: https://www.lightningdesignsystem.com/components/visual-picker/
+  - navigation "문서 이동":
+    - link "Checkbox 이전 문서":
+      - /url: checkbox.html
+      - heading "Checkbox" [level=3]
+    - link "Switch 다음 문서":
+      - /url: switch.html
+      - heading "Switch" [level=3]

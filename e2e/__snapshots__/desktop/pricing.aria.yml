@@ -1,0 +1,215 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴"
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components"
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+- main:
+  - heading "요금제" [level=1]
+  - paragraph: 기본 컴포넌트는 무료로 쓰고, 완성된 화면과 디자인 키트가 필요할 때 구독하세요. 요금제는 언제든 바꿀 수 있습니다.
+  - group "결제 주기":
+    - button "월간" [pressed]
+    - button "연간 · 2개월 무료"
+  - list:
+    - listitem:
+      - heading "Free" [level=2]
+      - paragraph: 기본 컴포넌트로 가볍게 시작
+      - text: ₩ 0
+      - button "Free 무료로 시작"
+      - list:
+        - listitem:
+          - img
+          - text: 기본 컴포넌트 전체
+        - listitem:
+          - img
+          - text: 다크 모드
+        - listitem:
+          - img
+          - text: 상업 프로젝트에 사용
+    - listitem:
+      - heading "Pro" [level=2]
+      - paragraph: 완성된 화면으로 더 빠르게
+      - text: /₩ \d+,\d+ 매월 청구/
+      - button "Pro 구독하기"
+      - list:
+        - listitem:
+          - img
+          - text: Free의 모든 기능
+        - listitem:
+          - img
+          - text: /페이지 템플릿 \d+종/
+        - listitem:
+          - img
+          - text: Figma 디자인 키트
+        - listitem:
+          - img
+          - text: Glass·Brutal 프리미엄 테마
+      - text: Most Popular
+    - listitem:
+      - heading "Team" [level=2]
+      - paragraph: 팀 전체가 같은 디자인 시스템으로
+      - text: /₩ \d+,\d+ 매월 청구/
+      - button "Team 구독하기"
+      - list:
+        - listitem:
+          - img
+          - text: Pro의 모든 기능
+        - listitem:
+          - img
+          - text: /최대 \d+명 사용/
+        - listitem:
+          - img
+          - text: 브랜드 테마 만들기
+        - listitem:
+          - img
+          - text: 채팅으로 우선 지원
+  - heading "요금제 비교" [level=2]
+  - table "요금제별 기능 비교":
+    - rowgroup:
+      - row "기능 Free Pro Team":
+        - columnheader "기능"
+        - columnheader "Free"
+        - columnheader "Pro"
+        - columnheader "Team"
+    - rowgroup:
+      - row "기본 컴포넌트 포함 포함 포함":
+        - rowheader "기본 컴포넌트"
+        - cell "포함":
+          - img "포함"
+        - cell "포함":
+          - img "포함"
+        - cell "포함":
+          - img "포함"
+      - row /페이지 템플릿 미포함 \d+종 \d+종/:
+        - rowheader "페이지 템플릿"
+        - cell "미포함":
+          - img "미포함"
+        - cell /\d+종/
+        - cell /\d+종/
+      - row "디자인 키트 미포함 포함 포함":
+        - rowheader "디자인 키트"
+        - cell "미포함":
+          - img "미포함"
+        - cell "포함":
+          - img "포함"
+        - cell "포함":
+          - img "포함"
+      - row "다크 모드 포함 포함 포함":
+        - rowheader "다크 모드"
+        - cell "포함":
+          - img "포함"
+        - cell "포함":
+          - img "포함"
+        - cell "포함":
+          - img "포함"
+      - row "프리미엄 테마 미포함 포함 포함":
+        - rowheader "프리미엄 테마"
+        - cell "미포함":
+          - img "미포함"
+        - cell "포함":
+          - img "포함"
+        - cell "포함":
+          - img "포함"
+      - row "브랜드 테마 미포함 미포함 포함":
+        - rowheader "브랜드 테마"
+        - cell "미포함":
+          - img "미포함"
+        - cell "미포함":
+          - img "미포함"
+        - cell "포함":
+          - img "포함"
+      - row "상업적 사용 포함 포함 포함":
+        - rowheader "상업적 사용"
+        - cell "포함":
+          - img "포함"
+        - cell "포함":
+          - img "포함"
+        - cell "포함":
+          - img "포함"
+      - row /사용 인원 1명 1명 \d+명/:
+        - rowheader "사용 인원"
+        - cell "1명"
+        - cell "1명"
+        - cell /\d+명/
+      - row "지원 커뮤니티 이메일 채팅":
+        - rowheader "지원"
+        - cell "커뮤니티"
+        - cell "이메일"
+        - cell "채팅"
+      - row "답변 시간 미포함 2영업일 1영업일":
+        - rowheader "답변 시간"
+        - cell "미포함":
+          - img "미포함"
+        - cell "2영업일"
+        - cell "1영업일"
+  - heading "자주 묻는 질문" [level=2]
+  - heading "요금제 이용 범위와 변경" [level=3]
+  - list:
+    - listitem:
+      - heading "무료 요금제로 만든 서비스도 상업적으로 써도 되나요?" [level=4]:
+        - button "무료 요금제로 만든 서비스도 상업적으로 써도 되나요?"
+      - paragraph: 네. 기본 컴포넌트는 요금제와 관계없이 상업 프로젝트에 쓸 수 있습니다. 다만 유료 요금제의 템플릿과 디자인 키트를 그대로 다시 판매하거나 배포할 수는 없습니다.
+    - listitem:
+      - heading "구독을 해지하면 이미 만든 화면은 어떻게 되나요?" [level=4]:
+        - button "구독을 해지하면 이미 만든 화면은 어떻게 되나요?"
+      - paragraph: 구독 기간에 받은 템플릿과 디자인 키트로 만든 화면은 해지한 뒤에도 계속 쓸 수 있습니다. 새로 나오는 템플릿과 업데이트, 지원만 받을 수 없게 됩니다.
+    - listitem:
+      - heading "쓰던 요금제를 중간에 바꿀 수 있나요?" [level=4]:
+        - button "쓰던 요금제를 중간에 바꿀 수 있나요?"
+      - paragraph: 상위 요금제로 바꾸면 바로 적용되고, 남은 기간만큼 차액을 계산해 청구합니다. 하위 요금제로 바꾸면 다음 결제일부터 적용됩니다.
+  - heading "계정 이메일과 비밀번호" [level=3]
+  - list:
+    - listitem:
+      - heading "이메일 주소를 변경하고 싶어요." [level=4]:
+        - button "이메일 주소를 변경하고 싶어요."
+      - paragraph: 마이페이지 → 계정 설정 → 이메일 변경에서 인증 후 변경할 수 있습니다.
+    - listitem:
+      - heading "비밀번호를 잊어버렸어요." [level=4]:
+        - button "비밀번호를 잊어버렸어요."
+      - paragraph: 로그인 화면의 비밀번호 찾기에서 가입한 이메일로 재설정 링크를 받을 수 있습니다.
+  - heading "주문·결제 주문 취소와 영수증" [level=3]
+  - list:
+    - listitem:
+      - heading "주문을 취소하고 싶어요." [level=4]:
+        - button "주문을 취소하고 싶어요."
+      - paragraph: 배송 준비 전까지는 마이페이지 → 주문 내역에서 직접 취소할 수 있습니다. 이후에는 고객센터로 문의해 주세요.
+    - listitem:
+      - heading "결제한 뒤에도 환불받을 수 있나요?" [level=4]:
+        - button "결제한 뒤에도 환불받을 수 있나요?"
+      - paragraph: 결제 후 7일 안에 템플릿이나 디자인 키트를 내려받지 않았다면 전액 환불해 드립니다.
+    - listitem:
+      - heading "결제 영수증은 어디서 확인하나요?" [level=4]:
+        - button "결제 영수증은 어디서 확인하나요?"
+      - paragraph: 마이페이지 → 결제 내역에서 영수증을 확인하고 다운로드할 수 있습니다.
+    - listitem:
+      - heading "세금계산서를 발행받을 수 있나요?" [level=4]:
+        - button "세금계산서를 발행받을 수 있나요?"
+      - paragraph: 결제 설정에 사업자 정보를 등록하면 결제할 때마다 세금계산서가 발행됩니다.
+  - heading "배송 배송 기간과 배송지" [level=3]
+  - list:
+    - listitem:
+      - heading "배송은 얼마나 걸리나요?" [level=4]:
+        - button "배송은 얼마나 걸리나요?"
+      - paragraph: 결제 완료 후 평균 2~3일 이내에 배송됩니다. 도서산간 지역은 1~2일 추가될 수 있습니다.
+    - listitem:
+      - heading "배송지를 변경할 수 있나요?" [level=4]:
+        - button "배송지를 변경할 수 있나요?"
+      - paragraph: 상품 준비 중 상태까지는 마이페이지에서 배송지를 변경할 수 있습니다.
+  - heading /\d+명이 넘는 팀이신가요\?/ [level=2]
+  - text: 사용 인원과 지원 범위를 조직에 맞춰 정해 드립니다.
+  - button "도입 문의하기"

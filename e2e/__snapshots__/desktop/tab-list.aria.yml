@@ -1,0 +1,291 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components" [expanded]
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - heading "Visual Information" [level=5]
+  - list "Visual Information":
+    - listitem:
+      - link "Avatar":
+        - /url: avatar.html
+    - listitem:
+      - link "Dot":
+        - /url: dot.html
+    - listitem:
+      - link "Text":
+        - /url: text.html
+    - listitem:
+      - link "Tag":
+        - /url: tag.html
+    - listitem:
+      - link "Image":
+        - /url: image.html
+  - heading "Structures" [level=5]
+  - list "Structures":
+    - listitem:
+      - link "Surface":
+        - /url: surface.html
+    - listitem:
+      - link "Separator":
+        - /url: separator.html
+    - listitem:
+      - link "List Item":
+        - /url: list-item.html
+    - listitem:
+      - link "Table":
+        - /url: table.html
+    - listitem:
+      - link "Content Section":
+        - /url: content-section.html
+  - heading "Actions" [level=5]
+  - list "Actions":
+    - listitem:
+      - link "Button":
+        - /url: button.html
+    - listitem:
+      - link "Icon Button":
+        - /url: icon-button.html
+    - listitem:
+      - link "Toggle Button":
+        - /url: toggle-button.html
+    - listitem:
+      - link "Menu Item":
+        - /url: menu-item.html
+    - listitem:
+      - link "Link":
+        - /url: link.html
+  - heading "Navigation" [level=5]
+  - list "Navigation":
+    - listitem:
+      - link "Tab List":
+        - /url: tab-list.html
+    - listitem:
+      - link "Top Bar":
+        - /url: top-bar.html
+    - listitem:
+      - link "Bottom Bar":
+        - /url: bottom-bar.html
+    - listitem:
+      - link "Breadcrumb":
+        - /url: breadcrumb.html
+    - listitem:
+      - link "Step":
+        - /url: step.html
+  - heading "Forms" [level=5]
+  - list "Forms":
+    - listitem:
+      - link "Form":
+        - /url: form.html
+    - listitem:
+      - link "Checkbox":
+        - /url: checkbox.html
+    - listitem:
+      - link "Radio":
+        - /url: radio.html
+    - listitem:
+      - link "Switch":
+        - /url: switch.html
+    - listitem:
+      - link "Slider":
+        - /url: slider.html
+    - listitem:
+      - link "Input":
+        - /url: input.html
+    - listitem:
+      - link "Textarea":
+        - /url: textarea.html
+    - listitem:
+      - link "File Uploader":
+        - /url: file-uploader.html
+  - heading "Overlays" [level=5]
+  - list "Overlays":
+    - listitem:
+      - link "Tooltip":
+        - /url: tooltip.html
+    - listitem:
+      - link "Popover":
+        - /url: popover.html
+    - listitem:
+      - link "Select":
+        - /url: select.html
+    - listitem:
+      - link "Sheet":
+        - /url: sheet.html
+    - listitem:
+      - link "Dialog":
+        - /url: dialog.html
+    - listitem:
+      - link "Toast":
+        - /url: toast.html
+  - heading "Feedback" [level=5]
+  - list "Feedback":
+    - listitem:
+      - link "Notice":
+        - /url: notice.html
+    - listitem:
+      - link "Loading":
+        - /url: loading.html
+    - listitem:
+      - link "Result":
+        - /url: result.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "Tab List" [level=1]
+  - paragraph: 한 페이지 안에서 같은 맥락의 콘텐츠 뷰를 전환하는 내비게이션입니다. 탭을 누르면 해당 뷰 하나만 보이고 선택된 탭이 표시되므로, 사용자는 페이지를 떠나지 않고 관련 정보 사이를 오가며 지금 어느 뷰를 보고 있는지 알 수 있습니다.
+  - tablist:
+    - tab "Variant" [selected]
+    - tab "Overflow"
+  - tabpanel "Variant":
+    - tablist:
+      - tab "일간" [selected]
+      - tab "주간"
+      - tab "월간"
+    - tabpanel "일간": 오늘 생성된 데이터...
+    - tabpanel "주간": 이번 주 누적 데이터...
+    - tabpanel "월간": 이번 달 정산 데이터...
+    - separator
+    - tablist:
+      - tab "게시글" [selected]
+      - tab "댓글"
+      - tab "북마크"
+    - tabpanel "게시글": 작성한 게시글...
+    - tabpanel "댓글": 작성한 댓글...
+    - tabpanel "북마크": 저장한 북마크...
+    - separator
+    - text: Duplicated
+    - tablist:
+      - tab "첫 번째 메뉴" [selected]
+      - tab "두 번째 메뉴"
+      - tab "세 번째 메뉴"
+    - tabpanel "첫 번째 메뉴": 1번 콘텐츠 영역입니다.
+    - tabpanel "두 번째 메뉴": 2번 콘텐츠 영역입니다.
+    - tabpanel "세 번째 메뉴": 3번 콘텐츠 영역입니다.
+    - separator
+    - code: "<fff-flex direction=\"column\" gap=\"3\"> <fff-tab-list value=\"daily\" variant=\"pill\" .tabs=${[ { value: 'daily', label: '일간' }, { value: 'weekly', label: '주간' }, { value: 'monthly', label: '월간' }, ]} ></fff-tab-list> <fff-tab-panel value=\"daily\"> <span aria-hidden=\"true\">📅</span> 오늘 생성된 데이터... </fff-tab-panel> <fff-tab-panel value=\"weekly\"> <span aria-hidden=\"true\">🗓️</span> 이번 주 누적 데이터... </fff-tab-panel> <fff-tab-panel value=\"monthly\"> <span aria-hidden=\"true\">📊</span> 이번 달 정산 데이터... </fff-tab-panel> </fff-flex> <fff-separator level=\"section\"></fff-separator> <fff-flex direction=\"column\" gap=\"3\"> <fff-tab-list value=\"posts\" variant=\"text\" .tabs=${[ { value: 'posts', label: '게시글' }, { value: 'comments', label: '댓글' }, { value: 'bookmarks', label: '북마크' }, ]} ></fff-tab-list> <fff-tab-panel value=\"posts\"> <span aria-hidden=\"true\">📝</span> 작성한 게시글... </fff-tab-panel> <fff-tab-panel value=\"comments\"> <span aria-hidden=\"true\">💬</span> 작성한 댓글... </fff-tab-panel> <fff-tab-panel value=\"bookmarks\"> <span aria-hidden=\"true\">🔖</span> 저장한 북마크... </fff-tab-panel> </fff-flex> <fff-separator level=\"section\"></fff-separator> <fff-flex direction=\"column\" gap=\"3\"> <fff-code-tag tone=\"orange\">Duplicated</fff-code-tag> <fff-tab-list value=\"menu1\" variant=\"line\" .tabs=${[ { value: 'menu1', label: '첫 번째 메뉴' }, { value: 'menu2', label: '두 번째 메뉴' }, { value: 'menu3', label: '세 번째 메뉴' }, ]} ></fff-tab-list> <fff-tab-panel value=\"menu1\"> <span aria-hidden=\"true\">🍎</span> 1번 콘텐츠 영역입니다. </fff-tab-panel> <fff-tab-panel value=\"menu2\"> <span aria-hidden=\"true\">🍌</span> 2번 콘텐츠 영역입니다. </fff-tab-panel> <fff-tab-panel value=\"menu3\"> <span aria-hidden=\"true\">🍇</span> 3번 콘텐츠 영역입니다. </fff-tab-panel> </fff-flex>"
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - tabpanel "Overflow":
+    - tablist:
+      - tab "상품 정보" [selected]
+      - tab "상세 설명"
+      - tab "구매 후기"
+      - tab "상품 문의"
+      - tab "배송·교환·반품 안내"
+      - tab "판매자 정보"
+      - button "다음"
+    - tabpanel "상품 정보": 상품 정보 영역입니다.
+    - tabpanel "상세 설명": 상세 설명 영역입니다.
+    - tabpanel "구매 후기": 구매 후기 영역입니다.
+    - tabpanel "상품 문의": 상품 문의 영역입니다.
+    - tabpanel "배송·교환·반품 안내": 배송·교환·반품 안내 영역입니다.
+    - tabpanel "판매자 정보": 판매자 정보 영역입니다.
+    - tablist:
+      - tab "프로필" [selected]
+      - tab "계정 보안"
+      - tab "알림 설정"
+      - tab "개인정보 보호"
+      - tab "결제 수단"
+      - tab "연결된 앱"
+    - tabpanel "프로필": 프로필 설정 영역입니다.
+    - tabpanel "계정 보안": 계정 보안 설정 영역입니다.
+    - tabpanel "알림 설정": 알림 설정 설정 영역입니다.
+    - tabpanel "개인정보 보호": 개인정보 보호 설정 영역입니다.
+    - tabpanel "결제 수단": 결제 수단 설정 영역입니다.
+    - tabpanel "연결된 앱": 연결된 앱 설정 영역입니다.
+    - separator
+    - code: "<fff-flex direction=\"column\" gap=\"3\"> <fff-tab-list value=\"product-0\" variant=\"line\" .tabs=${[ { value: 'product-0', label: '상품 정보' }, { value: 'product-1', label: '상세 설명' }, { value: 'product-2', label: '구매 후기' }, { value: 'product-3', label: '상품 문의' }, { value: 'product-4', label: '배송·교환·반품 안내' }, { value: 'product-5', label: '판매자 정보' }, ]} ></fff-tab-list> <fff-tab-panel value=\"product-0\">상품 정보 영역입니다.</fff-tab-panel> <fff-tab-panel value=\"product-1\">상세 설명 영역입니다.</fff-tab-panel> <fff-tab-panel value=\"product-2\">구매 후기 영역입니다.</fff-tab-panel> <fff-tab-panel value=\"product-3\">상품 문의 영역입니다.</fff-tab-panel> <fff-tab-panel value=\"product-4\">배송·교환·반품 안내 영역입니다.</fff-tab-panel> <fff-tab-panel value=\"product-5\">판매자 정보 영역입니다.</fff-tab-panel> </fff-flex> <fff-flex direction=\"column\" gap=\"3\"> <fff-tab-list value=\"settings-0\" variant=\"pill\" .tabs=${[ { value: 'settings-0', label: '프로필' }, { value: 'settings-1', label: '계정 보안' }, { value: 'settings-2', label: '알림 설정' }, { value: 'settings-3', label: '개인정보 보호' }, { value: 'settings-4', label: '결제 수단' }, { value: 'settings-5', label: '연결된 앱' }, ]} ></fff-tab-list> <fff-tab-panel value=\"settings-0\">프로필 설정 영역입니다.</fff-tab-panel> <fff-tab-panel value=\"settings-1\">계정 보안 설정 영역입니다.</fff-tab-panel> <fff-tab-panel value=\"settings-2\">알림 설정 설정 영역입니다.</fff-tab-panel> <fff-tab-panel value=\"settings-3\">개인정보 보호 설정 영역입니다.</fff-tab-panel> <fff-tab-panel value=\"settings-4\">결제 수단 설정 영역입니다.</fff-tab-panel> <fff-tab-panel value=\"settings-5\">연결된 앱 설정 영역입니다.</fff-tab-panel> </fff-flex>"
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - text: "tabs TabItem[] value? string variant 'line' 'pill' 'text' search-param? string fff-tab-panel value? string @change CustomEvent detail: value"
+  - button "...펼쳐서 더보기"
+  - group "토큰":
+    - paragraph: tablist-border-width
+    - paragraph: border-width
+    - paragraph: tablist-border-color
+    - paragraph: border-base-color
+    - paragraph: tablist-pill-indicator-border
+    - paragraph: border-selected
+    - paragraph: tablist-indicator-background-color
+    - paragraph: interaction-selected-foreground-color
+    - paragraph: tablist-pill-indicator-background-color
+    - paragraph: interaction-selected-background-color
+    - paragraph: tab-height
+    - paragraph: /size-\d+/
+    - paragraph: tab-padding-inline
+    - paragraph: space-3
+    - paragraph: tab-font-size
+    - paragraph: /font-size-\d+/
+    - paragraph: tab-text-color
+    - paragraph: foreground-subtle-color
+  - heading "Interactive - selection" [level=3]
+  - text: 여러 탭 중 현재 보고 있는 탭 하나를 드러냅니다. 페이지 링크, 콘텐츠 정렬, 콘텐츠 필터 또는 탭투스크롤로 사용하지 마세요.
+  - heading "Glanceable" [level=3]
+  - text: 최대 2단어를 넘지 않도록 작성하고 두 줄이 되지 않도록 작성합니다.
+  - heading "플로우 설계 패턴" [level=3]
+  - text: 탭은 6개 이내로 둡니다. 항목이 더 많으면 목록으로 나열하고, 항목을 눌러 다음 화면으로 넘어가게 합니다.
+  - heading "탭과 필터의 구분" [level=3]
+  - text: 탭은 다른 뷰로 넘어가는 내비게이션이라 한 단계로만 둡니다. 같은 목록을 거르는 카테고리와 패널 안의 하위 구분은 필터로 나눕니다.
+  - heading "탭 히스토리 및 상태 관리" [level=3]
+  - text: 페이지를 대표하는 탭은 선택 상태를 URL에 남깁니다. 탭 리스트에 search-param을 지정하면 선택한 탭이 URL에 담기고, 그 값으로 탭이 열립니다.
+  - list:
+    - listitem:
+      - img
+      - text: 페이지를 대표하는 탭은 선택 상태를 URL에 남긴다. 새로고침하거나 링크를 공유해도 사용자가 보던 탭이 그대로 열린다
+    - listitem:
+      - img
+      - text: 탭 전환은 뒤로 가기 기록에 쌓지 않는다. 쌓이면 뒤로 갈 때 탭을 하나씩 거슬러 가느라 이전 페이지로 돌아가지 못한다
+    - listitem:
+      - img
+      - text: 문서 예제나 시트 안의 탭에는 쓰지 않는다
+  - heading "접근성" [level=3]
+  - text: Tab Key
+  - paragraph: 선택된 탭 하나에 들어오고 다시 누르면 탭 목록을 벗어나, 키보드 사용자는 탭을 모두 지나지 않고 바로 내용으로 넘어간다.
+  - text: Arrow Keys
+  - paragraph: 좌우로 옮기면 그 탭이 바로 선택된다. 양 끝이 이어져 마지막 탭에서 첫 탭으로 바로 돌아간다.
+  - text: Home·End Key
+  - paragraph: 첫 탭과 마지막 탭으로 바로 옮겨 선택한다.
+  - heading "Related" [level=2]
+  - link "# Disclosure":
+    - /url: pattern.html?tab=disclosure
+  - link "# Top Bar":
+    - /url: top-bar.html
+  - heading "References" [level=2]
+  - link "SwiftUI - NavigationStack":
+    - /url: https://developer.apple.com/documentation/swiftui/navigationstack
+  - link "Apple HIG - Tab Views":
+    - /url: https://developer.apple.com/design/human-interface-guidelines/tab-views
+  - link "Apple HIG - Segmented Controls":
+    - /url: https://developer.apple.com/design/human-interface-guidelines/components/selection-and-input/segmented-controls/
+  - link "Material Design 2 - Tabs":
+    - /url: https://material.io/components/tabs
+  - link "Material Design 3 - Top App Bar":
+    - /url: https://m3.material.io/components/top-app-bar/overview
+  - link "Material Design 2 - Bottom Navigation":
+    - /url: https://m2.material.io/components/bottom-navigation
+  - link "Material Design 3 - Navigation Bar":
+    - /url: https://m3.material.io/components/navigation-bar/overview
+  - link "Apple HIG - Tab Bars":
+    - /url: https://developer.apple.com/design/human-interface-guidelines/components/navigation-and-search/tab-bars
+  - navigation "문서 이동":
+    - link "Link 이전 문서":
+      - /url: link.html
+      - heading "Link" [level=3]
+    - link "Top Bar 다음 문서":
+      - /url: top-bar.html
+      - heading "Top Bar" [level=3]

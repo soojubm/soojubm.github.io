@@ -1,0 +1,336 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components" [expanded]
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - heading "Visual Information" [level=5]
+  - list "Visual Information":
+    - listitem:
+      - link "Avatar":
+        - /url: avatar.html
+    - listitem:
+      - link "Dot":
+        - /url: dot.html
+    - listitem:
+      - link "Text":
+        - /url: text.html
+    - listitem:
+      - link "Tag":
+        - /url: tag.html
+    - listitem:
+      - link "Image":
+        - /url: image.html
+  - heading "Structures" [level=5]
+  - list "Structures":
+    - listitem:
+      - link "Surface":
+        - /url: surface.html
+    - listitem:
+      - link "Separator":
+        - /url: separator.html
+    - listitem:
+      - link "List Item":
+        - /url: list-item.html
+    - listitem:
+      - link "Table":
+        - /url: table.html
+    - listitem:
+      - link "Content Section":
+        - /url: content-section.html
+  - heading "Actions" [level=5]
+  - list "Actions":
+    - listitem:
+      - link "Button":
+        - /url: button.html
+    - listitem:
+      - link "Icon Button":
+        - /url: icon-button.html
+    - listitem:
+      - link "Toggle Button":
+        - /url: toggle-button.html
+    - listitem:
+      - link "Menu Item":
+        - /url: menu-item.html
+    - listitem:
+      - link "Link":
+        - /url: link.html
+  - heading "Navigation" [level=5]
+  - list "Navigation":
+    - listitem:
+      - link "Tab List":
+        - /url: tab-list.html
+    - listitem:
+      - link "Top Bar":
+        - /url: top-bar.html
+    - listitem:
+      - link "Bottom Bar":
+        - /url: bottom-bar.html
+    - listitem:
+      - link "Breadcrumb":
+        - /url: breadcrumb.html
+    - listitem:
+      - link "Step":
+        - /url: step.html
+  - heading "Forms" [level=5]
+  - list "Forms":
+    - listitem:
+      - link "Form":
+        - /url: form.html
+    - listitem:
+      - link "Checkbox":
+        - /url: checkbox.html
+    - listitem:
+      - link "Radio":
+        - /url: radio.html
+    - listitem:
+      - link "Switch":
+        - /url: switch.html
+    - listitem:
+      - link "Slider":
+        - /url: slider.html
+    - listitem:
+      - link "Input":
+        - /url: input.html
+    - listitem:
+      - link "Textarea":
+        - /url: textarea.html
+    - listitem:
+      - link "File Uploader":
+        - /url: file-uploader.html
+  - heading "Overlays" [level=5]
+  - list "Overlays":
+    - listitem:
+      - link "Tooltip":
+        - /url: tooltip.html
+    - listitem:
+      - link "Popover":
+        - /url: popover.html
+    - listitem:
+      - link "Select":
+        - /url: select.html
+    - listitem:
+      - link "Sheet":
+        - /url: sheet.html
+    - listitem:
+      - link "Dialog":
+        - /url: dialog.html
+    - listitem:
+      - link "Toast":
+        - /url: toast.html
+  - heading "Feedback" [level=5]
+  - list "Feedback":
+    - listitem:
+      - link "Notice":
+        - /url: notice.html
+    - listitem:
+      - link "Loading":
+        - /url: loading.html
+    - listitem:
+      - link "Result":
+        - /url: result.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "ToggleButton" [level=1]
+  - paragraph: 누를 때마다 켜짐과 꺼짐이 바뀌는 버튼입니다. 눌린 상태가 버튼에 표시되고 여러 개를 묶으면 하나만 선택되므로, 사용자는 현재 적용된 설정을 한눈에 보고 한 번의 클릭으로 전환할 수 있습니다.
+  - button "북마크" [pressed]
+  - button "좋아요"
+  - button "알림"
+  - button "비활성" [disabled]
+  - separator
+  - code: <fff-button-group> <fff-toggle-button value="bookmark" icon="bookmark" pressed> 북마크 </fff-toggle-button> <fff-toggle-button value="like" icon="heart">좋아요</fff-toggle-button> <fff-toggle-button value="notification" icon="bell"> 알림 </fff-toggle-button> <fff-toggle-button value="disabled" disabled>비활성</fff-toggle-button> </fff-button-group>
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - text: "pressed boolean pressed-label? string value? string icon? IconName disabled boolean aria-label? string fff-toggle-button-group options OptionItem[] fff-toggle-button-group value? string fff-toggle-button-group stretch boolean fff-toggle-button-group hidden-label boolean fff-toggle-button-group orientation 'horizontal' 'vertical' fff-toggle-button-group label? string fff-toggle-button-group hide-label boolean fff-toggle-button-group aria-label? string fff-toggle-button-group aria-description? string @change CustomEvent detail: pressed @fff-toggle-button-group change CustomEvent detail: value"
+  - button "...펼쳐서 더보기"
+  - group "토큰":
+    - paragraph: button-height
+    - paragraph: /size-\d+/
+    - paragraph: button-min-width
+    - paragraph: /size-\d+/
+    - paragraph: button-padding-inline
+    - paragraph: space-3
+    - paragraph: button-border
+    - paragraph: border-transparent
+    - paragraph: button-border-radius
+    - paragraph: border-radius
+    - paragraph: button-background-color
+    - paragraph: background-subtle-color
+    - paragraph: button-font-size
+    - paragraph: inherit
+    - paragraph: button-font-weight
+    - paragraph: font-weight-normal
+    - paragraph: button-text-color
+    - paragraph: foreground-base-color
+  - heading "Interactive - selection" [level=3]
+  - text: 누를 때마다 눌림 여부가 바뀌어 선택 여부를 드러냅니다. 그룹에서는 하나만 선택됩니다.
+  - list:
+    - listitem:
+      - img
+      - text: 맥락이 다른 액션을 묶어 제공할 때는 단일선택·다중선택·삭제·펼침메뉴 같은 성격을 기표로 충분히 드러낸다.
+  - heading "접근성" [level=3]
+  - list:
+    - listitem:
+      - img
+      - text: 아이콘만 보이는 항목도 보조기술에는 이름이 읽히도록 항목마다 레이블을 준다.
+  - text: Tab Key
+  - paragraph: 그룹에 한 번만 들어온다.
+  - text: Arrow Keys
+  - paragraph: 항목 사이로 옮긴다.
+  - text: Home·End Key
+  - paragraph: 첫 항목과 마지막 항목으로 바로 옮긴다.
+  - text: Enter·Space Key
+  - paragraph: 눌러 고른다. 옮기기만 해서는 선택이 바뀌지 않아, 훑어보는 동안 적용된 값이 그대로 남는다.
+  - heading "ToggleButtonGroup" [level=2]
+  - tablist:
+    - tab "Label" [selected]
+    - tab "Icon"
+    - tab "Icon + Label"
+    - tab "Disabled"
+  - tabpanel "Label":
+    - group:
+      - button "Grid" [pressed]
+      - button "List"
+  - tabpanel "Icon":
+    - group:
+      - button "Grid view" [pressed]
+      - button "List view"
+  - tabpanel "Icon + Label":
+    - group:
+      - button "Grid" [pressed]
+      - button "List"
+  - tabpanel "Disabled":
+    - group:
+      - button "Compact" [pressed]
+      - button "Default"
+      - button "Comfortable" [disabled]
+  - separator
+  - code: "<fff-toggle-button-group value=\"grid\" .options=${[{ label: 'Grid', value: 'grid' }, { label: 'List', value: 'list' }]} ></fff-toggle-button-group> <fff-toggle-button-group hidden-label value=\"grid\" .options=${[ { value: 'grid', icon: 'grid', label: 'Grid view' }, { value: 'list', icon: 'list', label: 'List view' }, ]} ></fff-toggle-button-group> <fff-toggle-button-group value=\"grid\" .options=${[ { label: 'Grid', value: 'grid', icon: 'grid' }, { label: 'List', value: 'list', icon: 'list' }, ]} ></fff-toggle-button-group> <fff-toggle-button-group value=\"compact\" .options=${[ { label: 'Compact', value: 'compact', icon: 'minus' }, { label: 'Default', value: 'default', icon: 'circle' }, { label: 'Comfortable', value: 'comfortable', icon: 'plus', disabled: true }, ]} ></fff-toggle-button-group>"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: "options OptionItem[] value? string stretch boolean hidden-label boolean orientation 'horizontal' 'vertical' label? string hide-label boolean aria-label? string aria-description? string @change CustomEvent detail: value"
+  - button "...펼쳐서 더보기"
+  - heading "Toolbar" [level=2]
+  - text: 여러 ToggleButtonGroup을 하나의 도구 막대로 묶습니다. Tab 한 번으로 들어와 방향키로 그룹을 넘나들므로, 설정이 여러 개여도 키보드 사용자가 막대 전체를 한 번에 지나칠 수 있습니다. 보조기술에는 막대가 도구 막대(toolbar)로, 안의 묶음이 각자 이름을 가진 그룹(group)으로 전달되어 버튼이 어떤 설정에 속하는지 알 수 있습니다.
+  - toolbar "보기 설정":
+    - group "보기":
+      - button "Grid" [pressed]
+      - button "List"
+    - group "밀도":
+      - button "Compact" [pressed]
+      - button "Default"
+      - button "Comfortable" [disabled]
+  - separator
+  - code: "<fff-toolbar aria-label=\"보기 설정\"> <fff-toggle-button-group aria-label=\"보기\" value=\"grid\" .options=${[{ label: 'Grid', value: 'grid' }, { label: 'List', value: 'list' }]} ></fff-toggle-button-group> <fff-toggle-button-group aria-label=\"밀도\" value=\"compact\" .options=${[ { label: 'Compact', value: 'compact', icon: 'minus' }, { label: 'Default', value: 'default', icon: 'circle' }, { label: 'Comfortable', value: 'comfortable', icon: 'plus', disabled: true }, ]} ></fff-toggle-button-group> </fff-toolbar>"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - heading "FilterButtonGroup" [level=2]
+  - text: 콘텐츠 필터링을 위한 옵션 버튼입니다. 그룹으로 묶어 단일 선택 또는 다중 선택을 지원합니다.
+  - tablist:
+    - tab "Single" [selected]
+    - tab "Multiple"
+  - tabpanel "Single":
+    - group:
+      - button "전체" [pressed]
+      - button "입금확인"
+      - button "결제완료"
+      - button "배송중"
+  - tabpanel "Multiple":
+    - group:
+      - button "소설" [pressed]
+      - button "영화" [pressed]
+      - button "타이포그래피"
+      - button "음악"
+  - separator
+  - code: "<fff-filter-button-group mode=\"single\" .values=${['all']} .options=${[ { value: 'all', label: '전체' }, { value: 'deposit', label: '입금확인' }, { value: 'paid', label: '결제완료' }, { value: 'shipping', label: '배송중' }, ]} ></fff-filter-button-group> <fff-filter-button-group mode=\"multiple\" .values=${['novel', 'movie']} .options=${[ { value: 'novel', label: '소설' }, { value: 'movie', label: '영화' }, { value: 'typo', label: '타이포그래피' }, { value: 'music', label: '음악' }, ]} ></fff-filter-button-group>"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: "mode 'single' 'multiple' values string[] options FilterOption[] orientation 'horizontal' 'vertical' @change CustomEvent detail: values"
+  - button "...펼쳐서 더보기"
+  - heading "ViewModeSwitcher" [level=2]
+  - text: 그리드/목록 보기처럼 화면 표시 방식을 전환하는 아이콘 전용 세그먼트 컨트롤입니다.
+  - group:
+    - button "그리드 보기" [pressed]
+    - button "목록 보기"
+  - separator
+  - code: <fff-view-mode-switcher></fff-view-mode-switcher>
+  - button "복사"
+  - separator
+  - text: "value 'grid' 'list' @change CustomEvent detail: value"
+  - heading "ColorChip" [level=2]
+  - text: 색 하나를 고르는 토글입니다. 이름을 화면에 함께 보여 주면 색을 구분하기 어려운 사용자도 이름으로 고를 수 있습니다. 이름을 보여 주지 않을 때는 보조기술 사용자를 위해 색 이름을 따로 전합니다.
+  - tablist:
+    - tab "Color" [selected]
+    - tab "Label"
+  - tabpanel "Color":
+    - button "블랙" [pressed]
+    - button "그린"
+  - tabpanel "Label":
+    - button "블랙" [pressed]
+    - button "그레이"
+    - button "화이트"
+    - button "그린"
+    - button "레드"
+    - button "옐로"
+  - separator
+  - code: "<fff-button-group> <fff-color-chip value=\"black\" color=\"var(--gray800)\" aria-label=\"블랙\" pressed ></fff-color-chip> <fff-color-chip value=\"green\" color=\"var(--green800)\" aria-label=\"그린\"></fff-color-chip> </fff-button-group> <fff-grid columns=\"2\" gap=\"6\"> <fff-color-chip value=\"black\" color=\"var(--gray800)\" .pressed=${true} > 블랙 </fff-color-chip> <fff-color-chip value=\"gray\" color=\"var(--gray400)\" .pressed=${false} > 그레이 </fff-color-chip> <fff-color-chip value=\"white\" color=\"var(--gray0)\" .pressed=${false} > 화이트 </fff-color-chip> <fff-color-chip value=\"green\" color=\"var(--green800)\" .pressed=${false} > 그린 </fff-color-chip> <fff-color-chip value=\"red\" color=\"var(--red800)\" .pressed=${false} > 레드 </fff-color-chip> <fff-color-chip value=\"yellow\" color=\"var(--yellow800)\" .pressed=${false} > 옐로 </fff-color-chip> </fff-grid>"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: pressed boolean value? string disabled boolean color? string aria-label? string
+  - button "...펼쳐서 더보기"
+  - heading "FollowButton" [level=2]
+  - button "팔로우"
+  - separator
+  - code: <fff-follow-button></fff-follow-button>
+  - button "복사"
+  - separator
+  - text: pressed boolean value? string disabled boolean
+  - heading "BookmarkButton" [level=2]
+  - button "즐겨찾기"
+  - button "즐겨찾기" [pressed]
+  - button "북마크"
+  - button "북마크" [pressed]
+  - button "좋아요"
+  - button "좋아요" [pressed]
+  - separator
+  - code: <fff-button-group> <fff-bookmark-button shape="star"></fff-bookmark-button> <fff-bookmark-button shape="star" pressed></fff-bookmark-button> <fff-bookmark-button shape="bookmark"></fff-bookmark-button> <fff-bookmark-button shape="bookmark" pressed></fff-bookmark-button> <fff-bookmark-button shape="heart"></fff-bookmark-button> <fff-bookmark-button shape="heart" pressed></fff-bookmark-button> </fff-button-group>
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: pressed boolean value? string disabled boolean tooltip-placement 'bottom-start' 'bottom' 'bottom-end' shape 'star' 'bookmark' 'heart'
+  - button "...펼쳐서 더보기"
+  - heading "Related" [level=2]
+  - link "# Button":
+    - /url: button.html
+  - link "# Switch":
+    - /url: switch.html
+  - heading "References" [level=2]
+  - link "Material Design 3 - Button Groups":
+    - /url: https://m3.material.io/components/button-groups/overview
+  - link "Shopify Polaris - Resource List":
+    - /url: https://polaris-react.shopify.com/components/lists/resource-list
+  - navigation "문서 이동":
+    - link "Icon Button 이전 문서":
+      - /url: icon-button.html
+      - heading "Icon Button" [level=3]
+    - link "Menu Item 다음 문서":
+      - /url: menu-item.html
+      - heading "Menu Item" [level=3]

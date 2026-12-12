@@ -1,0 +1,183 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴"
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components"
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+- main:
+  - figure:
+    - img "티셔츠 앞면에 들어간 앨범 커버 그래픽"
+  - link "Hachimitsupai":
+    - /url: "#"
+  - button "좋아요"
+  - button "공유"
+  - heading "センチメンタル通り 티셔츠" [level=1]
+  - deletion: /₩ \d+,\d+/
+  - insertion: /₩ \d+,\d+/
+  - text: /\(\d+% 할인\)/
+  - paragraph: I have 2 kids so sleep is hard to come by, these have helped me to wake up feeling more refreshed and ready to start the day
+  - img "5점 만점에 4점"
+  - text: 4.0 리뷰 6개 사이즈 M
+  - button "XS"
+  - button "S"
+  - button "M" [pressed]
+  - button "L"
+  - button "XL"
+  - button "XXL"
+  - button "3XL"
+  - button "4XL"
+  - text: 색상 블랙
+  - button "블랙" [pressed]
+  - button "그레이"
+  - button "화이트"
+  - button "그린"
+  - button "레드"
+  - button "옐로"
+  - button "오렌지"
+  - button "장바구니 추가"
+  - list:
+    - listitem: /Free shipping on all U\.S\. orders of \$\d+\+/
+    - listitem: Free returns and exchanges
+  - group:
+    - button "상세" [pressed]
+    - button "리뷰"
+    - button "상품정보"
+  - text: Why prebiotics?
+  - heading "Prebiotics are fibers that feed good bacteria" [level=2]
+  - text: And good bacteria creates a healthy oral environment. In addition to positively impacting the things you can taste and feel, like fresher breath and less sensitive teeth, a balanced oral environment is directly linked to cardiovascular, respiratory, and immune health.
+  - group:
+    - heading "Tangerine Oil" [level=3]
+    - text: A microbial substrate that has a positive impact on the oral environment
+    - heading "Tangerine Oil" [level=3]
+    - text: A microbial substrate that has a positive impact on the oral environment
+    - heading "Tangerine Oil" [level=3]
+    - text: A microbial substrate that has a positive impact on the oral environment
+    - heading "Tangerine Oil" [level=3]
+    - text: A microbial substrate that has a positive impact on the oral environment
+  - text: Why prebiotics?
+  - heading "Prebiotics are fibers that feed good bacteria" [level=2]
+  - text: And good bacteria creates a healthy oral environment. In addition to positively impacting the things you can taste and feel, like fresher breath and less sensitive teeth, a balanced oral environment is directly linked to cardiovascular, respiratory, and immune health.
+  - figure
+  - text: Why prebiotics?
+  - heading "Prebiotics are fibers that feed good bacteria" [level=2]
+  - text: And good bacteria creates a healthy oral environment. In addition to positively impacting the things you can taste and feel, like fresher breath and less sensitive teeth, a balanced oral environment is directly linked to cardiovascular, respiratory, and immune health.
+  - group:
+    - heading "Tangerine Oil" [level=3]
+    - text: A microbial substrate that has a positive impact on the oral environment
+    - heading "Tangerine Oil" [level=3]
+    - text: A microbial substrate that has a positive impact on the oral environment
+    - heading "Tangerine Oil" [level=3]
+    - text: A microbial substrate that has a positive impact on the oral environment
+    - heading "Tangerine Oil" [level=3]
+    - text: A microbial substrate that has a positive impact on the oral environment
+  - figure
+  - text: Why prebiotics?
+  - heading "Prebiotics are fibers that feed good bacteria" [level=2]
+  - text: And good bacteria creates a healthy oral environment. In addition to positively impacting the things you can taste and feel, like fresher breath and less sensitive teeth, a balanced oral environment is directly linked to cardiovascular, respiratory, and immune health.
+  - heading /Loved By Over \+\d+,\d+ Smiles!/ [level=2]
+  - text: Toothpaste so good, you’ll actually look forward to brushing —just ask our customers.
+  - img "5점 만점에 4점"
+  - text: 4.0 리뷰 6개
+  - list:
+    - listitem: /\d+% 5점/
+    - listitem: /\d+% 4점/
+    - listitem: /\d+% 3점/
+    - listitem: /\d+% 2점/
+    - listitem: 0% 1점
+  - text: 리뷰 6개
+  - button "별점, 전체 별점"
+  - button "정렬, 최신순"
+  - img "2점"
+  - paragraph: 프린트 가장자리에 잉크가 번져서 왔어요. 교환 문의를 남겼습니다.
+  - text: /Wilco \d+년 9월 \d+일/
+  - img "3점"
+  - paragraph: 기대했던 것보다는 평범했어요. 가격을 생각하면 아쉽습니다.
+  - text: /Slowdive \d+년 7월 8일/
+  - img "5점"
+  - paragraph: 오래 기다렸던 굿즈라 더 반갑네요. 선물용으로 한 장 더 샀습니다.
+  - text: /Cigarettes After Sex \d+년 5월 \d+일/
+  - img "4점"
+  - paragraph: 핏은 마음에 드는데 소매가 생각보다 짧아요. 한 치수 크게 살 걸 그랬습니다.
+  - text: /Mitski \d+년 3월 3일/
+  - img "5점"
+  - paragraph: 포장이 꼼꼼하고 배송도 빨랐어요. 앨범 커버 색이 화면에서 본 그대로입니다.
+  - text: /Beach House \d+년 2월 \d+일/
+  - img "5점"
+  - paragraph: I have 2 kids so sleep is hard to come by, these have helped me to wake up feeling more refreshed and ready to start the day
+  - text: /Fleet Foxes \d+년 \d+월 1일/
+  - heading "상품상세정보 고지" [level=2]
+  - group:
+    - paragraph: 제품명
+    - paragraph: センチメンタル通り 티셔츠
+    - paragraph: 소재
+    - paragraph: /면 \d+%/
+    - paragraph: 색상
+    - paragraph: 블랙, 그레이, 화이트, 그린, 레드, 옐로, 오렌지
+    - paragraph: 치수
+    - paragraph: XS–4XL
+    - paragraph: 세탁방법
+    - paragraph: 뒤집어서 찬물 세탁, 건조기 사용 금지
+    - paragraph: 제조연월
+    - paragraph: /\d+\. \d+\./
+    - paragraph: 제조국
+    - paragraph: 대한민국
+    - paragraph: 문의전화
+    - paragraph: /\d+-\d+-\d+/
+  - heading "배송" [level=2]
+  - heading "배송 기간" [level=3]
+  - heading "일반 상품" [level=4]
+  - text: /결제 완료일로부터 1~5일 정도 걸립니다\. 평일 오전 \d+시 이전 주문은 당일 발송하며, 재고 상황에 따라 발송이 늦어지거나 주문이 취소될 수 있습니다\./
+  - heading "가구" [level=4]
+  - text: 제작이 필요한 상품은 기본 3주 이상 걸리고, 상품에 따라 더 길어질 수 있습니다. 자세한 일정은 주문 후 담당자가 전화로 안내해 드립니다.
+  - heading "배송 방법과 배송비" [level=3]
+  - text: /택배, 화물, 직접 배송으로 보내며 모든 상품은 결제·입금 확인 후 출고됩니다\. 일반 상품의 기본 배송비는 \d+,\d+원이고 7만 원 이상 구매하면 무료로 보내 드립니다\(우체국택배\)\. 부피가 크거나 파손 우려가 있는 상품, 도서·산간 등 일부 지역은 배송비가 추가될 수 있습니다\./
+  - heading "교환 및 환불" [level=2]
+  - text: /전자상거래 등에서의 소비자보호에 관한 법률 제\d+조에 따라 상품 수령일로부터 7일 이내에 교환·환불할 수 있습니다\./
+  - heading "신청 방법과 배송비" [level=3]
+  - heading "회원 구매" [level=4]
+  - text: 주문 페이지에서 교환·환불을 신청하면 택배 수거를 도와드립니다. 상품이 도착해 상태 확인을 마치면 교환·환불이 진행됩니다.
+  - heading "비회원 구매" [level=4]
+  - text: 반품 가능 기간 안에 1:1 문의나 온라인 고객센터로 반품 사유와 함께 성함, 연락처, 주문번호, 상품명을 남겨 주세요. 무통장 입금으로 결제했다면 환불 계좌도 함께 남겨 주세요.
+  - heading "반송 택배" [level=4]
+  - text: 지정 택배사인 로젠택배로 상품과 택, 박스 등 받으신 구성품을 그대로 보내 주세요.
+  - heading "반품 배송비" [level=4]
+  - text: 단순 변심은 고객 부담으로 환불 금액에서 차감하며, 최종 구매 금액에 따라 달라질 수 있습니다. 제작 과정에서 생긴 불량으로 판단되면 판매자가 부담합니다.
+  - heading "주의사항" [level=3]
+  - text: 1:1 문의나 온라인 고객센터(전화·이메일)에서 안내를 받은 뒤 로젠택배로 반품해 주세요. 다른 택배사로 보내다 분실·훼손되면 교환·환불할 수 없습니다.
+  - heading "일반 상품" [level=4]
+  - text: 개봉했거나 포장·택을 제거해 상품 가치가 떨어지면 교환·환불할 수 없습니다. 유리·도자기처럼 깨지기 쉬운 상품을 받으신 것만큼 포장하지 않아 배송 중 파손되면 환불되지 않을 수 있습니다.
+  - heading "가구" [level=4]
+  - text: 모든 가구는 주문 제작이 필요한 수입 상품이라 교환·취소·환불할 수 없습니다.
+  - heading "가구 A/S" [level=4]
+  - text: 원목 소재의 특성을 제외한 상품 자체의 이상은 결제일로부터 3년 이내에 온라인 고객센터로 문의하면 무상으로 A/S 받을 수 있습니다. 구매자 부주의로 생긴 이상은 유상으로 진행합니다.
+  - heading "교환·환불이 어려운 경우" [level=3]
+  - text: 온라인 스토어 특성상 색상, 소재, 사이즈의 미세한 차이는 반품 사유가 되지 않습니다.
+  - heading "색상" [level=4]
+  - text: 사용하는 화면 환경에 따라 상품 색상이 다소 다르게 보일 수 있습니다.
+  - heading "사이즈" [level=4]
+  - text: 실측 방법에 따라 다소 오차가 생길 수 있습니다.
+  - heading "소재" [level=4]
+  - text: 천연 원목은 상품마다 색과 결, 옹이가 다릅니다. 가죽의 주름·미세한 스크래치, 유리의 기포, 제조 과정의 미세한 눌림·오염, 인쇄 품질 차이도 불량으로 보지 않습니다.
+  - heading "포장 상태" [level=4]
+  - text: 포장이나 택을 개봉·훼손했거나, 사용 흔적이 있어 다시 판매할 수 없는 경우입니다.
+  - heading "주문 제작" [level=4]
+  - text: 주문 제작으로 만든 상품과 주문 제작이 필요한 수입 가구입니다.
+  - heading "기간 초과" [level=4]
+  - text: 상품 수령일로부터 7일이 지나 요청한 경우입니다.
+  - heading "분실·훼손" [level=4]
+  - text: 반품 배송 중 상품이 분실되거나 훼손된 경우입니다.

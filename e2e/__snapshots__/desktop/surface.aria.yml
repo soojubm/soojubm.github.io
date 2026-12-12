@@ -1,0 +1,316 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components" [expanded]
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - heading "Visual Information" [level=5]
+  - list "Visual Information":
+    - listitem:
+      - link "Avatar":
+        - /url: avatar.html
+    - listitem:
+      - link "Dot":
+        - /url: dot.html
+    - listitem:
+      - link "Text":
+        - /url: text.html
+    - listitem:
+      - link "Tag":
+        - /url: tag.html
+    - listitem:
+      - link "Image":
+        - /url: image.html
+  - heading "Structures" [level=5]
+  - list "Structures":
+    - listitem:
+      - link "Surface":
+        - /url: surface.html
+    - listitem:
+      - link "Separator":
+        - /url: separator.html
+    - listitem:
+      - link "List Item":
+        - /url: list-item.html
+    - listitem:
+      - link "Table":
+        - /url: table.html
+    - listitem:
+      - link "Content Section":
+        - /url: content-section.html
+  - heading "Actions" [level=5]
+  - list "Actions":
+    - listitem:
+      - link "Button":
+        - /url: button.html
+    - listitem:
+      - link "Icon Button":
+        - /url: icon-button.html
+    - listitem:
+      - link "Toggle Button":
+        - /url: toggle-button.html
+    - listitem:
+      - link "Menu Item":
+        - /url: menu-item.html
+    - listitem:
+      - link "Link":
+        - /url: link.html
+  - heading "Navigation" [level=5]
+  - list "Navigation":
+    - listitem:
+      - link "Tab List":
+        - /url: tab-list.html
+    - listitem:
+      - link "Top Bar":
+        - /url: top-bar.html
+    - listitem:
+      - link "Bottom Bar":
+        - /url: bottom-bar.html
+    - listitem:
+      - link "Breadcrumb":
+        - /url: breadcrumb.html
+    - listitem:
+      - link "Step":
+        - /url: step.html
+  - heading "Forms" [level=5]
+  - list "Forms":
+    - listitem:
+      - link "Form":
+        - /url: form.html
+    - listitem:
+      - link "Checkbox":
+        - /url: checkbox.html
+    - listitem:
+      - link "Radio":
+        - /url: radio.html
+    - listitem:
+      - link "Switch":
+        - /url: switch.html
+    - listitem:
+      - link "Slider":
+        - /url: slider.html
+    - listitem:
+      - link "Input":
+        - /url: input.html
+    - listitem:
+      - link "Textarea":
+        - /url: textarea.html
+    - listitem:
+      - link "File Uploader":
+        - /url: file-uploader.html
+  - heading "Overlays" [level=5]
+  - list "Overlays":
+    - listitem:
+      - link "Tooltip":
+        - /url: tooltip.html
+    - listitem:
+      - link "Popover":
+        - /url: popover.html
+    - listitem:
+      - link "Select":
+        - /url: select.html
+    - listitem:
+      - link "Sheet":
+        - /url: sheet.html
+    - listitem:
+      - link "Dialog":
+        - /url: dialog.html
+    - listitem:
+      - link "Toast":
+        - /url: toast.html
+  - heading "Feedback" [level=5]
+  - list "Feedback":
+    - listitem:
+      - link "Notice":
+        - /url: notice.html
+    - listitem:
+      - link "Loading":
+        - /url: loading.html
+    - listitem:
+      - link "Result":
+        - /url: result.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "Surface" [level=1]
+  - paragraph: 콘텐츠가 놓이는 기본 바탕이자, 정보의 논리적 구조를 시각적 깊이로 표현하는 기반입니다. 요소 사이에 층위를 만들므로, 사용자는 화면의 구조와 지금 다루는 정보의 중요도를 함께 받아들입니다.
+  - tablist:
+    - tab "Variant" [selected]
+    - tab "Radius"
+    - tab "Bleed"
+  - tabpanel "Variant":
+    - heading "outlined" [level=3]
+    - text: 콘텐츠 레벨에서 테두리로 영역을 구획할 때 사용한다. 클릭할 수 없다.
+    - heading "filled" [level=3]
+    - text: 콘텐츠 레벨에서 내부에 클릭 가능한 액션이 있을 때 배경으로 강조한다.
+    - heading "elevated" [level=3]
+    - text: 시스템 레벨에서 화면 위에 떠 있는 요소를 그림자로 강조할 때 사용한다.
+    - heading "ghost" [level=3]
+    - text: 투명한 배경. 클릭할 수 없다.
+    - separator
+    - code: <fff-surface variant="outlined"> <fff-text-block level="3" heading="outlined" description="콘텐츠 레벨에서 테두리로 영역을 구획할 때 사용한다. 클릭할 수 없다." ></fff-text-block> </fff-surface> <fff-surface variant="filled"> <fff-text-block level="3" heading="filled" description="콘텐츠 레벨에서 내부에 클릭 가능한 액션이 있을 때 배경으로 강조한다." ></fff-text-block> </fff-surface> <fff-surface variant="elevated"> <fff-text-block level="3" heading="elevated" description="시스템 레벨에서 화면 위에 떠 있는 요소를 그림자로 강조할 때 사용한다." ></fff-text-block> </fff-surface> <fff-surface variant="ghost"> <fff-text-block level="3" heading="ghost" description="투명한 배경. 클릭할 수 없다." ></fff-text-block> </fff-surface>
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - tabpanel "Radius":
+    - heading "default radius" [level=3]
+    - text: 엘리먼트 레벨에서 사용한다. 본문 안에서 반복되는 개별 항목의 경계를 표현한다.
+    - heading "large radius" [level=3]
+    - text: 섹션 레벨에서 사용한다. 여러 콘텐츠를 하나로 묶는 상위 영역의 경계를 표현한다.
+    - separator
+    - code: <fff-grid columns="2"> <fff-surface radius="default"> <fff-text-block level="3" heading="default radius" description="엘리먼트 레벨에서 사용한다. 본문 안에서 반복되는 개별 항목의 경계를 표현한다." ></fff-text-block> </fff-surface> <fff-surface radius="large"> <fff-text-block level="3" heading="large radius" description="섹션 레벨에서 사용한다. 여러 콘텐츠를 하나로 묶는 상위 영역의 경계를 표현한다." ></fff-text-block> </fff-surface> </fff-grid>
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - tabpanel "Bleed":
+    - heading "narrow" [level=3]
+    - text: 화면이 좁아지면 면이 화면 가장자리까지 넓어진다.
+    - heading "full" [level=3]
+    - text: 면이 화면 좌우 끝까지 넓어지고 내용은 본문 칼럼에 남는다.
+    - separator
+    - code: <fff-surface variant="paper" radius="large" bleed="narrow"> <fff-text-block level="3" heading="narrow" description="화면이 좁아지면 면이 화면 가장자리까지 넓어진다." ></fff-text-block> </fff-surface> <fff-surface variant="filled" bleed="full"> <fff-text-block level="3" heading="full" description="면이 화면 좌우 끝까지 넓어지고 내용은 본문 칼럼에 남는다." ></fff-text-block> </fff-surface>
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - text: variant? 'ghost' 'paper' 'outlined' 'filled' 'elevated' radius? 'default' 'large' bleed? 'narrow' 'full'
+  - group "토큰":
+    - paragraph: surface-height
+    - paragraph: auto
+    - paragraph: surface-padding
+    - paragraph: space-4
+    - paragraph: surface-border
+    - paragraph: border
+    - paragraph: surface-border-radius
+    - paragraph: border-radius
+    - paragraph: surface-background-color
+    - paragraph: background-base-color
+    - paragraph: surface-text-color
+    - paragraph: inherit
+    - paragraph: surface-shadow
+    - paragraph: none
+  - heading "Structural" [level=3]
+  - text: 화면을 논리적인 단위로 나누고 관련 정보를 하나로 묶습니다. 요소 사이에 여백만 필요한 곳에는 레이아웃 컴포넌트를 씁니다.
+  - heading "Hierarchical" [level=3]
+  - text: 같은 화면의 영역 사이에 존재감의 단계를 세워 정보 레이어의 상하 관계를 드러냅니다. 단계가 높을수록 앞에 놓인 정보로 보여, 사용자는 어느 영역부터 볼지 감각으로 정합니다. 그 깊이의 변화는 영역을 누를 수 있는지 알려 주는 기표로도 작동합니다.
+  - heading "시각보정이 필요해요" [level=3]
+  - text: 제목이 들어간 면은 아래쪽 여백을 조금 더 줘 위아래가 같아 보이게 합니다. Do text-block 아래에 마진을 4px 더 줘 위아래가 같아 보이게 한다 Don't 보정 전에는 아래쪽 여백이 위쪽보다 좁아 보인다
+  - heading "FeedSurface" [level=2]
+  - feed:
+    - article:
+      - text: Most Popular 수줍이 2 hour ago
+      - figure
+      - paragraph: 원활한 피드 탐색 경험을 위해 모든 피드를 보여주지 않는 것이 좋을 수 있다. 피드가 노출되는 이유를 알려줄 수 있다. 또한 사용자는 보고 싶은 피드와 보고 싶지 않은 피드를 결정할 권리가 있다.
+      - paragraph: 리액션 버튼과 리액션 수치를 각각 제공할 수 있고 따로 제공할 수 있다. 리액션한 사용자 목록을 어떻게 보여줄 것인가.
+      - list:
+        - listitem: Google
+        - listitem: Meta
+        - listitem: Nvidia
+      - text: /3월 \d+일 수정됨/
+      - menu:
+        - menuitem "Kakao https://www.kakaocorp.com"
+        - menuitem "Naver https://www.naver.com"
+      - menuitem /\d+/
+  - separator
+  - code: "/<section role=\"feed\" aria-busy=\"false\"> <article aria-setsize=\"3\" aria-posinset=\"1\"> <fff-flex direction=\"column\" gap=\"3\"> <fff-flex as=\"header\" direction=\"column\" gap=\"3\"> <fff-most-popular-tag><\\/fff-most-popular-tag> <fff-user-item size=\"medium\" icon=\"person\" label=\"수줍이\" description=\"2 hour ago\" ><\\/fff-user-item> <\\/fff-flex> <fff-flex direction=\"column\" gap=\"3\"> <fff-image ratio=\"\\d+:9\" src=\"\\.\\.\\.\" alt=\"\"><\\/fff-image> <fff-paragraph-group> <fff-paragraph> 원활한 피드 탐색 경험을 위해 모든 피드를 보여주지 않는 것이 좋을 수 있다\\. 피드가 노출되는 이유를 알려줄 수 있다\\. 또한 사용자는 보고 싶은 피드와 보고 싶지 않은 피드를 결정할 권리가 있다\\. <\\/fff-paragraph> <fff-paragraph> 리액션 버튼과 리액션 수치를 각각 제공할 수 있고 따로 제공할 수 있다\\. 리액션한 사용자 목록을 어떻게 보여줄 것인가\\. <\\/fff-paragraph> <\\/fff-paragraph-group> <fff-keyword-tag-group \\.keywords=\\$\\{\\['Google', 'Meta', 'Nvidia'\\]\\} ><\\/fff-keyword-tag-group> <fff-surface radius=\"large\" variant=\"elevated\"> <fff-flex direction=\"column\" gap=\"2\"> <fff-tag>3월 \\d+일 수정됨<\\/fff-tag> <fff-menu-item-group size=\"large\"> <fff-menu-item-action size=\"medium\" label=\"Kakao\" description=\"https:\\/\\/www\\.kakaocorp\\.com\" \\.avatar=\\$\\{\\{ src: '\\.\\.\\.' \\}\\} ><\\/fff-menu-item-action> <fff-menu-item-action size=\"medium\" label=\"Naver\" description=\"https:\\/\\/www\\.naver\\.com\" \\.avatar=\\$\\{\\{ src: '\\.\\.\\.' \\}\\} ><\\/fff-menu-item-action> <\\/fff-menu-item-group> <\\/fff-flex> <\\/fff-surface> <\\/fff-flex> <div> <fff-menu-item-action icon=\"heart\" label=\"\\d+\"><\\/fff-menu-item-action> <\\/div> <\\/fff-flex> <\\/article> <\\/section>/"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - heading "Scroll Area" [level=2]
+  - text: 내용이 프레임을 넘칠 때 그 안에서 스크롤되는 영역입니다.
+  - tablist:
+    - tab "Row" [selected]
+    - tab "Column"
+  - tabpanel "Row":
+    - figure:
+      - img "풍경 샘플"
+    - figure:
+      - img "프로필 샘플"
+    - figure:
+      - img "작업 샘플"
+    - figure:
+      - img "고슴이 샘플"
+    - figure:
+      - img "작업 샘플"
+    - figure:
+      - img "영화 샘플"
+    - button "다음"
+    - paragraph: 트랙패드나 가로 휠이 없어도 넘길 수 있습니다.
+  - tabpanel "Column": Surface 1 Surface 2 Surface 3 Surface 4 Surface 5
+  - separator
+  - code: "/<fff-flex direction=\"column\" gap=\"6\"> <fff-scroll gap=\"3\" hide-scrollbar> <fff-image ratio=\"1:1\" src=\"\\.\\.\\.\" alt=\"풍경 샘플\" style=\"width: 220px\"><\\/fff-image> <fff-image ratio=\"1:1\" src=\"\\.\\.\\.\" alt=\"프로필 샘플\" style=\"width: 220px\"><\\/fff-image> <fff-image ratio=\"1:1\" src=\"\\.\\.\\.\" alt=\"작업 샘플\" style=\"width: 220px\"><\\/fff-image> <fff-image ratio=\"1:1\" src=\"\\.\\.\\.\" alt=\"고슴이 샘플\" style=\"width: 220px\"><\\/fff-image> <fff-image ratio=\"1:1\" src=\"\\.\\.\\.\" alt=\"작업 샘플\" style=\"width: 220px\"><\\/fff-image> <fff-image ratio=\"1:1\" src=\"\\.\\.\\.\" alt=\"영화 샘플\" style=\"width: 220px\"><\\/fff-image> <\\/fff-scroll> <fff-paragraph>트랙패드나 가로 휠이 없어도 넘길 수 있습니다\\.<\\/fff-paragraph> <\\/fff-flex> <fff-scroll direction=\"column\" gap=\"3\" style=\"max-height: calc\\(var\\(--size-\\d+\\) \\* 3\\)\"> <fff-surface> <fff-text weight=\"bold\">Surface 1<\\/fff-text> <\\/fff-surface> <fff-surface> <fff-text weight=\"bold\">Surface 2<\\/fff-text> <\\/fff-surface> <fff-surface> <fff-text weight=\"bold\">Surface 3<\\/fff-text> <\\/fff-surface> <fff-surface> <fff-text weight=\"bold\">Surface 4<\\/fff-text> <\\/fff-surface> <fff-surface> <fff-text weight=\"bold\">Surface 5<\\/fff-text> <\\/fff-surface> <\\/fff-scroll>/"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: /direction 'row' 'column' gap\? '0' '1' '2' '\d+' '\d+' '8' '6' '3' '4' '\d+' 'subsection' 'section' 'section-large' hide-scrollbar boolean hint-size 'small' 'medium'/
+  - button "...펼쳐서 더보기"
+  - heading "Marquee" [level=2]
+  - text: 콘텐츠를 가로로 끊김 없이 반복해 흘려보내는 영역입니다. 모션 줄이기를 켠 환경에서는 움직이지 않습니다.
+  - tablist:
+    - tab "Text" [selected]
+    - tab "Image"
+  - tabpanel "Text":
+    - marquee:
+      - paragraph: 짧은 문장
+      - paragraph: 길이가 서로 다른 콘텐츠도 같은 트랙 안에서 자연스럽게 반복됩니다.
+      - paragraph: 문장이 끊김 없이 이어서 흐릅니다.
+      - paragraph: 화면 폭이 달라져도 빈틈 없이 이어집니다.
+  - tabpanel "Image":
+    - marquee:
+      - figure:
+        - img "풍경 샘플"
+      - figure:
+        - img "프로필 샘플"
+      - figure:
+        - img "작업 샘플"
+      - figure:
+        - img "고슴이 샘플"
+  - separator
+  - code: "/<fff-marquee gap=\"6\" speed=\"\\d+\" pause-on-hover> <fff-paragraph>짧은 문장<\\/fff-paragraph> <fff-paragraph> 길이가 서로 다른 콘텐츠도 같은 트랙 안에서 자연스럽게 반복됩니다\\. <\\/fff-paragraph> <fff-paragraph>문장이 끊김 없이 이어서 흐릅니다\\.<\\/fff-paragraph> <fff-paragraph>화면 폭이 달라져도 빈틈 없이 이어집니다\\.<\\/fff-paragraph> <\\/fff-marquee> <fff-marquee gap=\"3\" height=\"120px\" speed=\"\\d+\" pause-on-hover> <fff-image style=\"width: 120px\" ratio=\"1:1\" src=\"\\.\\.\\.\" alt=\"풍경 샘플\"><\\/fff-image> <fff-image style=\"width: 120px\" ratio=\"1:1\" src=\"\\.\\.\\.\" alt=\"프로필 샘플\"><\\/fff-image> <fff-image style=\"width: 120px\" ratio=\"1:1\" src=\"\\.\\.\\.\" alt=\"작업 샘플\"><\\/fff-image> <fff-image style=\"width: 120px\" ratio=\"1:1\" src=\"\\.\\.\\.\" alt=\"고슴이 샘플\"><\\/fff-image> <\\/fff-marquee>/"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: /direction 'left' 'right' gap '0' '1' '2' '\d+' '\d+' '8' '6' '3' '4' '\d+' 'subsection' 'section' 'section-large' height\? string speed number pause-on-hover boolean/
+  - button "...펼쳐서 더보기"
+  - heading "Related" [level=2]
+  - link "# Sheet":
+    - /url: sheet.html
+  - link "# Popover":
+    - /url: popover.html
+  - link "# Dialog":
+    - /url: dialog.html
+  - heading "References" [level=2]
+  - link "MUI - Paper":
+    - /url: https://mui.com/material-ui/react-paper/
+  - link "Carbon Design System - Tile":
+    - /url: https://carbondesignsystem.com/components/tile/usage/
+  - link "HeroUI (React) - Surface":
+    - /url: https://heroui.com/en/docs/react/components/surface
+  - link "Dynatrace Design - Surface":
+    - /url: https://developer.dynatrace.com/design/components/layouts/Surface/
+  - link "HeroUI (Native) - Surface":
+    - /url: https://heroui.com/en/docs/native/components/surface
+  - link "Ant Design - Card":
+    - /url: https://ant.design/components/card
+  - link "Flux UI - Card":
+    - /url: https://fluxui.dev/components/card
+  - link "shadcn/ui - Item":
+    - /url: https://ui.shadcn.com/docs/components/base/item
+  - link "CSS box-shadow examples":
+    - /url: https://getcssscan.com/css-box-shadow-examples
+  - navigation "문서 이동":
+    - link "Image 이전 문서":
+      - /url: image.html
+      - heading "Image" [level=3]
+    - link "Separator 다음 문서":
+      - /url: separator.html
+      - heading "Separator" [level=3]

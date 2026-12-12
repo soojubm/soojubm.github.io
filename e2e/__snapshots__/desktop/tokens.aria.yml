@@ -1,0 +1,390 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations" [expanded]
+    - listitem "Components":
+      - button "Components"
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - list:
+    - listitem:
+      - link "Layout":
+        - /url: layout.html
+    - listitem:
+      - link "Interaction":
+        - /url: interaction.html
+    - listitem:
+      - link "Pattern":
+        - /url: pattern.html
+    - listitem:
+      - link "Content":
+        - /url: content.html
+    - listitem:
+      - link "Tokens":
+        - /url: tokens.html
+    - listitem:
+      - link "Word list":
+        - /url: word-list.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "Tokens" [level=1]
+  - paragraph: 제품의 시각 결정에 이름을 붙인 값입니다. 컴포넌트와 페이지는 값을 직접 쓰지 않고 토큰을 참조합니다. 토큰 하나만 바꿔 그 값을 쓰는 모든 화면을 함께 바꿀 수 있습니다.
+  - text: color background foreground border interaction 색상 이름과 단계로 나눈 팔레트 size width height 요소 자체의 고정 치수 space margin padding gap offset 요소 사이의 거리 border width radius 선의 두께와 모서리의 둥근 정도 typography 글자의 크기·굵기·행간 material shadow blur opacity z-index 표면이 떠 있는 정도와 겹침 순서
+  - heading "계층과 이름" [level=2]
+  - text: Primitive는 값을, Semantic은 그 값이 화면에서 맡는 역할을, Component Token은 컴포넌트마다 조정할 자리를 맡습니다. Primitive Token Semantic Token Component Token
+  - group "gray100 → background-subtle-color → avatar.background-color": gray100 Primitive Token background-subtle-color Semantic Token avatar.background-color Component Token
+  - text: Semantic Token
+  - 'group "대상: background - 세기·의미: strong, on-strong - 값의 종류: color"'
+  - 'group "맥락: interaction - 상태: hover - 대상: background - 값의 종류: color"'
+  - text: Component Token
+  - 'group "컴포넌트: button - 속성: background-color"'
+  - heading "Color" [level=2]
+  - text: 색은 면과 글자의 역할과 상태를 구분합니다.
+  - note: /권장 명도 대비\. WCAG 2\.1 AA 기준 일반 텍스트 4\.5:1 이상, 큰 텍스트\(24px 이상, 굵게는 \d+\.66px 이상\)·아이콘·테두리 3:1 이상/
+  - group "팔레트 색상 토큰":
+    - figure
+    - text: "gray0 #fff"
+    - figure
+    - text: "gray100 #f5f5f5"
+    - figure
+    - text: "gray200 #e4e4e4"
+    - figure
+    - text: "gray400 #8c8c8c"
+    - figure: primary
+    - text: "/gray800 #\\d+/"
+    - figure
+    - text: "green-gray100 #f5f6f5"
+    - figure
+    - text: "green-gray200 #e3e6e4"
+    - figure
+    - text: "green-gray400 #8a908d"
+    - figure
+    - text: "green-gray800 #303b35"
+    - figure
+    - text: "blue800 #1a6fd4"
+    - figure
+    - text: "green800 #1b995c"
+    - figure
+    - text: "red800 #c51635"
+    - figure: accent
+    - text: "yellow800 #ffd700"
+    - figure
+    - text: "orange800 #c75300"
+  - separator
+  - group "배경색 토큰":
+    - figure
+    - text: background-warning-color orange800
+    - figure: foreground-on-danger-color gray0 5.9:1
+    - text: background-danger-color red800
+    - figure: /foreground-base-color gray800 \d+\.\d+:1 foreground-subtle-color gray400 3\.4:1 foreground-warning-color orange800 4\.5:1 foreground-danger-color red800 5\.9:1/
+    - text: background-base-color gray0
+    - figure: /foreground-base-color gray800 \d+\.\d+:1 foreground-warning-color orange800 4\.1:1 foreground-danger-color red800 5\.4:1/
+    - text: background-subtle-color gray100
+    - figure: /foreground-on-strong-color gray0 \d+\.\d+:1 foreground-subtle-color gray400 3\.7:1/
+    - text: background-strong-color gray800
+  - separator
+  - group "테두리색 토큰":
+    - figure
+    - text: border-danger-color red800
+    - figure
+    - text: border-base-color gray200
+  - separator
+  - group "선택 상태 색 토큰":
+    - figure
+    - text: interaction-selected-background-color primary-subtle-color
+    - figure
+    - text: interaction-selected-foreground-color gray800
+    - figure
+    - text: interaction-selected-border-color gray800
+  - separator
+  - text: Aa 1 Aa 2 Aa 3 Aa 4 Aa 5 Aa 6 Aa 7 Aa 8
+  - group:
+    - paragraph: category-1-background-color
+    - paragraph: blue100
+    - paragraph: category-2-background-color
+    - paragraph: green100
+    - paragraph: category-3-background-color
+    - paragraph: pink100
+    - paragraph: category-4-background-color
+    - paragraph: orange100
+    - paragraph: category-5-background-color
+    - paragraph: cyan100
+    - paragraph: category-6-background-color
+    - paragraph: yellow100
+    - paragraph: category-7-background-color
+    - paragraph: red100
+    - paragraph: category-8-background-color
+    - paragraph: purple100
+  - heading "Typography" [level=2]
+  - text: 글자 크기와 행간을 한 쌍으로 씁니다. 같은 크기의 글은 어디서나 줄 간격이 같아 읽는 리듬이 흔들리지 않습니다.
+  - marquee: "/font-family: \"Alan Sans\", Pretendard, sans-serif font-size: 12px line-height: 16px \\(\\d+\\.\\d+\\)/"
+  - marquee: "/font-family: \"Alan Sans\", Pretendard, sans-serif font-size: 14px line-height: 24px \\(\\d+\\.\\d+\\)/"
+  - marquee: "/font-family: \"Alan Sans\", Pretendard, sans-serif font-size: 18px line-height: 28px \\(\\d+\\.\\d+\\)/"
+  - marquee: "/font-family: \"Alan Sans\", Pretendard, sans-serif font-size: 24px line-height: 32px \\(\\d+\\.\\d+\\)/"
+  - marquee: "/font-family: \"Alan Sans\", Pretendard, sans-serif font-size: 32px line-height: 40px \\(\\d+\\.\\d+\\)/"
+  - group:
+    - paragraph: font-family
+    - paragraph: "'Alan Sans', 'Pretendard', sans-serif"
+    - paragraph: font-family-code
+    - paragraph: "'JetBrains Mono', 'Gothic A1', ui-monospace, SFMono-Regular, Menlo, monospace"
+    - paragraph: /font-size-\d+/
+    - paragraph: 0.75rem
+    - paragraph: /font-size-\d+/
+    - paragraph: 0.875rem
+    - paragraph: /font-size-\d+/
+    - paragraph: 1.125rem
+    - paragraph: /font-size-\d+/
+    - paragraph: 1.5rem
+    - paragraph: /font-size-\d+/
+    - paragraph: 2rem
+    - paragraph: /font-line-height-\d+/
+    - paragraph: 1rem
+    - paragraph: /font-line-height-\d+/
+    - paragraph: 1.5rem
+    - paragraph: /font-line-height-\d+/
+    - paragraph: 1.75rem
+    - paragraph: /font-line-height-\d+/
+    - paragraph: 2rem
+    - paragraph: /font-line-height-\d+/
+    - paragraph: 2.5rem
+    - paragraph: font-weight-normal
+    - paragraph: /\d+/
+    - paragraph: font-weight-bold
+    - paragraph: /\d+/
+  - heading "Size" [level=2]
+  - text: 요소의 높이를 정합니다. 정사각형 요소는 예외로 너비에도 씁니다. 같은 단계를 쓴 요소끼리는 나란히 놓여도 높이가 어긋나지 않습니다. 1 2 3 4 5 6
+  - group:
+    - paragraph: /size-\d+/
+    - paragraph: 16px
+    - paragraph: /size-\d+/
+    - paragraph: 24px
+    - paragraph: /size-\d+/
+    - paragraph: 32px
+    - paragraph: /size-\d+/
+    - paragraph: 40px
+    - paragraph: /size-\d+/
+    - paragraph: 48px
+    - paragraph: /size-\d+/
+    - paragraph: 80px
+  - heading "Space" [level=2]
+  - text: 요소 사이의 거리를 정합니다. 구조의 층위가 정해진 간격은 Semantic Token을, 나머지는 Primitive 단계를 씁니다. 같은 관계의 요소는 어느 화면에서나 간격이 같아 묶임과 나뉨이 자연스럽게 전해집니다. 1 2 3 4 5 6 7 8 9
+  - group "space Primitive Token":
+    - paragraph: space-1
+    - paragraph: 4px
+    - paragraph: space-2
+    - paragraph: 8px
+    - paragraph: space-3
+    - paragraph: 12px
+    - paragraph: space-4
+    - paragraph: 16px
+    - paragraph: space-6
+    - paragraph: 24px
+    - paragraph: space-8
+    - paragraph: 32px
+    - paragraph: /space-\d+/
+    - paragraph: 48px
+    - paragraph: /space-\d+/
+    - paragraph: 64px
+    - paragraph: /space-\d+/
+    - paragraph: 96px
+    - paragraph: space-1-minus
+    - paragraph: calc(space-1 * -1)
+  - separator
+  - text: 1 2 3
+  - button "다음"
+  - group "space Semantic Token":
+    - paragraph: space-section
+    - paragraph: /space-\d+/
+    - paragraph: space-section-large
+    - paragraph: /space-\d+/
+    - paragraph: space-subsection
+    - paragraph: space-8
+  - heading "Layout" [level=2]
+  - text: 반복되는 구조의 최대 너비와 여백을 정합니다. 같은 구조는 어느 페이지에서나 같은 폭으로 놓여 화면을 옮겨도 읽는 자리가 흔들리지 않습니다.
+  - group "layout Primitive Token":
+    - paragraph: layout-width-full
+    - paragraph: /\d+%/
+    - paragraph: layout-width-large
+    - paragraph: 960px
+    - paragraph: layout-width-small
+    - paragraph: 640px
+    - paragraph: layout-width-narrow
+    - paragraph: 400px
+    - paragraph: layout-toc-width
+    - paragraph: 240px
+    - paragraph: layout-padding-inline
+    - paragraph: 5vw
+  - separator
+  - group "layout Component·Semantic Token":
+    - paragraph: navbar-height
+    - paragraph: /calc\(size-\d+ \+ 1\.5rem\)/
+    - paragraph: layout-sidebar-width
+    - paragraph: 244px
+    - paragraph: layout-sidebar-rail-width
+    - paragraph: /calc\(layout-padding-inline \+ layout-chrome-inset \+ size-\d+ \+ space-1\)/
+    - paragraph: layout-main-space-top
+    - paragraph: space-6
+    - paragraph: layout-sidebar-space-top
+    - paragraph: space-2
+    - paragraph: layout-chrome-inset
+    - paragraph: 0px
+  - heading "Border" [level=2]
+  - text: 테두리는 표면의 경계를 긋고, 모서리 곡률은 표면의 위계를 구분합니다. 1 2 3 4
+  - separator
+  - text: Nested components border-radius-large − gap = border-radius
+  - img "바깥 모서리에서 간격을 뺀 값이 안쪽 모서리가 되는 예"
+  - group "border Primitive Token":
+    - paragraph: border-width
+    - paragraph: 1px
+    - paragraph: border-radius
+    - paragraph: 6px
+    - paragraph: border-radius-large
+    - paragraph: 1rem
+    - paragraph: border-radius-full
+    - paragraph: /\d+%/
+  - text: 1 2 3 4
+  - group "border Component·Semantic Token":
+    - paragraph: border
+    - paragraph: border-width solid border-base-color
+    - paragraph: border-transparent
+    - paragraph: border-width solid transparent
+    - paragraph: border-danger
+    - paragraph: border-width solid border-danger-color
+    - paragraph: border-selected
+    - paragraph: border-width solid interaction-selected-border-color
+  - heading "Material" [level=2]
+  - text: /표면이 뒤 배경에서 떠 보이는 정도와 겹칠 때의 순서를 정합니다\. 사용하는 쪽은 그림자·blur·투명도를 색과 조합한 티어를 쓰고, 원시 값은 티어를 정의할 때만 씁니다\. 티어가 정하지 않은 속성은 base를 따릅니다\. shadow-4 shadow-\d+ shadow-\d+ blur-\d+ blur-\d+ opacity-\d+ opacity-\d+/
+  - group "재질 Primitive Token":
+    - paragraph: shadow-4
+    - paragraph: /0 2px 4px rgb\(0 0 0 \/ \d+%\)/
+    - paragraph: /shadow-\d+/
+    - paragraph: /0 4px 12px rgb\(0 0 0 \/ \d+%\)/
+    - paragraph: /shadow-\d+/
+    - paragraph: /0 16px 32px rgb\(0 0 0 \/ \d+%\)/
+    - paragraph: /blur-\d+/
+    - paragraph: 20px
+    - paragraph: /blur-\d+/
+    - paragraph: 28px
+    - paragraph: /opacity-\d+/
+    - paragraph: /\d+%/
+    - paragraph: /opacity-\d+/
+    - paragraph: /\d+%/
+  - text: base elevated chrome overlay
+  - group "재질 티어 토큰":
+    - paragraph: material-base-background-color
+    - paragraph: gray0
+    - paragraph: material-base-border
+    - paragraph: none
+    - paragraph: material-base-backdrop-filter
+    - paragraph: none
+    - paragraph: material-base-shadow
+    - paragraph: none
+    - paragraph: material-elevated-shadow
+    - paragraph: shadow-4
+    - paragraph: material-chrome-background-color
+    - paragraph: gray0
+    - paragraph: material-chrome-border
+    - paragraph: border
+    - paragraph: material-chrome-backdrop-filter
+    - paragraph: none
+    - paragraph: material-chrome-border-radius
+    - paragraph: 0px
+    - paragraph: material-chrome-shadow
+    - paragraph: none
+    - paragraph: material-chrome-control-shadow
+    - paragraph: none
+    - paragraph: material-control-shadow
+    - paragraph: none
+    - paragraph: material-overlay-background-color
+    - paragraph: gray0
+    - paragraph: material-overlay-border
+    - paragraph: border
+    - paragraph: material-overlay-backdrop-filter
+    - paragraph: none
+    - paragraph: material-overlay-shadow
+    - paragraph: /shadow-\d+/
+  - group "겹침 순서 토큰":
+    - paragraph: material-zindex-base
+    - paragraph: "0"
+    - paragraph: material-zindex-elevated
+    - paragraph: /\d+/
+    - paragraph: material-zindex-chrome
+    - paragraph: /\d+/
+    - paragraph: material-zindex-backdrop
+    - paragraph: /\d+/
+    - paragraph: material-zindex-sheet
+    - paragraph: /\d+/
+    - paragraph: material-zindex-popover
+    - paragraph: /\d+/
+    - paragraph: material-zindex-tooltip
+    - paragraph: /\d+/
+    - paragraph: material-zindex-toast
+    - paragraph: /\d+/
+  - heading "Transition" [level=2]
+  - text: 모든 모션은 기본 duration과 easing을 함께 씁니다. 열리는 모션은 더 길게 열고, 패널이 나타나는 transform만 살짝 튀는 open easing을 씁니다. 순차 등장은 delay로 시차를 둡니다. 스테이지에 포인터를 올리면 값마다 움직임이 어떻게 다른지 비교할 수 있습니다. transition-duration · transition-easing transition-duration-open · transition-easing-open delay 없음 transition-delay-first transition-delay-second
+  - group:
+    - paragraph: transition-duration
+    - paragraph: /\d+[hmsp]+/
+    - paragraph: transition-duration-open
+    - paragraph: /\d+[hmsp]+/
+    - paragraph: transition-duration-close
+    - paragraph: transition-duration
+    - paragraph: transition-easing
+    - paragraph: cubic-bezier(0.4, 0, 0.2, 1)
+    - paragraph: transition-easing-open
+    - paragraph: /cubic-bezier\(\d+\.\d+, \d+\.\d+, 0\.4, 1\)/
+    - paragraph: transition-delay-first
+    - paragraph: /[\d,.]+[hmsp]+/
+    - paragraph: transition-delay-second
+    - paragraph: /[\d,.]+[hmsp]+/
+  - table "반복 모션이 쓰는 값":
+    - rowgroup:
+      - row "컴포넌트 duration easing delay":
+        - columnheader "컴포넌트"
+        - columnheader "duration"
+        - columnheader "easing"
+        - columnheader "delay"
+    - rowgroup:
+      - row /spinner [\d,.]+[hmsp]+ linear 없음/:
+        - rowheader "spinner"
+        - cell /[\d,.]+[hmsp]+/
+        - cell "linear"
+        - cell "없음"
+      - row /typing-indicator [\d,.]+[hmsp]+ ease transition-delay-first, transition-delay-second/:
+        - rowheader "typing-indicator"
+        - cell /[\d,.]+[hmsp]+/
+        - cell "ease"
+        - cell "transition-delay-first, transition-delay-second"
+  - heading "References" [level=2]
+  - link "W3C - Design Tokens Format Module":
+    - /url: https://design-tokens.github.io/community-group/format
+  - link "Specify - Token Types":
+    - /url: https://docs.specifyapp.com/concepts/token-types
+  - link "Dell Design System - Elevation":
+    - /url: https://www.delldesignsystem.com/foundations/elevation/
+  - link "Dell Design System - Typography":
+    - /url: https://www.delldesignsystem.com/foundations/typography/
+  - link "Atlassian Design - Tokens":
+    - /url: https://atlassian.design/components/tokens/all-tokens
+  - link "EightShapes - Size in Design Systems":
+    - /url: https://medium.com/eightshapes-llc/size-in-design-systems-64f234aec519
+  - navigation "문서 이동":
+    - link "Content 이전 문서":
+      - /url: content.html
+      - heading "Content" [level=3]
+    - link "Word list 다음 문서":
+      - /url: word-list.html
+      - heading "Word list" [level=3]

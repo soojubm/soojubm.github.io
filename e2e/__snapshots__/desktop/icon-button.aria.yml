@@ -1,0 +1,303 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components" [expanded]
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - heading "Visual Information" [level=5]
+  - list "Visual Information":
+    - listitem:
+      - link "Avatar":
+        - /url: avatar.html
+    - listitem:
+      - link "Dot":
+        - /url: dot.html
+    - listitem:
+      - link "Text":
+        - /url: text.html
+    - listitem:
+      - link "Tag":
+        - /url: tag.html
+    - listitem:
+      - link "Image":
+        - /url: image.html
+  - heading "Structures" [level=5]
+  - list "Structures":
+    - listitem:
+      - link "Surface":
+        - /url: surface.html
+    - listitem:
+      - link "Separator":
+        - /url: separator.html
+    - listitem:
+      - link "List Item":
+        - /url: list-item.html
+    - listitem:
+      - link "Table":
+        - /url: table.html
+    - listitem:
+      - link "Content Section":
+        - /url: content-section.html
+  - heading "Actions" [level=5]
+  - list "Actions":
+    - listitem:
+      - link "Button":
+        - /url: button.html
+    - listitem:
+      - link "Icon Button":
+        - /url: icon-button.html
+    - listitem:
+      - link "Toggle Button":
+        - /url: toggle-button.html
+    - listitem:
+      - link "Menu Item":
+        - /url: menu-item.html
+    - listitem:
+      - link "Link":
+        - /url: link.html
+  - heading "Navigation" [level=5]
+  - list "Navigation":
+    - listitem:
+      - link "Tab List":
+        - /url: tab-list.html
+    - listitem:
+      - link "Top Bar":
+        - /url: top-bar.html
+    - listitem:
+      - link "Bottom Bar":
+        - /url: bottom-bar.html
+    - listitem:
+      - link "Breadcrumb":
+        - /url: breadcrumb.html
+    - listitem:
+      - link "Step":
+        - /url: step.html
+  - heading "Forms" [level=5]
+  - list "Forms":
+    - listitem:
+      - link "Form":
+        - /url: form.html
+    - listitem:
+      - link "Checkbox":
+        - /url: checkbox.html
+    - listitem:
+      - link "Radio":
+        - /url: radio.html
+    - listitem:
+      - link "Switch":
+        - /url: switch.html
+    - listitem:
+      - link "Slider":
+        - /url: slider.html
+    - listitem:
+      - link "Input":
+        - /url: input.html
+    - listitem:
+      - link "Textarea":
+        - /url: textarea.html
+    - listitem:
+      - link "File Uploader":
+        - /url: file-uploader.html
+  - heading "Overlays" [level=5]
+  - list "Overlays":
+    - listitem:
+      - link "Tooltip":
+        - /url: tooltip.html
+    - listitem:
+      - link "Popover":
+        - /url: popover.html
+    - listitem:
+      - link "Select":
+        - /url: select.html
+    - listitem:
+      - link "Sheet":
+        - /url: sheet.html
+    - listitem:
+      - link "Dialog":
+        - /url: dialog.html
+    - listitem:
+      - link "Toast":
+        - /url: toast.html
+  - heading "Feedback" [level=5]
+  - list "Feedback":
+    - listitem:
+      - link "Notice":
+        - /url: notice.html
+    - listitem:
+      - link "Loading":
+        - /url: loading.html
+    - listitem:
+      - link "Result":
+        - /url: result.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "Icon Button" [level=1]
+  - paragraph: 레이블 없이 메타포 아이콘 하나로 행동을 나타내는 간결한 버튼입니다. 좁은 공간에 반복되는 보조 액션을 두고 용도는 툴팁으로 알려 주므로, 사용자는 화면을 복잡하게 만들지 않고도 자주 쓰는 기능에 바로 닿을 수 있습니다.
+  - tablist:
+    - tab "Variant" [selected]
+    - tab "Size"
+    - tab "State"
+  - tabpanel "Variant":
+    - button "Primary"
+    - button "Secondary"
+    - button "Tertiary"
+    - button "Elevated"
+    - button "Destructive"
+    - separator
+    - code: <fff-button-group> <fff-icon-button variant="primary" icon="arrow-right" aria-label="Primary" tooltip-placement="bottom" ></fff-icon-button> <fff-icon-button variant="secondary" icon="arrow-right" aria-label="Secondary" tooltip-placement="bottom" ></fff-icon-button> <fff-icon-button variant="tertiary" icon="arrow-right" aria-label="Tertiary" tooltip-placement="bottom" ></fff-icon-button> <fff-icon-button variant="elevated" icon="arrow-right" aria-label="Elevated" tooltip-placement="bottom" ></fff-icon-button> <fff-icon-button variant="primary" destructive icon="trash" aria-label="Destructive" tooltip-placement="bottom" ></fff-icon-button> </fff-button-group>
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - tabpanel "Size":
+    - button "medium"
+    - button "small"
+    - separator
+    - code: <fff-button-group> <fff-icon-button icon="times" size="medium" aria-label="medium" ></fff-icon-button> <fff-icon-button icon="times" size="small" aria-label="small" ></fff-icon-button> </fff-button-group>
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - tabpanel "State":
+    - button "다음" [disabled]
+    - button "좋아요" [disabled]
+    - button "이전" [disabled]
+    - separator
+    - code: <fff-button-group> <fff-icon-button variant="primary" icon="arrow-right" aria-label="다음" tooltip-placement="bottom" disabled ></fff-icon-button> <fff-icon-button icon="heart" aria-label="좋아요" tooltip-placement="bottom" disabled ></fff-icon-button> <fff-icon-button variant="elevated" icon="arrow-left" aria-label="이전" tooltip-placement="bottom" disabled ></fff-icon-button> </fff-button-group>
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - text: icon? IconName variant 'primary' 'secondary' 'tertiary' 'elevated' destructive boolean size 'small' 'medium' aria-label? string tooltip-placement 'bottom-start' 'bottom' 'bottom-end' disabled boolean aria-haspopup? 'true' 'false' 'menu' 'listbox' 'tree' 'grid' 'dialog' aria-expanded? 'true' 'false' aria-pressed? 'true' 'false' aria-controls? AriaIdRef aria-current? 'true' 'false' 'page' 'step' 'location' 'date' 'time'
+  - button "...펼쳐서 더보기"
+  - toolbar "토큰 상태":
+    - group "variant":
+      - button "primary"
+      - button "secondary" [pressed]
+      - button "tertiary"
+      - button "elevated"
+    - group "size":
+      - button "small"
+      - button "medium" [pressed]
+  - group "토큰":
+    - paragraph: icon-button-width
+    - paragraph: /size-\d+/
+    - paragraph: icon-button-height
+    - paragraph: /size-\d+/
+    - paragraph: icon-button-border
+    - paragraph: border-transparent
+    - paragraph: icon-button-border-radius
+    - paragraph: border-radius
+    - paragraph: icon-button-background-color
+    - paragraph: background-subtle-color
+    - paragraph: icon-button-text-color
+    - paragraph: foreground-base-color
+    - paragraph: icon-button-shadow
+    - paragraph: none
+  - heading "Interactive - action" [level=3]
+  - text: 누르면 바로 실행되는 보조 액션입니다. 좁은 공간에 반복되는 행동을 두고, 화면의 핵심 행동은 레이블이 보이는 버튼에 맡깁니다.
+  - heading "Glanceable" [level=3]
+  - text: 레이블 없이 아이콘 하나로 용도를 즉시 알아볼 수 있어야 하며, 용도는 툴팁으로도 보여 줍니다.
+  - heading "HamburgerButton" [level=2]
+  - text: 내비게이션 메뉴를 여닫습니다.
+  - button "전체 메뉴"
+  - separator
+  - code: <fff-hamburger-button aria-controls="hamburger-menu-example"></fff-hamburger-button> <div id="hamburger-menu-example" hidden></div>
+  - button "복사"
+  - separator
+  - text: aria-label string aria-expanded 'true' 'false' aria-controls? AriaIdRef
+  - heading "MoreButton" [level=2]
+  - text: 추가 액션 메뉴를 엽니다.
+  - button "더보기"
+  - separator
+  - code: <fff-more-button></fff-more-button>
+  - button "복사"
+  - separator
+  - text: aria-label string aria-expanded 'true' 'false' aria-controls? AriaIdRef aria-haspopup 'true' 'false' 'menu' 'listbox' 'tree' 'grid' 'dialog' disabled boolean
+  - button "...펼쳐서 더보기"
+  - heading "PrevButton, NextButton" [level=2]
+  - text: 이전·다음 항목으로 이동합니다.
+  - button "이전"
+  - button "다음"
+  - separator
+  - code: <fff-button-group> <fff-prev-button></fff-prev-button> <fff-next-button></fff-next-button> </fff-button-group>
+  - button "복사"
+  - separator
+  - text: disabled boolean size 'small' 'medium' @prev CustomEvent @next CustomEvent
+  - heading "Close Button" [level=2]
+  - text: 레이어를 닫습니다.
+  - button "닫기"
+  - separator
+  - code: <fff-close-button></fff-close-button>
+  - button "복사"
+  - separator
+  - text: disabled boolean @close CustomEvent
+  - heading "Dismiss Button" [level=2]
+  - text: 배너·알림·토스트를 화면에서 치웁니다. 콘텐츠 자체는 지우지 않습니다.
+  - button "닫기"
+  - separator
+  - code: <fff-dismiss-button></fff-dismiss-button>
+  - button "복사"
+  - separator
+  - text: disabled boolean @dismiss CustomEvent
+  - heading "Delete Button / Remove Button" [level=2]
+  - text: 항목을 영구 삭제합니다. 다이얼로그로 확인하므로 버튼은 눈에 띄지 않게 둡니다.
+  - button "삭제"
+  - separator
+  - code: <fff-delete-button tooltip-placement="bottom"></fff-delete-button>
+  - button "복사"
+  - separator
+  - text: disabled boolean tooltip-placement 'bottom-start' 'bottom' 'bottom-end' @delete CustomEvent
+  - heading "Copy Button" [level=2]
+  - text: 텍스트를 클립보드에 복사합니다. 복사되면 잠시 완료 상태로 바뀌어, 따로 알리지 않아도 복사됐음을 전합니다.
+  - button "복사"
+  - separator
+  - code: <fff-copy-button tooltip-placement="bottom" value="copied text"></fff-copy-button>
+  - button "복사"
+  - separator
+  - text: "value? string tooltip-placement 'bottom-start' 'bottom' 'bottom-end' @copy CustomEvent detail: value"
+  - heading "Clear Button" [level=2]
+  - text: 검색 입력값을 지웁니다.
+  - button "입력 지우기"
+  - separator
+  - code: <fff-clear-button aria-label="입력 지우기"></fff-clear-button>
+  - button "복사"
+  - separator
+  - text: aria-label? string
+  - heading "ToTopButton" [level=2]
+  - text: 페이지의 최상단으로 스크롤합니다.
+  - button "맨 위로"
+  - separator
+  - code: <fff-to-top-button></fff-to-top-button>
+  - button "복사"
+  - heading "Share Button" [level=2]
+  - text: 콘텐츠를 공유합니다. 무엇을 어떻게 공유할지는 사용하는 쪽이 정합니다.
+  - button "공유"
+  - separator
+  - code: <fff-share-button tooltip-placement="bottom"></fff-share-button>
+  - button "복사"
+  - separator
+  - text: disabled boolean tooltip-placement 'bottom-start' 'bottom' 'bottom-end' @share CustomEvent
+  - heading "Related" [level=2]
+  - link "# Button":
+    - /url: button.html
+  - link "# Toggle Button":
+    - /url: toggle-button.html
+  - link "# Iconography":
+    - /url: content.html?tab=iconography
+  - navigation "문서 이동":
+    - link "Button 이전 문서":
+      - /url: button.html
+      - heading "Button" [level=3]
+    - link "Toggle Button 다음 문서":
+      - /url: toggle-button.html
+      - heading "Toggle Button" [level=3]

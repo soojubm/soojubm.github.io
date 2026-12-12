@@ -1,0 +1,226 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components" [expanded]
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - heading "Visual Information" [level=5]
+  - list "Visual Information":
+    - listitem:
+      - link "Avatar":
+        - /url: avatar.html
+    - listitem:
+      - link "Dot":
+        - /url: dot.html
+    - listitem:
+      - link "Text":
+        - /url: text.html
+    - listitem:
+      - link "Tag":
+        - /url: tag.html
+    - listitem:
+      - link "Image":
+        - /url: image.html
+  - heading "Structures" [level=5]
+  - list "Structures":
+    - listitem:
+      - link "Surface":
+        - /url: surface.html
+    - listitem:
+      - link "Separator":
+        - /url: separator.html
+    - listitem:
+      - link "List Item":
+        - /url: list-item.html
+    - listitem:
+      - link "Table":
+        - /url: table.html
+    - listitem:
+      - link "Content Section":
+        - /url: content-section.html
+  - heading "Actions" [level=5]
+  - list "Actions":
+    - listitem:
+      - link "Button":
+        - /url: button.html
+    - listitem:
+      - link "Icon Button":
+        - /url: icon-button.html
+    - listitem:
+      - link "Toggle Button":
+        - /url: toggle-button.html
+    - listitem:
+      - link "Menu Item":
+        - /url: menu-item.html
+    - listitem:
+      - link "Link":
+        - /url: link.html
+  - heading "Navigation" [level=5]
+  - list "Navigation":
+    - listitem:
+      - link "Tab List":
+        - /url: tab-list.html
+    - listitem:
+      - link "Top Bar":
+        - /url: top-bar.html
+    - listitem:
+      - link "Bottom Bar":
+        - /url: bottom-bar.html
+    - listitem:
+      - link "Breadcrumb":
+        - /url: breadcrumb.html
+    - listitem:
+      - link "Step":
+        - /url: step.html
+  - heading "Forms" [level=5]
+  - list "Forms":
+    - listitem:
+      - link "Form":
+        - /url: form.html
+    - listitem:
+      - link "Checkbox":
+        - /url: checkbox.html
+    - listitem:
+      - link "Radio":
+        - /url: radio.html
+    - listitem:
+      - link "Switch":
+        - /url: switch.html
+    - listitem:
+      - link "Slider":
+        - /url: slider.html
+    - listitem:
+      - link "Input":
+        - /url: input.html
+    - listitem:
+      - link "Textarea":
+        - /url: textarea.html
+    - listitem:
+      - link "File Uploader":
+        - /url: file-uploader.html
+  - heading "Overlays" [level=5]
+  - list "Overlays":
+    - listitem:
+      - link "Tooltip":
+        - /url: tooltip.html
+    - listitem:
+      - link "Popover":
+        - /url: popover.html
+    - listitem:
+      - link "Select":
+        - /url: select.html
+    - listitem:
+      - link "Sheet":
+        - /url: sheet.html
+    - listitem:
+      - link "Dialog":
+        - /url: dialog.html
+    - listitem:
+      - link "Toast":
+        - /url: toast.html
+  - heading "Feedback" [level=5]
+  - list "Feedback":
+    - listitem:
+      - link "Notice":
+        - /url: notice.html
+    - listitem:
+      - link "Loading":
+        - /url: loading.html
+    - listitem:
+      - link "Result":
+        - /url: result.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "Link" [level=1]
+  - paragraph: 다른 페이지나 위치로 이동하는 내비게이션 요소입니다. 주소를 가진 이동이므로, 사용자는 어디로 가는지 예상하고 그 위치를 북마크하거나 공유할 수 있습니다.
+  - link "고래잡이":
+    - /url: "#"
+  - separator
+  - code: <fff-link href="#" external="true">고래잡이</fff-link>
+  - button "복사"
+  - text: href? string target? string external boolean fff-link-prompt icon? IconName fff-link-prompt message? string fff-link-prompt link-label? string fff-link-prompt href? string fff-link-prompt external boolean fff-link-prompt centered boolean fff-pager previous? PagerLink fff-pager next? PagerLink
+  - button "...펼쳐서 더보기"
+  - group "토큰":
+    - paragraph: link-gap
+    - paragraph: space-1
+    - paragraph: link-text-color
+    - paragraph: primary-color
+  - heading "Interactive - action" [level=3]
+  - text: 누르면 다른 위치로 이동합니다. 상호작용 가능함은 일관된 기표로 드러냅니다.
+  - list:
+    - listitem:
+      - img
+      - text: Link는 text button과 달리 항상 텍스트 단락 안에서 사용한다.
+  - heading "Read More Paragraph" [level=2]
+  - text: 긴 문단의 앞부분만 보여 주고 원할 때 전체를 펼칩니다. 사용자는 앞부분을 보고 계속 읽을지 정할 수 있습니다. 이런 생각을 한 건 다들 식탁에 앉은 후였고, 나는 재미있는 고래잡이 이야기를 들을 기대에 부풀었다. 그런데 이거 참 놀랍게도 거의 모두가 깊은 침묵에 잠겼다. 그것도 모자라 다들 난감해하는 눈치였다. 아니, 폭풍우가 몰아치는 가운데 엄청나게 큰 고래, 그것도 생전 처음 보는 고래를 수줍은 기색 없이 잡아 올리고 눈도 깜빡하지 않은 채 사투를 벌여서 죽이는 용맹한 바닷사람들이 직업도 똑같고 취향까지 비슷한 사람들이 모여 앉은 아침 식탁에서는 그린 산맥의 목장을 한 번도 떠나 본 적 없는 양 떼마냥 부끄러워하며 서로를 힐끔거릴 뿐이었다. 이 얼마나 희한한 광경인가! 숫기 없는 곰, 소심한 전사 같은 고래잡이들이라니!
+  - paragraph:
+    - text: 이런 생각을 한 건 다들 식탁에 앉은 후였고, 나는 재미있는 고래잡이 이야기를 들을 기대에 부풀었다. 그런데 이거 참 놀랍게도 거의 모두가 깊은 침묵에 잠겼다. 그것도 모자라 다들 난감해하는 눈치였다. 아니, 폭풍우...
+    - button "더 보기"
+  - list:
+    - listitem: 이것은헤시태그
+    - listitem: 해시태그는클릭할수있다?
+    - listitem: 해시태그를통한검색
+  - separator
+  - code: "/<fff-read-more-paragraph max-length=\"\\d+\"> 이런 생각을 한 건 다들 식탁에 앉은 후였고, 나는 재미있는 고래잡이 이야기를 들을 기대에 부풀었다\\. 그런데 이거 참 놀랍게도 거의 모두가 깊은 침묵에 잠겼다\\. 그것도 모자라 다들 난감해하는 눈치였다\\. 아니, 폭풍우가 몰아치는 가운데 엄청나게 큰 고래, 그것도 생전 처음 보는 고래를 수줍은 기색 없이 잡아 올리고 눈도 깜빡하지 않은 채 사투를 벌여서 죽이는 용맹한 바닷사람들이 직업도 똑같고 취향까지 비슷한 사람들이 모여 앉은 아침 식탁에서는 그린 산맥의 목장을 한 번도 떠나 본 적 없는 양 떼마냥 부끄러워하며 서로를 힐끔거릴 뿐이었다\\. 이 얼마나 희한한 광경인가! 숫기 없는 곰, 소심한 전사 같은 고래잡이들이라니! <\\/fff-read-more-paragraph> <fff-keyword-tag-group \\.keywords=\\$\\{\\['이것은헤시태그', '해시태그는클릭할수있다\\?', '해시태그를통한검색'\\]\\} ><\\/fff-keyword-tag-group>/"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: max-length number
+  - heading "Link Prompt" [level=2]
+  - text: 안내 문구와 링크를 한 묶음으로 두어 도움이나 다음 행동으로 이끕니다. 문구가 상황을 말하고 링크가 행동을 제안하므로, 사용자는 막혔을 때 어디로 가야 하는지 알 수 있습니다.
+  - paragraph:
+    - text: 궁금증이 해결되지 않는다면?
+    - link "지금 문의하기":
+      - /url: "#"
+  - paragraph:
+    - text: Something's not right?
+    - link "Get in touch with us.":
+      - /url: "#"
+  - separator
+  - code: <fff-link-prompt icon="text-bubble" message="궁금증이 해결되지 않는다면?" link-label="지금 문의하기" href="#" ></fff-link-prompt> <fff-link-prompt icon="text-bubble" message="Something's not right?" link-label="Get in touch with us." href="#" ></fff-link-prompt>
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: icon? IconName message? string link-label? string href? string external boolean centered boolean
+  - button "...펼쳐서 더보기"
+  - heading "Pager" [level=2]
+  - text: 순서가 있는 콘텐츠에서 이전·다음 콘텐츠로 이어 가는 링크입니다. 목적지의 제목을 보여 주므로, 사용자는 어디로 가는지 알고 이동할 수 있습니다. 내비게이션 이름과 링크 문구는 콘텐츠에 맞게 사용하는 쪽이 정합니다.
+  - navigation "문서 이동":
+    - link "Breadcrumb 이전 문서":
+      - /url: "#"
+      - heading "Breadcrumb" [level=3]
+    - link "Button 다음 문서":
+      - /url: "#"
+      - heading "Button" [level=3]
+  - separator
+  - code: "<fff-pager aria-label=\"문서 이동\" .previous=${{ href: '#', heading: 'Breadcrumb', description: '이전 문서' }} .next=${{ href: '#', heading: 'Button', description: '다음 문서' }}></fff-pager>"
+  - button "복사"
+  - separator
+  - text: previous? PagerLink next? PagerLink
+  - heading "Related" [level=2]
+  - link "# Button":
+    - /url: button.html
+  - link "# Breadcrumb":
+    - /url: breadcrumb.html
+  - navigation "문서 이동":
+    - link "Menu Item 이전 문서":
+      - /url: menu-item.html
+      - heading "Menu Item" [level=3]
+    - link "Tab List 다음 문서":
+      - /url: tab-list.html
+      - heading "Tab List" [level=3]

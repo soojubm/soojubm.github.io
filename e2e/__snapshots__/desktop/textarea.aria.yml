@@ -1,0 +1,233 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components" [expanded]
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - heading "Visual Information" [level=5]
+  - list "Visual Information":
+    - listitem:
+      - link "Avatar":
+        - /url: avatar.html
+    - listitem:
+      - link "Dot":
+        - /url: dot.html
+    - listitem:
+      - link "Text":
+        - /url: text.html
+    - listitem:
+      - link "Tag":
+        - /url: tag.html
+    - listitem:
+      - link "Image":
+        - /url: image.html
+  - heading "Structures" [level=5]
+  - list "Structures":
+    - listitem:
+      - link "Surface":
+        - /url: surface.html
+    - listitem:
+      - link "Separator":
+        - /url: separator.html
+    - listitem:
+      - link "List Item":
+        - /url: list-item.html
+    - listitem:
+      - link "Table":
+        - /url: table.html
+    - listitem:
+      - link "Content Section":
+        - /url: content-section.html
+  - heading "Actions" [level=5]
+  - list "Actions":
+    - listitem:
+      - link "Button":
+        - /url: button.html
+    - listitem:
+      - link "Icon Button":
+        - /url: icon-button.html
+    - listitem:
+      - link "Toggle Button":
+        - /url: toggle-button.html
+    - listitem:
+      - link "Menu Item":
+        - /url: menu-item.html
+    - listitem:
+      - link "Link":
+        - /url: link.html
+  - heading "Navigation" [level=5]
+  - list "Navigation":
+    - listitem:
+      - link "Tab List":
+        - /url: tab-list.html
+    - listitem:
+      - link "Top Bar":
+        - /url: top-bar.html
+    - listitem:
+      - link "Bottom Bar":
+        - /url: bottom-bar.html
+    - listitem:
+      - link "Breadcrumb":
+        - /url: breadcrumb.html
+    - listitem:
+      - link "Step":
+        - /url: step.html
+  - heading "Forms" [level=5]
+  - list "Forms":
+    - listitem:
+      - link "Form":
+        - /url: form.html
+    - listitem:
+      - link "Checkbox":
+        - /url: checkbox.html
+    - listitem:
+      - link "Radio":
+        - /url: radio.html
+    - listitem:
+      - link "Switch":
+        - /url: switch.html
+    - listitem:
+      - link "Slider":
+        - /url: slider.html
+    - listitem:
+      - link "Input":
+        - /url: input.html
+    - listitem:
+      - link "Textarea":
+        - /url: textarea.html
+    - listitem:
+      - link "File Uploader":
+        - /url: file-uploader.html
+  - heading "Overlays" [level=5]
+  - list "Overlays":
+    - listitem:
+      - link "Tooltip":
+        - /url: tooltip.html
+    - listitem:
+      - link "Popover":
+        - /url: popover.html
+    - listitem:
+      - link "Select":
+        - /url: select.html
+    - listitem:
+      - link "Sheet":
+        - /url: sheet.html
+    - listitem:
+      - link "Dialog":
+        - /url: dialog.html
+    - listitem:
+      - link "Toast":
+        - /url: toast.html
+  - heading "Feedback" [level=5]
+  - list "Feedback":
+    - listitem:
+      - link "Notice":
+        - /url: notice.html
+    - listitem:
+      - link "Loading":
+        - /url: loading.html
+    - listitem:
+      - link "Result":
+        - /url: result.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "Textarea" [level=1]
+  - paragraph: 여러 줄의 긴 텍스트를 받는 입력 필드입니다. 기본 여러 줄 높이로 한 줄 입력과 구분되고 글자 수 같은 규칙을 미리 알려 주므로, 사용자는 긴 내용을 한눈에 보며 작성하고 제한을 넘기기 전에 조절할 수 있습니다.
+  - tablist:
+    - tab "Default" [selected]
+    - tab "With Label"
+    - tab "State"
+  - tabpanel "Default":
+    - textbox "자유롭게 적어주세요"
+    - separator
+    - code: <fff-textarea placeholder="자유롭게 적어주세요"></fff-textarea>
+    - button "복사"
+  - tabpanel "With Label":
+    - textbox "자기소개"
+    - paragraph: /\d+자 이내로 입력하세요\./
+    - paragraph: /0 \/ \d+/
+    - text: 요청 사항 선택입력
+    - textbox "요청 사항 선택입력"
+    - separator
+    - code: /<fff-textarea label="자기소개" description="\d+자 이내로 입력하세요\." maxlength="\d+" placeholder="자유롭게 적어주세요" ><\/fff-textarea> <fff-textarea label="요청 사항" placeholder="직접 입력" optional><\/fff-textarea>/
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - tabpanel "State":
+    - textbox "Placeholder"
+    - textbox "Disabled" [disabled]
+    - textbox: Invalid
+    - separator
+    - code: <fff-textarea placeholder="Placeholder"></fff-textarea> <fff-textarea placeholder="Disabled" disabled></fff-textarea> <fff-textarea value="Invalid" aria-invalid="true"></fff-textarea>
+    - button "복사"
+  - text: "value? string name? string placeholder? string label? string description? string rows number maxlength? number optional boolean disabled boolean aria-invalid? 'true' 'false' 'grammar' 'spelling' slot=\"leading\"? 입력 영역 위쪽 액션 slot=\"trailing\"? 입력 영역 아래쪽 액션 @input CustomEvent detail: value"
+  - button "...펼쳐서 더보기"
+  - group "토큰":
+    - paragraph: input-height
+    - paragraph: /size-\d+/
+    - paragraph: input-padding-block
+    - paragraph: space-3
+    - paragraph: input-padding-inline
+    - paragraph: space-3
+    - paragraph: input-border
+    - paragraph: border-transparent
+    - paragraph: input-border-radius
+    - paragraph: border-radius
+    - paragraph: input-background-color
+    - paragraph: background-subtle-color
+    - paragraph: input-focus-outline
+    - paragraph: interaction-focus-outline
+  - heading "Interactive - input" [level=3]
+  - text: 제한된 선택지가 아니라 자유 형식의 긴 텍스트를 받고, 규칙 검증과 오류 표시를 함께 제공합니다. 글자 수 제한 같은 규칙은 오류가 나기 전에 미리 알리고, 여러 줄 입력이 예상되는 맥락에만 사용합니다.
+  - heading "Comment Input" [level=2]
+  - text: 댓글 작성 입력 패턴
+  - textbox "무슨 생각을 하고 계신가요?"
+  - button "댓글 게시"
+  - separator
+  - code: <fff-comment-input placeholder="무슨 생각을 하고 계신가요?" submit-label="댓글 게시" ></fff-comment-input>
+  - button "복사"
+  - separator
+  - text: "name string placeholder? string submit-label string @submit CustomEvent detail: value"
+  - heading "Prompt Input" [level=2]
+  - textbox "Ask me anything..."
+  - button "이미지 첨부"
+  - button "전송"
+  - separator
+  - code: <fff-prompt-input placeholder="Ask me anything..."></fff-prompt-input>
+  - button "복사"
+  - separator
+  - text: "value? string name? string placeholder string model string submit-label string stop-label string loading boolean @input CustomEvent detail: value @submit CustomEvent detail: value, model @stop CustomEvent"
+  - button "...펼쳐서 더보기"
+  - heading "Related" [level=2]
+  - link "# Input":
+    - /url: input.html
+  - link "# Button":
+    - /url: button.html
+  - heading "References" [level=2]
+  - link "Flux UI - Composer":
+    - /url: https://fluxui.dev/components/composer
+  - link "prompt-kit - Prompt Input":
+    - /url: https://www.prompt-kit.com/docs/prompt-input
+  - link "AI Elements - Prompt Input":
+    - /url: https://elements.ai-sdk.dev/components/prompt-input
+  - navigation "문서 이동":
+    - link "Input 이전 문서":
+      - /url: input.html
+      - heading "Input" [level=3]
+    - link "File Uploader 다음 문서":
+      - /url: file-uploader.html
+      - heading "File Uploader" [level=3]

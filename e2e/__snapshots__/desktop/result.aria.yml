@@ -1,0 +1,179 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components" [expanded]
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - heading "Visual Information" [level=5]
+  - list "Visual Information":
+    - listitem:
+      - link "Avatar":
+        - /url: avatar.html
+    - listitem:
+      - link "Dot":
+        - /url: dot.html
+    - listitem:
+      - link "Text":
+        - /url: text.html
+    - listitem:
+      - link "Tag":
+        - /url: tag.html
+    - listitem:
+      - link "Image":
+        - /url: image.html
+  - heading "Structures" [level=5]
+  - list "Structures":
+    - listitem:
+      - link "Surface":
+        - /url: surface.html
+    - listitem:
+      - link "Separator":
+        - /url: separator.html
+    - listitem:
+      - link "List Item":
+        - /url: list-item.html
+    - listitem:
+      - link "Table":
+        - /url: table.html
+    - listitem:
+      - link "Content Section":
+        - /url: content-section.html
+  - heading "Actions" [level=5]
+  - list "Actions":
+    - listitem:
+      - link "Button":
+        - /url: button.html
+    - listitem:
+      - link "Icon Button":
+        - /url: icon-button.html
+    - listitem:
+      - link "Toggle Button":
+        - /url: toggle-button.html
+    - listitem:
+      - link "Menu Item":
+        - /url: menu-item.html
+    - listitem:
+      - link "Link":
+        - /url: link.html
+  - heading "Navigation" [level=5]
+  - list "Navigation":
+    - listitem:
+      - link "Tab List":
+        - /url: tab-list.html
+    - listitem:
+      - link "Top Bar":
+        - /url: top-bar.html
+    - listitem:
+      - link "Bottom Bar":
+        - /url: bottom-bar.html
+    - listitem:
+      - link "Breadcrumb":
+        - /url: breadcrumb.html
+    - listitem:
+      - link "Step":
+        - /url: step.html
+  - heading "Forms" [level=5]
+  - list "Forms":
+    - listitem:
+      - link "Form":
+        - /url: form.html
+    - listitem:
+      - link "Checkbox":
+        - /url: checkbox.html
+    - listitem:
+      - link "Radio":
+        - /url: radio.html
+    - listitem:
+      - link "Switch":
+        - /url: switch.html
+    - listitem:
+      - link "Slider":
+        - /url: slider.html
+    - listitem:
+      - link "Input":
+        - /url: input.html
+    - listitem:
+      - link "Textarea":
+        - /url: textarea.html
+    - listitem:
+      - link "File Uploader":
+        - /url: file-uploader.html
+  - heading "Overlays" [level=5]
+  - list "Overlays":
+    - listitem:
+      - link "Tooltip":
+        - /url: tooltip.html
+    - listitem:
+      - link "Popover":
+        - /url: popover.html
+    - listitem:
+      - link "Select":
+        - /url: select.html
+    - listitem:
+      - link "Sheet":
+        - /url: sheet.html
+    - listitem:
+      - link "Dialog":
+        - /url: dialog.html
+    - listitem:
+      - link "Toast":
+        - /url: toast.html
+  - heading "Feedback" [level=5]
+  - list "Feedback":
+    - listitem:
+      - link "Notice":
+        - /url: notice.html
+    - listitem:
+      - link "Loading":
+        - /url: loading.html
+    - listitem:
+      - link "Result":
+        - /url: result.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "Result" [level=1]
+  - paragraph: 작업이 끝난 뒤 그 결과를 보여 주는 섹션 또는 페이지 단위의 화면입니다. 완료·오류·빈 상태를 아이콘과 메시지로 알리고 다음 행동을 버튼으로 제시하므로, 사용자는 결과를 확인한 자리에서 곧바로 다음 단계를 고를 수 있습니다.
+  - status:
+    - heading "주문을 확인해주세요." [level=3]
+    - text: 헌법재판소 재판관의 임기는 6년으로 하며, 법률이 정하는 바에 의하여 연임할 수 있다.
+    - group:
+      - paragraph: 주문일자
+      - paragraph: /\d+\.\d+\.\d+\./
+      - paragraph: 결제금액
+      - paragraph: /₩ \d+,\d+/
+    - button "홈으로"
+    - button "주문내역 보기"
+  - separator
+  - code: "/<fff-result avatar-icon=\"clipboard-check\" heading=\"주문을 확인해주세요\\.\" description=\"헌법재판소 재판관의 임기는 6년으로 하며, 법률이 정하는 바에 의하여 연임할 수 있다\\.\" \\.primaryAction=\\$\\{\\{ label: '주문내역 보기', onClick: \\(\\) => \\{\\} \\}\\} \\.secondaryAction=\\$\\{\\{ label: '홈으로', onClick: \\(\\) => \\{\\} \\}\\} > <fff-meta-item-group direction=\"column\" \\.items=\\$\\{\\[\\{ label: '주문일자', value: '\\d+\\.\\d+\\.\\d+\\.' \\}, \\{ label: '결제금액', value: '₩ \\d+,\\d+' \\}\\]\\} ><\\/fff-meta-item-group> <\\/fff-result>/"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - text: "avatar-icon? IconName heading? string description? string role 'alert' 'status' primaryAction? ActionConfig secondaryAction? ActionConfig slot: default? HTMLElement"
+  - button "...펼쳐서 더보기"
+  - heading "Feedback" [level=3]
+  - text: 사용자 행동이나 시스템 상태의 결과를 알립니다. 사용자는 결과를 확인한 자리에서 다음 행동으로 넘어갑니다.
+  - heading "언제 사용하나요" [level=3]
+  - text: 주문 완료·예약 확정·가입 완료·결제 성공처럼 작업의 결과를 알릴 때, 그리고 빈 콘텐츠나 오류처럼 화면이 비어 결과를 대신 설명해야 할 때 사용합니다.
+  - heading "Related" [level=2]
+  - link "# Notice":
+    - /url: notice.html
+  - link "# Loading":
+    - /url: loading.html
+  - navigation "문서 이동":
+    - link "Loading 이전 문서":
+      - /url: loading.html
+      - heading "Loading" [level=3]

@@ -1,0 +1,182 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components" [expanded]
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - heading "Visual Information" [level=5]
+  - list "Visual Information":
+    - listitem:
+      - link "Avatar":
+        - /url: avatar.html
+    - listitem:
+      - link "Dot":
+        - /url: dot.html
+    - listitem:
+      - link "Text":
+        - /url: text.html
+    - listitem:
+      - link "Tag":
+        - /url: tag.html
+    - listitem:
+      - link "Image":
+        - /url: image.html
+  - heading "Structures" [level=5]
+  - list "Structures":
+    - listitem:
+      - link "Surface":
+        - /url: surface.html
+    - listitem:
+      - link "Separator":
+        - /url: separator.html
+    - listitem:
+      - link "List Item":
+        - /url: list-item.html
+    - listitem:
+      - link "Table":
+        - /url: table.html
+    - listitem:
+      - link "Content Section":
+        - /url: content-section.html
+  - heading "Actions" [level=5]
+  - list "Actions":
+    - listitem:
+      - link "Button":
+        - /url: button.html
+    - listitem:
+      - link "Icon Button":
+        - /url: icon-button.html
+    - listitem:
+      - link "Toggle Button":
+        - /url: toggle-button.html
+    - listitem:
+      - link "Menu Item":
+        - /url: menu-item.html
+    - listitem:
+      - link "Link":
+        - /url: link.html
+  - heading "Navigation" [level=5]
+  - list "Navigation":
+    - listitem:
+      - link "Tab List":
+        - /url: tab-list.html
+    - listitem:
+      - link "Top Bar":
+        - /url: top-bar.html
+    - listitem:
+      - link "Bottom Bar":
+        - /url: bottom-bar.html
+    - listitem:
+      - link "Breadcrumb":
+        - /url: breadcrumb.html
+    - listitem:
+      - link "Step":
+        - /url: step.html
+  - heading "Forms" [level=5]
+  - list "Forms":
+    - listitem:
+      - link "Form":
+        - /url: form.html
+    - listitem:
+      - link "Checkbox":
+        - /url: checkbox.html
+    - listitem:
+      - link "Radio":
+        - /url: radio.html
+    - listitem:
+      - link "Switch":
+        - /url: switch.html
+    - listitem:
+      - link "Slider":
+        - /url: slider.html
+    - listitem:
+      - link "Input":
+        - /url: input.html
+    - listitem:
+      - link "Textarea":
+        - /url: textarea.html
+    - listitem:
+      - link "File Uploader":
+        - /url: file-uploader.html
+  - heading "Overlays" [level=5]
+  - list "Overlays":
+    - listitem:
+      - link "Tooltip":
+        - /url: tooltip.html
+    - listitem:
+      - link "Popover":
+        - /url: popover.html
+    - listitem:
+      - link "Select":
+        - /url: select.html
+    - listitem:
+      - link "Sheet":
+        - /url: sheet.html
+    - listitem:
+      - link "Dialog":
+        - /url: dialog.html
+    - listitem:
+      - link "Toast":
+        - /url: toast.html
+  - heading "Feedback" [level=5]
+  - list "Feedback":
+    - listitem:
+      - link "Notice":
+        - /url: notice.html
+    - listitem:
+      - link "Loading":
+        - /url: loading.html
+    - listitem:
+      - link "Result":
+        - /url: result.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "Loading" [level=1]
+  - paragraph: 작업이 끝나기를 기다리는 동안 보여 주는 진행 표시입니다. 사용자에게 요청이 처리되고 있음을 알립니다.
+  - status "로딩 중"
+  - status "불러오는 중"
+  - separator
+  - code: <fff-spinner></fff-spinner> <fff-spinner variant="section" label="불러오는 중"></fff-spinner>
+  - button "복사"
+  - text: variant 'element' 'section' label? string
+  - heading "Feedback" [level=3]
+  - text: 작업이 진행 중이며 시스템이 응답하고 있음을 보여 줍니다.
+  - heading "ProcessStatus" [level=2]
+  - text: 진행률을 알 수 없는 작업의 상태를 항목별로 알립니다. 경과 시간처럼 기다릴지 판단할 근거를 글로 주고, 여러 단계가 이어지면 지나온 단계·지금 단계·남은 단계를 한 목록에 두어 어디까지 왔는지 가늠하게 합니다.
+  - list:
+    - listitem: /업로드 중 [\d,.]+[bkmBKM]+ \d+[hmsp]+/
+    - listitem: /동기화 완료 [\d,.]+[bkmBKM]+ \d+[hmsp]+/
+    - listitem: 업로드 실패
+  - separator
+  - code: "/<fff-process-status \\.items=\\$\\{\\[ \\{ label: '업로드 중', time: '[\\d,.]+[bkmBKM]+ \\d+[hmsp]+' \\}, \\{ variant: 'success', label: '동기화 완료', time: '[\\d,.]+[bkmBKM]+ \\d+[hmsp]+' \\}, \\{ variant: 'error', label: '업로드 실패' \\}, \\]\\} ><\\/fff-process-status>/"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: items ProcessStatusItem[]
+  - heading "Related" [level=2]
+  - link "# Result":
+    - /url: result.html
+  - link "# Step":
+    - /url: step.html
+  - navigation "문서 이동":
+    - link "Notice 이전 문서":
+      - /url: notice.html
+      - heading "Notice" [level=3]
+    - link "Result 다음 문서":
+      - /url: result.html
+      - heading "Result" [level=3]

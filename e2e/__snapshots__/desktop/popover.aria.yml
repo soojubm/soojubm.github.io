@@ -1,0 +1,236 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components" [expanded]
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - heading "Visual Information" [level=5]
+  - list "Visual Information":
+    - listitem:
+      - link "Avatar":
+        - /url: avatar.html
+    - listitem:
+      - link "Dot":
+        - /url: dot.html
+    - listitem:
+      - link "Text":
+        - /url: text.html
+    - listitem:
+      - link "Tag":
+        - /url: tag.html
+    - listitem:
+      - link "Image":
+        - /url: image.html
+  - heading "Structures" [level=5]
+  - list "Structures":
+    - listitem:
+      - link "Surface":
+        - /url: surface.html
+    - listitem:
+      - link "Separator":
+        - /url: separator.html
+    - listitem:
+      - link "List Item":
+        - /url: list-item.html
+    - listitem:
+      - link "Table":
+        - /url: table.html
+    - listitem:
+      - link "Content Section":
+        - /url: content-section.html
+  - heading "Actions" [level=5]
+  - list "Actions":
+    - listitem:
+      - link "Button":
+        - /url: button.html
+    - listitem:
+      - link "Icon Button":
+        - /url: icon-button.html
+    - listitem:
+      - link "Toggle Button":
+        - /url: toggle-button.html
+    - listitem:
+      - link "Menu Item":
+        - /url: menu-item.html
+    - listitem:
+      - link "Link":
+        - /url: link.html
+  - heading "Navigation" [level=5]
+  - list "Navigation":
+    - listitem:
+      - link "Tab List":
+        - /url: tab-list.html
+    - listitem:
+      - link "Top Bar":
+        - /url: top-bar.html
+    - listitem:
+      - link "Bottom Bar":
+        - /url: bottom-bar.html
+    - listitem:
+      - link "Breadcrumb":
+        - /url: breadcrumb.html
+    - listitem:
+      - link "Step":
+        - /url: step.html
+  - heading "Forms" [level=5]
+  - list "Forms":
+    - listitem:
+      - link "Form":
+        - /url: form.html
+    - listitem:
+      - link "Checkbox":
+        - /url: checkbox.html
+    - listitem:
+      - link "Radio":
+        - /url: radio.html
+    - listitem:
+      - link "Switch":
+        - /url: switch.html
+    - listitem:
+      - link "Slider":
+        - /url: slider.html
+    - listitem:
+      - link "Input":
+        - /url: input.html
+    - listitem:
+      - link "Textarea":
+        - /url: textarea.html
+    - listitem:
+      - link "File Uploader":
+        - /url: file-uploader.html
+  - heading "Overlays" [level=5]
+  - list "Overlays":
+    - listitem:
+      - link "Tooltip":
+        - /url: tooltip.html
+    - listitem:
+      - link "Popover":
+        - /url: popover.html
+    - listitem:
+      - link "Select":
+        - /url: select.html
+    - listitem:
+      - link "Sheet":
+        - /url: sheet.html
+    - listitem:
+      - link "Dialog":
+        - /url: dialog.html
+    - listitem:
+      - link "Toast":
+        - /url: toast.html
+  - heading "Feedback" [level=5]
+  - list "Feedback":
+    - listitem:
+      - link "Notice":
+        - /url: notice.html
+    - listitem:
+      - link "Loading":
+        - /url: loading.html
+    - listitem:
+      - link "Result":
+        - /url: result.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "Popover" [level=1]
+  - paragraph: 트리거에 붙어 뜨는 non-modal 레이어입니다. 트리거로 열고 바깥 클릭이나 ESC로 닫히며 배경 상호작용을 막지 않으므로, 사용자는 지금 보던 맥락을 떠나지 않고 추가 옵션이나 정보를 다룰 수 있습니다.
+  - button "bottom-start"
+  - button "bottom-end"
+  - button "top-start"
+  - button "top-end"
+  - separator
+  - code: <fff-button aria-controls="popover-bottom-start">bottom-start</fff-button> <fff-popover id="popover-bottom-start" placement="bottom-start"> <fff-paragraph>bottom-start에 붙는 패널입니다.</fff-paragraph> </fff-popover> <fff-button aria-controls="popover-bottom-end">bottom-end</fff-button> <fff-popover id="popover-bottom-end" placement="bottom-end"> <fff-paragraph>bottom-end에 붙는 패널입니다.</fff-paragraph> </fff-popover> <fff-button aria-controls="popover-top-start">top-start</fff-button> <fff-popover id="popover-top-start" placement="top-start"> <fff-paragraph>top-start에 붙는 패널입니다.</fff-paragraph> </fff-popover> <fff-button aria-controls="popover-top-end">top-end</fff-button> <fff-popover id="popover-top-end" placement="top-end"> <fff-paragraph>top-end에 붙는 패널입니다.</fff-paragraph> </fff-popover>
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - text: "open boolean placement 'top-start' 'top-end' 'bottom-start' 'bottom-end' anchor? HTMLElement show() method close() method toggle() method @toggle CustomEvent<{ open: boolean }>"
+  - button "...펼쳐서 더보기"
+  - group "토큰":
+    - paragraph: overlay-panel-min-width
+    - paragraph: 240px
+    - paragraph: overlay-panel-max-width
+    - paragraph: none
+    - paragraph: overlay-panel-height
+    - paragraph: auto
+    - paragraph: overlay-panel-max-height
+    - paragraph: min(400px, 50vh)
+    - paragraph: overlay-panel-gap
+    - paragraph: space-2
+    - paragraph: overlay-panel-padding
+    - paragraph: space-2
+    - paragraph: popover-offset
+    - paragraph: space-1
+    - paragraph: overlay-panel-border-radius
+    - paragraph: border-radius
+  - heading "Contextual" [level=3]
+  - text: 트리거 가까이에 열려 사용자가 보던 맥락을 떠나지 않고 추가 동작이나 정보를 다룹니다. 배경은 그대로 조작할 수 있고, 바깥을 누르거나 ESC를 누르면 닫혀 작업 흐름이 끊기지 않습니다.
+  - heading "언제 사용하나요" [level=3]
+  - text: 컨텍스트 메뉴나 댓글 항목의 수정·삭제 메뉴처럼, 보던 맥락을 떠나지 않고 추가 동작을 꺼낼 때 사용합니다.
+  - list:
+    - listitem:
+      - img
+      - text: 값을 고르는 드롭다운에는
+      - code: fff-select
+      - text: 를 사용한다
+  - heading "트리거를 가리키는 화살표를 두지 않는다" [level=3]
+  - text: 사용자가 직접 연 패널이라 어디에서 나왔는지 이미 분명하기 때문입니다. Do 트리거 바로 아래에 붙여 열어 출처를 전한다 Don't 화살표가 없어도 출처가 분명한데 시각 요소만 늘어난다
+  - heading "접근성" [level=3]
+  - list:
+    - listitem:
+      - img
+      - text: 패널이 열리면 포커스가 패널 안으로 옮겨 가 키보드 사용자가 바로 조작할 수 있다.
+    - listitem:
+      - img
+      - text: 항목을 고르는 패널은 선택된 항목에서 시작해, 열자마자 지금 값이 무엇인지 안다. 선택된 항목이 없으면 첫 항목에서 시작한다.
+    - listitem:
+      - img
+      - text: 패널이 닫히면 포커스가 트리거로 돌아와 하던 자리에서 이어 간다.
+  - text: Tab Key
+  - paragraph: 패널을 벗어나도 닫혀, 보지 않는 패널이 화면을 가리고 남지 않는다.
+  - note: "트리거를 slot으로 받지 않는 이유 slot으로 받으면 트리거가 패널과 함께 옮겨져, 패널이 열리는 순간 원래 자리에서 사라진다. 그래서 트리거는 바깥에 두고 aria-controls로 가리킨다. 트리거까지 함께 쓰는 곳은 역할이 분명한 도메인 컴포넌트가 맡는다. 예: fff-more-menu."
+  - heading "MoreMenu" [level=2]
+  - text: 더보기 버튼으로 여는 명령 목록입니다. 좁은 화면에서는 목록이 sheet로 열립니다.
+  - button "추가 액션"
+  - separator
+  - code: "<fff-more-menu aria-label=\"추가 액션\" .actions=${[ { value: 'share', label: '공유', onClick: () => {} }, { value: 'edit', label: '수정', onClick: () => {} }, { value: 'delete', label: '삭제', destructive: true, onClick: () => {} }, ]}></fff-more-menu>"
+  - button "복사"
+  - separator
+  - text: "open boolean actions MoreMenuAction[] placement 'top-start' 'top-end' 'bottom-start' 'bottom-end' aria-label string @action CustomEvent detail: value"
+  - button "...펼쳐서 더보기"
+  - heading "ThemeSelector" [level=2]
+  - text: 현재 테마를 아이콘 버튼으로 표시하고, 펼친 패널에서 테마와 모서리 모양을 바꿉니다.
+  - button "테마 변경"
+  - separator
+  - code: <fff-theme-selector></fff-theme-selector>
+  - button "복사"
+  - separator
+  - text: value 'light' 'dark' 'brutal' 'glass'
+  - heading "Related" [level=2]
+  - link "# Select":
+    - /url: select.html
+  - link "# Sheet":
+    - /url: sheet.html
+  - link "# Tooltip":
+    - /url: tooltip.html
+  - link "# Menu Item":
+    - /url: menu-item.html
+  - navigation "문서 이동":
+    - link "Tooltip 이전 문서":
+      - /url: tooltip.html
+      - heading "Tooltip" [level=3]
+    - link "Select 다음 문서":
+      - /url: select.html
+      - heading "Select" [level=3]

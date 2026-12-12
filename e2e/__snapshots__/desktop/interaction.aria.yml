@@ -1,0 +1,110 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations" [expanded]
+    - listitem "Components":
+      - button "Components"
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - list:
+    - listitem:
+      - link "Layout":
+        - /url: layout.html
+    - listitem:
+      - link "Interaction":
+        - /url: interaction.html
+    - listitem:
+      - link "Pattern":
+        - /url: pattern.html
+    - listitem:
+      - link "Content":
+        - /url: content.html
+    - listitem:
+      - link "Tokens":
+        - /url: tokens.html
+    - listitem:
+      - link "Word list":
+        - /url: word-list.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "Interaction" [level=1]
+  - paragraph: 어떤 요소가 상호작용할 수 있는지, 상호작용할 때 어떻게 반응하는지, 선택 옵션을 어떻게 고르는지를 일관된 시각 언어로 정의합니다. 상태가 색상에만 기대지 않고 같은 방식으로 드러나므로, 사용자는 무엇을 누를 수 있고 지금 어떤 상태인지 바로 알아봅니다.
+  - tablist:
+    - tab "State" [selected]
+    - tab "Selection"
+  - tabpanel "State":
+    - heading "상호작용 단서" [level=3]
+    - text: 클릭 가능성은 형태로 드러냅니다. 이 단서는 장식이나 일반 강조로 쓰지 않습니다. elevated 떠 있는 표면은 그 자체가 클릭 대상이거나 안에 클릭할 요소를 넣습니다. 표면 자체가 대상이면 hover에서 한 단계 더 떠올라 이를 확인시킵니다. filled 채워진 배경은 안에 실행 가능한 액션이 있음을 나타냅니다. text primary-colored primary 색 텍스트는 이동하거나 실행하는 링크입니다. 다만 primary가 글자색(foreground)과 같은 값이라 색만으로는 일반 텍스트와 구분되지 않습니다. icon 브랜드 색 아이콘은 이동하거나 실행하는 링크입니다. 아이콘은 눌러서 실행할 수 있다는 힌트입니다. 장식이나 상태 표시에는 브랜드 색을 쓰지 않습니다. text underlined 밑줄은 텍스트 링크(링크 스타일에 따라 마우스 오버 상태 또는 기본 상태)에만 사용되며 강조를 위한 수단으로 사용해서는 안 됩니다.
+    - heading "조작 상태" [level=3]
+    - text: UI 요소의 상호작용 상태입니다. hover :hover 포인터가 올라와 있음을 표시.
+    - group "hover tokens":
+      - paragraph: interaction-hover-background-color
+      - paragraph: gray100
+      - paragraph: interaction-hover-translate-y
+      - paragraph: translateY(-2px)
+    - text: focus :focus :focus-visible 키보드가 지금 이 요소에 있음을 표시. 포인터로 누른 요소에는 링이 남지 않습니다.
+    - group "focus tokens":
+      - paragraph: interaction-focus-outline
+      - paragraph: 2px solid gray800
+    - text: active :active 지금 누르고 있음을 표시.
+    - group "active tokens":
+      - paragraph: interaction-active-background-color
+      - paragraph: accent-color
+      - paragraph: interaction-active-shadow
+      - paragraph: 0 0 0 2px gray200, inset 0 0 0 2px gray0
+    - text: disabled :disabled 지금은 조작을 받지 않음을 표시.
+    - group "disabled tokens":
+      - paragraph: interaction-disabled-opacity
+      - paragraph: /opacity-\d+/
+    - heading "결과 상태 / 선택 상태" [level=3]
+    - text: UI 요소의 상호작용 결과 상태입니다.
+    - group "selected tokens":
+      - paragraph: interaction-selected-background-color
+      - paragraph: primary-subtle-color
+      - paragraph: interaction-selected-foreground-color
+      - paragraph: background-strong-color
+      - paragraph: interaction-selected-border-color
+      - paragraph: background-strong-color
+    - text: pressed aria-pressed 토글 버튼이 눌려 켜진(toggled) 상태를 유지하고 있음을 표시. 단독 토글 버튼과 토글 버튼 그룹의 각 버튼에 모두 쓰입니다. checked aria-checked 컨트롤의 on/off 값이 켜져 있음을 표시. 눌러서 켜고 끄는 버튼은 Pressed, 값을 고르는 컨트롤은 Checked를 씁니다. selected aria-selected fff-selected-indicator 목록에서 고른 항목임을 표시. current aria-current fff-current-indicator 같은 종류의 항목들 가운데 지금 위치한 항목임을 표시. Current는 내비게이션의 현재 페이지뿐 아니라 단계, 날짜 등 어떤 UI에서든 지금 위치를 표시. 논리상 선택과 다르지만 UI 형태는 선택 상태와 같아 함께 둡니다.
+    - heading "의미 상태" [level=3]
+    - text: 사용자 행동으로 인한 오류와 시스템 오류를 구분합니다. 시스템 오류로 실패하면 단순히 "오류"라고 하지 않고 무엇이 잘못됐는지 설명해, 사용자가 다시 시도할 수 있게 안내합니다. warning 진행 전에 사용자의 주의가 필요한 상태입니다.
+    - group "warning tokens":
+      - paragraph: foreground-warning-color
+      - paragraph: orange800
+    - text: error aria-invalid 오류, 실패, 수정이 필요한 상태를 나타냅니다. 입력값이 유효하지 않으면 aria-invalid로 표시합니다.
+    - group "error tokens":
+      - paragraph: foreground-danger-color
+      - paragraph: red800
+    - text: success info done 사용처가 없어 정의하지 않았습니다. 성공은 방금 한 작업이 끝났다는 것을, 안내는 알아 두면 좋은 보조 정보를, 완료는 더 할 일이 남지 않았다는 것을 알립니다.
+    - heading "데이터 상태" [level=3]
+    - text: 데이터를 요청한 뒤 화면이 거치는 상태입니다. idle 아무 요청도 하지 않은 대기·초기 상태입니다. pending fff-spinner 데이터를 가져오는 중이며, 진행 중임을 보여 줍니다. resolved 데이터를 성공적으로 가져와 정상 UI를 노출합니다. rejected fff-result 데이터를 가져오지 못했습니다. 이유와 다시 시도를 제시합니다. empty fff-result 완료되었으나 데이터가 0건입니다. 빈 상태와 다음 행동을 제시합니다.
+  - tabpanel "Selection":
+    - heading "단일 선택" [level=3]
+    - text: "선택 옵션 가운데 하나만 고르며, 다른 선택 옵션을 고르면 이전 선택이 해제됩니다. value: string fff-radio-group options fff-radio-card-group children fff-toggle-button-group options fff-select options fff-filter-button-group options fff-menu-item-radio-group options"
+    - heading "다중 선택" [level=3]
+    - text: "선택 옵션마다 켜고 꺼서 원하는 만큼 고릅니다. values: string[] fff-filter-button-group options fff-checkbox-group options fff-menu-item-checkbox-group options"
+    - note:
+      - code: fff-tab
+      - text: 은
+      - code: aria-selected
+      - text: 를 쓰지만 값을 고르는 selection이 아니라 보이는 콘텐츠를 바꾸는 content switching 맥락에 속합니다.
+    - heading "기본값" [level=3]
+    - text: 선택되지 않은 상태로 제공합니다. 사용자가 의도하지 않은 선택값은 편향된 응답 결과를 가져오는 부작용이 있을 수 있습니다.
+    - heading "상태 소유" [level=3]
+    - text: 선택 상태는 그룹 컴포넌트가 갖습니다. 단일 체크박스나 스위치, 설정 아이템처럼 켜고 끄는 맥락의 컴포넌트만 자기 상태를 갖습니다.
+    - heading "옵션 타입" [level=3]
+    - code: "type OptionItem = { value: string // 옵션의 key로 사용한다 label: string icon?: IconName disabled?: boolean } type FilterOption = OptionItem & { selectAll?: boolean }"
+    - button "복사"

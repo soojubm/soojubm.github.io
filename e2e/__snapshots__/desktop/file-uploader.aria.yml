@@ -1,0 +1,221 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components" [expanded]
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - heading "Visual Information" [level=5]
+  - list "Visual Information":
+    - listitem:
+      - link "Avatar":
+        - /url: avatar.html
+    - listitem:
+      - link "Dot":
+        - /url: dot.html
+    - listitem:
+      - link "Text":
+        - /url: text.html
+    - listitem:
+      - link "Tag":
+        - /url: tag.html
+    - listitem:
+      - link "Image":
+        - /url: image.html
+  - heading "Structures" [level=5]
+  - list "Structures":
+    - listitem:
+      - link "Surface":
+        - /url: surface.html
+    - listitem:
+      - link "Separator":
+        - /url: separator.html
+    - listitem:
+      - link "List Item":
+        - /url: list-item.html
+    - listitem:
+      - link "Table":
+        - /url: table.html
+    - listitem:
+      - link "Content Section":
+        - /url: content-section.html
+  - heading "Actions" [level=5]
+  - list "Actions":
+    - listitem:
+      - link "Button":
+        - /url: button.html
+    - listitem:
+      - link "Icon Button":
+        - /url: icon-button.html
+    - listitem:
+      - link "Toggle Button":
+        - /url: toggle-button.html
+    - listitem:
+      - link "Menu Item":
+        - /url: menu-item.html
+    - listitem:
+      - link "Link":
+        - /url: link.html
+  - heading "Navigation" [level=5]
+  - list "Navigation":
+    - listitem:
+      - link "Tab List":
+        - /url: tab-list.html
+    - listitem:
+      - link "Top Bar":
+        - /url: top-bar.html
+    - listitem:
+      - link "Bottom Bar":
+        - /url: bottom-bar.html
+    - listitem:
+      - link "Breadcrumb":
+        - /url: breadcrumb.html
+    - listitem:
+      - link "Step":
+        - /url: step.html
+  - heading "Forms" [level=5]
+  - list "Forms":
+    - listitem:
+      - link "Form":
+        - /url: form.html
+    - listitem:
+      - link "Checkbox":
+        - /url: checkbox.html
+    - listitem:
+      - link "Radio":
+        - /url: radio.html
+    - listitem:
+      - link "Switch":
+        - /url: switch.html
+    - listitem:
+      - link "Slider":
+        - /url: slider.html
+    - listitem:
+      - link "Input":
+        - /url: input.html
+    - listitem:
+      - link "Textarea":
+        - /url: textarea.html
+    - listitem:
+      - link "File Uploader":
+        - /url: file-uploader.html
+  - heading "Overlays" [level=5]
+  - list "Overlays":
+    - listitem:
+      - link "Tooltip":
+        - /url: tooltip.html
+    - listitem:
+      - link "Popover":
+        - /url: popover.html
+    - listitem:
+      - link "Select":
+        - /url: select.html
+    - listitem:
+      - link "Sheet":
+        - /url: sheet.html
+    - listitem:
+      - link "Dialog":
+        - /url: dialog.html
+    - listitem:
+      - link "Toast":
+        - /url: toast.html
+  - heading "Feedback" [level=5]
+  - list "Feedback":
+    - listitem:
+      - link "Notice":
+        - /url: notice.html
+    - listitem:
+      - link "Loading":
+        - /url: loading.html
+    - listitem:
+      - link "Result":
+        - /url: result.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "File Uploader" [level=1]
+  - paragraph: 파일을 첨부하고 첨부한 목록을 관리하는 입력 컨트롤입니다. 사용자는 무엇을 올렸는지 확인하며 제출 전에 첨부를 바로잡을 수 있습니다.
+  - menuitem "파일 업로드"
+  - button "Choose File"
+  - list:
+    - listitem: .jpg, .png 파일만 올릴 수 있습니다.
+    - listitem: /파일 최대 용량은 [\d,.]+[bkmBKM]+입니다\./
+    - listitem: 선택된 파일이 없습니다.
+  - separator
+  - code: /<fff-file-uploader accept="\.\.\." max-size="[\d,.]+[bkmBKM]+" multiple><\/fff-file-uploader>/
+  - button "복사"
+  - text: "label string max-size? string accept? string multiple boolean capture boolean @change CustomEvent detail: files"
+  - button "...펼쳐서 더보기"
+  - heading "Input - file" [level=3]
+  - text: 파일을 받습니다. 첨부한 목록을 보여 주고, 파일마다 따로 지울 수 있게 합니다.
+  - heading "Feedback" [level=3]
+  - text: 허용 형식과 용량은 고르기 전에 알리고, 첨부에 실패하면 그 이유를 따로 설명합니다.
+  - heading "AttachmentItemList" [level=2]
+  - text: 미리보기가 의미 있는 이미지는 썸네일로, 그 외 파일은 유형과 크기로 표현합니다.
+  - list "첨부한 파일":
+    - listitem:
+      - text: /sample-photo\.png \d+\.\d+ KB/
+      - button "삭제"
+    - listitem:
+      - text: /sample-document\.pdf \d+\.\d+ KB/
+      - button "삭제"
+    - listitem:
+      - progressbar "sample-video.mp4 업로드 진행률"
+      - text: /sample-video\.mp4 업로드 중 \d+%/
+      - button "업로드 취소"
+    - listitem:
+      - text: sample-report.pdf
+      - alert: 업로드 실패
+      - button "sample-report.pdf 다시 업로드"
+      - button "삭제"
+  - separator
+  - code: "/<fff-attachment-item-list heading=\"첨부한 파일\"> <fff-attachment-item file-name=\"\\.\\.\\.\" file-size=\"\\d+\\.\\d+ KB\" preview-url=\"\\.\\.\\.\" type=\"image\\/png\" ><\\/fff-attachment-item> <fff-attachment-item file-name=\"sample-document\\.pdf\" file-size=\"\\d+\\.\\d+ KB\" type=\"application\\/pdf\" ><\\/fff-attachment-item> <fff-attachment-item file-name=\"sample-video\\.mp4\" file-size=\"1\\.1 MB\" type=\"video\\/mp4\" progress=\"\\d+\" ><\\/fff-attachment-item> <fff-attachment-item file-name=\"sample-report\\.pdf\" file-size=\"2\\.4 MB\" type=\"application\\/pdf\" error=\"업로드 실패\" @retry=\\$\\{handleRetry\\} ><\\/fff-attachment-item> <\\/fff-attachment-item-list>/"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: file-name? string file-size? string preview-url? string type? string progress? number error? string @remove CustomEvent @retry CustomEvent
+  - button "...펼쳐서 더보기"
+  - heading "Drag and Drop Area" [level=2]
+  - text: 파일을 끌어다 놓아 첨부하는 영역입니다. 끌어다 놓기 어려운 환경에서는 영역을 눌러 고릅니다. 파일을 끌어다 놓거나 눌러서 선택하세요 JPG, PNG
+  - button "파일을 끌어다 놓거나 눌러서 선택하세요 JPG, PNG"
+  - separator
+  - code: "<fff-drop-area accept=\"...\" description=\"JPG, PNG\" multiple @change=${handleChange} ></fff-drop-area> <div aria-live=\"polite\"></div>"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: "label string description? string accept? string multiple boolean @change CustomEvent detail: files"
+  - button "...펼쳐서 더보기"
+  - heading "Related" [level=2]
+  - link "# Button":
+    - /url: button.html
+  - link "# Tag":
+    - /url: tag.html
+  - link "# Input":
+    - /url: input.html
+  - heading "References" [level=2]
+  - link "MDN - input type=\"file\"":
+    - /url: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/file
+  - link "AI SDK Elements - Attachments":
+    - /url: https://elements.ai-sdk.dev/components/attachments
+  - link "Seed Design - Attachment Display Field":
+    - /url: https://seed-design.io/react/components/attachment-display-field
+  - navigation "문서 이동":
+    - link "Textarea 이전 문서":
+      - /url: textarea.html
+      - heading "Textarea" [level=3]
+    - link "Tooltip 다음 문서":
+      - /url: tooltip.html
+      - heading "Tooltip" [level=3]

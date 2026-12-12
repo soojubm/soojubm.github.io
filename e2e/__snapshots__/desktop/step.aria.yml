@@ -1,0 +1,226 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components" [expanded]
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - heading "Visual Information" [level=5]
+  - list "Visual Information":
+    - listitem:
+      - link "Avatar":
+        - /url: avatar.html
+    - listitem:
+      - link "Dot":
+        - /url: dot.html
+    - listitem:
+      - link "Text":
+        - /url: text.html
+    - listitem:
+      - link "Tag":
+        - /url: tag.html
+    - listitem:
+      - link "Image":
+        - /url: image.html
+  - heading "Structures" [level=5]
+  - list "Structures":
+    - listitem:
+      - link "Surface":
+        - /url: surface.html
+    - listitem:
+      - link "Separator":
+        - /url: separator.html
+    - listitem:
+      - link "List Item":
+        - /url: list-item.html
+    - listitem:
+      - link "Table":
+        - /url: table.html
+    - listitem:
+      - link "Content Section":
+        - /url: content-section.html
+  - heading "Actions" [level=5]
+  - list "Actions":
+    - listitem:
+      - link "Button":
+        - /url: button.html
+    - listitem:
+      - link "Icon Button":
+        - /url: icon-button.html
+    - listitem:
+      - link "Toggle Button":
+        - /url: toggle-button.html
+    - listitem:
+      - link "Menu Item":
+        - /url: menu-item.html
+    - listitem:
+      - link "Link":
+        - /url: link.html
+  - heading "Navigation" [level=5]
+  - list "Navigation":
+    - listitem:
+      - link "Tab List":
+        - /url: tab-list.html
+    - listitem:
+      - link "Top Bar":
+        - /url: top-bar.html
+    - listitem:
+      - link "Bottom Bar":
+        - /url: bottom-bar.html
+    - listitem:
+      - link "Breadcrumb":
+        - /url: breadcrumb.html
+    - listitem:
+      - link "Step":
+        - /url: step.html
+  - heading "Forms" [level=5]
+  - list "Forms":
+    - listitem:
+      - link "Form":
+        - /url: form.html
+    - listitem:
+      - link "Checkbox":
+        - /url: checkbox.html
+    - listitem:
+      - link "Radio":
+        - /url: radio.html
+    - listitem:
+      - link "Switch":
+        - /url: switch.html
+    - listitem:
+      - link "Slider":
+        - /url: slider.html
+    - listitem:
+      - link "Input":
+        - /url: input.html
+    - listitem:
+      - link "Textarea":
+        - /url: textarea.html
+    - listitem:
+      - link "File Uploader":
+        - /url: file-uploader.html
+  - heading "Overlays" [level=5]
+  - list "Overlays":
+    - listitem:
+      - link "Tooltip":
+        - /url: tooltip.html
+    - listitem:
+      - link "Popover":
+        - /url: popover.html
+    - listitem:
+      - link "Select":
+        - /url: select.html
+    - listitem:
+      - link "Sheet":
+        - /url: sheet.html
+    - listitem:
+      - link "Dialog":
+        - /url: dialog.html
+    - listitem:
+      - link "Toast":
+        - /url: toast.html
+  - heading "Feedback" [level=5]
+  - list "Feedback":
+    - listitem:
+      - link "Notice":
+        - /url: notice.html
+    - listitem:
+      - link "Loading":
+        - /url: loading.html
+    - listitem:
+      - link "Result":
+        - /url: result.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "Step" [level=1]
+  - paragraph: 여러 단계로 이루어진 작업의 진행 순서를 보여 주는 표시입니다. 단계를 순서대로 늘어놓고 현재 단계를 강조하므로, 사용자는 지금 몇 번째 단계에 있고 앞으로 얼마나 남았는지 알고 작업을 이어갈 수 있습니다.
+  - tablist:
+    - tab "Horizontal" [selected]
+    - tab "Vertical"
+  - tabpanel "Horizontal":
+    - list:
+      - listitem: 장바구니
+      - listitem: 결제
+      - listitem: 주문완료
+    - separator
+    - code: "<fff-step .items=${[ { label: '장바구니', active: true, ariaCurrent: 'step' }, { label: '결제' }, { label: '주문완료' }, ]}></fff-step>"
+    - button "복사"
+  - tabpanel "Vertical":
+    - list:
+      - listitem:
+        - text: I'm an engineer
+        - paragraph: 대통령은 국가의 원수이며, 외국에 대하여 국가를 대표한다. 국가원로자문회의의 조직·직무범위 기타 필요한 사항은 법률로 정한다. 국가는 대외무역을 육성하며, 이를 규제·조정할 수 있다.
+      - listitem: I want to design from scratch
+      - listitem:
+        - text: One last thing ㅡ how will you use your prototpe? (You can pick more than one)
+        - button "Share for feedback"
+        - button "Present live"
+        - button "Test with users"
+    - separator
+    - code: "<fff-step orientation=\"vertical\" .items=${[ { label: 'I\\'m an engineer', active: true, content: html`<fff-paragraph> 대통령은 국가의 원수이며, 외국에 대하여 국가를 대표한다. 국가원로자문회의의 조직·직무범위 기타 필요한 사항은 법률로 정한다. 국가는 대외무역을 육성하며, 이를 규제·조정할 수 있다. </fff-paragraph>`, }, { label: 'I want to design from scratch', active: true, ariaCurrent: 'step' }, { label: 'One last thing ㅡ how will you use your prototpe?', content: html`<fff-flex direction=\"column\" gap=\"3\" align-items=\"flex-start\"> <fff-caption>(You can pick more than one)</fff-caption> <fff-button-group> <fff-button>Share for feedback</fff-button> <fff-button>Present live</fff-button> <fff-button>Test with users</fff-button> </fff-button-group> </fff-flex>`, }, ]}></fff-step>"
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - text: orientation 'horizontal' 'vertical' items StepItemData[]
+  - heading "Timeline" [level=2]
+  - text: 시점마다 쌓인 지나간 이력을 최근 순으로 보여 줍니다.
+  - list:
+    - listitem: /\d+\. \d+\. 4\. 폰트 디자인 이도타입 \/ 한동훈/
+    - listitem:
+      - text: /\d+\. \d+\. - \d+\. \d+ 뉴닉, 프로덕트 디자이너/
+      - list:
+        - listitem:
+          - img
+          - text: MVP / Feature 일정 산정 및 스펙 정의
+        - listitem:
+          - img
+          - text: 이슈 트래킹, 우선순위 관리를 위한 백로그 구축
+        - listitem:
+          - img
+          - text: 온라인 리서치, VOC 분석을 통한 문제 정의
+        - listitem:
+          - img
+          - text: 프로덕트 디자인 (Userflow / UI / GUI), 프론트엔드 개발
+        - listitem:
+          - img
+          - text: 데이터 트래킹 및 분석 (hotjar, google analytics, google optimize)
+    - listitem: /\d+ 그로스해킹 - 데이터와 실험을 통해 성장하는 서비스를 만드는 방법 인프런 양승화/
+    - listitem: /\d+ FE CONF2020 프론트엔드 컨퍼런스 롯데타워/
+    - listitem: /\d+\.\d+ ~ \d+\.\d+ 자바스크립트 기본 양재동코드랩 \/ 서울창업허브 세미나실 3 김영보/
+    - listitem:
+      - text: /\d+\.\d+ ~ \d+\.\d+/
+      - list:
+        - listitem: 글자, 그리고 표현 한글타이포그래피학교 현승재
+        - listitem: GUI 디자인 SK 상생협력센터 T아카데미
+        - listitem: 크로스브라우징 디지털 퍼블리싱 4기 경원직업전문학교
+  - separator
+  - code: "/<fff-timeline> <fff-timeline-item label=\"\\d+\\. \\d+\\. 4\\.\"> <fff-list-item size=\"medium\" \\.avatar=\\$\\{\\{ variant: 'secondary' \\}\\} emoji=\"🐺\" label=\"폰트 디자인\" description=\"이도타입 \\/ 한동훈\" ><\\/fff-list-item> <\\/fff-timeline-item> <fff-timeline-item label=\"\\d+\\. \\d+\\. - \\d+\\. \\d+\"> <fff-list-item size=\"medium\" \\.avatar=\\$\\{\\{ variant: 'secondary' \\}\\} emoji=\"🦔\" label=\"뉴닉, 프로덕트 디자이너\" ><\\/fff-list-item> <fff-text-list \\.texts=\\$\\{\\[ 'MVP \\/ Feature 일정 산정 및 스펙 정의', '이슈 트래킹, 우선순위 관리를 위한 백로그 구축', '온라인 리서치, VOC 분석을 통한 문제 정의', '프로덕트 디자인 \\(Userflow \\/ UI \\/ GUI\\), 프론트엔드 개발', '데이터 트래킹 및 분석 \\(hotjar, google analytics, google optimize\\)', \\]\\} ><\\/fff-text-list> <\\/fff-timeline-item> <fff-timeline-item label=\"\\d+\"> <fff-list-item size=\"medium\" \\.avatar=\\$\\{\\{ variant: 'secondary' \\}\\} emoji=\"🔢\" label=\"그로스해킹 - 데이터와 실험을 통해 성장하는 서비스를 만드는 방법\" description=\"인프런 양승화\" ><\\/fff-list-item> <\\/fff-timeline-item> <fff-timeline-item label=\"\\d+\"> <fff-list-item size=\"medium\" \\.avatar=\\$\\{\\{ variant: 'secondary' \\}\\} emoji=\"🔢\" label=\"FE CONF2020 프론트엔드 컨퍼런스\" description=\"롯데타워\" ><\\/fff-list-item> <\\/fff-timeline-item> <fff-timeline-item label=\"\\d+\\.\\d+ ~ \\d+\\.\\d+\"> <fff-list-item size=\"medium\" \\.avatar=\\$\\{\\{ variant: 'secondary' \\}\\} emoji=\"🐺\" label=\"자바스크립트 기본\" description=\"양재동코드랩 \\/ 서울창업허브 세미나실 3 김영보\" ><\\/fff-list-item> <\\/fff-timeline-item> <fff-timeline-item label=\"\\d+\\.\\d+ ~ \\d+\\.\\d+\"> <fff-list-item-group gap=\"2\"> <fff-list-item size=\"medium\" \\.avatar=\\$\\{\\{ variant: 'secondary' \\}\\} emoji=\"🔢\" label=\"글자, 그리고 표현\" description=\"한글타이포그래피학교 현승재\" ><\\/fff-list-item> <fff-list-item size=\"medium\" \\.avatar=\\$\\{\\{ variant: 'secondary' \\}\\} emoji=\"🐺\" label=\"GUI 디자인\" description=\"SK 상생협력센터 T아카데미\" ><\\/fff-list-item> <fff-list-item size=\"medium\" \\.avatar=\\$\\{\\{ variant: 'secondary' \\}\\} emoji=\"🐺\" label=\"크로스브라우징 디지털 퍼블리싱 4기\" description=\"경원직업전문학교\" ><\\/fff-list-item> <\\/fff-list-item-group> <\\/fff-timeline-item> <\\/fff-timeline>/"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: label? string
+  - heading "Related" [level=2]
+  - link "# Breadcrumb":
+    - /url: breadcrumb.html
+  - link "# Loading":
+    - /url: loading.html
+  - navigation "문서 이동":
+    - link "Breadcrumb 이전 문서":
+      - /url: breadcrumb.html
+      - heading "Breadcrumb" [level=3]
+    - link "Form 다음 문서":
+      - /url: form.html
+      - heading "Form" [level=3]

@@ -1,0 +1,300 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components" [expanded]
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - heading "Visual Information" [level=5]
+  - list "Visual Information":
+    - listitem:
+      - link "Avatar":
+        - /url: avatar.html
+    - listitem:
+      - link "Dot":
+        - /url: dot.html
+    - listitem:
+      - link "Text":
+        - /url: text.html
+    - listitem:
+      - link "Tag":
+        - /url: tag.html
+    - listitem:
+      - link "Image":
+        - /url: image.html
+  - heading "Structures" [level=5]
+  - list "Structures":
+    - listitem:
+      - link "Surface":
+        - /url: surface.html
+    - listitem:
+      - link "Separator":
+        - /url: separator.html
+    - listitem:
+      - link "List Item":
+        - /url: list-item.html
+    - listitem:
+      - link "Table":
+        - /url: table.html
+    - listitem:
+      - link "Content Section":
+        - /url: content-section.html
+  - heading "Actions" [level=5]
+  - list "Actions":
+    - listitem:
+      - link "Button":
+        - /url: button.html
+    - listitem:
+      - link "Icon Button":
+        - /url: icon-button.html
+    - listitem:
+      - link "Toggle Button":
+        - /url: toggle-button.html
+    - listitem:
+      - link "Menu Item":
+        - /url: menu-item.html
+    - listitem:
+      - link "Link":
+        - /url: link.html
+  - heading "Navigation" [level=5]
+  - list "Navigation":
+    - listitem:
+      - link "Tab List":
+        - /url: tab-list.html
+    - listitem:
+      - link "Top Bar":
+        - /url: top-bar.html
+    - listitem:
+      - link "Bottom Bar":
+        - /url: bottom-bar.html
+    - listitem:
+      - link "Breadcrumb":
+        - /url: breadcrumb.html
+    - listitem:
+      - link "Step":
+        - /url: step.html
+  - heading "Forms" [level=5]
+  - list "Forms":
+    - listitem:
+      - link "Form":
+        - /url: form.html
+    - listitem:
+      - link "Checkbox":
+        - /url: checkbox.html
+    - listitem:
+      - link "Radio":
+        - /url: radio.html
+    - listitem:
+      - link "Switch":
+        - /url: switch.html
+    - listitem:
+      - link "Slider":
+        - /url: slider.html
+    - listitem:
+      - link "Input":
+        - /url: input.html
+    - listitem:
+      - link "Textarea":
+        - /url: textarea.html
+    - listitem:
+      - link "File Uploader":
+        - /url: file-uploader.html
+  - heading "Overlays" [level=5]
+  - list "Overlays":
+    - listitem:
+      - link "Tooltip":
+        - /url: tooltip.html
+    - listitem:
+      - link "Popover":
+        - /url: popover.html
+    - listitem:
+      - link "Select":
+        - /url: select.html
+    - listitem:
+      - link "Sheet":
+        - /url: sheet.html
+    - listitem:
+      - link "Dialog":
+        - /url: dialog.html
+    - listitem:
+      - link "Toast":
+        - /url: toast.html
+  - heading "Feedback" [level=5]
+  - list "Feedback":
+    - listitem:
+      - link "Notice":
+        - /url: notice.html
+    - listitem:
+      - link "Loading":
+        - /url: loading.html
+    - listitem:
+      - link "Result":
+        - /url: result.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "MenuItem" [level=1]
+  - paragraph: 메뉴 안에서 명령을 실행하거나 옵션을 선택하는 항목입니다. 사용자는 지금 할 수 있는 명령을 목록에서 비교하고 고를 수 있습니다.
+  - tablist:
+    - tab "Size" [selected]
+    - tab "Leading"
+    - tab "Destructive"
+    - tab "Disabled"
+  - tabpanel "Size":
+    - menu "크기 메뉴":
+      - menuitem "Small"
+      - menuitem "Frontend Group 프론트엔드 개발자 모임"
+    - separator
+    - code: <fff-menu-item-group aria-label="크기 메뉴" size="large"> <fff-menu-item-action icon="person" label="Small"></fff-menu-item-action> <fff-menu-item-action size="medium" icon="persons" label="Frontend Group" description="프론트엔드 개발자 모임" ></fff-menu-item-action> </fff-menu-item-group>
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - tabpanel "Leading":
+    - menu "리딩 메뉴":
+      - menuitem "아이콘"
+      - menuitem "이모지"
+      - menuitem "리딩 없음"
+      - menuitem "아바타"
+    - separator
+    - code: "<fff-menu-item-group aria-label=\"리딩 메뉴\"> <fff-menu-item-action icon=\"person\" label=\"아이콘\"></fff-menu-item-action> <fff-menu-item-action emoji=\"🦔\" label=\"이모지\"></fff-menu-item-action> <fff-menu-item-action label=\"리딩 없음\"></fff-menu-item-action> <fff-menu-item-action .avatar=${{ src: '...', shape: 'circle' }} label=\"아바타\" ></fff-menu-item-action> </fff-menu-item-group>"
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - tabpanel "Destructive":
+    - menuitem "삭제"
+    - separator
+    - code: <fff-menu-item-action icon="trash" label="삭제" destructive ></fff-menu-item-action>
+    - button "복사"
+  - tabpanel "Disabled":
+    - menu "비활성 메뉴":
+      - menuitem "프로필"
+      - menuitem "로그아웃" [disabled]
+    - separator
+    - code: <fff-menu-item-group aria-label="비활성 메뉴"> <fff-menu-item-action icon="person" label="프로필"></fff-menu-item-action> <fff-menu-item-action icon="leave" label="로그아웃" disabled ></fff-menu-item-action> </fff-menu-item-group>
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - text: "size 'small' 'medium' destructive boolean label? string description? string icon? IconName emoji? string avatar? ListItemAvatar disabled boolean slot='trailing'? HTMLElement fff-menu-item-action trailing-icon? IconName fff-menu-item-link href? string fff-menu-item-link target string fff-menu-item-checkbox checked boolean fff-menu-item-checkbox value? string fff-menu-item-switch checked boolean fff-menu-item-switch value? string fff-menu-item-radio checked boolean fff-menu-item-radio value? string fff-menu-item-radio name? string fff-menu-item-group role 'menu' 'radiogroup' fff-menu-item-group size 'medium' 'large' fff-menu-item-group heading? string fff-menu-item-group gap? MenuItemGroupGap fff-menu-item-radio-group options MenuOptionItem[] fff-menu-item-radio-group name? string fff-menu-item-radio-group value? string fff-menu-item-radio-group size 'medium' 'large' fff-menu-item-radio-group gap? MenuItemGroupGap fff-menu-item-radio-group aria-label? string fff-menu-item-checkbox-group options MenuOptionItem[] fff-menu-item-checkbox-group values string[] fff-menu-item-checkbox-group size 'medium' 'large' fff-menu-item-checkbox-group gap? MenuItemGroupGap fff-menu-item-checkbox-group aria-label? string @change CustomEvent detail: checked @toggle CustomEvent detail: open"
+  - button "...펼쳐서 더보기"
+  - group "토큰":
+    - paragraph: menu-item-padding-inline
+    - paragraph: space-2
+  - heading "Interactive - action" [level=3]
+  - text: 명령을 실행하거나 다른 페이지로 이동합니다. 행 안의 버튼·스위치로 조작하는 행은 list-item을 씁니다.
+  - heading "Interactive - selection" [level=3]
+  - text: 옵션을 고르거나 켜고 끕니다.
+  - heading "Groupable" [level=3]
+  - text: 서로 관련된 명령이나 옵션이 여럿일 때 묶어 씁니다.
+  - heading "접근성" [level=3]
+  - text: Tab Key
+  - paragraph: 그룹에 한 번만 들어오고, 메뉴를 지나칠 때도 한 번에 건너뛴다.
+  - text: Arrow Keys
+  - paragraph: 위아래로 항목을 옮긴다. 하나를 고르는 목록은 옮기는 즉시 선택된다.
+  - text: Home·End Key
+  - paragraph: 첫 항목과 마지막 항목으로 바로 옮긴다.
+  - text: Enter·Space Key
+  - paragraph: 명령을 실행한다. 방향키로 훑는 동안에는 아무것도 실행되지 않는다.
+  - heading "MenuItemGroup" [level=2]
+  - text: 관련된 명령을 이름 붙인 한 묶음으로 모읍니다.
+  - menu "공유":
+    - menuitem "링크 복사"
+    - menuitem "다른 앱으로 공유"
+  - separator
+  - code: <fff-menu-item-group heading="공유"> <fff-menu-item-action icon="arrow-up-right" label="링크 복사" ></fff-menu-item-action> <fff-menu-item-action icon="share-android" label="다른 앱으로 공유" ></fff-menu-item-action> </fff-menu-item-group>
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: role 'menu' 'radiogroup' size 'medium' 'large' heading? string gap? MenuItemGroupGap
+  - heading "More" [level=2]
+  - text: 자주 쓰는 명령만 먼저 보여 주고, 나머지는 더보기로 펼칩니다.
+  - menu "더보기 메뉴":
+    - menuitem "링크 복사"
+    - menuitem "공유"
+    - menuitem "더보기"
+  - separator
+  - code: <fff-menu-item-group aria-label="더보기 메뉴"> <fff-menu-item-action icon="arrow-up-right" label="링크 복사" ></fff-menu-item-action> <fff-menu-item-action icon="share-android" label="공유"></fff-menu-item-action> <fff-menu-item-action icon="dots-x" label="더보기"></fff-menu-item-action> </fff-menu-item-group>
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: size 'small' 'medium' destructive boolean label? string description? string icon? IconName emoji? string avatar? ListItemAvatar trailing-icon? IconName disabled boolean
+  - button "...펼쳐서 더보기"
+  - heading "MenuItemCheckboxGroup" [level=2]
+  - menu "알림 설정":
+    - menuitemcheckbox "푸시 알림" [checked]
+    - menuitemcheckbox "이메일 알림" [checked]
+    - menuitemcheckbox "문자 알림"
+  - separator
+  - code: "<fff-menu-item-checkbox-group aria-label=\"알림 설정\" .options=${[ { value: 'push', label: '푸시 알림', icon: 'bell' }, { value: 'email', label: '이메일 알림', icon: 'letter' }, { value: 'sms', label: '문자 알림', icon: 'text-bubble' }, ]} .values=${['push', 'email']} ></fff-menu-item-checkbox-group>"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: "options MenuOptionItem[] values string[] size 'medium' 'large' gap? MenuItemGroupGap aria-label? string @change CustomEvent detail: values"
+  - button "...펼쳐서 더보기"
+  - heading "MenuItemRadioGroup" [level=2]
+  - radiogroup "테마 선택":
+    - radio "라이트 모드"
+    - radio "다크 모드" [checked]
+    - radio "시스템 설정 동기화"
+  - separator
+  - radiogroup "공개 범위":
+    - radio "전체공개 모든 사용자" [checked]
+    - radio "친구만 회원님의 친구"
+    - radio "나만 보기 부끄러우니까 보지마요"
+  - separator
+  - code: "<fff-menu-item-radio-group name=\"theme\" value=\"dark\" aria-label=\"테마 선택\" .options=${[ { value: 'light', label: '라이트 모드', icon: 'sun' }, { value: 'dark', label: '다크 모드', icon: 'moon' }, { value: 'system', label: '시스템 설정 동기화', icon: 'gear' }, ]} ></fff-menu-item-radio-group> <fff-separator></fff-separator> <fff-menu-item-radio-group name=\"access\" value=\"public\" size=\"large\" aria-label=\"공개 범위\" .options=${[ { value: 'public', label: '전체공개', description: '모든 사용자', icon: 'persons' }, { value: 'friends', label: '친구만', description: '회원님의 친구', icon: 'persons' }, { value: 'private', label: '나만 보기', description: '부끄러우니까 보지마요', icon: 'lock-closed', }, ]} ></fff-menu-item-radio-group>"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: "options MenuOptionItem[] name? string value? string size 'medium' 'large' gap? MenuItemGroupGap aria-label? string @change CustomEvent detail: value"
+  - button "...펼쳐서 더보기"
+  - heading "MenuItemRadioSwitch" [level=2]
+  - switch "Wi-Fi"
+  - separator
+  - code: <fff-menu-item-switch icon="wifi" label="Wi-Fi" value="wifi" ></fff-menu-item-switch>
+  - button "복사"
+  - separator
+  - text: size 'small' 'medium' destructive boolean label? string description? string icon? IconName emoji? string avatar? ListItemAvatar disabled boolean checked boolean value? string
+  - button "...펼쳐서 더보기"
+  - heading "MenuItemLink" [level=2]
+  - text: 메뉴에서 다른 페이지나 사이트로 이동하는 링크입니다.
+  - menu:
+    - menuitem "MDN Web Docs 외부 링크 새 창에서 열림"
+    - menuitem "GitHub 외부 링크 새 창에서 열림"
+  - separator
+  - code: <fff-menu-item-group size="large"> <fff-menu-item-link size="medium" icon="book" label="MDN Web Docs" href="https://developer.mozilla.org" description="외부 링크" ></fff-menu-item-link> <fff-menu-item-link size="medium" icon="simple-icons:github" label="GitHub" href="https://github.com" description="외부 링크" ></fff-menu-item-link> </fff-menu-item-group>
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: size 'small' 'medium' destructive boolean label? string description? string icon? IconName emoji? string avatar? ListItemAvatar disabled boolean href? string target string
+  - button "...펼쳐서 더보기"
+  - heading "Related" [level=2]
+  - link "# List Item":
+    - /url: list-item.html
+  - link "# Popover":
+    - /url: popover.html
+  - heading "References" [level=2]
+  - link "WAI-ARIA APG - Menubar Pattern":
+    - /url: https://www.w3.org/WAI/ARIA/apg/patterns/menubar/
+  - link "Apple HIG - Menus":
+    - /url: https://developer.apple.com/design/human-interface-guidelines/menus
+  - link "Material Design 3 - Menus":
+    - /url: https://m3.material.io/components/menus/overview
+  - link "Braid Design System - MenuItemCheckbox":
+    - /url: https://seek-oss.github.io/braid-design-system/components/MenuItemCheckbox/
+  - navigation "문서 이동":
+    - link "Toggle Button 이전 문서":
+      - /url: toggle-button.html
+      - heading "Toggle Button" [level=3]
+    - link "Link 다음 문서":
+      - /url: link.html
+      - heading "Link" [level=3]

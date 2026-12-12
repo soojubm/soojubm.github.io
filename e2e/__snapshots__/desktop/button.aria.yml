@@ -1,0 +1,348 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components" [expanded]
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - heading "Visual Information" [level=5]
+  - list "Visual Information":
+    - listitem:
+      - link "Avatar":
+        - /url: avatar.html
+    - listitem:
+      - link "Dot":
+        - /url: dot.html
+    - listitem:
+      - link "Text":
+        - /url: text.html
+    - listitem:
+      - link "Tag":
+        - /url: tag.html
+    - listitem:
+      - link "Image":
+        - /url: image.html
+  - heading "Structures" [level=5]
+  - list "Structures":
+    - listitem:
+      - link "Surface":
+        - /url: surface.html
+    - listitem:
+      - link "Separator":
+        - /url: separator.html
+    - listitem:
+      - link "List Item":
+        - /url: list-item.html
+    - listitem:
+      - link "Table":
+        - /url: table.html
+    - listitem:
+      - link "Content Section":
+        - /url: content-section.html
+  - heading "Actions" [level=5]
+  - list "Actions":
+    - listitem:
+      - link "Button":
+        - /url: button.html
+    - listitem:
+      - link "Icon Button":
+        - /url: icon-button.html
+    - listitem:
+      - link "Toggle Button":
+        - /url: toggle-button.html
+    - listitem:
+      - link "Menu Item":
+        - /url: menu-item.html
+    - listitem:
+      - link "Link":
+        - /url: link.html
+  - heading "Navigation" [level=5]
+  - list "Navigation":
+    - listitem:
+      - link "Tab List":
+        - /url: tab-list.html
+    - listitem:
+      - link "Top Bar":
+        - /url: top-bar.html
+    - listitem:
+      - link "Bottom Bar":
+        - /url: bottom-bar.html
+    - listitem:
+      - link "Breadcrumb":
+        - /url: breadcrumb.html
+    - listitem:
+      - link "Step":
+        - /url: step.html
+  - heading "Forms" [level=5]
+  - list "Forms":
+    - listitem:
+      - link "Form":
+        - /url: form.html
+    - listitem:
+      - link "Checkbox":
+        - /url: checkbox.html
+    - listitem:
+      - link "Radio":
+        - /url: radio.html
+    - listitem:
+      - link "Switch":
+        - /url: switch.html
+    - listitem:
+      - link "Slider":
+        - /url: slider.html
+    - listitem:
+      - link "Input":
+        - /url: input.html
+    - listitem:
+      - link "Textarea":
+        - /url: textarea.html
+    - listitem:
+      - link "File Uploader":
+        - /url: file-uploader.html
+  - heading "Overlays" [level=5]
+  - list "Overlays":
+    - listitem:
+      - link "Tooltip":
+        - /url: tooltip.html
+    - listitem:
+      - link "Popover":
+        - /url: popover.html
+    - listitem:
+      - link "Select":
+        - /url: select.html
+    - listitem:
+      - link "Sheet":
+        - /url: sheet.html
+    - listitem:
+      - link "Dialog":
+        - /url: dialog.html
+    - listitem:
+      - link "Toast":
+        - /url: toast.html
+  - heading "Feedback" [level=5]
+  - list "Feedback":
+    - listitem:
+      - link "Notice":
+        - /url: notice.html
+    - listitem:
+      - link "Loading":
+        - /url: loading.html
+    - listitem:
+      - link "Result":
+        - /url: result.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "Button" [level=1]
+  - paragraph: 사용자 여정의 핵심 과업을 실행하는 컨트롤입니다. 화면 안 행동 사이의 위계를 세워, 사용자는 지금 가장 중요한 행동이 무엇인지 알 수 있습니다.
+  - tablist:
+    - tab "Variant" [selected]
+    - tab "Size"
+    - tab "Icon"
+    - tab "State"
+  - tabpanel "Variant":
+    - button "primary"
+    - button "secondary"
+    - button "tertiary"
+    - separator
+    - button "destructive"
+    - separator
+    - code: <fff-button-group> <fff-button variant="primary">primary</fff-button> <fff-button variant="secondary">secondary</fff-button> <fff-button variant="tertiary">tertiary</fff-button> </fff-button-group> <fff-separator></fff-separator> <fff-button variant="primary" destructive>destructive</fff-button>
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - tabpanel "Size":
+    - button "large"
+    - button "medium"
+    - separator
+    - code: <fff-button-group> <fff-button variant="primary" size="large">large</fff-button> <fff-button variant="primary">medium</fff-button> </fff-button-group>
+    - button "복사"
+  - tabpanel "Icon":
+    - button "이전"
+    - button "다음"
+    - separator
+    - code: <fff-button-group> <fff-button variant="secondary" icon="arrow-left">이전</fff-button> <fff-button variant="secondary" icon="arrow-right" icon-position="trailing"> 다음 </fff-button> </fff-button-group>
+    - button "복사"
+  - tabpanel "State":
+    - button "hovered"
+    - button "focused"
+    - button "disabled" [disabled]
+    - separator
+    - code: <fff-button-group> <fff-button variant="secondary">hovered</fff-button> <fff-button variant="secondary">focused</fff-button> <fff-button variant="secondary" disabled>disabled</fff-button> </fff-button-group>
+    - button "복사"
+  - text: "variant 'primary' 'secondary' 'tertiary' destructive boolean size 'medium' 'large' full-width boolean type 'button' 'submit' 'reset' disabled boolean icon? IconName icon-position 'leading' 'trailing' aria-label? string aria-expanded? 'true' 'false' aria-haspopup? 'true' 'false' 'menu' 'listbox' 'tree' 'grid' 'dialog' aria-controls? AriaIdRef aria-current? 'true' 'false' 'page' 'step' 'location' 'date' 'time' @click (e: MouseEvent) => void"
+  - button "...펼쳐서 더보기"
+  - toolbar "토큰 상태":
+    - group "variant":
+      - button "primary"
+      - button "secondary" [pressed]
+      - button "tertiary"
+    - group "size":
+      - button "medium" [pressed]
+      - button "large"
+  - group "토큰":
+    - paragraph: button-height
+    - paragraph: /size-\d+/
+    - paragraph: button-min-width
+    - paragraph: /size-\d+/
+    - paragraph: button-padding-inline
+    - paragraph: space-3
+    - paragraph: button-border
+    - paragraph: border-transparent
+    - paragraph: button-border-radius
+    - paragraph: border-radius
+    - paragraph: button-background-color
+    - paragraph: background-subtle-color
+    - paragraph: button-font-size
+    - paragraph: inherit
+    - paragraph: button-font-weight
+    - paragraph: font-weight-normal
+    - paragraph: button-text-color
+    - paragraph: foreground-base-color
+  - heading "Interactive - action" [level=3]
+  - text: 과업을 마무리하는 최종 행동이라, 한 번 실행하면 같은 화면에서 다시 실행하지 않습니다. 단, 전송에 실패했다면 다시 실행할 수 있습니다.
+  - heading "Feedback" [level=3]
+  - text: 결과가 화면 변화로 드러나면 그 변화가 곧 피드백입니다. 로그인한 뒤 홈으로 이동해 피드가 보이면, 사용자는 따로 알리지 않아도 로그인됐다는 것을 압니다.
+  - heading "Hierarchical" [level=3]
+  - text: 같은 화면의 행동 사이에 중요도 순서를 세웁니다. 가장 중요한 행동 하나만 primary로 두어, 사용자는 무엇부터 눌러야 하는지 알 수 있습니다.
+  - heading "Groupable" [level=3]
+  - text: 관련된 행동이 여럿일 때 묶어 씁니다.
+  - heading "불완전한 폼도 제출하게 둔다" [level=3]
+  - text: 비활성화된 버튼은 두지 않고, 오류 메시지로 무엇이 잘못됐는지 알립니다.
+  - heading "Button Group" [level=2]
+  - text: 관련된 액션을 한 묶음으로 둡니다.
+  - list:
+    - listitem:
+      - img
+      - text: primary 버튼에 먼저 포커스한다. 키보드 사용자는 보조 액션을 지나지 않고 핵심 행동에 바로 닿는다
+    - listitem:
+      - img
+      - text: 포커스 순서는 마크업 순서로 맞추고, 화면에 보이는 배치는 정렬로 따로 잡는다
+  - tablist:
+    - tab "Confirm" [selected]
+    - tab "Step"
+    - tab "CTA"
+  - tabpanel "Confirm":
+    - button "취소"
+    - button "저장"
+  - tabpanel "Step":
+    - button "건너뛰기"
+    - button "이전"
+    - button "다음"
+  - tabpanel "CTA":
+    - button "지금 가입하기"
+    - button "더 알아보기"
+  - separator
+  - code: <fff-button-group> <fff-button variant="secondary">취소</fff-button> <fff-button variant="primary">저장</fff-button> </fff-button-group> <fff-button-group> <fff-button variant="tertiary">건너뛰기</fff-button> <fff-button variant="secondary">이전</fff-button> <fff-button variant="primary">다음</fff-button> </fff-button-group> <fff-button-group> <fff-button variant="primary" href="#">지금 가입하기</fff-button> <fff-button variant="tertiary">더 알아보기</fff-button> </fff-button-group>
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: direction 'row' 'column' justify-content 'flex-start' 'center' 'flex-end' 'space-between' 'space-around' stretch boolean
+  - heading "ShowMoreButton" [level=2]
+  - text: 목록의 나머지 항목을 이어서 보여 줍니다.
+  - list:
+    - listitem:
+      - img
+      - text: 목록 너비만큼 늘리지 않는다. 목록과 너비가 같으면 목록에 묻혀, 더 볼 항목이 있다는 것을 알아채기 어렵다
+  - button "더 불러오기"
+  - separator
+  - code: "<fff-grid columns=\"3\"> <fff-ui-placeholder></fff-ui-placeholder> <fff-ui-placeholder></fff-ui-placeholder> <fff-ui-placeholder></fff-ui-placeholder> </fff-grid> <div style=\"padding: 1.5rem 0 0\"> <fff-show-more-button></fff-show-more-button> </div>"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - heading "AddButton" [level=2]
+  - text: 새 항목을 추가합니다.
+  - button "항목 추가"
+  - separator
+  - code: <fff-add-button label="항목 추가"></fff-add-button>
+  - button "복사"
+  - separator
+  - text: label? string aria-expanded? 'true' 'false' aria-haspopup? 'true' 'false' 'menu' 'listbox' 'tree' 'grid' 'dialog' aria-controls? AriaIdRef
+  - heading "SocialAuthButton" [level=2]
+  - text: 외부 계정으로 로그인·가입을 시작합니다.
+  - tablist:
+    - tab "Default" [selected]
+    - tab "Compact"
+  - tabpanel "Default":
+    - button "페이스북으로 시작"
+    - button "Google로 시작"
+    - button "Apple로 시작"
+  - tabpanel "Compact":
+    - button "페이스북으로 시작"
+    - button "Google로 시작"
+    - button "Apple로 시작"
+  - separator
+  - code: <fff-flex direction="column" gap="2"> <fff-social-auth-button provider="facebook"></fff-social-auth-button> <fff-social-auth-button provider="google"></fff-social-auth-button> <fff-social-auth-button provider="apple"></fff-social-auth-button> </fff-flex> <fff-button-group> <fff-social-auth-button provider="facebook" compact></fff-social-auth-button> <fff-social-auth-button provider="google" compact></fff-social-auth-button> <fff-social-auth-button provider="apple" compact></fff-social-auth-button> </fff-button-group>
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: provider 'facebook' 'google' 'apple' compact boolean
+  - table "Material 3, Material 2, Flutter의 Chip 명칭 비교":
+    - rowgroup:
+      - row "Material 3 Material 2 Flutter 정리":
+        - columnheader "Material 3"
+        - columnheader "Material 2"
+        - columnheader "Flutter"
+        - columnheader "정리"
+    - rowgroup:
+      - row "Assist chip Action chip M2의 Action chip은 toggle이 아님.":
+        - rowheader "Assist chip"
+        - cell "Action chip"
+        - cell "M2의 Action chip은 toggle이 아님."
+      - row "Filter chip Choice chip M3에서도 Flutter는 single-select filter chip을 ChoiceChip으로 구현한다.":
+        - rowheader "Filter chip"
+        - cell "Choice chip"
+        - cell "M3에서도 Flutter는 single-select filter chip을 ChoiceChip으로 구현한다."
+      - row "Filter chip M2에서는 checkbox 대안, M3/Flutter에서는 다중 선택 filter chip에 대응한다.":
+        - cell "Filter chip"
+        - cell "M2에서는 checkbox 대안, M3/Flutter에서는 다중 선택 filter chip에 대응한다."
+      - row "Input chip Input chip 삭제 가능. 필요하면 선택 또는 press 동작도 가질 수 있다.":
+        - rowheader "Input chip"
+        - cell "Input chip"
+        - cell "삭제 가능. 필요하면 선택 또는 press 동작도 가질 수 있다."
+      - row "Suggestion chip Action chip에 가까움 Action chip Flutter M3에서 ActionChip은 Assist/Suggestion chip으로 사용.":
+        - rowheader "Suggestion chip"
+        - cell "Action chip에 가까움"
+        - cell "Action chip"
+        - cell "Flutter M3에서 ActionChip은 Assist/Suggestion chip으로 사용."
+      - row "- Chip Chip / RawChip RawChip은 Flutter의 위젯.":
+        - rowheader "-"
+        - cell "Chip"
+        - cell "Chip / RawChip"
+        - cell "RawChip은 Flutter의 위젯."
+  - heading "Related" [level=2]
+  - link "# Icon Button":
+    - /url: icon-button.html
+  - link "# Toggle Button":
+    - /url: toggle-button.html
+  - link "# Link":
+    - /url: link.html
+  - heading "References" [level=2]
+  - link "Android - HorizontalScrollView":
+    - /url: https://developer.android.com/reference/android/widget/HorizontalScrollView
+  - link "Android - ChipGroup":
+    - /url: https://developer.android.com/reference/com/google/android/material/chip/ChipGroup
+  - link "Material Design 3 - Segmented Buttons":
+    - /url: https://m3.material.io/components/segmented-buttons/overview
+  - link "Apple HIG - Segmented Controls":
+    - /url: https://developer.apple.com/design/human-interface-guidelines/segmented-controls
+  - link "WAI-ARIA APG - Listbox Pattern":
+    - /url: https://www.w3.org/WAI/ARIA/apg/patterns/listbox/
+  - navigation "문서 이동":
+    - link "Content Section 이전 문서":
+      - /url: content-section.html
+      - heading "Content Section" [level=3]
+    - link "Icon Button 다음 문서":
+      - /url: icon-button.html
+      - heading "Icon Button" [level=3]

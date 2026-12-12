@@ -1,0 +1,294 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components" [expanded]
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - heading "Visual Information" [level=5]
+  - list "Visual Information":
+    - listitem:
+      - link "Avatar":
+        - /url: avatar.html
+    - listitem:
+      - link "Dot":
+        - /url: dot.html
+    - listitem:
+      - link "Text":
+        - /url: text.html
+    - listitem:
+      - link "Tag":
+        - /url: tag.html
+    - listitem:
+      - link "Image":
+        - /url: image.html
+  - heading "Structures" [level=5]
+  - list "Structures":
+    - listitem:
+      - link "Surface":
+        - /url: surface.html
+    - listitem:
+      - link "Separator":
+        - /url: separator.html
+    - listitem:
+      - link "List Item":
+        - /url: list-item.html
+    - listitem:
+      - link "Table":
+        - /url: table.html
+    - listitem:
+      - link "Content Section":
+        - /url: content-section.html
+  - heading "Actions" [level=5]
+  - list "Actions":
+    - listitem:
+      - link "Button":
+        - /url: button.html
+    - listitem:
+      - link "Icon Button":
+        - /url: icon-button.html
+    - listitem:
+      - link "Toggle Button":
+        - /url: toggle-button.html
+    - listitem:
+      - link "Menu Item":
+        - /url: menu-item.html
+    - listitem:
+      - link "Link":
+        - /url: link.html
+  - heading "Navigation" [level=5]
+  - list "Navigation":
+    - listitem:
+      - link "Tab List":
+        - /url: tab-list.html
+    - listitem:
+      - link "Top Bar":
+        - /url: top-bar.html
+    - listitem:
+      - link "Bottom Bar":
+        - /url: bottom-bar.html
+    - listitem:
+      - link "Breadcrumb":
+        - /url: breadcrumb.html
+    - listitem:
+      - link "Step":
+        - /url: step.html
+  - heading "Forms" [level=5]
+  - list "Forms":
+    - listitem:
+      - link "Form":
+        - /url: form.html
+    - listitem:
+      - link "Checkbox":
+        - /url: checkbox.html
+    - listitem:
+      - link "Radio":
+        - /url: radio.html
+    - listitem:
+      - link "Switch":
+        - /url: switch.html
+    - listitem:
+      - link "Slider":
+        - /url: slider.html
+    - listitem:
+      - link "Input":
+        - /url: input.html
+    - listitem:
+      - link "Textarea":
+        - /url: textarea.html
+    - listitem:
+      - link "File Uploader":
+        - /url: file-uploader.html
+  - heading "Overlays" [level=5]
+  - list "Overlays":
+    - listitem:
+      - link "Tooltip":
+        - /url: tooltip.html
+    - listitem:
+      - link "Popover":
+        - /url: popover.html
+    - listitem:
+      - link "Select":
+        - /url: select.html
+    - listitem:
+      - link "Sheet":
+        - /url: sheet.html
+    - listitem:
+      - link "Dialog":
+        - /url: dialog.html
+    - listitem:
+      - link "Toast":
+        - /url: toast.html
+  - heading "Feedback" [level=5]
+  - list "Feedback":
+    - listitem:
+      - link "Notice":
+        - /url: notice.html
+    - listitem:
+      - link "Loading":
+        - /url: loading.html
+    - listitem:
+      - link "Result":
+        - /url: result.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "List Item" [level=1]
+  - paragraph: 목록의 한 행을 이루는 표현 전용 골격입니다. 앞쪽 아바타·아이콘, 가운데 제목·설명, 뒤쪽 액션 자리를 행마다 같은 위치에 고정하므로, 사용자는 반복되는 행을 같은 리듬으로 훑으며 항목 사이의 차이에만 눈을 둘 수 있습니다.
+  - tablist:
+    - tab "Size" [selected]
+    - tab "Leading / Trailing"
+    - tab "Multiline"
+  - tabpanel "Size":
+    - list:
+      - listitem: Small
+      - listitem: Medium Youtube Subscriber
+      - listitem: Large Youtube Subscriber
+    - separator
+    - code: "<fff-list-item-group> <fff-list-item label=\"Small\" .avatar=${{ src: '...', shape: 'circle' }} ></fff-list-item> <fff-list-item size=\"medium\" label=\"Medium\" description=\"Youtube Subscriber\" .avatar=${{ src: '...', shape: 'circle' }} ></fff-list-item> <fff-list-item size=\"large\" label=\"Large\" description=\"Youtube Subscriber\" .avatar=${{ src: '...', shape: 'circle' }} ></fff-list-item> </fff-list-item-group>"
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - tabpanel "Leading / Trailing":
+    - list:
+      - listitem: 아이콘
+      - listitem: 아바타
+    - list:
+      - listitem:
+        - text: 이메일 주소 soojubm@gmail.com
+        - button "변경"
+      - listitem: 알림 신규
+    - separator
+    - code: "<fff-list-item-group> <fff-list-item icon=\"person\" label=\"아이콘\"></fff-list-item> <fff-list-item .avatar=${{ src: '...', shape: 'circle' }} label=\"아바타\" ></fff-list-item> </fff-list-item-group> <fff-list-item-group> <fff-list-item size=\"medium\" icon=\"letter\" label=\"이메일 주소\" description=\"soojubm@gmail.com\" > <fff-button slot=\"trailing\">변경</fff-button> </fff-list-item> <fff-list-item icon=\"bell\" label=\"알림\"> <fff-accent-tag slot=\"trailing\">신규</fff-accent-tag> </fff-list-item> </fff-list-item-group>"
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - tabpanel "Multiline":
+    - list:
+      - listitem: small 행의 라벨이 영역보다 길어져서 두 줄 이상으로 넘어가는 경우 신규
+      - listitem:
+        - text: medium 행의 라벨이 영역보다 길어져서 두 줄로 넘어가는 경우 설명도 영역을 넘치면 줄바꿈되어 행의 높이가 내용만큼 늘어납니다.
+        - button "변경"
+      - listitem: large 행의 긴 라벨이 두 줄로 넘어가는 경우 설명이 길어 여러 줄이 되면 leading과 trailing은 content 높이의 가운데에 정렬됩니다.
+    - note: 여러 줄일 때의 line-height와 정렬 line-height는 한 줄 행 높이에 맞춘 값이라 여러 줄에서 줄 간격을 다시 정해야 합니다. 정렬은 leading·trailing이 content 가운데에 서는 지금 방식과 첫 줄에 맞추는 방식 중 기준을 정해야 합니다. 줄바꿈 대신 말줄임표로 자르고 전체 문구를 툴팁으로 보여 주는 방식도 후보입니다.
+    - separator
+    - code: "<fff-list-item-group> <fff-list-item icon=\"bell\" label=\"small 행의 라벨이 영역보다 길어져서 두 줄 이상으로 넘어가는 경우\" > <fff-tag slot=\"trailing\">신규</fff-tag> </fff-list-item> <fff-list-item size=\"medium\" label=\"medium 행의 라벨이 영역보다 길어져서 두 줄로 넘어가는 경우\" description=\"설명도 영역을 넘치면 줄바꿈되어 행의 높이가 내용만큼 늘어납니다.\" .avatar=${{ src: '...', shape: 'circle' }} > <fff-button slot=\"trailing\">변경</fff-button> </fff-list-item> <fff-list-item size=\"large\" label=\"large 행의 긴 라벨이 두 줄로 넘어가는 경우\" description=\"설명이 길어 여러 줄이 되면 leading과 trailing은 content 높이의 가운데에 정렬됩니다.\" .avatar=${{ src: '...', shape: 'circle' }} ></fff-list-item> </fff-list-item-group>"
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - text: "size 'small' 'medium' 'large' label? string description? string icon? IconName emoji? string avatar? ListItemAvatar slot: description? HTMLElement fff-search-result-item slot: trailing? HTMLElement fff-list-item-group gap '0' '2' '3'"
+  - button "...펼쳐서 더보기"
+  - group "토큰":
+    - paragraph: list-item-min-height
+    - paragraph: /size-\d+/
+    - paragraph: list-item-gap
+    - paragraph: space-2
+    - paragraph: list-item-label-leading
+    - paragraph: /calc\(font-line-height-\d+ - font-size-\d+\)/
+    - paragraph: list-item-description-leading
+    - paragraph: /calc\(font-line-height-\d+ - font-size-\d+\)/
+  - heading "Structural" [level=3]
+  - text: 반복되는 행의 구조를 하나로 고정합니다. 상호작용 없이 레이아웃만 맡는 표현 전용 행입니다.
+  - heading "Groupable" [level=3]
+  - text: 같은 성격의 행이 여럿일 때 하나의 목록으로 묶어 씁니다.
+  - heading "menu-item과의 차이" [level=3]
+  - text: list-item은 행의 골격만 그립니다. menu-item 계열은 이 골격을 바탕으로, 눌러서 명령을 실행하는 행입니다.
+  - list:
+    - listitem:
+      - img
+      - text: 그룹에는 같은 role 계열의 행만 둔다.
+      - code: fff-menu-item-group
+      - text: 안에서는 방향키로 행 사이를 옮기는데, 다른 계열의 행이 섞이면 그 행만 방향키에서 빠져 Tab으로만 닿아 키보드 동선이 둘로 갈린다
+  - text: List Item role="list" 각 행이 다른 곳으로 이동하는 목록 Menu Item role="menu" 눌러서 명령을 실행하는 목록
+  - heading "시각보정이 필요해요" [level=3]
+  - text: label과 description이 함께 있으면 글자가 앞의 아이콘보다 아래로 치우쳐 보입니다. 글자만 위로 조금 올려 아이콘과 가운데를 맞추고, 행의 크기는 그대로 둡니다. Do 글자만 위로 1.5px 올려 아이콘과 가운데를 맞춘다 Don't 보정 전에는 글자 묶음이 아이콘보다 아래로 치우쳐 보인다
+  - heading "UserItem" [level=2]
+  - text: 사용자 한 명을 나타내는 행입니다.
+  - list:
+    - listitem: 수줍이 UI Designer
+    - listitem:
+      - text: 수줍이 바보
+      - button "팔로우"
+    - listitem: 알 수 없는 사용자 아바타 이미지가 없을 때 테스트용 태그
+  - separator
+  - code: "<fff-list-item-group> <fff-user-item size=\"medium\" label=\"수줍이\" description=\"UI Designer\" .avatar=${{ src: '...' }} ></fff-user-item> <fff-user-item size=\"medium\" label=\"수줍이\" description=\"바보\" .avatar=${{ src: '...' }} > <fff-follow-button slot=\"trailing\"></fff-follow-button> </fff-user-item> <fff-user-item size=\"medium\" label=\"알 수 없는 사용자\" description=\"아바타 이미지가 없을 때\" .avatar=${{ variant: 'secondary' }} icon=\"person\" > <fff-tag slot=\"trailing\">테스트용 태그</fff-tag> </fff-user-item> </fff-list-item-group>"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: size 'small' 'medium' 'large' label? string description? string icon? IconName avatar? Omit<ListItemAvatar, 'shape'>
+  - button "...펼쳐서 더보기"
+  - heading "SettingItem" [level=2]
+  - text: 설정 항목 하나를 나타내는 행입니다. 행 자체는 누를 수 없고, 함께 놓인 스위치나 버튼이 조작을 받습니다.
+  - list:
+    - listitem:
+      - text: 철저한 코드 리뷰 추가 발견 사항을 계속 찾도록 합니다.
+      - switch [checked]
+    - listitem:
+      - text: 다크 모드 어두운 배경 테마를 사용합니다.
+      - switch
+  - separator
+  - code: <fff-list-item-group> <fff-setting-item icon="code" label="철저한 코드 리뷰" description="추가 발견 사항을 계속 찾도록 합니다." > <fff-switch slot="action" checked></fff-switch> </fff-setting-item> <fff-setting-item icon="moon" label="다크 모드" description="어두운 배경 테마를 사용합니다." > <fff-switch slot="action"></fff-switch> </fff-setting-item> </fff-list-item-group>
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: label? string description? string icon? IconName avatar? Pick<ListItemAvatar, 'variant'> disabled boolean
+  - button "...펼쳐서 더보기"
+  - heading "CastList" [level=2]
+  - text: 작품에 참여한 인물을 나타내는 행입니다. 행 전체가 인물 상세로 가는 링크이고, 명령이 아닌 탐색이라 메뉴가 아닌 목록으로 다룹니다.
+  - list:
+    - listitem:
+      - link "스튜어트 로젠버그 감독":
+        - /url: "#"
+    - listitem:
+      - link "폴 뉴먼 주연":
+        - /url: "#"
+  - separator
+  - code: "<fff-cast-list .casts=${[ { name: '스튜어트 로젠버그', credit: '감독', href: '#', imageSrc: '...', }, { name: '폴 뉴먼', credit: '주연', href: '#', imageSrc: '...' }, ]}></fff-cast-list>"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: casts CastMember[]
+  - heading "OrderProductItem" [level=2]
+  - text: 주문할 상품 하나를 나타내는 행입니다. 장바구니·주문서·주문완료가 같은 행을 써서, 사용자는 단계가 바뀌어도 같은 상품을 알아볼 수 있습니다.
+  - list:
+    - listitem: /뉴닉이 풀어 쓴 경제상식사전 평생 소장 ₩ \d+,\d+/
+    - listitem: 가격을 따로 두는 경우 평생 소장
+  - separator
+  - code: /<fff-list-item-group> <fff-order-product-item image-src="\.\.\." name="뉴닉이 풀어 쓴 경제상식사전" option="평생 소장" price="₩ \d+,\d+" ><\/fff-order-product-item> <fff-order-product-item image-src="\.\.\." name="가격을 따로 두는 경우" option="평생 소장" ><\/fff-order-product-item> <\/fff-list-item-group>/
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: name? string option? string price? string image-src? string
+  - heading "Related" [level=2]
+  - link "# Avatar":
+    - /url: avatar.html
+  - link "# Menu Item":
+    - /url: menu-item.html
+  - heading "References" [level=2]
+  - link "SwiftUI - List":
+    - /url: https://developer.apple.com/documentation/SwiftUI/List
+  - link "Apple HIG - Lists and Tables":
+    - /url: https://developer.apple.com/design/human-interface-guidelines/lists-and-tables
+  - link "Material Design 3 - Lists":
+    - /url: https://m3.material.io/components/lists/overview
+  - link "React Native Elements - ListItem":
+    - /url: https://reactnativeelements.com/docs/components/listitem
+  - link "Flutter - ListTile":
+    - /url: https://api.flutter.dev/flutter/material/ListTile-class.html
+  - navigation "문서 이동":
+    - link "Separator 이전 문서":
+      - /url: separator.html
+      - heading "Separator" [level=3]
+    - link "Table 다음 문서":
+      - /url: table.html
+      - heading "Table" [level=3]

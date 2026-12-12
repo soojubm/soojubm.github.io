@@ -1,0 +1,253 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components" [expanded]
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - heading "Visual Information" [level=5]
+  - list "Visual Information":
+    - listitem:
+      - link "Avatar":
+        - /url: avatar.html
+    - listitem:
+      - link "Dot":
+        - /url: dot.html
+    - listitem:
+      - link "Text":
+        - /url: text.html
+    - listitem:
+      - link "Tag":
+        - /url: tag.html
+    - listitem:
+      - link "Image":
+        - /url: image.html
+  - heading "Structures" [level=5]
+  - list "Structures":
+    - listitem:
+      - link "Surface":
+        - /url: surface.html
+    - listitem:
+      - link "Separator":
+        - /url: separator.html
+    - listitem:
+      - link "List Item":
+        - /url: list-item.html
+    - listitem:
+      - link "Table":
+        - /url: table.html
+    - listitem:
+      - link "Content Section":
+        - /url: content-section.html
+  - heading "Actions" [level=5]
+  - list "Actions":
+    - listitem:
+      - link "Button":
+        - /url: button.html
+    - listitem:
+      - link "Icon Button":
+        - /url: icon-button.html
+    - listitem:
+      - link "Toggle Button":
+        - /url: toggle-button.html
+    - listitem:
+      - link "Menu Item":
+        - /url: menu-item.html
+    - listitem:
+      - link "Link":
+        - /url: link.html
+  - heading "Navigation" [level=5]
+  - list "Navigation":
+    - listitem:
+      - link "Tab List":
+        - /url: tab-list.html
+    - listitem:
+      - link "Top Bar":
+        - /url: top-bar.html
+    - listitem:
+      - link "Bottom Bar":
+        - /url: bottom-bar.html
+    - listitem:
+      - link "Breadcrumb":
+        - /url: breadcrumb.html
+    - listitem:
+      - link "Step":
+        - /url: step.html
+  - heading "Forms" [level=5]
+  - list "Forms":
+    - listitem:
+      - link "Form":
+        - /url: form.html
+    - listitem:
+      - link "Checkbox":
+        - /url: checkbox.html
+    - listitem:
+      - link "Radio":
+        - /url: radio.html
+    - listitem:
+      - link "Switch":
+        - /url: switch.html
+    - listitem:
+      - link "Slider":
+        - /url: slider.html
+    - listitem:
+      - link "Input":
+        - /url: input.html
+    - listitem:
+      - link "Textarea":
+        - /url: textarea.html
+    - listitem:
+      - link "File Uploader":
+        - /url: file-uploader.html
+  - heading "Overlays" [level=5]
+  - list "Overlays":
+    - listitem:
+      - link "Tooltip":
+        - /url: tooltip.html
+    - listitem:
+      - link "Popover":
+        - /url: popover.html
+    - listitem:
+      - link "Select":
+        - /url: select.html
+    - listitem:
+      - link "Sheet":
+        - /url: sheet.html
+    - listitem:
+      - link "Dialog":
+        - /url: dialog.html
+    - listitem:
+      - link "Toast":
+        - /url: toast.html
+  - heading "Feedback" [level=5]
+  - list "Feedback":
+    - listitem:
+      - link "Notice":
+        - /url: notice.html
+    - listitem:
+      - link "Loading":
+        - /url: loading.html
+    - listitem:
+      - link "Result":
+        - /url: result.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "Table" [level=1]
+  - paragraph: 표와 관련된 컴포넌트 및 패턴들.
+  - text: Products
+  - button "가져오기"
+  - button "추가하기"
+  - group:
+    - button "All" [pressed]
+    - button "Draft"
+    - button "Scheduled"
+  - group:
+    - button "All" [pressed]
+    - button "Published"
+    - button "Archived"
+  - searchbox "검색꾸"
+  - button "검색어 지우기"
+  - checkbox /\d+ selected/
+  - paragraph: /\d+ selected/
+  - table "히라가나 오십음도":
+    - rowgroup:
+      - row "Name Title Link Status Progress Age":
+        - columnheader
+        - columnheader "Name"
+        - columnheader "Title"
+        - columnheader "Link"
+        - columnheader "Status"
+        - columnheader "Progress"
+        - columnheader "Age"
+        - columnheader
+    - rowgroup:
+      - row /Gabriel Male 타이틀 External link 제품 진행 중 \d+ 액션 더보기/:
+        - cell:
+          - checkbox
+          - paragraph
+        - rowheader "Gabriel"
+        - cell "Male 타이틀"
+        - cell "External link":
+          - link "External link":
+            - /url: ""
+        - cell "제품"
+        - cell "진행 중"
+        - cell /\d+/
+        - cell "액션 더보기":
+          - button "액션"
+          - button "더보기"
+      - row "Ella Female You can't compress the program without quantifying the open-source SSD pixel! External link 디자인 완료 8 액션 더보기":
+        - cell:
+          - checkbox [checked]
+          - paragraph
+        - rowheader "Ella"
+        - cell "Female You can't compress the program without quantifying the open-source SSD pixel!"
+        - cell "External link":
+          - link "External link":
+            - /url: ""
+        - cell "디자인"
+        - cell "완료"
+        - cell "8"
+        - cell "액션 더보기":
+          - button "액션"
+          - button "더보기"
+  - navigation "페이지 이동":
+    - button "이전"
+    - button "1 페이지로 이동"
+    - button "6 페이지로 이동"
+    - button "7 페이지로 이동"
+    - button "8 페이지로 이동"
+    - button /\d+ 페이지로 이동/
+    - button "다음"
+  - separator
+  - code: "/<header style=\" display: flex; align-items: center; justify-content: space-between; padding: var\\(--space-4\\) 0; \" > <fff-text size=\"\\d+\">Products<\\/fff-text> <fff-button-group> <fff-button icon=\"cloud-down\">가져오기<\\/fff-button> <fff-button variant=\"primary\">추가하기<\\/fff-button> <\\/fff-button-group> <\\/header> <fff-button-group> <fff-toggle-button-group \\.options=\\$\\{\\[ \\{ label: 'All', value: 'all' \\}, \\{ label: 'Draft', value: 'draft' \\}, \\{ label: 'Scheduled', value: 'scheduled' \\}, \\]\\} value=\"all\" ><\\/fff-toggle-button-group> <fff-toggle-button-group \\.options=\\$\\{\\[ \\{ label: 'All', value: 'all' \\}, \\{ label: 'Published', value: 'published' \\}, \\{ label: 'Archived', value: 'archived' \\}, \\]\\} value=\"all\" ><\\/fff-toggle-button-group> <\\/fff-button-group> <fff-flex align-items=\"center\" gap=\"4\" style=\"margin: var\\(--space-3\\) 0\"> <fff-searchfield size=\"small\" hidden-label placeholder=\"검색꾸\" value=\"유저\" ><\\/fff-searchfield> <fff-checkbox name=\"test1\">\\d+ selected<\\/fff-checkbox> <\\/fff-flex> <fff-table id=\"product-table\" caption=\"히라가나 오십음도\" height=\"320px\" \\.columns=\\$\\{\\[ \\{ label: '', width: 'var\\(--table-checkbox-column-width\\)' \\}, \\{ label: 'Name', width: '80px', sortable: true \\}, \\{ label: 'Title', width: '280px' \\}, \\{ label: 'Link', width: '130px' \\}, \\{ label: 'Status', width: '80px' \\}, \\{ label: 'Progress', width: '100px' \\}, \\{ label: 'Age', width: '80px', textAlign: 'right' \\}, \\{ label: '', width: '140px', textAlign: 'right' \\}, \\]\\} \\.rows=\\$\\{html`<tr> <td><fff-checkbox><\\/fff-checkbox><\\/td> <th scope=\"row\"> <fff-flex align-items=\"center\" gap=\"2\"> <fff-avatar variant=\"secondary\" size=\"\\d+\"><\\/fff-avatar> Gabriel <\\/fff-flex> <\\/th> <td> <fff-flex align-items=\"center\" gap=\"2\"> <fff-tag>Male<\\/fff-tag> <fff-text>타이틀<\\/fff-text> <\\/fff-flex> <\\/td> <td><fff-link external>External link<\\/fff-link><\\/td> <td> <fff-category-tag tone=\"pink\"> 제품 <\\/fff-category-tag> <\\/td> <td><fff-progress-dot variant=\"in-progress\">진행 중<\\/fff-progress-dot><\\/td> <td class=\"cell-align-right\">\\d+<\\/td> <td> <fff-flex justify-content=\"flex-end\" gap=\"2\"> <fff-button>액션<\\/fff-button> <fff-more-button><\\/fff-more-button> <\\/fff-flex> <\\/td> <\\/tr> <tr> <td><fff-checkbox checked><\\/fff-checkbox><\\/td> <th scope=\"row\"> <fff-flex align-items=\"center\" gap=\"2\"> <fff-avatar variant=\"secondary\" size=\"\\d+\"><\\/fff-avatar> Ella <\\/fff-flex> <\\/th> <td> <fff-flex align-items=\"center\" gap=\"2\"> <fff-tag>Female<\\/fff-tag> <fff-text class=\"table-cell-ellipsis\"> You can't compress the program without quantifying the open-source SSD pixel! <\\/fff-text> <\\/fff-flex> <\\/td> <td><fff-link external>External link<\\/fff-link><\\/td> <td> <fff-category-tag tone=\"orange\">디자인<\\/fff-category-tag> <\\/td> <td><fff-progress-dot variant=\"done\">완료<\\/fff-progress-dot><\\/td> <td class=\"cell-align-right\">8<\\/td> <td> <fff-flex justify-content=\"flex-end\" gap=\"2\"> <fff-button>액션<\\/fff-button> <fff-more-button><\\/fff-more-button> <\\/fff-flex> <\\/td> <\\/tr>`\\} ><\\/fff-table> <fff-pagination current-page=\"7\" page-count=\"\\d+\"><\\/fff-pagination>/"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - text: caption? string rows unknown columns TableColumn[] height? string
+  - group "토큰":
+    - paragraph: table-width
+    - paragraph: /\d+%/
+    - paragraph: table-checkbox-column-width
+    - paragraph: /size-\d+/
+    - paragraph: table-cell-padding
+    - paragraph: space-2 0
+    - paragraph: table-cell-padding-inline
+    - paragraph: space-2
+    - paragraph: table-row-border
+    - paragraph: border
+    - paragraph: table-cell-background-color
+    - paragraph: background-base-color
+  - heading "Structural" [level=3]
+  - text: 행과 열의 격자로 데이터의 구조를 잡아 값을 비교하고 탐색하기 쉽게 만듭니다.
+  - list:
+    - listitem:
+      - img
+      - text: aria-rowindex는 표의 일부 행만 그릴 때 씁니다. 화면 낭독기는 그려진 행만 세므로, 사용자가 전체에서 몇 번째 행을 듣고 있는지 aria-rowindex로 알려 줍니다.
+  - heading "첫 페이지와 마지막 페이지 번호를 그대로 보여 준다" [level=3]
+  - text: 마지막 페이지 번호만 봐도 사용자가 전체 콘텐츠 분량을 가늠할 수 있어 더블 화살표 아이콘은 쓰지 않습니다. Do 첫 페이지와 마지막 페이지 번호를 보여 줘서 바로 이동하고 분량도 가늠하게 한다 Don't 더블 화살표는 이동하는 곳이 어디인지, 전체가 얼마나 되는지 알려 주지 않는다
+  - heading "Related" [level=2]
+  - link "# List Item":
+    - /url: list-item.html
+  - link "# Surface":
+    - /url: surface.html
+  - navigation "문서 이동":
+    - link "List Item 이전 문서":
+      - /url: list-item.html
+      - heading "List Item" [level=3]
+    - link "Content Section 다음 문서":
+      - /url: content-section.html
+      - heading "Content Section" [level=3]

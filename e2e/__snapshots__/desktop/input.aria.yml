@@ -1,0 +1,296 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components" [expanded]
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - heading "Visual Information" [level=5]
+  - list "Visual Information":
+    - listitem:
+      - link "Avatar":
+        - /url: avatar.html
+    - listitem:
+      - link "Dot":
+        - /url: dot.html
+    - listitem:
+      - link "Text":
+        - /url: text.html
+    - listitem:
+      - link "Tag":
+        - /url: tag.html
+    - listitem:
+      - link "Image":
+        - /url: image.html
+  - heading "Structures" [level=5]
+  - list "Structures":
+    - listitem:
+      - link "Surface":
+        - /url: surface.html
+    - listitem:
+      - link "Separator":
+        - /url: separator.html
+    - listitem:
+      - link "List Item":
+        - /url: list-item.html
+    - listitem:
+      - link "Table":
+        - /url: table.html
+    - listitem:
+      - link "Content Section":
+        - /url: content-section.html
+  - heading "Actions" [level=5]
+  - list "Actions":
+    - listitem:
+      - link "Button":
+        - /url: button.html
+    - listitem:
+      - link "Icon Button":
+        - /url: icon-button.html
+    - listitem:
+      - link "Toggle Button":
+        - /url: toggle-button.html
+    - listitem:
+      - link "Menu Item":
+        - /url: menu-item.html
+    - listitem:
+      - link "Link":
+        - /url: link.html
+  - heading "Navigation" [level=5]
+  - list "Navigation":
+    - listitem:
+      - link "Tab List":
+        - /url: tab-list.html
+    - listitem:
+      - link "Top Bar":
+        - /url: top-bar.html
+    - listitem:
+      - link "Bottom Bar":
+        - /url: bottom-bar.html
+    - listitem:
+      - link "Breadcrumb":
+        - /url: breadcrumb.html
+    - listitem:
+      - link "Step":
+        - /url: step.html
+  - heading "Forms" [level=5]
+  - list "Forms":
+    - listitem:
+      - link "Form":
+        - /url: form.html
+    - listitem:
+      - link "Checkbox":
+        - /url: checkbox.html
+    - listitem:
+      - link "Radio":
+        - /url: radio.html
+    - listitem:
+      - link "Switch":
+        - /url: switch.html
+    - listitem:
+      - link "Slider":
+        - /url: slider.html
+    - listitem:
+      - link "Input":
+        - /url: input.html
+    - listitem:
+      - link "Textarea":
+        - /url: textarea.html
+    - listitem:
+      - link "File Uploader":
+        - /url: file-uploader.html
+  - heading "Overlays" [level=5]
+  - list "Overlays":
+    - listitem:
+      - link "Tooltip":
+        - /url: tooltip.html
+    - listitem:
+      - link "Popover":
+        - /url: popover.html
+    - listitem:
+      - link "Select":
+        - /url: select.html
+    - listitem:
+      - link "Sheet":
+        - /url: sheet.html
+    - listitem:
+      - link "Dialog":
+        - /url: dialog.html
+    - listitem:
+      - link "Toast":
+        - /url: toast.html
+  - heading "Feedback" [level=5]
+  - list "Feedback":
+    - listitem:
+      - link "Notice":
+        - /url: notice.html
+    - listitem:
+      - link "Loading":
+        - /url: loading.html
+    - listitem:
+      - link "Result":
+        - /url: result.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "Input" [level=1]
+  - paragraph: 한 줄의 자유 형식 값을 받는 입력 필드입니다. 사용자는 무엇을 입력해야 하는지 알고, 잘못된 부분을 그 자리에서 고칠 수 있습니다.
+  - tablist:
+    - tab "Size" [selected]
+    - tab "With Label"
+    - tab "With Icon"
+    - tab "State"
+  - tabpanel "Size":
+    - textbox "Default"
+    - textbox "Small"
+    - separator
+    - code: <fff-textfield placeholder="Default"></fff-textfield> <fff-textfield size="small" placeholder="Small"></fff-textfield>
+    - button "복사"
+  - tabpanel "With Label":
+    - textbox "이메일"
+    - textbox "이메일"
+    - paragraph: 가입 후에는 변경할 수 없어요.
+    - text: 배송 메시지 선택입력
+    - textbox "배송 메시지 선택입력"
+    - separator
+    - code: <fff-textfield label="이메일" placeholder="name@example.com"></fff-textfield> <fff-textfield label="이메일" description="가입 후에는 변경할 수 없어요." placeholder="name@example.com" ></fff-textfield> <fff-textfield label="배송 메시지" placeholder="직접 입력" optional></fff-textfield>
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - tabpanel "With Icon":
+    - textbox "name@example.com"
+    - textbox
+    - separator
+    - code: <fff-textfield placeholder="name@example.com"> <fff-icon slot="leading" name="letter"></fff-icon> </fff-textfield> <fff-textfield type="date" placeholder="YYYY. MM. DD."> <fff-icon slot="trailing" name="calendar"></fff-icon> </fff-textfield>
+    - button "복사"
+  - tabpanel "State":
+    - textbox "Placeholder"
+    - textbox "Disabled" [disabled]
+    - textbox "Placeholder..."
+    - paragraph: 이미 등록된 이메일입니다.
+    - separator
+    - code: <fff-textfield placeholder="Placeholder"></fff-textfield> <fff-textfield placeholder="Disabled" disabled></fff-textfield> <fff-textfield value="Invalid" placeholder="Placeholder..." aria-invalid="true" validation-text="이미 등록된 이메일입니다." ></fff-textfield>
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - text: "value? string name? string placeholder? string label? string description? string validation-text? string size 'small' 'medium' optional boolean hidden-label boolean disabled boolean required boolean minlength? number maxlength? number pattern? string validator? FieldValidator aria-invalid? 'true' 'false' 'grammar' 'spelling' type 'text' 'search' 'tel' 'url' 'email' 'password' 'number' 'date' 'time' 'datetime-local' 'month' 'week' 'color' 'hidden' @input CustomEvent detail: value @validation-change CustomEvent detail: valid"
+  - button "...펼쳐서 더보기"
+  - group "토큰":
+    - paragraph: input-height
+    - paragraph: /size-\d+/
+    - paragraph: input-padding-block
+    - paragraph: space-3
+    - paragraph: input-padding-inline
+    - paragraph: space-3
+    - paragraph: input-border
+    - paragraph: border-transparent
+    - paragraph: input-border-radius
+    - paragraph: border-radius
+    - paragraph: input-background-color
+    - paragraph: background-subtle-color
+    - paragraph: input-focus-outline
+    - paragraph: interaction-focus-outline
+  - heading "Interactive - input" [level=3]
+  - text: 제한된 선택지가 아니라 자유 형식 값을 받고, 규칙을 어긴 입력값에는 오류를 표시합니다. 오류 메시지는 해당 필드와 연결합니다. 불필요한 입력은 사용자 여정을 가로막으므로 모든 필드를 필수로 두고, 분명한 이점이 있을 때만 "선택 입력"을 표시한 선택 필드를 둡니다.
+  - heading "DatePicker" [level=2]
+  - text: 날짜를 직접 입력하거나 달력에서 고릅니다. 요일이나 앞뒤 일정을 보며 정해야 하는 날짜에 사용하고, 생년월일처럼 이미 외우고 있는 날짜는 직접 입력받습니다. 날짜
+  - textbox "날짜"
+  - button "달력 열기"
+  - separator
+  - code: <fff-date-picker name="date" label="날짜"></fff-date-picker>
+  - button "복사"
+  - separator
+  - text: "value? string name? string label? string description? string placeholder string disabled boolean @input CustomEvent detail: value @change CustomEvent detail: value"
+  - button "...펼쳐서 더보기"
+  - heading "Validation Text" [level=2]
+  - text: 입력을 돕는 설명과 오류의 이유를 입력 필드 아래에 전달합니다. 테두리 색만으로는 무엇을 고칠지 알 수 없으므로, 검증 텍스트는 스크린리더도 필드와 함께 읽습니다. 다른 시스템에서는 각각 helper text, error message(MUI는 error prop과 helperText)로 부릅니다.
+  - tablist:
+    - tab "Description" [selected]
+    - tab "Error"
+  - tabpanel "Description":
+    - textbox "닉네임"
+    - paragraph: 2자 이상 입력하세요.
+  - tabpanel "Error":
+    - paragraph: 올바른 이메일 형식으로 입력하세요.
+  - separator
+  - code: <fff-textfield label="닉네임" required minlength="2" description="2자 이상 입력하세요." ></fff-textfield> <fff-textfield-validation>올바른 이메일 형식으로 입력하세요.</fff-textfield-validation>
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - heading "QuantityField" [level=2]
+  - text: 범위가 정해진 수량을 입력받습니다. 직접 입력하지 않고도 한 단계씩 값을 바꿀 수 있습니다. 수량
+  - spinbutton "수량"
+  - button "감소"
+  - button "증가"
+  - paragraph: /1개 이상 \d+개 이하로 입력하세요\./
+  - text: 비활성
+  - spinbutton "비활성" [disabled]
+  - button "감소" [disabled]
+  - button "증가" [disabled]
+  - separator
+  - code: /<fff-quantity-field label="수량" name="quantity" value="2" min="1" max="\d+" step="1" description="1개 이상 \d+개 이하로 입력하세요\." ><\/fff-quantity-field> <fff-quantity-field label="비활성" value="\d+" disabled><\/fff-quantity-field>/
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: "value? string name? string placeholder? string label? string description? string validation-text? string size 'small' 'medium' optional boolean hidden-label boolean disabled boolean required boolean minlength? number maxlength? number pattern? string validator? FieldValidator aria-invalid? 'true' 'false' 'grammar' 'spelling' min? number max? number step number @input CustomEvent detail: value @change CustomEvent detail: value"
+  - button "...펼쳐서 더보기"
+  - heading "PasswordField" [level=2]
+  - text: 비밀번호를 받는 입력 필드입니다.
+  - list:
+    - listitem:
+      - img
+      - text: 비밀번호를 보여 주는 버튼은 확인 필드가 없는 폼에만 둔다. 확인 필드가 있으면 두 번 입력해 오입력을 걸러낼 수 있다
+  - text: 비밀번호
+  - textbox "비밀번호"
+  - button "비밀번호 보기"
+  - paragraph: 8자 이상, 영문·숫자·특수문자를 포함하세요.
+  - separator
+  - code: <fff-passwordfield label="비밀번호" placeholder="비밀번호를 입력하세요" description="8자 이상, 영문·숫자·특수문자를 포함하세요." ></fff-passwordfield>
+  - button "복사"
+  - separator
+  - text: "value? string name? string placeholder? string label? string description? string validation-text? string size 'small' 'medium' optional boolean hidden-label boolean disabled boolean required boolean minlength? number maxlength? number pattern? string validator? FieldValidator aria-invalid? 'true' 'false' 'grammar' 'spelling' @input CustomEvent detail: value @validation-change CustomEvent detail: valid"
+  - button "...펼쳐서 더보기"
+  - heading "SearchField" [level=2]
+  - searchbox "궁금한 인물이나 이슈가 있나요?"
+  - searchbox "작은 검색 필드"
+  - separator
+  - code: <fff-searchfield placeholder="궁금한 인물이나 이슈가 있나요?"></fff-searchfield> <fff-searchfield size="small" placeholder="작은 검색 필드"></fff-searchfield>
+  - button "복사"
+  - separator
+  - text: "value? string placeholder? string disabled boolean size 'small' 'medium' @input CustomEvent detail: value"
+  - button "...펼쳐서 더보기"
+  - heading "NewsletterField" [level=2]
+  - form "뉴스레터 구독":
+    - textbox "Enter Your Email.."
+    - button "뉴스레터 구독"
+  - separator
+  - code: <fff-form aria-label="뉴스레터 구독"> <fff-textfield type="email" placeholder="Enter Your Email.."> <fff-icon slot="leading" name="letter"></fff-icon> <fff-button slot="trailing" type="submit" variant="primary" size="medium"> 뉴스레터 구독 </fff-button> </fff-textfield> </fff-form>
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - heading "Related" [level=2]
+  - link "# Textarea":
+    - /url: textarea.html
+  - link "# Select":
+    - /url: select.html
+  - link "# Search":
+    - /url: pattern.html?tab=search
+  - heading "References" [level=2]
+  - link "Google - Password Tips":
+    - /url: https://support.google.com/accounts/answer/32040?visit_id=637702064644854938-965259796&p=pw_dont_reuse&hl=ko&rd=1
+  - navigation "문서 이동":
+    - link "Slider 이전 문서":
+      - /url: slider.html
+      - heading "Slider" [level=3]
+    - link "Textarea 다음 문서":
+      - /url: textarea.html
+      - heading "Textarea" [level=3]

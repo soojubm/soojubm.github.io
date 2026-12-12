@@ -1,0 +1,94 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- banner:
+  - button "뒤로"
+  - heading "주문/결제" [level=3]
+- main:
+  - region "주문/결제":
+    - heading "주문상품" [level=3]
+    - text: /뉴닉이 풀어 쓴 경제상식사전 평생 소장 ₩ \d+,\d+ AppleCare\+ for Macbook\/MacBook Air Automatically registered with your Apple hardware\. ₩ \d+,\d+/
+    - button "수량/옵션 변경"
+    - heading "배송지" [level=3]
+    - group "배송지 선택":
+      - radio /수줍이 집 기본배송지 \[\d+\] 서울특별시 강서구 까치산로 \d+ \d+호 \d+-\d+-\d+/ [checked]
+      - paragraph: 수줍이 집
+      - paragraph: /\[\d+\] 서울특별시 강서구 까치산로 \d+ \d+호/
+      - paragraph: /\d+-\d+-\d+/
+      - radio /회사 \[\d+\] 서울특별시 마포구 월드컵북로 \d+ 상암동 \d+-\d+-\d+/
+      - paragraph: 회사
+      - paragraph: /\[\d+\] 서울특별시 마포구 월드컵북로 \d+ 상암동/
+      - paragraph: /\d+-\d+-\d+/
+    - button "배송지 변경/추가"
+    - heading "결제수단" [level=3]
+    - text: 보너스 쿠폰
+    - button /보너스 쿠폰, 신규 가입 쿠폰 \(-₩ \d+,\d+\)/
+    - text: 사용 마일리지
+    - textbox "사용 마일리지"
+    - button /보유 마일리지 [\d,.]+[hmsp]+ 모두사용/
+    - separator
+    - group "결제수단 선택":
+      - radio "신용카드/체크카드 개인/법인/카드사선택" [checked]
+      - paragraph: 신용카드/체크카드
+      - paragraph: 개인/법인/카드사선택
+      - radio "무통장입금" [disabled]
+      - paragraph: 무통장입금
+    - text: /VISA \d+ XXXX \d+ Expires on \d+\/\d+/
+    - button "수정"
+    - button "결제수단 추가"
+    - note:
+      - text: 신용카드 결제만 가능하며, 해외에서 발행된 카드는 이용할 수 없습니다.
+      - paragraph:
+        - text: 주문취소 또는 환불은
+        - link "고객센터":
+          - /url: "#"
+        - text: 로 문의해 주세요.
+    - heading "결제상세" [level=3]
+    - group:
+      - paragraph: 총 상품금액
+      - paragraph: /₩ \d+,\d+/
+      - paragraph: 배송료
+      - paragraph: /₩ \d+,\d+/
+      - paragraph: 쿠폰 할인
+      - paragraph: /-₩ \d+,\d+/
+      - paragraph: 최종 결제 금액
+      - paragraph: /₩ \d+,\d+/
+    - group:
+      - paragraph: 마일리지 사용
+      - paragraph: /₩ \d+/
+      - paragraph: 카드 결제
+      - paragraph: /₩ \d+,\d+/
+      - paragraph: 적립 예정 포인트
+      - paragraph: /최대 \d+,\d+원/
+    - button "결제"
+  - region "주문완료":
+    - heading "주문완료 되었습니다." [level=2]
+    - text: /\d+\.\d+\.\d+ \d+:\d+/
+    - paragraph: 주문번호
+    - link /\d+/:
+      - /url: "#"
+    - separator
+    - heading "배송지" [level=4]
+    - paragraph: 수줍이 집
+    - text: 기본배송지
+    - paragraph: /\[\d+\] 서울특별시 강서구 까치산로 \d+ \d+호/
+    - paragraph: /\d+-\d+-\d+/
+    - separator
+    - heading "주문상품 1건" [level=4]
+    - text: /뉴닉이 풀어 쓴 경제상식사전 평생 소장 ₩ \d+,\d+/
+    - separator
+    - group:
+      - paragraph: 총 상품금액
+      - paragraph: /₩ \d+,\d+/
+      - paragraph: 배송료
+      - paragraph: /₩ \d+,\d+/
+      - paragraph: 쿠폰 할인
+      - paragraph: /-₩ \d+,\d+/
+      - paragraph: 최종 결제 금액
+      - paragraph: /₩ \d+,\d+/
+    - separator
+    - group:
+      - paragraph: 결제상세
+      - paragraph: 카드 간편결제 + 마일리지
+      - paragraph: 포인트 혜택
+      - paragraph: /최대 \d+,\d+원/
+    - button "주문 상세 보기"

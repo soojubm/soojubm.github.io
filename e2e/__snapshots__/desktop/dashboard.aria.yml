@@ -1,0 +1,85 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components"
+    - listitem "Pages":
+      - button "Pages" [expanded]
+  - button "전체 목록 보기"
+  - list:
+    - listitem:
+      - link "User Profile":
+        - /url: profile.html
+    - listitem:
+      - link "Setting":
+        - /url: setting.html
+    - listitem:
+      - link "Class":
+        - /url: class.html
+    - listitem:
+      - link "Chat":
+        - /url: chat.html
+    - listitem:
+      - link "Dashboard":
+        - /url: dashboard.html
+    - listitem:
+      - link "Product":
+        - /url: product.html
+    - listitem:
+      - link "Auth":
+        - /url: auth.html
+    - listitem:
+      - link "Post":
+        - /url: post.html
+    - listitem:
+      - link "Checkout":
+        - /url: checkout.html
+    - listitem:
+      - link "Pricing":
+        - /url: pricing.html
+    - listitem:
+      - link "Contact":
+        - /url: contact.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "🌙 Tender is the night." [level=1]
+  - button "토큰 가져오기"
+  - button "컴포넌트 추가"
+  - group "기간":
+    - button "주간"
+    - button "월간"
+    - button "분기" [pressed]
+  - text: /컴포넌트 \d+ \+6\.0% 지난 분기보다 \d+개 증가 커스텀 엘리먼트 기준 문서 페이지 \d+ \+9\.7% 지난 분기보다 3개 증가 패턴 \d+개 별도 디자인 토큰 \d+ -5\.1% 지난 분기보다 8개 감소 테마 3벌에 공통 적용 접근성 경고 7 -\d+\.\d+% 지난 분기보다 3건 감소 자동 검사 기준/
+  - heading "오늘 할 일" [level=3]
+  - text: 마감이 가까운 업무부터 확인하세요. 3건
+  - menu:
+    - menuitem /접근성 경고 7건 확인 오늘 오전 \d+:\d+까지/
+    - menuitem /새 계열 제안 2건 검토 오늘 오후 2:\d+까지/
+    - menuitem /v2\.4 릴리스 노트 작성 오늘 오후 4:\d+까지/
+  - heading "컴포넌트 구성" [level=3]
+  - text: /전체 \d+개/
+  - list:
+    - listitem: /공통 \d+개/
+    - listitem: /도메인 \d+개/
+    - listitem: /오버레이 \d+개/
+    - listitem: /레이아웃 \d+개/
+  - heading "번들 크기" [level=3]
+  - text: /v2\.4 예산 \d+ KB 중 \d+ KB 사용/
+  - meter "v2.4 번들 크기"
+  - text: /\d+ KB부터 경고 \d+%/
+  - heading "새 계열을 제안해 주세요" [level=2]
+  - text: 기존 기반으로 다루지 못하는 패턴을 발견했다면 알려 주세요.
+  - button "제안하기"

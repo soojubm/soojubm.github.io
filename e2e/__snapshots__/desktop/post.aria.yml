@@ -1,0 +1,79 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴"
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components"
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+- main:
+  - heading "Latest updates" [level=1]
+  - paragraph: 팀이 직접 전하는 최신 소식을 확인하세요.
+  - group "카테고리":
+    - button "전체" [pressed]
+    - button "제품"
+    - button "디자인"
+    - button "엔지니어링"
+    - button "가이드"
+  - list:
+    - listitem:
+      - link "새 레이아웃 엔진으로 더 빠르게 화면 조립하기":
+        - /url: post-detail.html
+        - figure
+        - heading "새 레이아웃 엔진으로 더 빠르게 화면 조립하기" [level=3]
+        - group:
+          - text: 제품
+          - time: /\d+년 3월 \d+일/
+    - listitem:
+      - link "디자인 토큰을 테마마다 일관되게 관리하는 방법":
+        - /url: post-detail.html
+        - figure
+        - heading "디자인 토큰을 테마마다 일관되게 관리하는 방법" [level=3]
+        - group:
+          - text: 디자인
+          - time: /\d+년 2월 \d+일/
+    - listitem:
+      - link "Custom color palettes from a single brand color":
+        - /url: post-detail.html
+        - figure
+        - heading "Custom color palettes from a single brand color" [level=3]
+        - group:
+          - text: 엔지니어링
+          - time: /\d+년 2월 9일/
+    - listitem:
+      - link "제로 설정 셋업으로 첫 페이지를 배포하기까지":
+        - /url: post-detail.html
+        - figure
+        - heading "제로 설정 셋업으로 첫 페이지를 배포하기까지" [level=3]
+        - group:
+          - text: 가이드
+          - time: /\d+년 1월 \d+일/
+  - button "더 불러오기"
+  - heading "인기 주제" [level=3]
+  - link "# HTML5":
+    - /url: ""
+  - link "# VanillaJS":
+    - /url: ""
+  - link "# ReactJS":
+    - /url: ""
+  - link "# WebComponents":
+    - /url: ""
+  - link "# Typescript":
+    - /url: ""
+  - link "# GoogleAnalytics":
+    - /url: ""
+  - link "# Figma":
+    - /url: ""

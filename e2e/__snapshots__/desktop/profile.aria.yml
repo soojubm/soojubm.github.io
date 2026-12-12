@@ -1,0 +1,87 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴"
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components"
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+- main:
+  - text: 수 접속 중 수줍이
+  - paragraph: UI Designer
+  - text: /soojubm@gmail\.com \d+ \d+ \d+/
+  - button "팔로우"
+  - button "메시지"
+  - text: Sometimes at night, I find myself behind the computer. When I finally blink, a mess of code is drawing random structures on the screen. I spend the rest of the night staring.
+  - paragraph:
+    - text: Sometimes at night, I find myself behind the computer. When I finally blink, a mess of code is drawi...
+    - button "더 보기"
+  - list:
+    - listitem: HTML5
+    - listitem: VanillaJS
+    - listitem: ReactJS
+    - listitem: WebComponents
+    - listitem: Typescript
+    - listitem: GoogleAnalytics
+    - listitem: Figma
+  - group:
+    - paragraph: 팔로워
+    - paragraph: /[\d,.]+[bkmBKM]+/
+    - paragraph: 팔로우 중
+    - paragraph: /\d+,\d+/
+  - text: 수 MJ 김 +1 Followed by 수줍이 외 3명
+  - separator
+  - link "Github":
+    - /url: https://github.com/soojubm
+  - link "Pinterest":
+    - /url: https://www.pinterest.co.kr/soojubm/
+  - link "Facebook":
+    - /url: https://www.facebook.com/soojubm/
+  - tablist:
+    - tab "프로젝트" [selected]
+    - tab "아티클"
+  - group:
+    - button "그리드 보기" [pressed]
+    - button "목록 보기"
+  - button "정렬, 최신순"
+  - tabpanel "프로젝트":
+    - button "최신 더보기 뉴닉 일정 및 우선순위 수립, 프로덕트 디자인 및 프론트엔드 개발 프로젝트관리 디자인 프론트엔드개발":
+      - button "더보기"
+      - figure
+      - heading "뉴닉" [level=4]
+      - list:
+        - listitem: 프로젝트관리
+        - listitem: 디자인
+        - listitem: 프론트엔드개발
+    - button "더보기 프리랜서 웹사이트·프로덕트 디자인 작업 프리랜서 디자인 워드프레스":
+      - button "더보기"
+      - figure
+      - heading "프리랜서" [level=4]
+      - list:
+        - listitem: 프리랜서
+        - listitem: 디자인
+        - listitem: 워드프레스
+    - button "더보기 레터링 레터링 작업물 취미생활 레터링":
+      - button "더보기"
+      - figure
+      - heading "레터링" [level=4]
+      - list:
+        - listitem: 취미생활
+        - listitem: 레터링
+  - tabpanel "아티클":
+    - button "더보기 Flat sitemap":
+      - button "더보기"
+      - heading "Flat sitemap" [level=4]

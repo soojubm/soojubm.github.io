@@ -1,0 +1,255 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components" [expanded]
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - heading "Visual Information" [level=5]
+  - list "Visual Information":
+    - listitem:
+      - link "Avatar":
+        - /url: avatar.html
+    - listitem:
+      - link "Dot":
+        - /url: dot.html
+    - listitem:
+      - link "Text":
+        - /url: text.html
+    - listitem:
+      - link "Tag":
+        - /url: tag.html
+    - listitem:
+      - link "Image":
+        - /url: image.html
+  - heading "Structures" [level=5]
+  - list "Structures":
+    - listitem:
+      - link "Surface":
+        - /url: surface.html
+    - listitem:
+      - link "Separator":
+        - /url: separator.html
+    - listitem:
+      - link "List Item":
+        - /url: list-item.html
+    - listitem:
+      - link "Table":
+        - /url: table.html
+    - listitem:
+      - link "Content Section":
+        - /url: content-section.html
+  - heading "Actions" [level=5]
+  - list "Actions":
+    - listitem:
+      - link "Button":
+        - /url: button.html
+    - listitem:
+      - link "Icon Button":
+        - /url: icon-button.html
+    - listitem:
+      - link "Toggle Button":
+        - /url: toggle-button.html
+    - listitem:
+      - link "Menu Item":
+        - /url: menu-item.html
+    - listitem:
+      - link "Link":
+        - /url: link.html
+  - heading "Navigation" [level=5]
+  - list "Navigation":
+    - listitem:
+      - link "Tab List":
+        - /url: tab-list.html
+    - listitem:
+      - link "Top Bar":
+        - /url: top-bar.html
+    - listitem:
+      - link "Bottom Bar":
+        - /url: bottom-bar.html
+    - listitem:
+      - link "Breadcrumb":
+        - /url: breadcrumb.html
+    - listitem:
+      - link "Step":
+        - /url: step.html
+  - heading "Forms" [level=5]
+  - list "Forms":
+    - listitem:
+      - link "Form":
+        - /url: form.html
+    - listitem:
+      - link "Checkbox":
+        - /url: checkbox.html
+    - listitem:
+      - link "Radio":
+        - /url: radio.html
+    - listitem:
+      - link "Switch":
+        - /url: switch.html
+    - listitem:
+      - link "Slider":
+        - /url: slider.html
+    - listitem:
+      - link "Input":
+        - /url: input.html
+    - listitem:
+      - link "Textarea":
+        - /url: textarea.html
+    - listitem:
+      - link "File Uploader":
+        - /url: file-uploader.html
+  - heading "Overlays" [level=5]
+  - list "Overlays":
+    - listitem:
+      - link "Tooltip":
+        - /url: tooltip.html
+    - listitem:
+      - link "Popover":
+        - /url: popover.html
+    - listitem:
+      - link "Select":
+        - /url: select.html
+    - listitem:
+      - link "Sheet":
+        - /url: sheet.html
+    - listitem:
+      - link "Dialog":
+        - /url: dialog.html
+    - listitem:
+      - link "Toast":
+        - /url: toast.html
+  - heading "Feedback" [level=5]
+  - list "Feedback":
+    - listitem:
+      - link "Notice":
+        - /url: notice.html
+    - listitem:
+      - link "Loading":
+        - /url: loading.html
+    - listitem:
+      - link "Result":
+        - /url: result.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "Checkbox" [level=1]
+  - paragraph: 옵션 목록에서 여러 개를 고르거나 하나의 동의를 표시하는 선택 컨트롤입니다. 옵션마다 따로 선택되므로, 사용자는 해당하는 항목을 모두 골라 원하는 조합을 만들 수 있습니다.
+  - tablist:
+    - tab "Size" [selected]
+    - tab "Single"
+    - tab "State"
+  - tabpanel "Size":
+    - group:
+      - checkbox "기본 크기"
+      - paragraph: 기본 크기
+      - checkbox "기본 크기"
+      - paragraph: 기본 크기
+    - group:
+      - checkbox "large 크기"
+      - paragraph: large 크기
+      - checkbox "large 크기"
+      - paragraph: large 크기
+    - separator
+    - code: "<fff-checkbox-group name=\"size-default\" .options=${[{ value: 'a', label: '기본 크기' }, { value: 'b', label: '기본 크기' }]} ></fff-checkbox-group> <fff-checkbox-group name=\"size-large\" size=\"large\" .options=${[{ value: 'a', label: 'large 크기' }, { value: 'b', label: 'large 크기' }]} ></fff-checkbox-group>"
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - tabpanel "Single":
+    - checkbox "로그인 상태 유지"
+    - paragraph: 로그인 상태 유지
+    - separator
+    - code: <fff-checkbox name="remember" value="remember">로그인 상태 유지</fff-checkbox>
+    - button "복사"
+  - tabpanel "State":
+    - group:
+      - checkbox "Unchecked"
+      - paragraph: Unchecked
+      - checkbox "Checked" [checked]
+      - paragraph: Checked
+      - checkbox "Disabled" [disabled]
+      - paragraph: Disabled
+      - checkbox "Disabled checked" [checked] [disabled]
+      - paragraph: Disabled checked
+    - checkbox "Indeterminate" [checked=mixed]
+    - paragraph: Indeterminate
+    - separator
+    - code: "<fff-checkbox-group name=\"state\" .options=${[ { value: 'unchecked', label: 'Unchecked' }, { value: 'checked', label: 'Checked' }, { value: 'disabled', label: 'Disabled', disabled: true }, { value: 'disabled-checked', label: 'Disabled checked', disabled: true }, ]} .values=${['checked', 'disabled-checked']} ></fff-checkbox-group> <fff-checkbox indeterminate>Indeterminate</fff-checkbox>"
+    - button "복사"
+    - button "...펼쳐서 더보기"
+  - text: "name? string value? string size 'medium' 'large' checked boolean disabled boolean indeterminate boolean fff-checkbox-group options OptionItem[] fff-checkbox-group values string[] fff-checkbox-group name? string fff-checkbox-group size 'medium' 'large' fff-checkbox-group label? string fff-checkbox-group hide-label boolean fff-checkbox-group aria-label? string fff-checkbox-group aria-description? string @change CustomEvent detail: checked @fff-checkbox-group change CustomEvent detail: values"
+  - button "...펼쳐서 더보기"
+  - toolbar "토큰 상태":
+    - group "size":
+      - button "medium" [pressed]
+      - button "large"
+  - group "토큰":
+    - paragraph: checkbox-width
+    - paragraph: /size-\d+/
+    - paragraph: checkbox-height
+    - paragraph: /size-\d+/
+    - paragraph: checkbox-border
+    - paragraph: border
+    - paragraph: checkbox-border-radius
+    - paragraph: border-radius
+    - paragraph: checkbox-background-color
+    - paragraph: background-base-color
+  - heading "Interactive - selection" [level=3]
+  - text: 여러 선택지에서 여럿을 고를 수 있고, 선택 여부는 checked 상태로 드러납니다. 미리 선택된 기본값은 편향된 데이터를 모을 위험이 있어 두지 않습니다.
+  - heading "Glanceable" [level=3]
+  - text: 옵션 목록을 파악하기 쉽게 수직 정렬합니다. 레이블은 최대 2단어로 작성합니다.
+  - heading "TermsAgreement" [level=2]
+  - text: 약관 목록이 일부만 선택되면 전체 동의 체크박스는 indeterminate로 표시합니다.
+  - checkbox "모두 동의합니다 (선택동의 포함)"
+  - paragraph: 모두 동의합니다 (선택동의 포함)
+  - group:
+    - checkbox "이용약관 동의 (필수)"
+    - paragraph: 이용약관 동의 (필수)
+    - checkbox "개인정보 수집/이용 동의"
+    - paragraph: 개인정보 수집/이용 동의
+    - checkbox "개인정보 제3자 제공 동의"
+    - paragraph: 개인정보 제3자 제공 동의
+  - group:
+    - checkbox "성별"
+    - paragraph: 성별
+    - checkbox "생년월일"
+    - paragraph: 생년월일
+  - separator
+  - code: "<fff-terms-agreement name=\"terms\" .options=${[ { value: 'terms5', label: '이용약관 동의 (필수)' }, { value: 'terms6', label: '개인정보 수집/이용 동의' }, { value: 'terms7', label: '개인정보 제3자 제공 동의' }, ]} > 모두 동의합니다 (선택동의 포함) </fff-terms-agreement> <fff-surface variant=\"outlined\"> <fff-checkbox-group name=\"terms-detail\" .options=${[{ value: 'gender', label: '성별' }, { value: 'birth', label: '생년월일' }]} ></fff-checkbox-group> </fff-surface>"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - separator
+  - text: "options OptionItem[] values string[] name? string @change CustomEvent detail: values"
+  - heading "접근성" [level=3]
+  - list:
+    - listitem:
+      - img
+      - text: 그룹에 이름을 주면 보조기술 사용자가 각 항목이 무엇에 대한 선택인지 알 수 있다.
+  - text: Tab Key
+  - paragraph: 항목마다 멈춘다. 선택이 서로 독립적이라, 키보드 사용자는 항목을 하나씩 확인하며 고른다.
+  - text: Space Key
+  - paragraph: 선택하거나 해제한다.
+  - heading "Related" [level=2]
+  - link "# Radio":
+    - /url: radio.html
+  - link "# Switch":
+    - /url: switch.html
+  - navigation "문서 이동":
+    - link "Form 이전 문서":
+      - /url: form.html
+      - heading "Form" [level=3]
+    - link "Radio 다음 문서":
+      - /url: radio.html
+      - heading "Radio" [level=3]

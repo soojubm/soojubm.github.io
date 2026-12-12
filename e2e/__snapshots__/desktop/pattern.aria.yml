@@ -1,0 +1,601 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations" [expanded]
+    - listitem "Components":
+      - button "Components"
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - list:
+    - listitem:
+      - link "Layout":
+        - /url: layout.html
+    - listitem:
+      - link "Interaction":
+        - /url: interaction.html
+    - listitem:
+      - link "Pattern":
+        - /url: pattern.html
+    - listitem:
+      - link "Content":
+        - /url: content.html
+    - listitem:
+      - link "Tokens":
+        - /url: tokens.html
+    - listitem:
+      - link "Word list":
+        - /url: word-list.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "Pattern" [level=1]
+  - paragraph: 여러 컴포넌트가 이어져 하나의 흐름을 이루는 방식을 정합니다. 같은 흐름은 같은 규칙으로 조립하므로, 사용자는 어느 화면에서든 같은 흐름을 경험합니다.
+  - tablist:
+    - tab "Disclosure" [selected]
+    - tab "Search"
+    - tab "Collection"
+    - tab "Conversation"
+    - tab "Commerce"
+    - tab "Card"
+  - tabpanel "Disclosure":
+    - paragraph: 부차적인 정보를 접어 두었다가 트리거를 눌렀을 때만 펼칩니다. 첫 화면이 제목만으로 짧게 유지되므로, 사용자는 긴 정보 더미를 훑고 관심 있는 것만 골라 읽습니다.
+    - paragraph: 트리거 바로 아래에서 펼쳐지며 뒤의 콘텐츠를 밀어냅니다. 같은 흐름 안의 부가 공개라 트리거와 내용이 세로로 이어지고, 레이어로 전환하지 않아 사용자는 읽던 자리를 그대로 유지합니다.
+    - list:
+      - listitem:
+        - img
+        - text: 모두 읽지 않아도 되는 항목 리스트를 접는다. 자주 묻는 질문, 커리큘럼, 필터가 여기에 해당한다
+      - listitem:
+        - img
+        - text: 반드시 읽어야 하는 정보는 접은 상태로 제공하지 않는다. 약관·경고·오류처럼 읽지 않으면 사용자가 손해를 보는 정보가 여기에 해당한다. 접는 것 자체가 목적이 되지 않게 한다
+    - heading "펼침 단서" [level=3]
+    - text: fff-expand-indicator fff-faq-item fff-sidebar-section fff-select fff-chat-source 질문·섹션 이름·고른 값처럼 레이블이 내용을 가리키는 트리거 옆에 붙어, 패널 본문·하위 페이지 링크·옵션 목록이 펼쳐진다는 것을 보여 줍니다. text fff-read-more-button 잘린 텍스트를 펼치는 트리거는 레이블이 상태에 따라 바뀌어 펼침 여부를 보여 줍니다. 문단과 함께 있을 때 사용하며, 문단과 구별하려고 볼드체를 쓰되 행동을 유발하는 버튼처럼 보이게 하지 않습니다. icon fff-hamburger-button fff-more-button 아이콘만 있는 트리거는 그 아이콘이 내비게이션 메뉴·오버플로 메뉴·검색 패널이 펼쳐진다는 것을 보여 줍니다.
+    - heading "접근성" [level=3]
+    - list:
+      - listitem:
+        - img
+        - text: 트리거는 펼침 여부를 알린다. 모양만으로는 스크린리더 사용자가 내용이 펼쳐졌는지 알 수 없다.
+        - code: aria-expanded
+        - text: 로 열림·닫힘을,
+        - code: aria-controls
+        - text: 로 펼쳐지는 내용을 알린다
+      - listitem:
+        - img
+        - text: 트리거는 제목으로 표시한다. 스크린리더 사용자가 제목 단위로 건너뛰며 읽고 싶은 항목을 바로 찾을 수 있다. 제목 단계는 목록이 놓인 자리에 맞추고, 트리거의 모양은 그대로 둔다
+      - listitem:
+        - img
+        - text: 접힌 내용은 포커스되지 않도록 한다. 시각적으로만 숨기면 화면에 없는 내용이 탭 순서에 남는다.
+        - code: inert
+        - text: 로 포커스와 접근성 트리에서 함께 뺀다
+    - heading "컴포넌트 예시" [level=3]
+    - list:
+      - listitem:
+        - heading "서비스를 탈퇴하고 싶어요." [level=4]:
+          - button "서비스를 탈퇴하고 싶어요." [expanded]
+        - paragraph: /마이페이지 → 계정 설정 → 회원 탈퇴 순서로 진행하시면 됩니다\. 탈퇴 후 \d+일간 데이터가 보관되며 이후 완전히 삭제됩니다\./
+      - listitem:
+        - heading "결제 영수증은 어디서 확인하나요?" [level=4]:
+          - button "결제 영수증은 어디서 확인하나요?"
+        - paragraph: 마이페이지 → 결제 내역에서 영수증을 확인하고 다운로드할 수 있습니다.
+    - text: 접힌 자리에 앞부분이 남아 있어, 사용자는 이 문단을 계속 읽을지 여기서 멈출지 본문을 보고 정합니다. 훑어 고르는 목록과 달리 문장이 이어지므로 트리거는 문단 끝에 이어 붙습니다.
+    - paragraph:
+      - text: 접힌 자리에 앞부분이 남아 있어, 사용자는 이 문단을 계속 읽을지 여기서 멈출지 본문을 보고 정합니다. 훑어 고르는 목록과 달리 문장이 이어지므...
+      - button "더 보기"
+    - list:
+      - button "Foundations" [expanded]
+      - list:
+        - listitem:
+          - link "Layout":
+            - /url: ""
+        - listitem:
+          - link "Interaction":
+            - /url: ""
+        - listitem:
+          - link "Pattern":
+            - /url: ""
+        - listitem:
+          - link "Content":
+            - /url: ""
+    - heading "References" [level=2]
+    - link "WAI-ARIA APG - Disclosure Pattern":
+      - /url: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
+    - link "Apple HIG - Disclosure Controls":
+      - /url: https://developer.apple.com/design/human-interface-guidelines/components/layout-and-organization/disclosure-controls
+  - tabpanel "Search":
+    - paragraph: 키워드로 콘텐츠를 찾는 흐름입니다. 진입·포커스·입력·제출 단계마다 최근 검색어와 추천·자동완성, 결과를 알맞은 때에 보여 주므로, 사용자는 검색어를 다 쓰기 전에도 원하는 것에 닿을 수 있습니다.
+    - heading "전역 검색 × 지역 검색" [level=3]
+    - text: 전역 검색 서비스 전체를 찾는 전역 검색은 기본 크기 검색 필드를 씁니다. navbar의 검색 시트처럼 검색이 화면의 주 과제인 자리에 놓여 입력 영역이 먼저 눈에 들어옵니다. 지역 검색 현재 화면의 목록·표를 좁히는 지역 검색은 size="small" 검색 필드를 씁니다. 대상 콘텐츠 바로 위 툴바에 다른 컨트롤과 나란히 놓여, 콘텐츠보다 앞서지 않습니다.
+    - heading "검색 화면으로 이동하는 진입점" [level=3]
+    - text: 검색이 화면의 주 과제가 아닌 홈·피드에서도 검색을 바로 찾을 수 있게 검색 필드 모양의 진입점을 둡니다. 누르면 검색 화면으로 이동하고, 사용자는 그곳의 검색 필드에서 입력을 이어 갑니다.
+    - list:
+      - listitem:
+        - img
+        - text: 도착한 검색 화면에서는 검색 필드에 바로 포커스를 준다. 필드를 눌렀으므로 사용자는 곧바로 입력할 수 있다고 기대한다
+      - listitem:
+        - img
+        - text: 누르자마자 키보드가 열려야 하는 화면에서는 이동하지 않고 제자리에서 검색 시트를 연다. iOS Safari는 화면을 새로 불러온 뒤에 준 포커스로 키보드를 열지 않아, 사용자가 필드를 한 번 더 눌러야 입력할 수 있다
+    - text: Link 다른 화면으로 이동하는 진입점은 검색 필드처럼 보여도 링크로 두어, 스크린리더가 화면이 바뀐다는 것을 미리 알린다 aria-expanded 화면을 떠나지 않고 검색 시트를 여는 진입점은 버튼으로 두고 열림 여부를 알린다
+    - heading "입력할 때 검색" [level=3]
+    - text: 결과를 바로 받을 수 있는 검색은 키워드가 바뀔 때마다 실행합니다. 현재 화면의 목록을 좁히거나 미리 받아 둔 색인을 찾을 때처럼 응답이 빨라, 입력하는 동안 결과가 그 자리에서 좁혀집니다. 기본 Suggested Searches onFocus Recent Searches Suggested Searches onChange Search Results Suggested Searches Search Autocomplete
+    - list:
+      - listitem:
+        - img
+        - text: 입력이 멈춘 뒤에 결과를 갱신한다. 글자마다 목록이 바뀌면 화면이 깜빡이고 요청이 쌓인다
+      - listitem:
+        - img
+        - text: 일치하는 항목이 없으면 Search Results 자리에 빈 상태를 둔다. 키워드를 고치면 결과가 바로 돌아오므로 별도 결과 화면으로 이동하지 않는다
+    - heading "제출할 때 검색" [level=3]
+    - text: 요청마다 비용이 큰 검색은 Enter 키나 검색 버튼을 누를 때 실행합니다. 서버에서 전체 결과를 모아 오므로, 입력 중에는 제안만 보여 주고 결과는 별도 화면에 모읍니다. onChange Suggested Searches Search Autocomplete onSubmit Suggested Searches Search Autocomplete Search Results Page
+    - list:
+      - listitem:
+        - img
+        - text: 입력 중에는 키보드 위에 남는 높이 안에서 제안을 하나 이상 보여 준다. 일치하는 제안이 없으면 유사·추천 콘텐츠로 채워 다음에 고를 것을 남기고, 키보드에 가린 제안은 화면에 드러나지 않으므로 개수를 그 높이에 맞춘다
+      - listitem:
+        - img
+        - text: 결과 페이지는 URL로 공유할 수 있게 한다. 같은 URL로 같은 검색 결과를 다시 열 수 있다
+    - heading "검색 결과" [level=3]
+    - text: 일치하는 결과는 이름과 설명을 한 행에 보여 주고 행 전체를 링크로 둡니다. 사용자는 페이지에 들어가기 전에 찾던 것인지 가려낼 수 있습니다.
+    - heading "검색 결과" [level=5]
+    - list "검색 결과":
+      - listitem:
+        - link "Button 양식 제출이나 저장처럼 사용자 여정의 핵심 과업을 실행하는 컨트롤입니다. 레이블로 수행할 행동을 드러내고 누르는 즉시 작업을 실행하므로, 사용자는 지금 무엇을 할 수 있는지 알고 망설임 없이 다음 단계로 나아갈 수 있습니다.":
+          - /url: button.html
+          - paragraph: 양식 제출이나 저장처럼 사용자 여정의 핵심 과업을 실행하는 컨트롤입니다. 레이블로 수행할 행동을 드러내고 누르는 즉시 작업을 실행하므로, 사용자는 지금 무엇을 할 수 있는지 알고 망설임 없이 다음 단계로 나아갈 수 있습니다.
+      - listitem:
+        - link "Icon Button 레이블 없이 메타포 아이콘 하나로 행동을 나타내는 간결한 버튼 입니다. 좁은 공간에 반복되는 보조 액션을 담고 용도를 툴팁으로 알려 주므로, 사용자는 화면을 복잡하게 만들지 않고도 자주 쓰는 기능에 바로 닿을 수 있습니다.":
+          - /url: icon-button.html
+          - paragraph:
+            - text: 레이블 없이 메타포 아이콘 하나로 행동을 나타내는 간결한
+            - mark: 버튼
+            - text: 입니다. 좁은 공간에 반복되는 보조 액션을 담고 용도를 툴팁으로 알려 주므로, 사용자는 화면을 복잡하게 만들지 않고도 자주 쓰는 기능에 바로 닿을 수 있습니다.
+      - listitem:
+        - link "Toggle Button 누를 때마다 켜짐과 꺼짐이 바뀌는 버튼 입니다. 눌린 상태를 버튼 스스로 표시하고, 여러 개를 묶으면 그중 하나만 선택되는 세그먼트로 동작하므로, 사용자는 현재 적용된 설정을 한눈에 보고 한 번의 클릭으로 전환할 수 있습니다.":
+          - /url: toggle-button.html
+          - paragraph:
+            - text: 누를 때마다 켜짐과 꺼짐이 바뀌는
+            - mark: 버튼
+            - text: 입니다. 눌린 상태를
+            - mark: 버튼
+            - text: 스스로 표시하고, 여러 개를 묶으면 그중 하나만 선택되는 세그먼트로 동작하므로, 사용자는 현재 적용된 설정을 한눈에 보고 한 번의 클릭으로 전환할 수 있습니다.
+    - heading "검색 결과 없음" [level=3]
+    - text: 제출한 검색에 일치하는 결과가 없으면 추천 검색어를 함께 보여 줍니다. 사용자는 빈 화면에서 멈추지 않고 추천 검색어를 눌러 바로 다시 검색할 수 있습니다.
+    - status:
+      - heading "'[키워드]'에 대한 검색 결과가 없습니다." [level=3]
+      - group "추천 검색어":
+        - button "버튼"
+        - button "버튼 그룹"
+        - button "아이콘 버튼"
+    - heading "최근 검색어" [level=3]
+    - list:
+      - listitem:
+        - img
+        - text: 전체 삭제를 제공하지 않는다. 사용자 데이터를 실수로 한꺼번에 날릴 수 있으므로 항목마다 삭제 버튼을 두고 하나씩만 지우게 한다
+      - listitem:
+        - img
+        - text: 어떤 검색 기록을 모으고 어디까지 지울 수 있는지 함께 정한다. 최근 검색어와 맞춤 추천은 모아 둔 기록으로 만들어진다. 최근 검색어만 지우는 것인지, 지금까지의 모든 활동 기록까지 지우는 것인지 사용자에게 알려 준다
+    - searchbox "컴포넌트, 패턴을 검색하세요"
+    - heading "최근 검색어" [level=5]
+    - list "최근 검색어":
+      - listitem:
+        - button "고슴도치"
+        - button "'고슴도치' 검색 기록 삭제"
+      - listitem:
+        - button "로얄 테넌바움"
+        - button "'로얄 테넌바움' 검색 기록 삭제"
+      - listitem:
+        - button "이탈리아 여행"
+        - button "'이탈리아 여행' 검색 기록 삭제"
+    - heading "추천 검색어" [level=3]
+    - text: 검색어를 입력하기 전에 관심을 가질 만한 키워드를 보여 줍니다. 사용자는 입력 없이 키워드를 눌러 바로 검색할 수 있습니다.
+    - searchbox "컴포넌트, 패턴을 검색하세요"
+    - group "추천 검색어":
+      - button "버튼"
+      - button "버튼 그룹"
+      - button "아이콘 버튼"
+      - button "토글 버튼"
+      - button "필터 버튼"
+      - button "태그"
+      - button "팝오버"
+      - button "시트"
+      - button "토스트"
+      - button "다음"
+    - note: 검색어 자동완성의 규칙을 정한다 추천 검색어와 어떻게 나뉘는지, 키보드로 제안을 고르는 방식을 정하지 않았다
+    - heading "검색 바 패턴" [level=3]
+    - searchbox "컴포넌트 찾기"
+    - button "취소"
+    - button "뒤로"
+    - searchbox "컴포넌트 찾기"
+    - heading "접근성" [level=3]
+    - list:
+      - listitem:
+        - img
+        - text: 검색 영역은
+        - code: role="search"
+        - text: 로 감싼다. 스크린리더 사용자가 랜드마크 이동으로 검색에 바로 닿는다
+      - listitem:
+        - img
+        - text: 검색 필드에는 보이는 레이블이 없어도 이름을 준다.
+        - code: fff-searchfield
+        - text: 는
+        - code: placeholder
+        - text: 를 입력 요소의
+        - code: aria-label
+        - text: 로 옮기고, 지우기 버튼에도 이름을 붙인다
+      - listitem:
+        - img
+        - text: 추천·최근 검색어 묶음에는 묶음의 이름을 붙인다. 추천 검색어는
+        - code: aria-label
+        - text: 로, 최근 검색어는 제목으로 이름을 준다. 삭제 버튼은 어느 검색어를 지우는지 이름으로 알린다
+    - heading "References" [level=2]
+    - link "Android - SearchView":
+      - /url: https://developer.android.com/reference/android/widget/SearchView
+    - link "Apple Developer - UISearchBar":
+      - /url: https://developer.apple.com/documentation/uikit/uisearchbar
+    - link "Material Design 2 - Search":
+      - /url: https://material.io/design/navigation/search.html
+  - tabpanel "Collection":
+    - paragraph: 사용자가 만든 컬렉션에 항목을 담고, 컬렉션을 만들고 함께 관리하는 흐름입니다. 담는 흐름 안에서 새 컬렉션을 바로 만들 수 있으므로, 사용자는 화면을 벗어나지 않고 항목을 모아 둘 수 있습니다.
+    - heading "컬렉션에 추가" [level=3]
+    - text: 항목을 담을 컬렉션을 고르는 화면입니다.
+    - list:
+      - listitem:
+        - img
+        - text: 한 항목을 여러 컬렉션에 동시에 담게 한다. 이미 담긴 컬렉션은 선택된 채로 열려, 이 항목이 어디에 있는지 바로 보인다
+      - listitem:
+        - img
+        - text: 담는 흐름 안에서 새 컬렉션을 바로 만들게 한다. 새 컬렉션을 만든 뒤에는 방금 담으려던 항목이 그 컬렉션에 담긴 채로 돌아온다
+    - heading "컬렉션에 추가" [level=3]
+    - button "완료"
+    - button "닫기"
+    - menu "컬렉션 선택":
+      - menuitemcheckbox /을지로 맛집 장소 \d+개/ [checked]
+      - menuitemcheckbox "성수 카페 장소 8개"
+    - button "새 컬렉션 만들기"
+    - heading "새 컬렉션" [level=3]
+    - text: 컬렉션의 이름과 공개 범위를 받는 화면입니다.
+    - button "뒤로"
+    - heading "새 컬렉션" [level=3]
+    - button "완료"
+    - textbox "컬렉션 이름"
+    - group:
+      - button "공개" [pressed]
+      - button "비공개"
+    - button "이 컬렉션에 멤버 추가"
+    - note: 새 컬렉션 화면의 규칙을 정한다 이름과 공개 범위를 받는 기준, 멤버 추가로 이어지는 흐름의 규칙은 아직 정하지 않았다
+    - heading "멤버 추가" [level=3]
+    - text: 컬렉션을 함께 관리할 멤버를 찾는 화면입니다.
+    - button "뒤로"
+    - heading "멤버 추가" [level=3]
+    - button "완료"
+    - textbox "멤버 검색"
+    - note: 멤버 검색 결과와 선택 방식을 정한다 검색 결과를 보여 주고 멤버를 고르는 단계는 아직 정하지 않았다
+  - tabpanel "Conversation":
+    - heading "대화의 종류" [level=3]
+    - text: 대화는 상대가 AI인지 사용자인지에 따라 쓰는 구성요소가 달라집니다. AI와 대화 fff-ai-chat-message fff-ai-chat-bubble fff-process-status fff-chat-source fff-chat-confirmation fff-chat-feedback fff-chat-suggestions fff-prompt-input 사용자와 대화 fff-my-chat-message fff-my-chat-bubble fff-participant-chat-message fff-participant-chat-bubble
+    - heading "응답의 단계" [level=3]
+    - text: 한 번의 응답은 생성 중, 응답 완료, 다음 입력 순서로 진행하며 단계마다 보이는 요소가 바뀝니다. 생성 중 fff-ai-chat-bubble fff-process-status fff-prompt-input 응답 완료 fff-ai-chat-bubble fff-chat-source fff-chat-attachment fff-chat-confirmation 다음 입력 fff-chat-feedback fff-chat-suggestions fff-prompt-input
+    - heading "생성 중" [level=3]
+    - text: 답이 나오기 전의 기다림을 채우는 단계입니다.
+    - list:
+      - listitem:
+        - img
+        - text: 답이 시작되기 전에는 입력 중임을 알린다. 빈 화면으로 두면 사용자는 요청이 전달됐는지 알 수 없다.
+        - code: fff-ai-chat-bubble
+        - text: 에
+        - code: typing
+        - text: 을 주면 말풍선 자리에서 점으로 응답을 준비 중임을 보여 준다
+      - listitem:
+        - img
+        - text: 진행 단계를 목록으로 보여 준다. 아무 변화가 없으면 사용자는 멈춘 것인지 기다려야 하는 것인지 알 수 없다. 끝낸 단계, 진행 중인 단계, 남은 단계를 한 목록에 두어 지금 위치를 알린다
+    - group "AI의 메시지":
+      - status "입력 중"
+    - list:
+      - listitem: 요청을 확인함
+      - listitem: 관련 자료를 탐색함
+      - listitem: 답변 문장 다듬기
+    - heading "생성 중단" [level=3]
+    - text: 답이 만들어지는 동안 사용자가 기다림을 끝낼 수 있게 하는 단계입니다.
+    - list:
+      - listitem:
+        - img
+        - text: 생성을 중단할 수 있게 한다. 잘못 보낸 질문이나 긴 답을 끝까지 기다리게 하면 사용자는 아무것도 할 수 없다.
+        - code: fff-prompt-input
+        - text: 은
+        - code: loading
+        - text: 동안 전송을 막고,
+        - code: stop
+        - text: 이벤트를 구독하면 중단 버튼을 보여 준다
+    - textbox "메시지를 입력하세요..." [disabled]
+    - button "이미지 첨부"
+    - button "생성 중단"
+    - heading "ChatSource" [level=3]
+    - text: 답변이 어디에 근거하는지 밝히는 자료입니다.
+    - list:
+      - listitem:
+        - img
+        - text: 근거 자료는 답변 아래에 출처로 붙인다. 답변만 있으면 사용자는 그 내용을 믿어도 되는지 판단할 수 없다. 출처 이름과 설명이 있어야 자료를 열기 전에 어떤 자료인지 알 수 있다
+    - button "GitHub"
+    - heading "승인 요청" [level=3]
+    - text: AI가 사용자의 데이터를 바꾸는 일을 하기 전에 허락을 구하는 단계입니다.
+    - list:
+      - listitem:
+        - img
+        - text: 되돌릴 수 없는 작업은 실행하기 전에 승인을 받는다. 삭제처럼 결과를 돌릴 수 없는 일을 사용자 모르게 실행하면 피해를 복구할 수 없다. 승인과 거부를 한 쌍으로 두어 어느 쪽이든 고를 수 있게 한다
+      - listitem:
+        - img
+        - text: 요청 문장에 작업의 대상을 구체적으로 적는다. "이 작업" 같은 말로 쓰면 사용자는 무엇을 승인하는지 모른 채 누르게 된다
+    - note:
+      - text: example.txt 파일을 삭제하려고 합니다. 이 작업을 승인하시겠어요?
+      - button "승인"
+      - button "거부"
+    - heading "ChatMessage" [level=3]
+    - text: 말한 사람별로 말풍선을 묶어 보여 주는 단위입니다. AI fff-ai-chat-message AI의 답은 왼쪽에 놓습니다. 같은 사람이 이어서 한 말은 한 메시지 안에 말풍선으로 쌓고, 시간은 메시지마다 한 번만 보여 줍니다. Me fff-my-chat-message 내 메시지는 오른쪽에 놓습니다. 같은 사람이 이어서 보낸 말풍선은 한 메시지 안에 묶습니다. Participant fff-participant-chat-message 여럿이 나누는 대화에서는 아바타와 이름을 함께 보여 줘 누가 한 말인지 구별하게 합니다.
+    - heading "대화 평가" [level=3]
+    - text: 대화 전체가 도움이 되었는지 사용자에게 묻는 단계입니다.
+    - list:
+      - listitem:
+        - img
+        - text: 평가는 닫을 수 있게 한다. 평가 요청이 남아 있으면 사용자가 답을 읽는 자리를 계속 차지한다.
+        - code: dismiss
+        - text: 이벤트를 구독하면 닫기 버튼을 보여 준다
+    - text: 이번 대화는 어떤가요?
+    - group "평가":
+      - button "나쁨"
+      - button "보통"
+      - button "좋음"
+    - button "닫기"
+    - heading "ChatMessageToolbar" [level=3]
+    - text: 개별 답변이 도움이 되었는지 그 답변 바로 아래에서 묻는 단계입니다.
+    - list:
+      - listitem:
+        - img
+        - text: 평가는 평가할 답변 바로 아래에 둔다. 대화 끝에서만 물으면 사용자는 어느 답변을 두고 하는 말인지 기억해야 한다.
+        - code: fff-chat-message-toolbar
+        - text: 안에 엄지 올림·내림을 한 번 눌러 고르는 버튼으로 둔다
+      - listitem:
+        - img
+        - text: 답변을 복사하거나 다시 생성하는 동작을 평가 곁에 둔다. 답이 마음에 들지 않을 때 사용자는 평가를 남기기 전에 다시 받는 쪽을 먼저 찾는다
+      - listitem:
+        - img
+        - text: 아이콘만 보이므로 각 버튼의 label이 접근성 이름이 된다. 엄지 아이콘의 뜻을 글로 밝혀 스크린리더도 올림과 내림을 구별한다
+    - group "답변 도구":
+      - group:
+        - button "도움이 됐어요"
+        - button "도움이 안 됐어요"
+      - button "답변 복사"
+      - button "다시 생성"
+    - heading "ChatSuggestions" [level=3]
+    - text: 답에 이어서 사용자가 물을 만한 말을 미리 내놓는 단계입니다.
+    - list:
+      - listitem:
+        - img
+        - text: 제안은 버튼으로 내놓는다. 빈 입력창 앞에서는 무엇을 물어야 할지 막힌다.
+        - code: fff-chat-suggestions
+        - text: 안에
+        - code: fff-chat-suggestion
+        - text: 을 두면 답에 이어질 말을 한 번 눌러 대화를 이어 간다
+    - button "다시 설명해 주세요"
+    - button "일정 잡기"
+    - button "나중에 할게요"
+    - note: 새 메시지의 자동 스크롤 규칙을 정한다 바닥에 있으면 따라 내려가고, 위로 올려 둔 상태에서는 새 메시지를 알리는 방식은 아직 정하지 않았다
+    - heading "접근성" [level=3]
+    - list:
+      - listitem:
+        - img
+        - text: 대화 영역은
+        - code: role="log"
+        - text: 로 알린다. 스크린리더가 새 메시지를 따로 찾지 않고도 읽어 준다.
+        - code: fff-chat-feed
+        - text: 가
+        - code: role="log"
+        - text: 와
+        - code: aria-label
+        - text: 을 직접 갖는다
+      - listitem:
+        - img
+        - text: 전송 실패는
+        - code: role="alert"
+        - text: 로 즉시 알린다. 화면을 보지 못하는 사용자도 메시지가 전달되지 않았다는 사실을 바로 알아야 다시 보낼 수 있다
+      - listitem:
+        - img
+        - text: 장식 이모지는
+        - code: aria-hidden
+        - text: 으로 가린다. 스크린리더가 이모지 이름을 읽으면 문장이 끊겨 들린다
+    - heading "References" [level=2]
+    - link "Google PAIR - People + AI Guidebook":
+      - /url: https://pair.withgoogle.com/guidebook/
+    - link "Microsoft - HAX Toolkit":
+      - /url: https://www.microsoft.com/en-us/haxtoolkit/
+    - link "WAI-ARIA 1.2 - log role":
+      - /url: https://www.w3.org/TR/wai-aria-1.2/#log
+  - tabpanel "Commerce":
+    - paragraph: 상품을 살펴보고, 옵션을 고르고, 장바구니에 담아 결제하기까지의 흐름입니다. 구매의 단계마다 사용자가 판단할 정보를 정해진 자리에 놓으므로, 사용자는 어느 상품에서든 같은 순서로 확인하고 고를 수 있습니다.
+    - heading "구매의 단계" [level=3]
+    - text: 구매는 탐색, 선택, 담기, 결제 순서로 진행하며 단계마다 쓰이는 컴포넌트가 달라집니다. 탐색 fff-product-image fff-product-price fff-review-summary fff-review-item 선택 fff-toggle-button fff-color-chip fff-quantity-field 담기 fff-product-purchase-bar fff-sheet 결제 fff-order-price-summary
+    - heading "가격" [level=3]
+    - text: 상품 이름 바로 아래에서 사용자가 가장 먼저 비교하는 정보입니다.
+    - list:
+      - listitem:
+        - img
+        - text: 정가, 할인가, 할인율을 함께 보여 준다. 할인가만 있으면 사용자는 얼마나 싸졌는지 알 수 없다. 정가는 취소선으로 물러나게 하고 할인가를 굵게 두어, 지금 내는 금액이 먼저 읽힌다
+    - deletion: /₩ \d+,\d+/
+    - insertion: /₩ \d+,\d+/
+    - text: /\(\d+% 할인\)/
+    - heading "옵션 선택" [level=3]
+    - text: 사이즈와 색상처럼 주문에 반영되는 값을 고르는 단계입니다.
+    - list:
+      - listitem:
+        - img
+        - text: 고른 옵션의 이름을 레이블 옆에 보여 준다. 색상 칩은 색만 보여서, 눌러도 어떤 옵션을 골랐는지 확신하기 어렵다
+      - listitem:
+        - img
+        - text: 사이즈·색상은 하나만 고르게 한다. 칩 하나하나는 토글이지만 옵션은 하나만 고르는 값이다. 눌린 칩이 둘이면 어느 쪽이 주문되는지 알 수 없으므로 눌린 칩 하나만 남긴다
+    - button "S"
+    - button "M" [pressed]
+    - button "L"
+    - button "XL"
+    - button "블랙" [pressed]
+    - button "그레이"
+    - button "화이트"
+    - button "그린"
+    - spinbutton "수량"
+    - button "감소"
+    - button "증가"
+    - heading "구매 바" [level=3]
+    - text: 긴 상품 페이지를 읽는 동안에도 구매 버튼이 손 닿는 곳에 있게 하는 고정 영역입니다.
+    - list:
+      - listitem:
+        - img
+        - text: 본문의 구매 버튼이 보이는 동안에는 구매 바를 숨긴다. 같은 동작이 한 화면에 둘이면 어느 쪽을 눌러야 할지 헷갈리고, 화면 아래 공간만 줄어든다
+      - listitem:
+        - img
+        - text: 구매 버튼이 시야를 벗어나면 구매 바로 이어 준다. 긴 상세 설명을 읽다가 구매하려고 맨 위까지 되돌아 올라가지 않아도 된다
+    - text: 뉴닉이 풀어 쓴 경제상식사전
+    - deletion: /₩ \d+,\d+/
+    - insertion: /₩ \d+,\d+/
+    - text: /\(\d+% 할인\)/
+    - button "장바구니 추가"
+    - note: 장바구니에 담는 방식을 정한다 시트에서 옵션과 수량을 정한 뒤 결제로 이어지는 흐름의 규칙은 아직 정하지 않았다
+    - heading "구간 이동" [level=3]
+    - text: 상세, 리뷰, 상품정보처럼 길게 이어지는 구간으로 바로 가는 버튼입니다.
+    - list:
+      - listitem:
+        - img
+        - text: 스크롤 위치에 따라 현재 구간의 버튼을 눌린 상태로 둔다. 구간이 길면 사용자는 지금 어디를 읽는지 잃는다. 버튼이 현재 위치를 알려 주고, 누르면 그 구간으로 이동한다
+    - group:
+      - button "상세" [pressed]
+      - button "리뷰"
+      - button "상품정보"
+    - heading "리뷰" [level=3]
+    - text: 구매한 사람들의 평가로 상품을 판단하게 하는 구획입니다.
+    - list:
+      - listitem:
+        - img
+        - text: 요약과 목록은 같은 데이터에서 계산한다. 평균 별점·개수가 아래 목록과 맞지 않으면 사용자는 리뷰 전체를 믿지 못한다
+      - listitem:
+        - img
+        - text: 별점 분포의 점수를 눌러 그 점수의 리뷰만 걸러 본다. 낮은 점수부터 확인하려는 사용자가 목록 전체를 넘겨 보지 않아도 된다. 걸러진 결과는 "3점 리뷰 1개"처럼 개수와 범위를 함께 적고, 해당하는 리뷰가 없으면 없다고 알린다
+    - img "5점 만점에 4점"
+    - text: 4.0 리뷰 6개
+    - list:
+      - listitem:
+        - button /\d+% 5점/
+      - listitem:
+        - button /\d+% 4점/
+      - listitem:
+        - button /\d+% 3점/
+      - listitem:
+        - button /\d+% 2점/
+      - listitem:
+        - button "0% 1점"
+    - img "5점"
+    - paragraph: 포장이 꼼꼼하고 배송도 빨랐어요. 음질이 기대 이상입니다.
+    - text: /Beach House \d+년 2월 \d+일/
+    - heading "결제 요약" [level=3]
+    - text: 결제 금액이 어떻게 만들어졌는지 항목별로 보여 주는 요약입니다.
+    - list:
+      - listitem:
+        - img
+        - text: 합계에 이르는 항목을 하나씩 풀어 적는다. 상품금액에 배송료와 할인이 더해진 합계만 보이면 사용자는 왜 그 금액인지 확인할 수 없다
+      - listitem:
+        - img
+        - text: 최종 결제 금액을 가장 크게 둔다. 항목이 여러 줄이면 마지막에 내는 돈을 놓치기 쉬우므로 합계의 값만 크기로 구별한다
+    - group:
+      - paragraph: 총 상품금액
+      - paragraph: /₩ \d+,\d+/
+      - paragraph: 배송료
+      - paragraph: /₩ \d+,\d+/
+      - paragraph: 쿠폰 할인
+      - paragraph: /-₩ \d+,\d+/
+      - paragraph: 최종 결제 금액
+      - paragraph: /₩ \d+,\d+/
+    - heading "접근성" [level=3]
+    - list:
+      - listitem:
+        - img
+        - text: 정가와 할인가는
+        - code: del
+        - text: ·
+        - code: ins
+        - text: 로 구분한다. 스크린리더가 어느 금액이 정가이고 어느 금액이 실제 가격인지 구별해 읽는다. 취소선만으로는 소리로 전달되지 않는다
+      - listitem:
+        - img
+        - text: 별점은 숫자로 읽히게 한다. 별 아이콘은 읽히지 않으므로
+        - code: fff-review-summary
+        - text: 는 "5점 만점에 4점"을,
+        - code: fff-review-item
+        - text: 은 "5점"을
+        - code: role="img"
+        - text: 의 이름으로 준다
+      - listitem:
+        - img
+        - text: 색상 칩에는 색의 이름을 준다. 색만 보이는 칩은 소리로 구별할 수 없으므로
+        - code: aria-label
+        - text: 로 "블랙"처럼 이름을 붙인다
+      - listitem:
+        - img
+        - text: 시트를 여는 버튼은 시트를 가리키고 팝업임을 알린다.
+        - code: aria-controls
+        - text: 로 시트를 가리키고
+        - code: aria-haspopup="dialog"
+        - text: 로 누르면 대화상자가 열린다고 알린다
+  - tabpanel "Card":
+    - heading "Post" [level=3]
+    - list:
+      - listitem:
+        - link "뉴닉이 풀어 쓴 경제상식사전":
+          - /url: "#"
+          - figure
+          - heading "뉴닉이 풀어 쓴 경제상식사전" [level=3]
+          - group:
+            - text: 경제
+            - time: /\d+년 \d+월 2일/
+    - heading "Profile" [level=3]
+    - text: 수 접속 중 수줍이
+    - paragraph: UI Designer
+    - heading "Feature" [level=3]
+    - group:
+      - heading "계절 큐레이션" [level=3]
+      - text: 지금 읽기 좋은 글을 골라 보여 줍니다.
+    - heading "Portfolio" [level=3]
+    - article:
+      - text: 최신
+      - button "더보기"
+      - figure
+      - heading "뉴닉" [level=4]
+      - text: 프로덕트 디자인 및 프론트엔드 개발
+      - list:
+        - listitem: 디자인
+        - listitem: 프론트엔드개발
+    - heading "Media" [level=3]
+    - time: /\d+/
+    - text: 미국 폭력 탈옥
+    - paragraph: Cool Hand Luke
+    - paragraph: Stuart Rosenberg
+    - heading "Review" [level=3]
+    - img "5점"
+    - paragraph: 포장이 꼼꼼하고 배송도 빨랐어요.
+    - text: /Beach House \d+년 \d+월 \d+일/
+    - heading "Pricing" [level=3]
+    - heading "Pro" [level=2]
+    - paragraph: 꾸준히 기록할 때
+    - text: /₩ \d+,\d+ 월/
+    - button "구독하기"
+    - list:
+      - listitem:
+        - img
+        - text: 컬렉션 무제한
+      - listitem:
+        - img
+        - text: 고급 검색

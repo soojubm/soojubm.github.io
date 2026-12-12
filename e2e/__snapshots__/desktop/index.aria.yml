@@ -1,0 +1,167 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴"
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components"
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+- main:
+  - heading "Fewer decisions, Faster releases, Faster learning" [level=1]
+  - heading "Philosophy" [level=2]
+  - heading "Pattern-first" [level=3]
+  - paragraph: 제품에서 반복되는 구조와 동작을 추출한 뒤, 그것을 컴포넌트 · 토큰 · 레이아웃으로 정의한다.
+  - heading "Constraint-driven design" [level=2]
+  - paragraph: 디자인의 문제는 선택지가 부족한 것이 아니라 너무 많은 것이다. 제약은 그 선택지를 줄여 주는 설계의 출발점이다.
+  - text: Web Standards Accessibility
+  - paragraph: 검증된 웹 표준과 기존 인터페이스 관습을 우선하고, 사용자에게 새로운 학습을 요구하는 패턴을 지양한다.
+  - text: Responsive
+  - paragraph: 작은 화면을 기준으로 한다. 어디서나 동작하게 만들면 선택지가 줄고, 해결책은 모든 환경에 그대로 통한다. 새로운 디바이스가 새로운 레이아웃으로 출시되어도 지장이 없도록 만든다.
+  - heading "Lean design" [level=2]
+  - paragraph: 제품은 린하게 만들면서 디자인 시스템은 왜 완결된 체계를 추구하는가. 디자인 시스템의 목적은 체계를 구축하는 것이 아니라 제품 개발을 더 효율적으로 만드는 것이다.
+  - text: YAGNI
+  - paragraph: 있음직한 것을 미리 설계하지 않는다. 필요한 변경을 적은 비용으로 반영할 수 있는 구조를 먼저 갖춘다.
+  - text: Ship First
+  - paragraph: 출시를 먼저 한다. 실제 제품을 만드는 과정에서 드러나는 문제와 동료나 사용자의 피드백을 검증한 뒤, 필요한 부분부터 개선한다.
+  - heading "Rule-based design" [level=2]
+  - paragraph: 우리가 해결하려는 문제는 인터페이스 자체가 아니라, 제품을 만드는 과정에서 반복되는 불필요한 의사결정이다.
+  - text: Convention
+  - paragraph: 규칙을 지키는 과정에서 반복되는 문제는 명문화한다.
+  - text: Exception
+  - paragraph: 규칙은 목적이 아니라 수단이다. 출시를 앞당기거나 제품 성과를 측정할 수 있다면 예외를 허용한다. 규칙을 변경하려면 기존 규칙의 문제와 변경에 따른 기대 효과를 설명해야 한다.
+  - heading "Foundations" [level=2]
+  - list:
+    - listitem:
+      - heading "Layout" [level=3]
+      - navigation "Layout 탭":
+        - link "Page":
+          - /url: ./layout.html?tab=page
+        - link "Division":
+          - /url: ./layout.html?tab=division
+        - link "Overlay":
+          - /url: ./layout.html?tab=overlay
+        - link "Elevations":
+          - /url: ./layout.html?tab=elevations
+    - listitem:
+      - heading "Interaction" [level=3]
+      - navigation "Interaction 탭":
+        - link "State":
+          - /url: ./interaction.html?tab=state
+        - link "Selection":
+          - /url: ./interaction.html?tab=selection
+    - listitem:
+      - heading "Pattern" [level=3]
+      - navigation "Pattern 탭":
+        - link "Disclosure":
+          - /url: ./pattern.html?tab=disclosure
+        - link "Search":
+          - /url: ./pattern.html?tab=search
+        - link "Collection":
+          - /url: ./pattern.html?tab=collection
+    - listitem:
+      - heading "Content" [level=3]
+      - navigation "Content 탭":
+        - link "Writing":
+          - /url: ./content.html?tab=writing
+        - link "Iconography":
+          - /url: ./content.html?tab=iconography
+        - link "Accessibility":
+          - /url: ./content.html?tab=accessibility
+  - heading "Tokens" [level=2]
+  - text: color size space border typography material
+  - link "Explore tokens":
+    - /url: ./tokens.html
+  - heading "References" [level=2]
+  - link "Android API Reference":
+    - /url: https://developer.android.com/reference
+  - link "Apple Design Tips":
+    - /url: https://developer.apple.com/kr/design/tips/
+  - link "Apple Developer Technologies":
+    - /url: https://developer.apple.com/documentation/technologies
+  - link "Material Design 3 Building with M3 Expressive":
+    - /url: https://m3.material.io/blog/building-with-m3-expressive
+  - link "Material Design 3 Interaction States":
+    - /url: https://m3.material.io/foundations/interaction-states
+  - link "Material Design 3 Layout Breakpoints":
+    - /url: https://m3.material.io/foundations/layout/breakpoints/overview
+  - link "Material Design 3 Selection":
+    - /url: https://m3.material.io/foundations/interaction/selection
+  - link "Material Design 3 State Layers":
+    - /url: https://m3.material.io/foundations/interaction/states/state-layers
+  - link "Atlassian Documentation":
+    - /url: https://www.atlassian.com/ko/work-management/knowledge-sharing/documentation
+  - link "Digital A11Y":
+    - /url: https://www.digitala11y.com/
+  - link "Get Design MD":
+    - /url: https://getdesign.md/
+  - link "Google Codelabs The Lit Path":
+    - /url: https://codelabs.developers.google.com/codelabs/the-lit-path?hl=ko#0
+  - link "MDN Understanding WCAG":
+    - /url: https://developer.mozilla.org/ko/docs/Web/Accessibility/Guides/Understanding_WCAG
+  - link "NULI Web Accessibility":
+    - /url: https://nuli.navercorp.com/community/article/1132889
+  - link "React Preserving and Resetting State":
+    - /url: https://react.dev/learn/preserving-and-resetting-state
+  - link "Simplicable Visual Information":
+    - /url: https://simplicable.com/new/visual-information
+  - link "Sitemaps.org Protocol":
+    - /url: https://www.sitemaps.org/protocol.html
+  - link "W3C Target Size Minimum":
+    - /url: https://w3c.github.io/wcag/understanding/target-size-minimum.html
+  - link "WAI-ARIA APG":
+    - /url: https://www.w3.org/WAI/ARIA/apg/
+  - link "WAI-ARIA APG Accordion Pattern":
+    - /url: https://www.w3.org/WAI/ARIA/apg/patterns/accordion/
+  - link "WHATWG HTML Spec":
+    - /url: https://html.spec.whatwg.org/
+  - link "Wikipedia Universal Design":
+    - /url: https://en.wikipedia.org/wiki/Universal_design
+  - link "Adobe Spectrum States":
+    - /url: https://spectrum.adobe.com/page/states/
+  - link "Basis Selection UI":
+    - /url: https://design.basis.com/patterns/selection-ui
+  - link "Maersk Selection components":
+    - /url: https://designsystem.maersk.com/guidelines/selection-components/
+  - link "Siemens iX Card list":
+    - /url: https://ix.siemens.io/docs/components/card-list/guide
+  - link "Uber Design System at Scale":
+    - /url: https://www.uber.com/us/en/blog/design-system-at-scale/
+- contentinfo:
+  - text: 수 수줍이
+  - paragraph: UI Designer
+  - text: /soojubm@gmail\.com \d+ \d+ \d+/
+  - list:
+    - listitem:
+      - link "Github":
+        - /url: https://github.com/soojubm
+    - listitem:
+      - link "Notion":
+        - /url: https://soojubm.notion.site/UI-Designer-9c18f4dd39eb4181b9f9c2ee76896618
+  - term: 상호
+  - definition: 주식회사 수줍당
+  - term: 대표이사
+  - definition: 수줍이
+  - term: 사업자등록번호
+  - definition: /\d+-\d+-\d+/
+  - term: 주소
+  - definition: /서울시 강서구 까치산로 \d+, \d+호/
+  - term: 대표전화
+  - definition: /\d+-\d+-\d+/
+  - term: 통신판매업신고번호
+  - definition: /\d+-서울강서구-\d+/
+  - text: /© \d+ soojubm\. All rights reserved\./
+  - paragraph: Making things better.
+  - button "맨 위로"

@@ -1,0 +1,201 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components" [expanded]
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - heading "Visual Information" [level=5]
+  - list "Visual Information":
+    - listitem:
+      - link "Avatar":
+        - /url: avatar.html
+    - listitem:
+      - link "Dot":
+        - /url: dot.html
+    - listitem:
+      - link "Text":
+        - /url: text.html
+    - listitem:
+      - link "Tag":
+        - /url: tag.html
+    - listitem:
+      - link "Image":
+        - /url: image.html
+  - heading "Structures" [level=5]
+  - list "Structures":
+    - listitem:
+      - link "Surface":
+        - /url: surface.html
+    - listitem:
+      - link "Separator":
+        - /url: separator.html
+    - listitem:
+      - link "List Item":
+        - /url: list-item.html
+    - listitem:
+      - link "Table":
+        - /url: table.html
+    - listitem:
+      - link "Content Section":
+        - /url: content-section.html
+  - heading "Actions" [level=5]
+  - list "Actions":
+    - listitem:
+      - link "Button":
+        - /url: button.html
+    - listitem:
+      - link "Icon Button":
+        - /url: icon-button.html
+    - listitem:
+      - link "Toggle Button":
+        - /url: toggle-button.html
+    - listitem:
+      - link "Menu Item":
+        - /url: menu-item.html
+    - listitem:
+      - link "Link":
+        - /url: link.html
+  - heading "Navigation" [level=5]
+  - list "Navigation":
+    - listitem:
+      - link "Tab List":
+        - /url: tab-list.html
+    - listitem:
+      - link "Top Bar":
+        - /url: top-bar.html
+    - listitem:
+      - link "Bottom Bar":
+        - /url: bottom-bar.html
+    - listitem:
+      - link "Breadcrumb":
+        - /url: breadcrumb.html
+    - listitem:
+      - link "Step":
+        - /url: step.html
+  - heading "Forms" [level=5]
+  - list "Forms":
+    - listitem:
+      - link "Form":
+        - /url: form.html
+    - listitem:
+      - link "Checkbox":
+        - /url: checkbox.html
+    - listitem:
+      - link "Radio":
+        - /url: radio.html
+    - listitem:
+      - link "Switch":
+        - /url: switch.html
+    - listitem:
+      - link "Slider":
+        - /url: slider.html
+    - listitem:
+      - link "Input":
+        - /url: input.html
+    - listitem:
+      - link "Textarea":
+        - /url: textarea.html
+    - listitem:
+      - link "File Uploader":
+        - /url: file-uploader.html
+  - heading "Overlays" [level=5]
+  - list "Overlays":
+    - listitem:
+      - link "Tooltip":
+        - /url: tooltip.html
+    - listitem:
+      - link "Popover":
+        - /url: popover.html
+    - listitem:
+      - link "Select":
+        - /url: select.html
+    - listitem:
+      - link "Sheet":
+        - /url: sheet.html
+    - listitem:
+      - link "Dialog":
+        - /url: dialog.html
+    - listitem:
+      - link "Toast":
+        - /url: toast.html
+  - heading "Feedback" [level=5]
+  - list "Feedback":
+    - listitem:
+      - link "Notice":
+        - /url: notice.html
+    - listitem:
+      - link "Loading":
+        - /url: loading.html
+    - listitem:
+      - link "Result":
+        - /url: result.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "Toast" [level=1]
+  - paragraph: 사용자 행동의 결과를 짧게 알리는 일시적인 피드백입니다. 화면 가장자리에 잠시 나타났다가 자동으로 사라지므로, 사용자는 하던 일을 멈추거나 따로 닫지 않고도 작업이 반영되었음을 확인하고 흐름을 이어갈 수 있습니다.
+  - button "토스트 띄우기"
+  - separator
+  - code: <fff-button aria-controls="toast-saved">토스트 띄우기</fff-button> <fff-toast id="toast-saved">저장되었습니다.</fff-toast>
+  - button "복사"
+  - text: open boolean show() method close() method toggle() method
+  - group "토큰":
+    - paragraph: toast-min-width
+    - paragraph: 25vw
+    - paragraph: toast-min-height
+    - paragraph: /size-\d+/
+    - paragraph: toast-gap
+    - paragraph: space-2
+    - paragraph: toast-padding-block
+    - paragraph: space-2
+    - paragraph: toast-padding-inline
+    - paragraph: space-4
+    - paragraph: toast-offset
+    - paragraph: space-4
+    - paragraph: toast-border-radius
+    - paragraph: border-radius-large
+    - paragraph: toast-background-color
+    - paragraph: background-strong-color
+    - paragraph: toast-text-color
+    - paragraph: foreground-on-strong-color
+  - heading "Transient" [level=3]
+  - text: 배경 상호작용을 막지 않고 잠깐 나타났다가 표시 시간이 지나면 자동으로 닫힙니다. 포인터나 포커스가 올라와 있는 동안은 시간이 멈추고 벗어나면 처음부터 다시 흐르며, 열려 있을 때 다시 부르면 시간이 처음부터 다시 흐릅니다.
+  - heading "Feedback" [level=3]
+  - text: 복사·저장·삭제처럼 사용자가 한 행동의 결과를 짧은 문구로 전합니다. 사용자는 하던 일을 멈추지 않고도 행동이 제대로 처리됐는지 확인할 수 있습니다.
+  - heading "언제 사용하나요" [level=3]
+  - text: 복사·저장·삭제처럼 사용자가 한 행동의 결과를 짧게 알릴 때 사용합니다.
+  - list:
+    - listitem:
+      - img
+      - text: 놓쳐도 흐름에 지장이 없는 피드백이어야 한다
+  - heading "접근성" [level=3]
+  - list:
+    - listitem:
+      - img
+      - text: 화면 낭독기는 읽던 내용을 끊지 않고 마친 뒤에 알림을 읽어, 사용자는 하던 일을 멈추지 않고 결과를 듣는다.
+  - heading "Related" [level=2]
+  - link "# Notice":
+    - /url: notice.html
+  - link "# Dialog":
+    - /url: dialog.html
+  - navigation "문서 이동":
+    - link "Dialog 이전 문서":
+      - /url: dialog.html
+      - heading "Dialog" [level=3]
+    - link "Notice 다음 문서":
+      - /url: notice.html
+      - heading "Notice" [level=3]

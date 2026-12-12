@@ -1,0 +1,125 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴"
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components"
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+- main:
+  - tablist:
+    - tab "로그인" [selected]
+    - tab "회원가입"
+    - tab "재설정"
+    - tab "새 비밀번호"
+    - tab "인증"
+  - tabpanel "로그인":
+    - heading "Sign in to your account" [level=2]
+    - text: Lorem Ipsum is simply dummy text.
+    - button "페이스북으로 시작"
+    - separator
+    - form "로그인":
+      - group "로그인 정보":
+        - textbox "이메일"
+        - link "비밀번호를 잊으셨나요?":
+          - /url: "#"
+        - textbox "비밀번호"
+        - button "비밀번호 보기"
+        - checkbox "로그인 상태 유지"
+        - paragraph: 로그인 상태 유지
+      - paragraph: 가입하지 않은 이메일이거나 잘못된 비밀번호입니다.
+      - button "로그인"
+      - paragraph:
+        - text: 계정이 없으신가요?
+        - link "지금 가입하기":
+          - /url: "#"
+  - tabpanel "회원가입":
+    - heading "Welcome!" [level=2]
+    - text: Find your people. Engage your customers. Build your brand. Do it all with Mailchimp's Marketing Platform.
+    - button "페이스북으로 시작"
+    - separator
+    - form "회원가입":
+      - group "필수입력":
+        - textbox "이메일"
+        - text: 비밀번호
+        - textbox "비밀번호"
+        - button "비밀번호 보기"
+      - group "선택입력":
+        - text: 닉네임 선택입력
+        - textbox "닉네임 선택입력"
+        - text: 출생년도 선택입력
+        - textbox "출생년도 선택입력"
+        - text: 성별 선택입력
+        - group "성별":
+          - button "기타" [pressed]
+          - button "여성"
+          - button "남성"
+      - group "약관 동의":
+        - strong:
+          - text: 회원가입 시
+          - link "이용약관":
+            - /url: "#"
+          - text: 과
+          - link "개인정보처리방침":
+            - /url: "#"
+          - text: 에 동의하는 것으로 간주합니다.
+        - checkbox "모두 동의합니다."
+        - paragraph: 모두 동의합니다.
+        - group:
+          - checkbox "이용약관 동의"
+          - paragraph: 이용약관 동의
+          - checkbox "개인정보처리방침에 동의합니다."
+          - paragraph: 개인정보처리방침에 동의합니다.
+          - checkbox "[선택] 광고성 정보 수신 동의"
+          - paragraph: "[선택] 광고성 정보 수신 동의"
+      - button "이메일 주소로 가입" [disabled]
+  - tabpanel "재설정":
+    - heading "Reset Your Password" [level=2]
+    - text: 비밀번호가 기억이 안 나세요? 걱정 말아요! 임시 비밀번호를 이메일로 보내드릴게요.
+    - form "비밀번호 재설정 요청":
+      - group "재설정 메일 요청":
+        - textbox "이메일 주소"
+        - button "재설정 메일 받기"
+      - paragraph:
+        - text: 이메일을 받지 못하셨나요?
+        - link "알아보기":
+          - /url: "#"
+  - tabpanel "새 비밀번호":
+    - heading "비밀번호 재설정" [level=2]
+    - text: Enter your email to receive a password reset link
+    - form "새 비밀번호 설정":
+      - group "새 비밀번호":
+        - textbox "새 비밀번호"
+        - button "비밀번호 보기"
+        - text: 새 비밀번호 확인
+        - textbox "새 비밀번호 확인"
+        - button "비밀번호 보기"
+      - button "비밀번호 변경"
+  - tabpanel "인증":
+    - heading "Please check your email!" [level=2]
+    - text: 6자리 인증 코드를 입력해주세요.
+    - form "이메일 인증":
+      - group "인증 코드":
+        - spinbutton
+        - spinbutton
+        - spinbutton
+        - spinbutton
+        - spinbutton
+        - spinbutton
+      - paragraph:
+        - text: 인증번호를 받지 못했나요?
+        - link "인증번호 재전송":
+          - /url: "#"

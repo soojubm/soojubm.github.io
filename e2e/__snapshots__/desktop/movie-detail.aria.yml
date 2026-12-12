@@ -1,0 +1,75 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴"
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components"
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+- main:
+  - figure:
+    - img "Cool Hand Luke"
+  - list /개봉예정 D-\d+/:
+    - listitem: 액션
+    - listitem: 모험
+    - listitem: 범죄
+  - heading "쿨 핸드 루크" [level=1]
+  - paragraph: Cool Hand Luke
+  - time: /\d+/
+  - group:
+    - paragraph: Directed by
+    - paragraph: 스튜어트 로젠버그
+    - paragraph: 국가
+    - paragraph: 미국
+    - paragraph: 언어
+    - paragraph: 영어
+    - paragraph: 장르
+    - paragraph: 드라마
+    - paragraph: 러닝타임
+    - paragraph: /\d+분/
+  - text: 줄거리 루크 잭슨은 술이 취한 상태에서 물건을 부수는 바람에 흉악범이 아님에도 불구하고 중노동형을 선고 받는다.죄수들의 리더는 새로 들어온 신입죄수 루크의 요령피우는 태도가 눈에 거슬려 루크에게 싸움을 건다. 모두들 리더와 도라의 압도적인 승리로 끝나리라 예상한다.
+  - paragraph:
+    - text: 루크 잭슨은 술이 취한 상태에서 물건을 부수는 바람에 흉악범이 아님에도 불구하고 중노동형을 선고 받는다.죄수들의 리더는 새로 들어온 신입죄수 루크의 요령피우는 태도가 눈에 거슬려...
+    - button "더 보기"
+  - group:
+    - paragraph: /리뷰 \d+개/
+    - paragraph: ⭐ 4.8
+    - paragraph: Tomatometer
+    - paragraph: /🍅 \d+%/
+    - paragraph: 등급
+    - paragraph: /\d+세 이상/
+  - button "예고편 보기"
+  - heading "출연진" [level=3]
+  - group:
+    - button "모두" [pressed]
+    - button "배우"
+    - button "스탭"
+  - list:
+    - listitem:
+      - link "스튜어트 로젠버그 감독":
+        - /url: "#"
+    - listitem:
+      - link "폴 뉴먼 주연":
+        - /url: "#"
+  - heading "수상내역" [level=3]
+  - list:
+    - listitem: Best Actor
+    - listitem: Best Supporting Actor
+    - listitem: Best Screenplay – Based on Material from Another Medium
+    - listitem: Best Original Music Score
+  - heading "리뷰" [level=3]
+  - text: /이 호텔에는 레스토랑, 사우나, 셀프 주차\(요금 별도\) 등이 마련되어 있습니다\. 공용 장소에서의 WiFi의 경우 무료입니다\. 이 밖에 \d+시간 운영 프런트 데스크 및 프런트 데스크의 귀중품 보관함도 시설 내에 마련되어 있습니다\./
+  - button "Read More Reviews"

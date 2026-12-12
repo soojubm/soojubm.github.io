@@ -1,0 +1,64 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- banner:
+  - button "뒤로"
+  - heading "설정" [level=3]
+- main:
+  - paragraph: 수줍이님, 어서와요!
+  - heading "계정 정보 로그인에 사용하는 이메일과 비밀번호" [level=2]
+  - menu:
+    - menuitem "soojubm@gmail.com"
+    - menuitem "비밀번호 변경"
+  - heading "프로필 정보 닉네임, 성별" [level=2]
+  - menu:
+    - menuitem "닉네임 변경"
+    - menuitem "성별 변경"
+  - heading "서비스 설정 배송지, 관심분야, 뉴스레터" [level=2]
+  - text: 배송지 배송지를 관리하고 기본 배송지를 설정하세요.
+  - button "배송지 관리"
+  - menu:
+    - menuitem "관심분야 문화/예술, 인권, 경제 새 창에서 열림"
+    - menuitemcheckbox "시사 뉴스레터"
+  - text: 관심 있는 분야의 콘텐츠를 추천받으세요. 매주 월요일, 수요일, 금요일 아침에 받아볼 수 있어요.
+  - heading "알림 소식을 받는 방법" [level=2]
+  - menu:
+    - menuitemcheckbox "활동 알림" [checked]
+    - menuitemcheckbox "마케팅 정보 수신"
+    - menuitemcheckbox "방해 금지 시간" [checked]
+  - heading "화면 테마, 언어" [level=2]
+  - text: 테마
+  - button "테마 변경"
+  - text: 언어
+  - button "언어, 한국어"
+  - heading "소셜 네트워크로 로그인 연동한 소셜 계정으로 간편하게 로그인" [level=2]
+  - text: 구글 계정으로 로그인 연동
+  - button "연동 해제" [pressed]
+  - text: 애플 계정으로 로그인
+  - button "연동"
+  - text: 로그인 수단이 하나뿐이면 연동을 해제할 수 없어요. 비밀번호를 설정한 후 소셜 계정 연결을 해제하세요.
+  - heading "구독 정보 멤버십, 결제수단, 청구서 등" [level=2]
+  - text: Premium 개인
+  - button "구독 관리"
+  - separator
+  - group:
+    - paragraph: 다음 결제 예정일
+    - paragraph: /\d+\.\d+\.\d+\./
+    - paragraph: 결제금액
+    - paragraph: /매달 \d+,\d+원/
+    - paragraph: 결제수단
+    - paragraph: /현대카드 \*\*\*\*-\*\*\*\*-\*\*\*\*-\d+/
+  - heading "정보·지원 약관과 도움말" [level=2]
+  - menu:
+    - menuitem "이용약관"
+    - menuitem "개인정보 처리방침"
+    - menuitem "문의하기"
+  - separator
+  - paragraph: 앱 버전
+  - paragraph: 1.4.2
+  - heading "계정 관리 로그아웃, 계정 비활성화" [level=2]
+  - text: 계정 비활성화 계정을 영구 비활성화하는 페이지로 이동합니다.
+  - button "비활성화"
+  - paragraph:
+    - text: 이 기기에서 계정을 사용하지 않으려면
+    - link "로그아웃":
+      - /url: "#"

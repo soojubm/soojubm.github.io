@@ -1,0 +1,248 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components" [expanded]
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - heading "Visual Information" [level=5]
+  - list "Visual Information":
+    - listitem:
+      - link "Avatar":
+        - /url: avatar.html
+    - listitem:
+      - link "Dot":
+        - /url: dot.html
+    - listitem:
+      - link "Text":
+        - /url: text.html
+    - listitem:
+      - link "Tag":
+        - /url: tag.html
+    - listitem:
+      - link "Image":
+        - /url: image.html
+  - heading "Structures" [level=5]
+  - list "Structures":
+    - listitem:
+      - link "Surface":
+        - /url: surface.html
+    - listitem:
+      - link "Separator":
+        - /url: separator.html
+    - listitem:
+      - link "List Item":
+        - /url: list-item.html
+    - listitem:
+      - link "Table":
+        - /url: table.html
+    - listitem:
+      - link "Content Section":
+        - /url: content-section.html
+  - heading "Actions" [level=5]
+  - list "Actions":
+    - listitem:
+      - link "Button":
+        - /url: button.html
+    - listitem:
+      - link "Icon Button":
+        - /url: icon-button.html
+    - listitem:
+      - link "Toggle Button":
+        - /url: toggle-button.html
+    - listitem:
+      - link "Menu Item":
+        - /url: menu-item.html
+    - listitem:
+      - link "Link":
+        - /url: link.html
+  - heading "Navigation" [level=5]
+  - list "Navigation":
+    - listitem:
+      - link "Tab List":
+        - /url: tab-list.html
+    - listitem:
+      - link "Top Bar":
+        - /url: top-bar.html
+    - listitem:
+      - link "Bottom Bar":
+        - /url: bottom-bar.html
+    - listitem:
+      - link "Breadcrumb":
+        - /url: breadcrumb.html
+    - listitem:
+      - link "Step":
+        - /url: step.html
+  - heading "Forms" [level=5]
+  - list "Forms":
+    - listitem:
+      - link "Form":
+        - /url: form.html
+    - listitem:
+      - link "Checkbox":
+        - /url: checkbox.html
+    - listitem:
+      - link "Radio":
+        - /url: radio.html
+    - listitem:
+      - link "Switch":
+        - /url: switch.html
+    - listitem:
+      - link "Slider":
+        - /url: slider.html
+    - listitem:
+      - link "Input":
+        - /url: input.html
+    - listitem:
+      - link "Textarea":
+        - /url: textarea.html
+    - listitem:
+      - link "File Uploader":
+        - /url: file-uploader.html
+  - heading "Overlays" [level=5]
+  - list "Overlays":
+    - listitem:
+      - link "Tooltip":
+        - /url: tooltip.html
+    - listitem:
+      - link "Popover":
+        - /url: popover.html
+    - listitem:
+      - link "Select":
+        - /url: select.html
+    - listitem:
+      - link "Sheet":
+        - /url: sheet.html
+    - listitem:
+      - link "Dialog":
+        - /url: dialog.html
+    - listitem:
+      - link "Toast":
+        - /url: toast.html
+  - heading "Feedback" [level=5]
+  - list "Feedback":
+    - listitem:
+      - link "Notice":
+        - /url: notice.html
+    - listitem:
+      - link "Loading":
+        - /url: loading.html
+    - listitem:
+      - link "Result":
+        - /url: result.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "Form" [level=1]
+  - paragraph: 입력 필드를 한 폼으로 묶고 관련된 필드끼리 그룹을 나누는 컴포넌트입니다. 사용자는 어떤 정보를 입력하고 제출하는지 개괄할 수 있습니다.
+  - form "프로필":
+    - group "기본 정보":
+      - textbox "닉네임"
+      - paragraph: 서비스에서 다른 사용자에게 보이는 이름입니다.
+      - group "성별":
+        - button "기타" [pressed]
+        - button "여성"
+        - button "남성"
+    - group "선택 정보":
+      - text: 관심 주제 선택입력
+      - group "관심 주제":
+        - checkbox "기술"
+        - paragraph: 기술
+        - checkbox "디자인"
+        - paragraph: 디자인
+        - checkbox "비즈니스"
+        - paragraph: 비즈니스
+      - paragraph: 여러 개를 선택할 수 있습니다.
+      - button "국가 대한민국"
+      - paragraph: 배송 가능한 국가만 표시됩니다.
+    - button "저장"
+  - separator
+  - code: "<fff-form aria-label=\"프로필\" .primaryAction=${{ label: '저장', onClick: () => {} }}> <fff-form-fieldset aria-label=\"기본 정보\" gap=\"6\"> <fff-textfield label=\"닉네임\" description=\"서비스에서 다른 사용자에게 보이는 이름입니다.\" placeholder=\"수줍이\" ></fff-textfield> <fff-form-field label=\"성별\"> <fff-gender-selector stretch></fff-gender-selector> </fff-form-field> </fff-form-fieldset> <fff-form-fieldset aria-label=\"선택 정보\" gap=\"6\"> <fff-form-field label=\"관심 주제\" optional description=\"여러 개를 선택할 수 있습니다.\"> <fff-checkbox-group name=\"topics\" .options=${[ { value: 'tech', label: '기술' }, { value: 'design', label: '디자인' }, { value: 'biz', label: '비즈니스' }, ]} ></fff-checkbox-group> </fff-form-field> <fff-select label=\"국가\" description=\"배송 가능한 국가만 표시됩니다.\" .options=${[ { value: 'kr', label: '대한민국' }, { value: 'jp', label: '일본' }, { value: 'us', label: '미국' }, ]} ></fff-select> </fff-form-fieldset> </fff-form>"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - text: "primaryAction? ActionConfig slot: default? HTMLElement"
+  - heading "Anatomy" [level=2]
+  - form "배송 정보":
+    - group "배송지":
+      - text: 관심 주제
+      - paragraph: 여러 개를 선택할 수 있습니다.
+      - paragraph: 하나 이상 선택해 주세요.
+    - button "저장"
+  - text: 1 2 3 4 5 6
+  - list:
+    - listitem: 1 필드 묶음 — 관련된 필드를 묶어 폼에 넣습니다.
+    - listitem: 2 레이블 — 입력 항목의 이름을 나타냅니다.
+    - listitem: 3 컨트롤 — 레이블이 없는 컨트롤 하나를 필드에 넣습니다. Textfield 계열과 Select는 감싸지 않고 필드 묶음에 바로 넣습니다.
+    - listitem: 4 설명 텍스트 — 입력을 돕는 정보를 안내합니다.
+    - listitem: 5 검증 텍스트 — 오류나 검증 결과를 전달합니다.
+    - listitem: 6 주요 액션 — 저장처럼 폼을 마치는 버튼입니다.
+  - heading "Filter" [level=2]
+  - form "필터":
+    - group "필터":
+      - switch "즉시 예약 호스트 승인을 기다릴 필요 없이 예약할 수 있는 숙소"
+      - text: 예산
+      - radiogroup "예산":
+        - radio /\d+,\d+원 미만/
+        - paragraph: /\d+,\d+원 미만/
+        - radio /\d+,\d+원 미만/
+        - paragraph: /\d+,\d+원 미만/
+        - radio /\d+,\d+원 미만/
+        - paragraph: /\d+,\d+원 미만/
+      - text: 평수
+      - group "평수":
+        - button /\d+평 미만/
+        - button /\d+평/
+        - button /\d+평/
+      - text: 접근성 편의
+      - group "접근성 편의":
+        - checkbox "게스트 출입구에 계단이나 문턱 없음"
+        - paragraph: 게스트 출입구에 계단이나 문턱 없음
+        - checkbox "너비 81cm 이상의 게스트 출입구"
+        - paragraph: 너비 81cm 이상의 게스트 출입구
+        - checkbox "휠체어 접근 가능 주차 공간"
+        - paragraph: 휠체어 접근 가능 주차 공간
+      - paragraph: 호스트가 제공하고 에어비앤비에서 검토한 정보입니다.
+    - button /숙소 \d+개 표시/
+  - separator
+  - code: "/<fff-form aria-label=\"필터\" \\.primaryAction=\\$\\{\\{ label: '숙소 \\d+개 표시', onClick: \\(\\) => \\{\\} \\}\\}> <fff-form-fieldset aria-label=\"필터\" gap=\"6\"> <fff-menu-item-switch size=\"medium\" icon=\"calendar\" label=\"즉시 예약\" value=\"instant\" description=\"호스트 승인을 기다릴 필요 없이 예약할 수 있는 숙소\" ><\\/fff-menu-item-switch> <fff-form-field label=\"예산\"> <fff-radio-group name=\"budget\" \\.options=\\$\\{\\[ \\{ value: '\\d+', label: '\\d+,\\d+원 미만' \\}, \\{ value: '\\d+', label: '\\d+,\\d+원 미만' \\}, \\{ value: '\\d+', label: '\\d+,\\d+원 미만' \\}, \\]\\} ><\\/fff-radio-group> <\\/fff-form-field> <fff-form-field label=\"평수\"> <fff-toggle-button-group \\.options=\\$\\{\\[ \\{ value: '\\d+', label: '\\d+평 미만' \\}, \\{ value: '\\d+', label: '\\d+평' \\}, \\{ value: '\\d+', label: '\\d+평' \\}, \\]\\} ><\\/fff-toggle-button-group> <\\/fff-form-field> <fff-form-field label=\"접근성 편의\" description=\"호스트가 제공하고 에어비앤비에서 검토한 정보입니다\\.\" > <fff-checkbox-group \\.options=\\$\\{\\[ \\{ value: 'no-stairs', label: '게스트 출입구에 계단이나 문턱 없음' \\}, \\{ value: 'entrance-width', label: '너비 81cm 이상의 게스트 출입구' \\}, \\{ value: 'parking', label: '휠체어 접근 가능 주차 공간' \\}, \\]\\} ><\\/fff-checkbox-group> <\\/fff-form-field> <\\/fff-form-fieldset> <\\/fff-form>/"
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - heading "제출과 검증" [level=2]
+  - note:
+    - text: 제출 흐름과 필드 검증 연결을 만들지 않았다 지금의
+    - code: fff-form
+    - text: 은 폼 영역의 의미와 간격만 맡습니다. 제출 시 필드 값을 모으고 검증 결과를 필드에 나눠 주는 동작은 아직 정하지 않았습니다.
+  - heading "Related" [level=2]
+  - link "# Input":
+    - /url: input.html
+  - link "# Checkbox":
+    - /url: checkbox.html
+  - link "# Select":
+    - /url: select.html
+  - heading "References" [level=2]
+  - link "MDN - form":
+    - /url: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form
+  - link "MDN - fieldset":
+    - /url: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/fieldset
+  - link "shadcn/ui - Field":
+    - /url: https://ui.shadcn.com/docs/components/aria/field
+  - navigation "문서 이동":
+    - link "Step 이전 문서":
+      - /url: step.html
+      - heading "Step" [level=3]
+    - link "Checkbox 다음 문서":
+      - /url: checkbox.html
+      - heading "Checkbox" [level=3]

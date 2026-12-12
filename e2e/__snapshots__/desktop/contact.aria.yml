@@ -1,0 +1,29 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴"
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components"
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+- main:
+  - figure
+  - text: Contact To buy our products or to learn more about Sandy Shore, don’t hesitate to reach out. We’ll be happy to respond.
+  - group:
+    - paragraph: Phone
+    - paragraph: /\d+-\d+-\d+/
+    - paragraph: Address
+    - paragraph: /\d+ Lakeshore Road,Norfolk, ON, N0J 1T0/

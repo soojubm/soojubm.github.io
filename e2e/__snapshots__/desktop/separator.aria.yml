@@ -1,0 +1,192 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations"
+    - listitem "Components":
+      - button "Components" [expanded]
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - heading "Visual Information" [level=5]
+  - list "Visual Information":
+    - listitem:
+      - link "Avatar":
+        - /url: avatar.html
+    - listitem:
+      - link "Dot":
+        - /url: dot.html
+    - listitem:
+      - link "Text":
+        - /url: text.html
+    - listitem:
+      - link "Tag":
+        - /url: tag.html
+    - listitem:
+      - link "Image":
+        - /url: image.html
+  - heading "Structures" [level=5]
+  - list "Structures":
+    - listitem:
+      - link "Surface":
+        - /url: surface.html
+    - listitem:
+      - link "Separator":
+        - /url: separator.html
+    - listitem:
+      - link "List Item":
+        - /url: list-item.html
+    - listitem:
+      - link "Table":
+        - /url: table.html
+    - listitem:
+      - link "Content Section":
+        - /url: content-section.html
+  - heading "Actions" [level=5]
+  - list "Actions":
+    - listitem:
+      - link "Button":
+        - /url: button.html
+    - listitem:
+      - link "Icon Button":
+        - /url: icon-button.html
+    - listitem:
+      - link "Toggle Button":
+        - /url: toggle-button.html
+    - listitem:
+      - link "Menu Item":
+        - /url: menu-item.html
+    - listitem:
+      - link "Link":
+        - /url: link.html
+  - heading "Navigation" [level=5]
+  - list "Navigation":
+    - listitem:
+      - link "Tab List":
+        - /url: tab-list.html
+    - listitem:
+      - link "Top Bar":
+        - /url: top-bar.html
+    - listitem:
+      - link "Bottom Bar":
+        - /url: bottom-bar.html
+    - listitem:
+      - link "Breadcrumb":
+        - /url: breadcrumb.html
+    - listitem:
+      - link "Step":
+        - /url: step.html
+  - heading "Forms" [level=5]
+  - list "Forms":
+    - listitem:
+      - link "Form":
+        - /url: form.html
+    - listitem:
+      - link "Checkbox":
+        - /url: checkbox.html
+    - listitem:
+      - link "Radio":
+        - /url: radio.html
+    - listitem:
+      - link "Switch":
+        - /url: switch.html
+    - listitem:
+      - link "Slider":
+        - /url: slider.html
+    - listitem:
+      - link "Input":
+        - /url: input.html
+    - listitem:
+      - link "Textarea":
+        - /url: textarea.html
+    - listitem:
+      - link "File Uploader":
+        - /url: file-uploader.html
+  - heading "Overlays" [level=5]
+  - list "Overlays":
+    - listitem:
+      - link "Tooltip":
+        - /url: tooltip.html
+    - listitem:
+      - link "Popover":
+        - /url: popover.html
+    - listitem:
+      - link "Select":
+        - /url: select.html
+    - listitem:
+      - link "Sheet":
+        - /url: sheet.html
+    - listitem:
+      - link "Dialog":
+        - /url: dialog.html
+    - listitem:
+      - link "Toast":
+        - /url: toast.html
+  - heading "Feedback" [level=5]
+  - list "Feedback":
+    - listitem:
+      - link "Notice":
+        - /url: notice.html
+    - listitem:
+      - link "Loading":
+        - /url: loading.html
+    - listitem:
+      - link "Result":
+        - /url: result.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "Separator" [level=1]
+  - paragraph: 서로 다른 맥락 사이에 긋는 경계선입니다. 요소 사이에는 좁은 간격으로, 섹션 사이에는 넓은 간격으로 선을 두어 내용을 나누므로, 사용자는 화면이 의미 단위로 정돈되어 있다는 인상 속에서 흐름을 따라 읽을 수 있습니다.
+  - separator
+  - text: 또는
+  - separator
+  - separator
+  - code: <fff-grid columns="2"> <div> <fff-ui-placeholder></fff-ui-placeholder> <fff-separator level="element">또는</fff-separator> <fff-ui-placeholder></fff-ui-placeholder> </div> <div> <fff-ui-placeholder></fff-ui-placeholder> <fff-separator level="section"></fff-separator> <fff-ui-placeholder></fff-ui-placeholder> </div> </fff-grid>
+  - button "복사"
+  - button "...펼쳐서 더보기"
+  - text: "level 'element' 'section' slot: default? HTMLElement"
+  - group "토큰":
+    - paragraph: separator-margin
+    - paragraph: space-3
+    - paragraph: separator-border
+    - paragraph: border
+    - paragraph: separator-foreground-background-color
+    - paragraph: background-base-color
+  - heading "Structural" [level=3]
+  - text: 정보와 정보 사이에 경계를 세워, 복잡한 화면을 논리적인 단위로 나눕니다. 같은 맥락 안에서는 선 없이 간격으로만 구분합니다.
+  - heading "접근성" [level=3]
+  - list:
+    - listitem:
+      - img
+      - text: 화면 낭독기는 구분선이 놓인 자리에서 구분선이라고 알려, 보조기술 사용자도 맥락이 바뀌는 지점을 안다.
+    - listitem:
+      - img
+      - text: 레이블은 선과 별개의 텍스트로 읽히므로, '또는'처럼 앞뒤 맥락을 이어 주는 말만 둔다.
+  - heading "Bullet" [level=2]
+  - text: /단어 사이의 구분선입니다\. 콤마·콜론·슬래시·따옴표·괄호처럼 항목을 나열하는 맥락에 쓰며, 텍스트를 드래그해 복사할 때 선택되지 않습니다\. 업로드 중 3\/\d+개 [\d,.]+[bkmBKM]+ \d+[hmsp]+/
+  - separator
+  - code: /<fff-text>업로드 중<\/fff-text> <fff-bullet><\/fff-bullet> <fff-text>3\/\d+개<\/fff-text> <fff-bullet><\/fff-bullet> <fff-text>[\d,.]+[bkmBKM]+ \d+[hmsp]+<\/fff-text>/
+  - button "복사"
+  - heading "Related" [level=2]
+  - link "# List Item":
+    - /url: list-item.html
+  - link "# Surface":
+    - /url: surface.html
+  - navigation "문서 이동":
+    - link "Surface 이전 문서":
+      - /url: surface.html
+      - heading "Surface" [level=3]
+    - link "List Item 다음 문서":
+      - /url: list-item.html
+      - heading "List Item" [level=3]

@@ -1,0 +1,271 @@
+- link "본문 바로가기":
+  - /url: "#main"
+- navigation:
+  - button "전체메뉴" [expanded]
+  - link "홈":
+    - /url: ./index.html
+  - button "테마 변경"
+  - button "검색"
+  - button "시작하기"
+- navigation "전체 메뉴":
+  - list:
+    - listitem:
+      - link "홈":
+        - /url: index.html
+    - listitem "Foundations":
+      - button "Foundations" [expanded]
+    - listitem "Components":
+      - button "Components"
+    - listitem "Pages":
+      - button "Pages"
+  - button "전체 목록 보기"
+  - list:
+    - listitem:
+      - link "Layout":
+        - /url: layout.html
+    - listitem:
+      - link "Interaction":
+        - /url: interaction.html
+    - listitem:
+      - link "Pattern":
+        - /url: pattern.html
+    - listitem:
+      - link "Content":
+        - /url: content.html
+    - listitem:
+      - link "Tokens":
+        - /url: tokens.html
+    - listitem:
+      - link "Word list":
+        - /url: word-list.html
+  - button "soojubm soojubm.github.io"
+- main:
+  - heading "Content" [level=1]
+  - paragraph: 텍스트의 이름과 어조, 아이콘의 뜻을 정합니다. 훑어 읽는 콘텐츠를 한 곳에서 정하므로, 사용자는 어디서든 같은 말과 기호를 같은 뜻으로 읽습니다.
+  - tablist:
+    - tab "Writing" [selected]
+    - tab "Iconography"
+    - tab "Accessibility"
+  - tabpanel "Writing":
+    - heading "콜 투 액션" [level=3]
+    - heading "제목과 같은 동사 쓰기" [level=4]
+    - text: Do 트리거 버튼 레이블은 다이얼로그 제목의 동사와 페어링합니다. Don't 버튼과 제목의 동사가 다르면 무엇이 열릴지 다시 해석해야 합니다.
+    - heading "결과를 예측할 수 있게 쓰기" [level=4]
+    - text: Do 실행 결과를 예측할 수 있는 레이블을 씁니다. Don't 레이블만으로 결과가 전해지지 않으면 눌러 보기 전에는 알 수 없습니다.
+    - heading "긍정문으로 묻기" [level=4]
+    - text: Do 질문은 긍정문으로 묻고, 실행 레이블은 사용자 시점의 동사로 씁니다. Don't 부정어 질문에 예·아니오로 답하게 하면 어느 쪽이 실행인지 헷갈립니다.
+    - heading "사용자 관점으로 이름 짓기" [level=4]
+    - text: Do 사용자가 하는 일의 관점에서 받는 쪽으로 이름 짓습니다. Don't 시스템이 하는 일의 관점에서 보내는 쪽으로 이름 지으면 사용자가 하는 일이 가려집니다.
+    - heading "분류명" [level=3]
+    - heading "나열되는 값은 태그로 나누기" [level=4]
+    - text: Do 나열되는 값은 tag로 끊어, 훑는 것만으로 구분됩니다. Don't 문장·쉼표·슬래시로 이으면 값의 경계가 흐려져 하나씩 읽어야 구분됩니다.
+    - heading "분류명은 제목 위 캡션으로 나누기" [level=4]
+    - text: Do 분류명은 제목 위 캡션으로 나눠, 제목만 훑어도 핵심이 보입니다. Don't 대시나 괄호로 이으면 두 이름이 한 덩어리로 읽혀 핵심이 묻힙니다.
+    - heading "제목" [level=3]
+    - list:
+      - listitem:
+        - img
+        - text: 텍스트는 짧게 유지하고 훑어볼 수 있는 덩어리로 나눈다. 간결한 문구는 사용자가 서비스를 이해하고 다룰 수 있다는 신뢰를 만든다
+      - listitem:
+        - img
+        - text: 태그라인의 행갈이는 작성 단계에서 정한다. 글자 또는 단어의 수를 제한하고 개행 조건을 정의해, 작은 화면에서도 인상을 남긴다
+    - note: 잘린 제목의 전체를 보여주는 방법을 정한다 폴더블·워치처럼 화면이 점점 작아져 제목이 잘릴 수 있다. 자를지 여부를 정하는 시대는 지났다. 잘렸을 때 사용자가 전체 제목을 확인하는 방법이 필요하다.
+    - heading "용어" [level=3]
+    - text: 단어(word) → 구(phrase) → 문장(sentence) → 문단(paragraph) Message 사용자의 관점에서 다음에 할 일을 알려주는 문구 Description 시스템을 주어로 대상이 무엇을 하는지 서술하는 설명 Label 대상을 가리키는 이름. 화면에서의 위치가 아니라 대상이 이미 갖고 있는 이름을 그대로 쓰고, 추가 설명은 description으로 나눈다 Heading 구획·표면·메시지의 제목. 아래에 오는 내용을 한 구로 가리킨다 Placeholder 값을 입력하기 전 필드 안에 보이는 안내 Validation text 입력값이 규칙을 어긴 이유를 필드 아래에서 알리는 문구
+  - tabpanel "Iconography":
+    - paragraph: 아이콘은 장식으로 쓰지 않습니다. 좁은 공간에서 레이블을 대신하거나 인접한 시각 정보 더미에서 상태와 행동 가능성을 분명히 할 때 사용합니다.
+    - heading "하나의 아이콘, 하나의 의미" [level=3]
+    - text: 같은 아이콘을 맥락마다 다른 뜻으로 재사용하지 않습니다. 의미가 흔들리면 사용자가 매번 다시 해석해야 합니다. Do 뜻마다 아이콘을 하나씩 정해, 어디서나 같은 아이콘으로 나타냅니다. Don't 같은 하트를 좋아요와 보관에 함께 쓰면 누를 때마다 뜻을 다시 해석해야 합니다.
+    - heading "중복 표현하지 않기" [level=3]
+    - text: 보이는 레이블이 이미 가리키는 것을 아이콘으로 되풀이하지 않습니다. 남는 아이콘은 뜻을 지니면 대체 텍스트를 주고, 순수한 장식이면 접근성 트리에서 숨깁니다. Do 레이블이 있으면 레이블만 두고, 아이콘만 남으면 대체 텍스트를 줍니다. Don't 레이블이 가리키는 것을 아이콘으로 되풀이하면 같은 뜻을 두 번 읽게 됩니다.
+    - heading "장식적인 용도로 쓰지 않기" [level=3]
+    - text: 형제 항목 목록에서 대비가 필요하거나 사용자의 실수를 막을 수 있을 때 아이콘을 사용합니다. Do 반복되는 항목은 서로 다른 아이콘으로 구분하고, 파괴적 항목은 실수를 막도록 드러냅니다. Don't 항목마다 같은 아이콘을 달면 구분에 도움이 되지 않고 장식에 그칩니다.
+    - heading "널리 통용되는 기호 쓰기" [level=3]
+    - text: 낯선 기호는 사용자가 뜻을 매번 다시 해석해야 합니다. Do 검색은 돋보기처럼 누구나 아는 기호로 나타냅니다. Don't 낯선 기호는 뜻을 짐작할 수 없어 눌러 보기 전에는 알 수 없습니다.
+    - heading "쓰이는 아이콘" [level=3]
+    - text: 역할은 icon-names.ts의 ICON_CATALOG 한 곳에서만 정의합니다. 아이콘이 필요한 곳은 이를 펼친 맵 ICON_NAMES에서 가져옵니다. 파일 이름은 ICON_NAMES를 거쳐 쓰고, 여러 역할이 같은 파일을 써도 역할마다 값을 따로 두며 역할이 갈라지면 그 역할의 값만 바꿉니다.
+    - heading "Actions" [level=4]
+    - code: ADD
+    - code: ADD_CIRCLE
+    - code: DISMISS
+    - code: CLOSE
+    - code: COPY
+    - code: COPY_SUCCESS
+    - code: DELETE
+    - code: FILTER
+    - code: IMPORT
+    - code: MORE_ACTIONS
+    - code: SHOW_MORE
+    - code: RETRY
+    - code: SUBMIT
+    - code: STOP
+    - code: SHARE
+    - code: CAMERA
+    - code: HIDE
+    - code: VIEW
+    - code: GRID_VIEW
+    - code: LIST_VIEW
+    - heading "Navigations" [level=4]
+    - code: BACK
+    - code: FORWARD
+    - code: EXPAND
+    - code: HOME_PAGE
+    - code: MENU
+    - code: PREVIOUS
+    - code: NEXT
+    - code: SIDEBAR_PAGE
+    - code: SCROLL_TOP
+    - code: SCROLL_BOTTOM
+    - heading "Status" [level=4]
+    - code: ERROR
+    - code: DONE
+    - code: INFO
+    - code: SUCCESS
+    - code: WARNING
+    - code: FAILURE
+    - code: IDLE
+    - heading "Selection" [level=4]
+    - code: BOOKMARK
+    - code: BOOKMARK_SELECTED
+    - code: CHECK
+    - code: FAVORITE
+    - code: FAVORITE_SELECTED
+    - code: LIKE
+    - code: LIKE_SELECTED
+    - code: THUMBS_UP
+    - code: THUMBS_DOWN
+    - heading "Brand" [level=4]
+    - code: APPLE
+    - code: FACEBOOK
+    - code: FIGMA
+    - code: GITHUB
+    - code: GOOGLE
+    - code: NOTION
+    - code: PINTEREST
+    - heading "Setting" [level=4]
+    - code: SETTINGS
+    - code: LOG_OUT
+    - code: LOCK
+    - code: USER
+    - code: PROFILE
+    - code: NOTIFICATION
+    - heading "Theme" [level=4]
+    - code: BRUTAL_MODE
+    - code: GLASS_MODE
+    - code: LIGHT_MODE
+    - code: DARK_MODE
+    - code: PALETTE
+    - code: TEXT_SIZE
+    - heading "Feature" [level=4]
+    - code: INTERACTIVE_ACTION
+    - code: INTERACTIVE_SELECTION
+    - code: INTERACTIVE_INPUT
+    - code: FEEDBACK
+    - code: GLANCEABLE
+    - code: STRUCTURAL
+    - code: CONTEXTUAL
+    - code: REPRESENTATIVE
+    - code: MODALITY
+    - code: TRANSIENT
+    - code: STATEFUL
+    - code: DISCLOSURE
+    - code: GROUPABLE
+    - code: HIERARCHICAL
+    - heading "Etc" [level=4]
+    - code: AWARD
+    - code: BOOK
+    - code: CODE
+    - code: COMPONENTS
+    - code: DOCUMENT
+    - code: DOCUMENT_CHECK
+    - code: FLOWER
+    - code: TREND_UP
+    - code: TREND_DOWN
+    - code: EXTERNAL_LINK
+    - code: VIDEO
+    - code: BOX
+    - code: CREDIT_CARD
+    - code: CUBE_SCAN
+    - code: DELIVERY
+    - code: GROUP
+    - code: MOUSE_BUTTON
+    - code: SPARKS
+    - code: WIFI
+    - code: EMPTY
+    - code: COMMENT
+    - code: MAIL
+    - code: SORT
+    - code: DATE
+    - code: SEARCH
+    - code: SUBTRACT
+    - code: TIMER
+    - code: WINDOW
+  - tabpanel "Accessibility":
+    - heading "이름" [level=3]
+    - text: aria-label 화면에 글자가 없어도 버튼의 이름을 들을 수 있게 한다. 이름이 없으면 무엇을 하는 버튼인지 알 수 없다 aria-label 묶음 전체에는 항상 이름을 준다. 이름이 없으면 '왼쪽·가운데·오른쪽'만 들려 무엇을 고르는지 알 수 없다 hidden-label aria-label 아이콘만 보여줄 때는 hidden-label을 켜면 label이 화면 텍스트 대신 aria-label로 옮겨진다 aria-pressed checked aria-selected 레이블에는 선택지 이름만 쓴다. 선택 여부는 이 속성이 전달한다
+    - heading "list와 group" [level=3]
+    - text: role="list" 같은 종류의 항목을 나열할 때 쓰며, 스크린리더 사용자는 항목 수를 듣고 하나씩 옮겨 다닌다 role="group" aria-label 묶음 이름을 알아야 안의 항목을 이해할 때 이름과 함께 쓰며, 줄 이름이 없으면 role도 두지 않는다
+    - heading "팝업을 여는 트리거" [level=3]
+    - text: aria-haspopup="menu" 메뉴를 여는 트리거는 menu로 둔다 aria-haspopup="listbox" 옵션 목록을 여는 트리거는 listbox로 둔다 aria-expanded 토글·슬라이더 같은 컨트롤을 넣은 패널은 menu·listbox 어느 쪽에도 맞지 않아, aria-haspopup을 빼고 열림 여부만 알린다
+    - heading "팝업의 포커스" [level=3]
+    - paragraph: 뒤 화면을 막고 사용자를 overlay 안에 둔다. 열 때 포커스를 overlay 안으로 옮기고, 닫을 때 열기 직전 자리로 되돌린다. 포커스가 밖에 남으면 키보드·스크린리더 사용자는 overlay가 열린 줄 모르고 뒤 화면을 헤매며, 되돌리지 않으면 닫힌 overlay에 포커스가 남아 사라진다
+    - paragraph: 뒤 화면과 계속 상호작용할 수 있다. 열고 닫을 때의 포커스는 모달과 같게 옮기되, 바깥을 눌러 닫을 때는 눌린 요소의 포커스를 유지한다. 눌린 요소가 이미 포커스를 받았는데 트리거로 되돌리면 사용자가 방금 고른 곳에서 포커스를 빼앗는다
+    - text: fff-dialog Modal fff-sheet Modal fff-popover Non-modal
+    - heading "선택 그룹의 키보드" [level=3]
+    - paragraph:
+      - text: 그룹에 한 번만 들어오고, 선택된 항목에 포커스가 놓인다. 항목 사이는 Arrow Keys로 옮기며
+      - code: RovingFocusController
+      - text: 가 이 동작을 맡는다
+    - paragraph: 항목 사이로 포커스를 옮긴다. 끝 항목에서 더 눌러도 멈추지만 탭과 라디오 그룹은 반대편 끝으로 이어진다. 탭과 라디오 그룹에서는 포커스를 옮기는 것이 곧 선택이다
+    - text: Enter·Space Key
+    - paragraph: 포커스가 놓인 버튼을 눌러 선택을 확정한다. 포커스를 옮긴 뒤 버튼을 눌러 선택하는 탭만 쓴다
+    - text: fff-toggle-button-group Tab Key Enter·Space Key fff-filter-button-group Tab Key Enter·Space Key fff-menu-item-group Tab Key fff-select Tab Key fff-tab-list Arrow Keys fff-menu-item-radio-group radio Arrow Keys
+    - heading "메뉴와 선택 그룹의 role" [level=3]
+    - list:
+      - listitem:
+        - img
+        - code: menuitemcheckbox
+        - text: 는
+        - code: menu
+        - text: 안에서만 쓰고, 밖에서는
+        - code: checkbox
+        - text: 를 쓴다
+      - listitem:
+        - img
+        - code: menu
+        - text: 는 방향키로 항목을 옮기는 목록이다. 링크마다 Tab으로 지나가야 하는 내비게이션은
+        - code: list
+        - text: 로 둔다
+    - table "목록 role별 항목 role과 키보드 동작":
+      - rowgroup:
+        - row "그룹 role 항목 role Tab 방향키 사용처":
+          - columnheader "그룹 role"
+          - columnheader "항목 role"
+          - columnheader "Tab"
+          - columnheader "방향키"
+          - columnheader "사용처"
+      - rowgroup:
+        - row "menu menuitem menuitemcheckbox 그룹에 한 번만 들어온다 항목 사이를 옮기고, 끝에서 멈춘다 fff-menu-item-group, fff-menu-item-checkbox-group":
+          - rowheader "menu"
+          - cell "menuitem menuitemcheckbox"
+          - cell "그룹에 한 번만 들어온다"
+          - cell "항목 사이를 옮기고, 끝에서 멈춘다"
+          - cell "fff-menu-item-group, fff-menu-item-checkbox-group"
+        - row "radiogroup radio 선택된 항목으로 들어온다 항목을 옮기면 곧 선택되고, 끝에서 반대편으로 이어진다 fff-menu-item-radio-group":
+          - rowheader "radiogroup"
+          - cell "radio"
+          - cell "선택된 항목으로 들어온다"
+          - cell "항목을 옮기면 곧 선택되고, 끝에서 반대편으로 이어진다"
+          - cell "fff-menu-item-radio-group"
+        - row "group checkbox 항목마다 멈춘다 없다. Space로 켜고 끈다 fff-checkbox-group":
+          - rowheader "group"
+          - cell "checkbox"
+          - cell "항목마다 멈춘다"
+          - cell "없다. Space로 켜고 끈다"
+          - cell "fff-checkbox-group"
+        - row "list listitem 안의 링크·버튼마다 멈춘다 없다 사이트 내비게이션":
+          - rowheader "list"
+          - cell "listitem"
+          - cell "안의 링크·버튼마다 멈춘다"
+          - cell "없다"
+          - cell "사이트 내비게이션"
