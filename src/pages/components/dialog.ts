@@ -87,10 +87,18 @@ const main = html`
         heading="접근성"
         .texts=${[
           '열리면 포커스가 다이얼로그로 옮겨 가고 뒤 화면에는 닿지 않아, 키보드 사용자도 확인을 건너뛰지 않는다.',
-          'ESC를 누르면 어느 액션도 실행하지 않고 닫혀, 키보드 사용자가 언제든 빠져나올 수 있다.',
           '닫히면 포커스가 다이얼로그를 연 자리로 돌아와 하던 일을 이어 간다.',
         ]}
-      ></fff-content-section>
+      >
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Esc Key</fff-code-tag>
+            <fff-paragraph>
+              어느 액션도 실행하지 않고 닫혀, 키보드 사용자가 언제든 빠져나올 수 있다.
+            </fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
     </fff-component-guide>
     <fff-component-related .items=${relatedComponents}></fff-component-related>
     <fff-component-pager></fff-component-pager>

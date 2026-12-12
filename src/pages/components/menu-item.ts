@@ -189,14 +189,32 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-guide>
-      <fff-content-section
-        heading-level="3"
-        heading="접근성"
-        .texts=${[
-          '그룹은 Tab 한 번으로 들어오고 위아래 방향키와 Home·End로 옮겨 다닌다. 메뉴를 지나칠 때는 Tab 한 번으로 건너뛴다.',
-          '명령은 Enter나 Space를 눌러야 실행되어, 방향키로 훑는 동안에는 아무것도 실행되지 않는다. 하나를 고르는 목록은 옮기는 즉시 선택된다.',
-        ]}
-      ></fff-content-section>
+      <fff-content-section heading-level="3" heading="접근성">
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Tab Key</fff-code-tag>
+            <fff-paragraph>
+              그룹에 한 번만 들어오고, 메뉴를 지나칠 때도 한 번에 건너뛴다.
+            </fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Arrow Keys</fff-code-tag>
+            <fff-paragraph>
+              위아래로 항목을 옮긴다. 하나를 고르는 목록은 옮기는 즉시 선택된다.
+            </fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Home·End Key</fff-code-tag>
+            <fff-paragraph>첫 항목과 마지막 항목으로 바로 옮긴다.</fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Enter·Space Key</fff-code-tag>
+            <fff-paragraph>
+              명령을 실행한다. 방향키로 훑는 동안에는 아무것도 실행되지 않는다.
+            </fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
     </fff-component-guide>
 
     <fff-component-section

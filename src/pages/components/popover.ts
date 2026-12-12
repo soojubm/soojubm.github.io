@@ -139,9 +139,18 @@ const main = html`
         .texts=${[
           '패널이 열리면 포커스가 패널 안으로 옮겨 가 키보드 사용자가 바로 조작할 수 있다.',
           '항목을 고르는 패널은 선택된 항목에서 시작해, 열자마자 지금 값이 무엇인지 안다. 선택된 항목이 없으면 첫 항목에서 시작한다.',
-          '패널이 닫히면 포커스가 트리거로 돌아와 하던 자리에서 이어 간다. Tab으로 패널을 벗어나도 닫혀, 보지 않는 패널이 화면을 가리고 남지 않는다.',
+          '패널이 닫히면 포커스가 트리거로 돌아와 하던 자리에서 이어 간다.',
         ]}
-      ></fff-content-section>
+      >
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Tab Key</fff-code-tag>
+            <fff-paragraph>
+              패널을 벗어나도 닫혀, 보지 않는 패널이 화면을 가리고 남지 않는다.
+            </fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
 
       <fff-component-notice heading="트리거를 slot으로 받지 않는 이유">
         slot으로 받으면 트리거가 패널과 함께 옮겨져, 패널이 열리는 순간 원래 자리에서 사라진다.

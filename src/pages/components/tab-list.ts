@@ -333,14 +333,28 @@ const main = html`
         ]}
       ></fff-content-section>
 
-      <fff-content-section
-        heading-level="3"
-        heading="접근성"
-        .texts=${[
-          'Tab으로는 선택된 탭 하나에 들어오고 다시 누르면 탭 목록을 벗어나, 키보드 사용자는 탭을 모두 지나지 않고 바로 내용으로 넘어간다.',
-          '좌우 방향키와 Home·End로 옮기면 그 탭이 바로 선택된다. 양 끝이 이어져 마지막 탭에서 첫 탭으로 바로 돌아간다.',
-        ]}
-      ></fff-content-section>
+      <fff-content-section heading-level="3" heading="접근성">
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Tab Key</fff-code-tag>
+            <fff-paragraph>
+              선택된 탭 하나에 들어오고 다시 누르면 탭 목록을 벗어나, 키보드 사용자는 탭을 모두
+              지나지 않고 바로 내용으로 넘어간다.
+            </fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Arrow Keys</fff-code-tag>
+            <fff-paragraph>
+              좌우로 옮기면 그 탭이 바로 선택된다. 양 끝이 이어져 마지막 탭에서 첫 탭으로 바로
+              돌아간다.
+            </fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Home·End Key</fff-code-tag>
+            <fff-paragraph>첫 탭과 마지막 탭으로 바로 옮겨 선택한다.</fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
     </fff-component-guide>
     <fff-component-related .items=${relatedComponents}></fff-component-related>
     <fff-component-references .items=${componentReferences}></fff-component-references>

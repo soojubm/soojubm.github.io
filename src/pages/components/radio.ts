@@ -161,11 +161,21 @@ const main = html`
       <fff-content-section
         heading-level="3"
         heading="접근성"
-        .texts=${[
-          '그룹은 Tab 한 번으로 들어오고 방향키로 옮기면 그 항목이 바로 선택된다. 다음 입력으로 넘어갈 때는 Tab 한 번으로 그룹을 건너뛴다.',
-          '그룹에 이름을 주면 보조기술 사용자가 무엇을 고르는지 알 수 있다.',
-        ]}
-      ></fff-content-section>
+        .texts=${['그룹에 이름을 주면 보조기술 사용자가 무엇을 고르는지 알 수 있다.']}
+      >
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Tab Key</fff-code-tag>
+            <fff-paragraph>
+              그룹에 한 번만 들어오고, 다음 입력으로 넘어갈 때도 그룹을 한 번에 건너뛴다.
+            </fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Arrow Keys</fff-code-tag>
+            <fff-paragraph>항목을 옮기면 그 항목이 바로 선택된다.</fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
     </fff-component-guide>
     <fff-component-related .items=${relatedComponents}></fff-component-related>
     <fff-component-references .items=${componentReferences}></fff-component-references>

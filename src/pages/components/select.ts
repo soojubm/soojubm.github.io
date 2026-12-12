@@ -172,11 +172,31 @@ const main = html`
         heading-level="3"
         heading="접근성"
         .texts=${[
-          'Enter나 Space로 연다. 넓은 화면에서는 선택된 옵션에서 시작해, 지금 값을 확인한 자리에서 위아래 방향키와 Home·End로 옮겨 다닌다.',
-          'Enter나 Space로 고르면 목록이 닫힌다. ESC를 누르면 값을 바꾸지 않고 닫혀, 원래 값을 지킨 채 빠져나온다.',
           '이름을 지정하면 보조기술이 이름과 현재 값을 함께 읽어, 열지 않고도 무엇이 골라져 있는지 안다.',
         ]}
-      ></fff-content-section>
+      >
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Enter·Space Key</fff-code-tag>
+            <fff-paragraph>목록을 열고, 목록에서는 옵션을 골라 닫는다.</fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Arrow Keys</fff-code-tag>
+            <fff-paragraph>
+              넓은 화면에서는 선택된 옵션에서 시작해, 지금 값을 확인한 자리에서 위아래로 옮겨
+              다닌다.
+            </fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Home·End Key</fff-code-tag>
+            <fff-paragraph>첫 옵션과 마지막 옵션으로 바로 옮긴다.</fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Esc Key</fff-code-tag>
+            <fff-paragraph>값을 바꾸지 않고 닫혀, 원래 값을 지킨 채 빠져나온다.</fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
     </fff-component-guide>
 
     <fff-component-section

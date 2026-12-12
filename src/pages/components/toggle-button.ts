@@ -154,11 +154,30 @@ const main = html`
       <fff-content-section
         heading-level="3"
         heading="접근성"
-        .texts=${[
-          '그룹은 Tab 한 번으로 들어오고, 방향키와 Home·End로 옮긴 뒤 Enter나 Space로 고른다. 옮기기만 해서는 선택이 바뀌지 않아, 훑어보는 동안 적용된 값이 그대로 남는다.',
-          '아이콘만 보이는 항목도 보조기술에는 이름이 읽히도록 항목마다 레이블을 준다.',
-        ]}
-      ></fff-content-section>
+        .texts=${['아이콘만 보이는 항목도 보조기술에는 이름이 읽히도록 항목마다 레이블을 준다.']}
+      >
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Tab Key</fff-code-tag>
+            <fff-paragraph>그룹에 한 번만 들어온다.</fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Arrow Keys</fff-code-tag>
+            <fff-paragraph>항목 사이로 옮긴다.</fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Home·End Key</fff-code-tag>
+            <fff-paragraph>첫 항목과 마지막 항목으로 바로 옮긴다.</fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Enter·Space Key</fff-code-tag>
+            <fff-paragraph>
+              눌러 고른다. 옮기기만 해서는 선택이 바뀌지 않아, 훑어보는 동안 적용된 값이 그대로
+              남는다.
+            </fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
     </fff-component-guide>
 
     <fff-component-section

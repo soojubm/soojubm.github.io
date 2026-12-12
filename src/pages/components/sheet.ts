@@ -111,10 +111,16 @@ function sheetPageTemplate() {
           heading="접근성"
           .texts=${[
             'sheet가 열리면 키보드 포커스도 sheet 안으로 들어옵니다. 닫기 전에는 뒤 화면으로 넘어가지 않아, 가려진 곳에서 길을 잃지 않습니다.',
-            '키보드로는 ESC를 눌러 닫습니다. 끌어내릴 수 없어도 닫을 방법이 있습니다.',
             '닫으면 포커스가 sheet를 열었던 자리로 돌아와, 하던 일을 바로 이어 갈 수 있습니다.',
           ]}
-        ></fff-content-section>
+        >
+          <fff-flex direction="column" gap="4">
+            <fff-flex gap="3" align-items="center">
+              <fff-code-tag>Esc Key</fff-code-tag>
+              <fff-paragraph>닫습니다. 끌어내릴 수 없어도 닫을 방법이 있습니다.</fff-paragraph>
+            </fff-flex>
+          </fff-flex>
+        </fff-content-section>
       </fff-component-guide>
       <fff-component-related .items=${relatedComponents}></fff-component-related>
       <fff-component-references .items=${componentReferences}></fff-component-references>

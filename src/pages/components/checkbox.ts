@@ -144,10 +144,23 @@ const main = html`
         heading-level="3"
         heading="접근성"
         .texts=${[
-          '항목마다 Tab이 멈추고 Space로 선택하거나 해제한다. 선택이 서로 독립적이라, 키보드 사용자는 항목을 하나씩 확인하며 고른다.',
           '그룹에 이름을 주면 보조기술 사용자가 각 항목이 무엇에 대한 선택인지 알 수 있다.',
         ]}
-      ></fff-content-section>
+      >
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Tab Key</fff-code-tag>
+            <fff-paragraph>
+              항목마다 멈춘다. 선택이 서로 독립적이라, 키보드 사용자는 항목을 하나씩 확인하며
+              고른다.
+            </fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Space Key</fff-code-tag>
+            <fff-paragraph>선택하거나 해제한다.</fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
     </fff-component-guide>
     <fff-component-related .items=${relatedComponents}></fff-component-related>
     <fff-component-pager></fff-component-pager>

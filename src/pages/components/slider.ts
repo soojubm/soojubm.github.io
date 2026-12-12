@@ -88,13 +88,13 @@ const main = html`
             </fff-paragraph>
           </fff-flex>
           <fff-flex gap="3" align-items="center">
-            <fff-code-tag>Arrow Key</fff-code-tag>
+            <fff-code-tag>Arrow Keys</fff-code-tag>
             <fff-paragraph>
               한 단계씩 값을 바꿔, 끌기 어려운 사용자도 값을 맞출 수 있다.
             </fff-paragraph>
           </fff-flex>
           <fff-flex gap="3" align-items="center">
-            <fff-code-tag>Home / End Key</fff-code-tag>
+            <fff-code-tag>Home·End Key</fff-code-tag>
             <fff-paragraph>최소·최대로 바로 이동해 끝 값을 방향키 없이 고른다.</fff-paragraph>
           </fff-flex>
           <fff-flex gap="3" align-items="center">

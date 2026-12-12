@@ -76,10 +76,21 @@ const main = html`
         heading-level="3"
         heading="접근성"
         .texts=${[
-          'Tab으로 옮겨 가 Space로 켜고 끈다. 보조기술은 이름과 함께 지금 켜졌는지 꺼졌는지 읽어, 누르기 전에 상태를 안다.',
+          '보조기술은 이름과 함께 지금 켜졌는지 꺼졌는지 읽어, 누르기 전에 상태를 안다.',
           '레이블은 상태가 바뀌어도 그대로 둔다. 레이블까지 바뀌면 지금 상태인지 누르면 될 상태인지 헷갈린다.',
         ]}
-      ></fff-content-section>
+      >
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Tab Key</fff-code-tag>
+            <fff-paragraph>스위치로 포커스가 옮겨 간다.</fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Space Key</fff-code-tag>
+            <fff-paragraph>켜고 끈다.</fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
     </fff-component-guide>
     <fff-component-related .items=${relatedComponents}></fff-component-related>
     <fff-component-pager></fff-component-pager>
