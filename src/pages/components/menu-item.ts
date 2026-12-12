@@ -68,8 +68,13 @@ const componentFeatures: ComponentFeatureItem[] = [
     description: '옵션을 고르거나 켜고 끕니다.',
   },
   {
+    heading: 'Stateful - selection',
+    description:
+      '고른 옵션과 켜진 항목이 checked 상태로 드러납니다. 사용자는 어떤 항목이 지금 적용 중인지 확인합니다.',
+  },
+  {
     heading: 'Groupable',
-    description: '서로 관련된 명령이나 옵션이 여럿일 때 묶어 씁니다.',
+    description: '같은 주제의 명령이나 옵션이 여럿일 때 묶어 씁니다.',
   },
 ]
 
@@ -221,7 +226,7 @@ const main = html`
       category="semantic"
       .props=${menuItemGroupProps}
       heading="MenuItemGroup"
-      description="관련된 명령을 이름 붙인 한 묶음으로 모읍니다."
+      description="같은 주제의 명령을 제목 아래 한 묶음으로 모읍니다."
     >
       <fff-menu-item-group heading="공유">
         <fff-menu-item-action

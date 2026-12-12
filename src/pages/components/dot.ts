@@ -26,8 +26,8 @@ const componentProps = componentPropsOf('fff-dot')
 
 const componentFeatures: ComponentFeatureItem[] = [
   {
-    heading: 'Stateful',
-    description: '접속 여부나 새 소식처럼 대상의 지금 상태를 나타냅니다.',
+    heading: 'Stateful - semantic',
+    description: '접속 여부나 새 소식처럼 대상의 지금 상태입니다.',
   },
 ]
 
@@ -171,7 +171,7 @@ const main = html`
       category="semantic"
       .props=${currentIndicatorProps}
       heading="CurrentIndicator"
-      description="현재 항목을 가리킵니다."
+      description="현재 항목입니다."
     >
       <fff-pagination current-page="2" page-count="5"></fff-pagination>
     </fff-component-section>

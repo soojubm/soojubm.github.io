@@ -25,8 +25,8 @@ const componentFeatures: ComponentFeatureItem[] = [
     description: '하나의 대상을 여러 갈래로 부연할 때 묶어 씁니다.',
   },
   {
-    heading: 'Stateful',
-    description: '검토 중·완료처럼 대상의 지금 상태를 나타냅니다.',
+    heading: 'Stateful - semantic',
+    description: '검토 중·완료처럼 대상의 지금 상태입니다.',
   },
 ]
 

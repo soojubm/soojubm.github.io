@@ -35,6 +35,11 @@ const componentFeatures: ComponentFeatureItem[] = [
     description:
       '제한된 선택지가 아니라 자유 형식 값을 받고, 규칙을 어긴 입력값에는 오류를 표시합니다. 오류 메시지는 해당 필드와 연결합니다. 불필요한 입력은 사용자 여정을 가로막으므로 모든 필드를 필수로 두고, 분명한 이점이 있을 때만 "선택 입력"을 표시한 선택 필드를 둡니다.',
   },
+  {
+    heading: 'Stateful - semantic',
+    description:
+      '입력값에 고칠 곳이 있으면 오류 상태로 구분합니다. 사용자는 어느 필드를 고쳐야 하는지 필드에서 바로 알아봅니다.',
+  },
 ]
 
 const datePickerSectionProps: ComponentPropItemData[] = [

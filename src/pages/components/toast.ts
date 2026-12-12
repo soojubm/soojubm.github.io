@@ -33,6 +33,11 @@ const componentFeatures: ComponentFeatureItem[] = [
     description:
       '복사·저장·삭제처럼 사용자가 한 행동의 결과를 짧은 문구로 전합니다. 사용자는 하던 일을 멈추지 않고도 행동이 제대로 처리됐는지 확인할 수 있습니다.',
   },
+  {
+    heading: 'Stateful - data',
+    description:
+      '요청이 끝난 결과를 resolved·rejected 상태로 구분합니다. 사용자는 행동이 성공했는지 실패했는지 확인합니다.',
+  },
 ]
 
 const main = html`

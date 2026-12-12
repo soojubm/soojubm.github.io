@@ -26,6 +26,11 @@ const componentFeatures: ComponentFeatureItem[] = [
     description:
       '사용자 행동이나 시스템 상태의 결과를 알립니다. 사용자는 결과를 확인한 자리에서 다음 행동으로 넘어갑니다.',
   },
+  {
+    heading: 'Stateful - data',
+    description:
+      '요청이 성공으로 끝났는지 실패로 끝났는지를 resolved·rejected 상태로 구분합니다. 사용자는 요청이 어떻게 끝났는지 확인합니다.',
+  },
 ]
 
 const primaryAction: ActionConfig = {

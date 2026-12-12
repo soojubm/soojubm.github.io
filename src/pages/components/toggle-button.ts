@@ -44,6 +44,11 @@ const componentFeatures: ComponentFeatureItem[] = [
     description:
       '누를 때마다 눌림 여부가 바뀌어 선택 여부를 드러냅니다. 그룹에서는 하나만 선택됩니다.',
   },
+  {
+    heading: 'Stateful - selection',
+    description:
+      'pressed 상태로 눌려 켜져 있는지를 드러냅니다. 사용자는 이 옵션이 지금 적용 중인지 확인합니다.',
+  },
 ]
 
 const iconOnlyViewOptions: OptionItem[] = [

@@ -32,6 +32,11 @@ const componentFeatures: ComponentFeatureItem[] = [
       '여러 선택지에서 여럿을 고를 수 있고, 선택 여부는 checked 상태로 드러납니다. 미리 선택된 기본값은 편향된 데이터를 모을 위험이 있어 두지 않습니다.',
   },
   {
+    heading: 'Stateful - selection',
+    description:
+      'checked 상태로 선택 여부를 드러냅니다. 사용자는 어떤 선택지가 골라졌는지 확인합니다.',
+  },
+  {
     heading: 'Glanceable',
     description: '옵션 목록을 파악하기 쉽게 수직 정렬합니다. 레이블은 최대 2단어로 작성합니다.',
   },

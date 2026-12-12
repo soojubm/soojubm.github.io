@@ -24,6 +24,11 @@ const componentFeatures: ComponentFeatureItem[] = [
     description:
       '켜짐과 꺼짐 두 상태를 오가는 상호작용 컨트롤입니다. 조작 즉시 실행되므로 저장 버튼과 함께 제공하지 않고, 콘텐츠 전환·필터 맥락에 쓰지 않습니다.',
   },
+  {
+    heading: 'Stateful - selection',
+    description:
+      '켜짐과 꺼짐이 checked 상태로 드러납니다. 사용자는 설정이 지금 켜져 있는지 확인합니다.',
+  },
 ]
 
 const main = html`

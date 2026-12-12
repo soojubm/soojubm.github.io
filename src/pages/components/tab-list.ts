@@ -64,6 +64,11 @@ const componentFeatures: ComponentFeatureItem[] = [
       '여러 탭 중 현재 보고 있는 탭 하나를 드러냅니다. 페이지 링크, 콘텐츠 정렬, 콘텐츠 필터 또는 탭투스크롤로 사용하지 마세요.',
   },
   {
+    heading: 'Stateful - selection',
+    description:
+      'selected 상태로 지금 보고 있는 탭을 드러냅니다. 사용자는 어느 탭의 내용을 보고 있는지 확인합니다.',
+  },
+  {
     heading: 'Glanceable',
     description: '최대 2단어를 넘지 않도록 작성하고 두 줄이 되지 않도록 작성합니다.',
   },
