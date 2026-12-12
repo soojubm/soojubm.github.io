@@ -1,7 +1,6 @@
 import { LitElement } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
-import type { TooltipPlacement } from '@/components/overlay/tooltip/tooltip'
 import type { AriaBoolean, AriaHasPopup, AriaIdRef } from '@/types'
 
 import { ICON_NAMES } from '@/components/common/icon/icon-names'
@@ -19,15 +18,13 @@ export class MoreButton extends LitElement {
   @property({ type: String, attribute: 'aria-expanded' }) ariaExpanded: AriaBoolean = 'false'
   @property({ type: String, attribute: 'aria-controls' }) ariaControls: AriaIdRef = null
   @property({ type: String, attribute: 'aria-haspopup' }) ariaHasPopup: AriaHasPopup = 'menu'
-  @property({ type: String, attribute: 'tooltip-placement' })
-  tooltipPlacement: TooltipPlacement = 'bottom'
   @property({ type: Boolean }) disabled = false
 
   render() {
     return renderIconButton({
       icon: ICON_NAMES.MORE_ACTIONS,
       ariaLabel: this.ariaLabel,
-      tooltipPlacement: this.tooltipPlacement,
+      tooltipPlacement: 'bottom-end',
       disabled: this.disabled,
       ariaHasPopup: this.ariaHasPopup,
       ariaExpanded: this.ariaExpanded,

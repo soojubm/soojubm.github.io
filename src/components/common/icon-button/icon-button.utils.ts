@@ -15,21 +15,25 @@ import { type Constructor, emit } from '@/utils'
 import '@/components/overlay/tooltip'
 import '@/components/common/icon'
 
-export interface IconAction {
-  tooltipPlacement: TooltipPlacement
+export interface IconActionState {
   disabled: boolean
   handleActionClick(): void
 }
 
+export interface IconAction extends IconActionState {
+  tooltipPlacement: TooltipPlacement
+}
+
 /**
  * close·delete·dismiss·next·prev-button처럼 아이콘 하나로 단일 행동을 알리는
- * 시맨틱 버튼이 공유하는 tooltip 위치·disabled 상태와 클릭 배선. 크기는 필요한 컴포넌트만 스스로 갖는다.
+ * 시맨틱 버튼이 공유하는 disabled 상태와 클릭 배선. 크기는 필요한 컴포넌트만 스스로 갖는다.
  * 행동의 의미는 이벤트 이름과 레이블로 구분되므로 컴포넌트 자체는 합치지 않는다.
  */
-export const withIconAction = <T extends Constructor<LitElement>>(Base: T, eventName: string) => {
-  class IconActionElement extends Base {
-    @property({ type: String, attribute: 'tooltip-placement' })
-    tooltipPlacement: TooltipPlacement = 'bottom-start'
+export const withIconActionState = <T extends Constructor<LitElement>>(
+  Base: T,
+  eventName: string,
+) => {
+  class IconActionStateElement extends Base {
     @property({ type: Boolean }) disabled = false
 
     handleActionClick() {
@@ -37,6 +41,16 @@ export const withIconAction = <T extends Constructor<LitElement>>(Base: T, event
 
       emit(this, eventName)
     }
+  }
+
+  return IconActionStateElement as Constructor<IconActionState> & T
+}
+
+/** withIconActionState에 tooltip 위치를 prop으로 더한다. */
+export const withIconAction = <T extends Constructor<LitElement>>(Base: T, eventName: string) => {
+  class IconActionElement extends withIconActionState(Base, eventName) {
+    @property({ type: String, attribute: 'tooltip-placement' })
+    tooltipPlacement: TooltipPlacement = 'bottom-start'
   }
 
   return IconActionElement as Constructor<IconAction> & T
@@ -89,6 +103,12 @@ export const renderIconButton = ({
   </fff-tooltip>
 `
 
+const iconActionStyles: CSSResultGroup = [
+  resetStyles,
+  iconButtonStyles,
+  iconButtonElevatedSkinStyles,
+]
+
 export interface IconActionDefinition {
   /** 이 버튼이 알리는 행동. 이벤트 이름이 된다. */
   event: string
@@ -103,7 +123,7 @@ export interface IconActionDefinition {
  */
 export const iconActionElement = ({ event, icon, ariaLabel }: IconActionDefinition) => {
   class IconActionButton extends withIconAction(LitElement, event) {
-    static styles: CSSResultGroup = [resetStyles, iconButtonStyles, iconButtonElevatedSkinStyles]
+    static styles: CSSResultGroup = iconActionStyles
 
     render() {
       return renderIconButton({
@@ -117,4 +137,31 @@ export const iconActionElement = ({ event, icon, ariaLabel }: IconActionDefiniti
   }
 
   return IconActionButton
+}
+
+/**
+ * 놓이는 자리가 정해진 단일 행동 버튼의 기반 클래스를 만든다.
+ * tooltip 위치를 정의에서 고정하고 prop으로 열지 않는다.
+ */
+export const fixedPlacementIconActionElement = ({
+  event,
+  icon,
+  ariaLabel,
+  tooltipPlacement,
+}: IconActionDefinition & { tooltipPlacement: TooltipPlacement }) => {
+  class FixedPlacementIconActionButton extends withIconActionState(LitElement, event) {
+    static styles: CSSResultGroup = iconActionStyles
+
+    render() {
+      return renderIconButton({
+        icon,
+        ariaLabel,
+        tooltipPlacement,
+        disabled: this.disabled,
+        onClick: this.handleActionClick,
+      })
+    }
+  }
+
+  return FixedPlacementIconActionButton
 }

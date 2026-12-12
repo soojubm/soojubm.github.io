@@ -206,8 +206,8 @@ const main = html`
       description="이전·다음 항목으로 이동합니다."
     >
       <fff-button-group>
-        <fff-prev-button tooltip-placement="bottom"></fff-prev-button>
-        <fff-next-button tooltip-placement="bottom"></fff-next-button>
+        <fff-prev-button></fff-prev-button>
+        <fff-next-button></fff-next-button>
       </fff-button-group>
     </fff-component-section>
 
@@ -216,7 +216,7 @@ const main = html`
       .props=${closeProps}
       description="레이어를 닫습니다."
     >
-      <fff-close-button tooltip-placement="bottom"></fff-close-button>
+      <fff-close-button></fff-close-button>
     </fff-component-section>
 
     <fff-component-section
@@ -224,7 +224,7 @@ const main = html`
       .props=${dismissProps}
       description="배너·알림·토스트를 화면에서 치웁니다. 콘텐츠 자체는 지우지 않습니다."
     >
-      <fff-dismiss-button tooltip-placement="bottom"></fff-dismiss-button>
+      <fff-dismiss-button></fff-dismiss-button>
     </fff-component-section>
 
     <fff-component-section

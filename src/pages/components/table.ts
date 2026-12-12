@@ -74,7 +74,7 @@ const rows = html`
     <td>
       <fff-flex justify-content="flex-end" gap="2">
         <fff-button>액션</fff-button>
-        <fff-more-button tooltip-placement="bottom-end"></fff-more-button>
+        <fff-more-button></fff-more-button>
       </fff-flex>
     </td>
   </tr>
@@ -103,7 +103,7 @@ const rows = html`
     <td>
       <fff-flex justify-content="flex-end" gap="2">
         <fff-button>액션</fff-button>
-        <fff-more-button tooltip-placement="bottom-end"></fff-more-button>
+        <fff-more-button></fff-more-button>
       </fff-flex>
     </td>
   </tr>

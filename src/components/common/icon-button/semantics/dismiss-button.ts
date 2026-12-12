@@ -6,14 +6,15 @@ import {
   iconButtonSizeSkin,
   iconButtonStyles,
 } from '@/components/common/icon-button/icon-button.styles'
-import { iconActionElement } from '@/components/common/icon-button/icon-button.utils'
+import { fixedPlacementIconActionElement } from '@/components/common/icon-button/icon-button.utils'
 import { resetStyles } from '@/stylesheets/shared.styles'
 
 @customElement('fff-dismiss-button')
-export class DismissButton extends iconActionElement({
+export class DismissButton extends fixedPlacementIconActionElement({
   event: 'dismiss',
   icon: ICON_NAMES.DISMISS,
   ariaLabel: '닫기',
+  tooltipPlacement: 'bottom-end',
 }) {
   static styles = [
     resetStyles,
