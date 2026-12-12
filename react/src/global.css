@@ -1,0 +1,4 @@
+/* 토큰·웹폰트·리셋은 Lit 쪽 전역 스타일시트를 그대로 쓴다. 셸(shell.css)은 문서 사이트 전용이라 뺀다. */
+@import '../../src/stylesheets/shared/variables.css';
+@import '../../src/stylesheets/shared/webfonts.css';
+@import '../../src/stylesheets/shared/reset.css';
