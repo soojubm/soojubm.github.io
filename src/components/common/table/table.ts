@@ -187,7 +187,7 @@ export class Table extends LitElement {
         style=${styleMap({ justifyContent: this.getHeaderJustifyContent(column) })}
       >
         ${column.label}
-        <fff-icon name=${ICON_NAMES.SORT} size="tiny"></fff-icon>
+        <fff-icon name=${ICON_NAMES.SORT} size="small"></fff-icon>
       </span>
     `
   }

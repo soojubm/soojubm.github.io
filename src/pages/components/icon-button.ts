@@ -123,26 +123,18 @@ const main = html`
       </fff-tab-panel>
       <fff-tab-panel value="size">
         <fff-component-example>
-          <fff-flex direction="column" gap="6">
-            <fff-button-group>
-              <fff-icon-button
-                icon=${ICON_NAMES.CLOSE}
-                size="medium"
-                aria-label="medium"
-              ></fff-icon-button>
-              <fff-icon-button
-                icon=${ICON_NAMES.CLOSE}
-                size="small"
-                aria-label="small"
-              ></fff-icon-button>
-            </fff-button-group>
-            <fff-component-notice heading="아이콘은 크기 단계에 없는 tiny를 쓴다">
-              컴포넌트 크기 단계는 small·medium·large지만,
-              <fff-code>fff-icon</fff-code>
-              은 표 머리의 정렬 표시처럼 글자보다 작게 놓이는 자리를 위해 tiny(12)를 더 갖는다. 쓰는
-              곳이 표 정렬 아이콘 하나뿐이라 단계로 올리지 않는다
-            </fff-component-notice>
-          </fff-flex>
+          <fff-button-group>
+            <fff-icon-button
+              icon=${ICON_NAMES.CLOSE}
+              size="medium"
+              aria-label="medium"
+            ></fff-icon-button>
+            <fff-icon-button
+              icon=${ICON_NAMES.CLOSE}
+              size="small"
+              aria-label="small"
+            ></fff-icon-button>
+          </fff-button-group>
         </fff-component-example>
       </fff-tab-panel>
       <fff-tab-panel value="state">
