@@ -1,4 +1,5 @@
-import type { PopoverPlacement } from '@/components/overlay/popover/popover'
+/** 패널이 열릴 방향. 트리거의 어느 변에 어느 정렬로 붙을지를 나타낸다. */
+export type PopoverPlacement = 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'
 
 type Edges = Pick<DOMRect, 'top' | 'bottom' | 'left' | 'right'>
 type Size = { width: number; height: number }

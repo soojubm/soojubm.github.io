@@ -1,13 +1,9 @@
 import { LitElement, html } from 'lit'
 import { customElement, property, query, queryAssignedElements } from 'lit/decorators.js'
 
-import {
-  overlaySurfaceStyles,
-  popoverPositionStyles,
-  type AnchorPlacementType,
-} from '@/components/overlay/overlay.styles'
+import { overlaySurfaceStyles, popoverPositionStyles } from '@/components/overlay/overlay.styles'
 import '@/components/common'
-import { fitPlacement } from '@/components/overlay/popover/popover-placement'
+import { fitPlacement, type PopoverPlacement } from '@/components/overlay/popover/popover-placement'
 import { AnchorController } from '@/controllers/anchor-controller'
 import { DisclosureController } from '@/controllers/disclosure-controller'
 import { EscapeKeyController } from '@/controllers/escape-key-controller'
@@ -17,10 +13,7 @@ import { ScheduleController } from '@/controllers/schedule-controller'
 import { getDeepActiveElement } from '@/utils'
 import { withOpenState } from '@/utils/open-state'
 
-export type PopoverPlacement = Extract<
-  AnchorPlacementType,
-  'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'
->
+export type { PopoverPlacement }
 
 // 열리면 포커스를 먼저 받아 방향키로 탐색하는 목록(없으면 autofocus 요소, 그것도 없으면 표면 자체가 받는다).
 // 방향키 탐색은 이 목록이 소유한다.

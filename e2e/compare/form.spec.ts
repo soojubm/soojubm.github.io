@@ -2,12 +2,13 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 
 import { expectSamePixels, openBoth } from './support'
 
-// 문서 페이지의 "제출과 검증" 예제. Select는 아직 옮기지 않아 Lit 쪽에서도 뺀다.
+// 문서 페이지의 "제출과 검증" 예제.
 const formOf = (page: Page): Locator => page.getByRole('form', { name: '가입 정보' })
 
 const open = async (lit: Page, react: Page) => {
+  // 폼이 기본 화면 높이보다 길어 clip 스크린샷이 잘리지 않게 키운다.
+  await Promise.all([lit, react].map(page => page.setViewportSize({ width: 1280, height: 1100 })))
   await openBoth(lit, react, { id: 'form', reducedMotion: true })
-  await lit.evaluate(() => document.querySelector('fff-select[name="country"]')?.remove())
 
   // 두 페이지의 컨테이너 폭이 달라, 폼 폭을 Lit 쪽에 맞춘다.
   await formOf(lit).scrollIntoViewIfNeeded()
@@ -98,6 +99,7 @@ test.describe('Form: Lit과 React가 같다', () => {
       values: {
         email: 'soojubm@gmail.com',
         password: 'abcdefgh',
+        country: 'kr',
         plan: 'premium',
         topics: ['tech', 'design'],
         bio: '안녕하세요 반갑습니다',

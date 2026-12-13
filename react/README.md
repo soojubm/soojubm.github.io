@@ -1,25 +1,35 @@
-# React 시험 (button, icon-button, checkbox, form)
+# React 시험 (button, icon-button, checkbox, form, select)
 
-Lit 구현을 React로 다시 쓸 때의 변환 규칙을 `button`과 `icon-button`(icon, tooltip 포함), `checkbox`(group 포함), `form`(form-field·fieldset·textfield·passwordfield·textarea·radio-group 포함)으로 시험한 폴더다. 스타일은 vanilla-extract를 쓴다.
+Lit 구현을 React로 다시 쓸 때의 변환 규칙을 `button`과 `icon-button`(icon, tooltip 포함), `checkbox`(group 포함), `form`(form-field·fieldset·textfield·passwordfield·textarea·radio-group 포함), `select`(popover 포함)로 시험한 폴더다. 스타일은 vanilla-extract를 쓴다.
 
 ```bash
 npm --prefix react install
-npm --prefix react run dev      # http://localhost:9300/button.html, icon-button.html, checkbox.html, form.html
+npm --prefix react run dev      # http://localhost:9300/button.html, icon-button.html, checkbox.html, form.html, select.html
 npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으로 견준다
 ```
 
 ## 변환 규칙
 
-| Lit                                           | React                                                    |
-| --------------------------------------------- | -------------------------------------------------------- |
-| `static styles`                               | `*.css.ts`의 `style()`                                   |
-| `:host { --button-* }` 기본 토큰              | 기반 클래스의 `vars` (토큰 이름은 그대로 `--button-*`)   |
-| `buttonVariantTokens` + `buildAttributeRules` | `styleVariants` (축마다 객체 하나)                       |
-| `:host([destructive][variant='primary'])`     | 기반 variant 클래스를 선택자에 끼운 `selectors`          |
-| reflect된 `variant`·`size` attribute          | prop을 클래스로 매핑                                     |
-| `@property` 별칭 (`ariaLabel` 등)             | `ButtonHTMLAttributes`를 그대로 받아 `<button>`에 펼친다 |
-| 호스트와 안쪽 `<button>`                      | `<button>` 하나                                          |
-| shadow reset                                  | 전역 `reset.css` 하나                                    |
+| Lit                                                                                  | React                                                                                                                                                                                        |
+| ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `static styles`                                                                      | `*.css.ts`의 `style()`                                                                                                                                                                       |
+| `:host { --button-* }` 기본 토큰                                                     | 기반 클래스의 `vars` (토큰 이름은 그대로 `--button-*`)                                                                                                                                       |
+| `buttonVariantTokens` + `buildAttributeRules`                                        | `styleVariants` (축마다 객체 하나)                                                                                                                                                           |
+| `:host([destructive][variant='primary'])`                                            | 기반 variant 클래스를 선택자에 끼운 `selectors`                                                                                                                                              |
+| reflect된 `variant`·`size` attribute                                                 | prop을 클래스로 매핑                                                                                                                                                                         |
+| `@property` 별칭 (`ariaLabel` 등)                                                    | `ButtonHTMLAttributes`를 그대로 받아 `<button>`에 펼친다                                                                                                                                     |
+| 호스트와 안쪽 `<button>`                                                             | `<button>` 하나                                                                                                                                                                              |
+| shadow reset                                                                         | 전역 `reset.css` 하나                                                                                                                                                                        |
+| `fff-form`의 슬롯 클릭·Enter 배선과 `querySelectorAll('*')`로 컨트롤 찾기            | 네이티브 `<form onSubmit>`이 클릭·Enter·한글 조합을 맡고, 컨트롤은 `FormContext`에 등록한다. 제출 때 화면 순서(`compareDocumentPosition`)로 정렬한다                                         |
+| 컨트롤의 `name`·`validate()`·`values/checked/value` 덕 타이핑                        | `useFormControl`에 `name`·`validate`·`getValue`·`focus`를 명시해 등록한다                                                                                                                    |
+| `fff-form-field`가 슬롯된 컨트롤의 attribute를 바꾸는 방식                           | `FieldContext`로 값을 내려 주고 컨트롤이 읽어 자기 요소에 건다. 컨트롤의 검증 문구는 `reportValidation`으로 올린다                                                                           |
+| 그룹이 품은 입력이 폼에 따로 잡히지 않는 shadow 경계                                 | 그룹이 자식에게 `FormContext`·`FieldContext`를 `null`로 덮어 가린다                                                                                                                          |
+| `slot="link/leading/trailing"`                                                       | 같은 이름의 `ReactNode` prop                                                                                                                                                                 |
+| 규칙 판정 `getFieldError`                                                            | Lit 헬퍼 파일에 섞여 있던 순수 함수를 `field-rules.ts`로 빼서 두 쪽이 같은 코드를 쓴다                                                                                                       |
+| `PortalController`·`AnchorController`·`OutsideClickController`·`EscapeKeyController` | `Popover` 하나가 portal·좌표 측정·외부 클릭·ESC를 맡는다. 좌표는 인라인 custom property로 싣고, 방향 판정(`fitPlacement`)은 Lit 파일의 순수 함수를 그대로 쓴다                               |
+| `DisclosureController`(트리거 click·`aria-expanded`·`toggle`)                        | 소유자(`Select`)가 `open` 상태를 갖고 트리거에 `aria-expanded`와 click을 직접 건다. `toggle`은 렌더 뒤 이전 값과 비교해 `onToggle({ open })`으로 한 번씩 낸다                                |
+| `RovingFocusController`                                                              | `useRovingFocus` 훅. tab stop은 포커스가 안에 있으면 그 항목, 밖이면 선택 항목이며 상태로 들고 `tabIndex`를 렌더에 싣는다. 키 해석(`targetIndexForKey`)은 Lit 파일의 순수 함수를 그대로 쓴다 |
+| `fff-select`가 `value` 비었을 때 첫 활성 옵션으로 채우기(`willUpdate`)               | 렌더 중 계산한 `selected`. 상태에 쓰지 않아 `change`는 내지 않고 폼 값에는 반영한다                                                                                                          |
 
 전역 토큰·웹폰트·리셋은 `src/stylesheets/shared/*.css`를 그대로 가져다 쓴다.
 
@@ -27,7 +37,8 @@ npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으�
 
 - `button`의 `icon`·`iconPosition`: 이제 `Icon`이 있어 옮길 수 있다.
 - `icon-button`의 `aria-haspopup`·`aria-expanded`·`aria-controls`는 `ButtonHTMLAttributes`로 그대로 통과하지만 비교 테스트는 아직 없다.
-- form: `Select`·`GenderSelector`·`MenuItemSwitch`·`QuantityField`·`Searchfield`·`DatePicker`는 옮기지 않았다. `Textarea`의 leading/trailing 슬롯과 크기 변화 감지도 뺐다. 주 버튼이 비활성이어도 Lit은 입력창 Enter로 제출하지만, React는 네이티브 form이라 제출되지 않는다.
+- form: `GenderSelector`·`MenuItemSwitch`·`QuantityField`·`Searchfield`·`DatePicker`는 옮기지 않았다. `Textarea`의 leading/trailing 슬롯과 크기 변화 감지도 뺐다. 주 버튼이 비활성이어도 Lit은 입력창 Enter로 제출하지만, React는 네이티브 form이라 제출되지 않는다.
+- select: 좁은 화면의 bottom sheet(`fff-sheet`)는 옮기지 않아 넓은 화면의 popover만 있다. 옵션의 `icon`도 뺐다. 열린 popover가 겹칠 때 ESC를 맨 위 하나만 받게 하는 쌓기도 옮기지 않았다(지금은 열린 popover가 모두 닫힌다).
 - `Icon`의 `size`: 데모가 쓰지 않아 비교하지 않았다.
 - `aria-current`의 현재 위치 점(`fff-current-indicator`).
 
@@ -41,4 +52,5 @@ npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으�
 - 픽셀 비교는 React 요소를 `fixed`가 아니라 `relative` 오프셋으로 Lit 요소 자리에 겹친다. `fixed`는 합성 레이어를 따로 만들어 회전한 `::after`의 안티앨리어싱이 달라진다. 같아질 때까지 3초 안에서 다시 찍는다.
 - 웹폰트는 외부 서버에서 글자 집합별로 늦게 도착해 두 페이지가 같은 글꼴로 그려지는 시점이 실행마다 달랐다(드물게 1px 미만 폭 차이·픽셀 차이로 깨짐). 비교에서는 폰트 요청을 막아 둘 다 같은 대체 글꼴로 그린다.
 - form은 폼 전체를 Lit과 같은 폭으로 놓고 접근성 트리와 픽셀을 견준다. 처음 모습, 빈 제출(오류와 첫 필드 포커스), 채워 제출(`values`와 키 순서), Enter 제출, 포커스 이탈 검증과 즉시 해제, 비밀번호 보기를 본다. 체크된 라디오 원 가장자리만 28픽셀이 달라 40픽셀까지 허용한다(계산된 스타일은 같고 원인은 모른다).
+- select는 닫힌 트리거(이름·스타일·화면)와 열린 목록(접근성 트리·픽셀), 방향키·Home·End·Enter·Esc·Tab·바깥 클릭, `change`·`toggle` 이벤트(같은 값 재선택은 `change` 없음), 네 방향 placement와 공간이 모자랄 때 뒤집기, label·description 연결을 견준다. 열린 목록은 두 트리거를 같은 화면 좌표에 맞춘 뒤 둥근 모서리 3px 안쪽부터 견준다(모서리 바깥에는 페이지 배경이 비친다). form 데모에는 Select를 넣어 폼 값 수집까지 견준다.
 - 글꼴은 앱 초기화(`applyFont`)가 정하는 값이라 Lit 페이지의 `--font-family`를 읽어 React에 맞춘다.

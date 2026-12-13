@@ -6,8 +6,9 @@ import { Checkbox, CheckboxGroup } from '../components/checkbox'
 import { Form, FormField } from '../components/form'
 import { Passwordfield, Textarea, Textfield } from '../components/input'
 import { RadioGroup } from '../components/radio'
+import { Select } from '../components/select'
 
-// Lit 문서 페이지(form.html)의 "제출과 검증" 예제와 같은 구성으로 맞춘다. Select는 아직 옮기지 않아 뺀다.
+// Lit 문서 페이지(form.html)의 "제출과 검증" 예제와 같은 구성으로 맞춘다.
 document.body.dataset.theme = localStorage.getItem('theme') ?? 'light'
 
 // 비교 e2e가 제출 값을 Lit과 같은 방식으로 읽도록 창에 건다.
@@ -30,6 +31,14 @@ function Demo() {
           required
         />
         <Passwordfield name="password" label="비밀번호" minLength={8} required />
+        <Select
+          name="country"
+          label="국가"
+          options={[
+            { value: 'kr', label: '대한민국' },
+            { value: 'jp', label: '일본' },
+          ]}
+        />
         <FormField label="요금제">
           <RadioGroup
             name="plan"

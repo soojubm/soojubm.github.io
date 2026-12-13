@@ -11,6 +11,7 @@ import {
 } from './input.css'
 
 interface FieldLabelProps {
+  id?: string
   htmlFor?: string
   optional?: boolean
   hidden?: boolean
@@ -18,13 +19,18 @@ interface FieldLabelProps {
 }
 
 export function FieldLabel({
+  id,
   htmlFor,
   optional = false,
   hidden = false,
   children,
 }: FieldLabelProps) {
   return (
-    <label htmlFor={htmlFor} className={cx(inputLabelStyles, hidden && inputLabelHiddenStyles)}>
+    <label
+      id={id}
+      htmlFor={htmlFor}
+      className={cx(inputLabelStyles, hidden && inputLabelHiddenStyles)}
+    >
       {children}
       {optional && <span className={captionStyles}>선택입력</span>}
     </label>
