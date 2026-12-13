@@ -5,14 +5,11 @@ import { ICON_NAMES } from '../../../../src/components/common/icon/icon-names'
 import { useModalSurface } from '../../hooks/use-modal-surface'
 import { useOpenState } from '../../hooks/use-open-state'
 import { cx } from '../../styles/cx'
-import { Button } from '../button'
 import { IconButton } from '../icon-button'
 import {
   sheetBackdropStyles,
   sheetBodyStyles,
   sheetDragHandleStyles,
-  sheetFooterButtonStyles,
-  sheetFooterStyles,
   sheetFullWidthStyles,
   sheetHeaderStyles,
   sheetHeadingStyles,
@@ -23,15 +20,11 @@ import {
   sheetStyles,
   sheetWidthStyles,
 } from './sheet.css'
+import { SheetFooter, type SheetAction } from './sheet-footer'
 
 export type SheetPlacement = keyof typeof sheetPlacementStyles
 export type SheetWidth = keyof typeof sheetWidthStyles
-
-export interface SheetAction {
-  label: string
-  disabled?: boolean
-  onClick?: () => void
-}
+export type { SheetAction }
 
 export interface SheetProps {
   /** 정하면 열림을 바깥이 쥔다. 정하지 않으면 `aria-controls`로 가리키는 트리거가 열고 닫는다. */
@@ -153,34 +146,6 @@ export function Sheet({
     )
   }
 
-  const renderFooter = () => {
-    if (!primaryAction && !secondaryAction) return null
-
-    return (
-      <div className={sheetFooterStyles}>
-        {renderAction(secondaryAction, 'secondary')}
-        {renderAction(primaryAction, 'primary')}
-      </div>
-    )
-  }
-
-  const renderAction = (action: SheetAction | undefined, variant: 'primary' | 'secondary') => {
-    if (!action) return null
-
-    return (
-      <Button
-        className={sheetFooterButtonStyles}
-        variant={variant}
-        size="large"
-        fullWidth
-        disabled={action.disabled}
-        onClick={() => action.onClick?.()}
-      >
-        {action.label}
-      </Button>
-    )
-  }
-
   const hostStyle = height ? ({ '--overlay-panel-height': height } as CSSProperties) : undefined
 
   return createPortal(
@@ -209,7 +174,7 @@ export function Sheet({
         <div className={sheetBodyStyles}>
           <div className={sheetScrollStyles}>{children}</div>
         </div>
-        {renderFooter()}
+        <SheetFooter primaryAction={primaryAction} secondaryAction={secondaryAction} />
       </aside>
     </div>,
     document.getElementById('portal-root') ?? document.body,
