@@ -1,6 +1,7 @@
 import type { OpenState } from '@/utils/open-state'
 import type { ReactiveController, ReactiveControllerHost } from 'lit'
 
+import { Backdrop } from '@/components/overlay/backdrop/backdrop'
 import { DisclosureController } from '@/controllers/disclosure-controller'
 import { EscapeKeyController } from '@/controllers/escape-key-controller'
 import { PortalController } from '@/controllers/portal-controller'
@@ -137,6 +138,7 @@ export class SheetController implements ReactiveController {
 
   private handleBackdropClick = (e: MouseEvent) => {
     if (!this.options.closeOnBackdrop || !this.host.open) return
-    if (e.target === this.host) this.host.close()
+    // 패널 shadow 안의 클릭도 host로 재지정되므로, 실제 출처가 backdrop인 클릭만 배경 클릭으로 본다.
+    if (e.composedPath()[0] instanceof Backdrop) this.host.close()
   }
 }

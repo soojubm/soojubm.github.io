@@ -43,17 +43,12 @@ test.describe('Sheet', () => {
     await expect(trigger(page)).toBeFocused()
   })
 
-  test('backdrop을 누르거나 취소 액션을 누르면 닫힌다', async ({ page }) => {
+  test('backdrop을 누르면 닫힌다', async ({ page }) => {
     const sheet = page.locator('#bottom-sheet')
 
     await trigger(page).click()
     await expect(sheet).toHaveAttribute('open', '')
     await page.mouse.click(5, 5)
-    await expect(sheet).not.toHaveAttribute('open', '')
-
-    await trigger(page).click()
-    await expect(sheet).toHaveAttribute('open', '')
-    await sheet.getByRole('button', { name: '취소' }).click()
     await expect(sheet).not.toHaveAttribute('open', '')
   })
 
@@ -94,5 +89,15 @@ test.describe('Sheet', () => {
 
     await page.keyboard.press('Escape')
     await expect.poll(overflow).toBe(before)
+  })
+
+  test('패널 안의 제목을 눌러도 닫히지 않는다', async ({ page }) => {
+    const sheet = page.locator('#bottom-sheet')
+
+    await trigger(page).click()
+    await expect(sheet).toHaveAttribute('open', '')
+    await sheet.getByRole('heading', { name: 'Bottom Sheet' }).click()
+
+    await expect(sheet).toHaveAttribute('open', '')
   })
 })

@@ -180,17 +180,17 @@ test.describe('Sheet: Lit과 React가 같다', () => {
     }
   })
 
-  // Lit은 패널 shadow 안(제목·드래그 핸들)의 클릭이 host로 재지정돼 배경 클릭으로 읽히고 닫힌다.
-  // React는 배경만 닫으므로 비교하지 않고 React 쪽만 확인한다.
-  test('React: 조금만 끌거나 제목을 눌러도 닫히지 않는다', async ({ page: lit, context }) => {
+  test('조금만 끌거나 제목을 눌러도 닫히지 않는다', async ({ page: lit, context }) => {
     const react = await context.newPage()
     await open(lit, react)
 
-    await triggerOf(react, 'Bottom').click()
-    await dragHandle(react, 0.1)
-    await expect(dialogOf(react, 'Bottom')).toBeVisible()
-    await panelOf(react, 'Bottom').getByRole('heading', { name: 'Bottom Sheet' }).click()
-    await expect(dialogOf(react, 'Bottom')).toBeVisible()
+    for (const page of [lit, react]) {
+      await triggerOf(page, 'Bottom').click()
+      await dragHandle(page, 0.1)
+      await expect(dialogOf(page, 'Bottom')).toBeVisible()
+      await panelOf(page, 'Bottom').getByRole('heading', { name: 'Bottom Sheet' }).click()
+      await expect(dialogOf(page, 'Bottom')).toBeVisible()
+    }
   })
 })
 
