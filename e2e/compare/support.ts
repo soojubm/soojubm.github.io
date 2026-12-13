@@ -9,14 +9,27 @@ interface OpenBothOptions {
   /** Lit 문서 페이지 id이자 React 데모 html 이름. */
   id: string
   icons?: IconStub
+  /** 전환·애니메이션을 바로 끝나게 해, 시작 때 재생되는 모션이 화면 비교에 끼지 않게 한다. */
+  reducedMotion?: boolean
 }
 
 /** 같은 시간·테마·아이콘으로 Lit 문서 페이지와 React 데모를 연다. */
 export const openBoth = async (
   lit: Page,
   react: Page,
-  { id, icons = 'blank' }: OpenBothOptions,
+  { id, icons = 'blank', reducedMotion = false }: OpenBothOptions,
 ) => {
+  // 웹폰트는 외부 서버에서 글자 집합 단위로 늦게 도착해, 두 페이지가 같은 글꼴로 그려지는 시점이 실행마다 달라진다.
+  // 두 구현을 견주는 데 글꼴은 변수가 아니므로 막아서, 둘 다 같은 대체 글꼴로 그린다.
+  await Promise.all(
+    [lit, react].map(page =>
+      page.route(/fonts\.(googleapis|gstatic)\.com/, route => route.abort()),
+    ),
+  )
+
+  const motion = reducedMotion ? 'reduce' : 'no-preference'
+  await Promise.all([lit, react].map(page => page.emulateMedia({ reducedMotion: motion })))
+
   await openPage(lit, id, { icons })
   await revealTabPanels(lit)
 
@@ -67,29 +80,42 @@ export const differingPixels = (a: Buffer, b: Buffer) => {
 export const expectSamePixels = async (
   lit: { page: Page; locator: Locator },
   react: { page: Page; locator: Locator },
-  padding = 0,
+  {
+    padding = 0,
+    width,
+  }: { padding?: number; /** 요소가 컨테이너 폭만큼 늘어날 때 찍을 폭. */ width?: number } = {},
 ) => {
   await lit.locator.scrollIntoViewIfNeeded()
   const box = await lit.locator.boundingBox()
   if (!box) throw new Error('Lit 요소의 위치를 알 수 없습니다.')
 
-  await react.locator.evaluate((element, { x, y }) => {
-    element.style.position = 'fixed'
-    element.style.left = `${x}px`
-    element.style.top = `${y}px`
-  }, box)
+  // fixed로 옮기면 합성 레이어가 따로 생겨 회전한 요소의 안티앨리어싱이 달라진다. 흐름은 그대로 두고 그린 자리만 옮긴다.
+  await react.locator.scrollIntoViewIfNeeded()
+  const reactBox = await react.locator.boundingBox()
+  if (!reactBox) throw new Error('React 요소의 위치를 알 수 없습니다.')
+  await react.locator.evaluate(
+    (element, offset) => {
+      element.style.position = 'relative'
+      element.style.left = `${offset.x}px`
+      element.style.top = `${offset.y}px`
+    },
+    { x: box.x - reactBox.x, y: box.y - reactBox.y },
+  )
 
   const clip = {
     x: box.x - padding,
     y: box.y - padding,
-    width: box.width + padding * 2,
+    width: (width ?? box.width) + padding * 2,
     height: box.height + padding * 2,
   }
-  const diff = differingPixels(
-    await react.page.screenshot({ clip }),
-    await lit.page.screenshot({ clip }),
-  )
-  expect(diff, '다른 픽셀 수').toBe(0)
+  // 글꼴 교체나 직전 상호작용의 잔상으로 한 프레임만 다를 수 있어, 같아질 때까지 잠깐 다시 찍는다.
+  await expect
+    .poll(
+      async () =>
+        differingPixels(await react.page.screenshot({ clip }), await lit.page.screenshot({ clip })),
+      { message: '다른 픽셀 수', timeout: 3000 },
+    )
+    .toBe(0)
 }
 
 // 키보드 입력 뒤에 포커스를 옮기면 :focus-visible이 켜진다. 문서 페이지의 예제는 Tab 순서에 닿지 않아 직접 포커스한다.
