@@ -1,10 +1,10 @@
-# React 시험 (button, icon-button, checkbox, form, select, menu-item, popover, sheet, dialog, tooltip, toast, tab-list)
+# React 시험 (button, icon-button, checkbox, form, select, menu-item, popover, sheet, dialog, tooltip, toast, tab-list, slider)
 
 Lit 구현을 React로 다시 쓸 때의 변환 규칙을 `button`과 `icon-button`(icon, tooltip 포함), `checkbox`(group 포함), `form`(form-field·fieldset·textfield·passwordfield·textarea·radio-group 포함), `select`(popover 포함), `menu-item`(group·action·link·checkbox·switch·radio, avatar·list-item 포함)로 시험한 폴더다. 스타일은 vanilla-extract를 쓴다.
 
 ```bash
 npm --prefix react install
-npm --prefix react run dev      # http://localhost:9300/button.html, icon-button.html, checkbox.html, form.html, select.html, menu-item.html, popover.html, sheet.html, dialog.html, tooltip.html, toast.html, tab-list.html
+npm --prefix react run dev      # http://localhost:9300/button.html, icon-button.html, checkbox.html, form.html, select.html, menu-item.html, popover.html, sheet.html, dialog.html, tooltip.html, toast.html, tab-list.html, slider.html
 npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으로 견준다
 ```
 
@@ -69,4 +69,5 @@ npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으�
 - tooltip은 정보 설명형(긴 내용, 접근성 이름이 있는 아이콘)과 세 정렬(`bottom-start`·`bottom`·`bottom-end`)의 말풍선 위치·크기·접근성 트리·안쪽 픽셀·계산된 스타일, 트리거의 `aria-description`(이름과 같으면 연결하지 않음), 마우스와 키보드 포커스로 열고 닫기를 견준다. 말풍선 바깥(모서리·그림자)에는 Lit 문서 페이지의 배경과 예제 상자 테두리가 비쳐 안쪽만 픽셀로 견주고 그림자는 `box-shadow` 값으로 견준다. Lit은 트리거를 DOM에서 찾아 설명을 달지만 React는 자식 하나가 곧 대상이다.
 - toast는 띄운 모습(위치·크기·접근성 트리·계산된 스타일·안쪽 픽셀), 3초 뒤 스스로 닫힘과 `toggle` 이벤트, 열려 있을 때 다시 누르면 시간이 처음부터 흐름, 포인터가 올라가 있는 동안 멈춤, 트리거의 `aria-expanded`를 건드리지 않음을 견준다. 두 페이지의 Playwright 시계가 실제 시간과 함께 흘러 대기가 흔들리므로, 시계를 멈추고 `runFor`로 직접 흘린다. 포커스로 멈추는 동작은 Lit 예제에 포커스를 받는 내용이 없어 비교하지 않았다.
 - tab-list는 pill·text·line 세 변형의 접근성 트리와 픽셀(선택 모양·인디케이터·점), 탭을 눌러 선택과 패널이 바뀜과 `change`(이미 고른 탭을 다시 눌러도 없음), 방향키·Home·End로 옮기면 선택이 따라오고 끝에서 순환함, 선택된 탭만 Tab 순서에 들어감, 패널의 이름과 탭 스톱, 키보드 포커스 링을 견준다. line 변형만 기준선과 인디케이터가 만나는 곳에서 실행마다 1픽셀이 달라져 3픽셀까지 허용한다. 가로 스크롤 힌트(`overflow` 예제)와 `search-param`(URL 연동)은 옮기지 않았다. 페이지 전환용 탭은 `openBoth`의 `revealPanels: false`로 Lit의 패널 강제 노출을 끈다.
+- slider는 접근성 트리·값 문구(천 단위 구분과 단위)·모양(손잡이·채움 길이)·포커스 링, 방향키·Home·End로 값이 바뀜, `input`(옮길 때마다)·`change`(확정할 때) 이벤트, 끌어서 옮기기, 라벨을 눌러 포커스하기를 견준다. `RangeSlider`는 옮기지 않았다.
 - 글꼴은 앱 초기화(`applyFont`)가 정하는 값이라 Lit 페이지의 `--font-family`를 읽어 React에 맞춘다.
