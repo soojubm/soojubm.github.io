@@ -1,5 +1,7 @@
 import { style, styleVariants } from '@vanilla-extract/css'
 
+import { scrollColumnStyles } from '../../styles/scroll.css'
+
 // 컴포넌트 토큰은 Lit과 같은 이름(--overlay-panel-*)을 그대로 쓴다. 바깥이 패널 크기를 정하는 계약이 같아야 한다.
 const tokens = {
   minWidth: '--overlay-panel-min-width',
@@ -131,29 +133,10 @@ export const popoverPlacementStyles = styleVariants({
   },
 })
 
-// fff-scroll(column)과 같은 스크롤 영역
-export const popoverScrollStyles = style({
-  display: 'flex',
-  flexDirection: 'column',
-  flex: '1 1 auto',
-  minWidth: 0,
-  minHeight: 0,
-  maxWidth: '100%',
-  maxHeight: '100%',
-  padding: token(tokens.padding),
-  boxSizing: 'border-box',
-  overflowX: 'hidden',
-  overflowY: 'auto',
-  selectors: {
-    '&::-webkit-scrollbar': { width: '0.5rem', height: '0.5rem', padding: '0.125rem', opacity: 0 },
-    '&::-webkit-scrollbar-track': { background: 'inherit' },
-    '&::-webkit-scrollbar-thumb': {
-      margin: '0.125rem',
-      background: 'var(--border-base-color)',
-      borderRadius: 'var(--border-radius)',
-    },
-    '&::-webkit-scrollbar-button': { display: 'none', backgroundColor: 'inherit' },
-    '&::-webkit-scrollbar-corner': { backgroundColor: 'inherit' },
-    '&:hover::-webkit-scrollbar-thumb': { background: 'var(--background-strong-color)' },
+export const popoverScrollStyles = style([
+  scrollColumnStyles,
+  {
+    flex: '1 1 auto',
+    padding: token(tokens.padding),
   },
-})
+])

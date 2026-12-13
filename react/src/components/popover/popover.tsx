@@ -9,6 +9,7 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 
+import { useOpenState } from '../../hooks/use-open-state'
 import { fitPlacement } from '../../../../src/components/overlay/popover/popover-placement'
 import { cx } from '../../styles/cx'
 import {
@@ -54,15 +55,8 @@ export function Popover({
   style,
   children,
 }: PopoverProps) {
-  const [innerOpen, setInnerOpen] = useState(false)
-  const [triggerAnchor, setTriggerAnchor] = useState<HTMLElement | null>(null)
-  const open = controlledOpen ?? innerOpen
-  const anchor = anchorProp ?? triggerAnchor
-  const toggleRef = useRef<boolean | undefined>(undefined)
-  const close = () => {
-    if (controlledOpen === undefined) setInnerOpen(false)
-    onClose?.()
-  }
+  const { open, close, trigger } = useOpenState({ open: controlledOpen, id, onClose, onToggle })
+  const anchor = anchorProp ?? trigger
   const hostRef = useRef<HTMLDivElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const returnFocusRef = useRef<HTMLElement | null>(null)
@@ -109,29 +103,6 @@ export function Popover({
       window.removeEventListener('resize', measure)
     }
   }, [open, anchor, placement])
-
-  // 트리거: aria-controls로 이 popover를 가리키는 요소를 눌러 토글하고, 열림을 aria-expanded로 알린다.
-  useEffect(() => {
-    if (!id || controlledOpen !== undefined) return
-
-    const triggers = Array.from(document.querySelectorAll<HTMLElement>(`[aria-controls="${id}"]`))
-    const toggle = () => setInnerOpen(current => !current)
-    triggers.forEach(trigger => {
-      trigger.addEventListener('click', toggle)
-      trigger.setAttribute('aria-expanded', String(open))
-    })
-    setTriggerAnchor(triggers[0] ?? null)
-    return () => triggers.forEach(trigger => trigger.removeEventListener('click', toggle))
-  }, [id, controlledOpen, open])
-
-  // 렌더가 끝날 때마다 직전 열림 값과 비교해 알리므로, 어느 경로로 바뀌어도 한 번씩 나간다. 첫 렌더는 기록만 한다.
-  useEffect(() => {
-    const was = toggleRef.current
-    toggleRef.current = open
-    if (was === undefined || was === open) return
-
-    onToggle?.({ open })
-  }, [open])
 
   // 외부 클릭: 표면과 기준 요소를 뺀 곳을 누르면 닫는다.
   useEffect(() => {

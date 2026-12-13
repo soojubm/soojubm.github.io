@@ -6,7 +6,7 @@ let scrollLockCount = 0
 let lockedScrollY = 0
 let previousBodyStyles: Partial<CSSStyleDeclaration> = {}
 
-function lockBodyScroll() {
+export function lockBodyScroll() {
   scrollLockCount += 1
   if (scrollLockCount > 1) return
 
@@ -28,7 +28,7 @@ function lockBodyScroll() {
   document.body.style.overflow = 'hidden'
 }
 
-function unlockBodyScroll() {
+export function unlockBodyScroll() {
   if (!scrollLockCount) return
 
   scrollLockCount -= 1
