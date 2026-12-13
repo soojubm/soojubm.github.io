@@ -10,6 +10,7 @@ import {
 } from 'react'
 
 import { useRequiredValidation, type ValidationChange } from '../../hooks/use-required-validation'
+import { useFormControl } from '../form/form-context'
 import {
   checkboxIndicatorStyles,
   checkboxInputStyles,
@@ -61,6 +62,15 @@ export function Checkbox({
   })
 
   useImperativeHandle(ref, () => ({ validate: validation.validate }))
+
+  useFormControl(() => ({
+    name: rest.name,
+    disabled: Boolean(rest.disabled),
+    validate: validation.validate,
+    getValue: () => isChecked.current,
+    focus: () => inputRef.current?.focus(),
+    element: () => inputRef.current,
+  }))
 
   // indeterminate는 DOM 프로퍼티뿐이다. 눌리면 네이티브가 먼저 풀므로, prop이 바뀔 때만 다시 맞춘다.
   useEffect(() => {

@@ -6,6 +6,7 @@ import {
   iconButtonBaseStyles,
   iconButtonCurrentStyles,
   iconButtonDestructiveStyles,
+  iconButtonPressedStyles,
   iconButtonSizeStyles,
   iconButtonVariantStyles,
 } from './icon-button.css'
@@ -38,6 +39,7 @@ export function IconButton({
     iconButtonVariantStyles[variant],
     iconButtonSizeStyles[size],
     destructive ? iconButtonDestructiveStyles : '',
+    iconButtonPressedStyles,
     iconButtonCurrentStyles,
     className ?? '',
   ]

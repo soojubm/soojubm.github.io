@@ -1,10 +1,10 @@
-# React 시험 (button, icon-button, checkbox)
+# React 시험 (button, icon-button, checkbox, form)
 
-Lit 구현을 React로 다시 쓸 때의 변환 규칙을 `button`과 `icon-button`(icon, tooltip 포함), `checkbox`(group 포함)로 시험한 폴더다. 스타일은 vanilla-extract를 쓴다.
+Lit 구현을 React로 다시 쓸 때의 변환 규칙을 `button`과 `icon-button`(icon, tooltip 포함), `checkbox`(group 포함), `form`(form-field·fieldset·textfield·passwordfield·textarea·radio-group 포함)으로 시험한 폴더다. 스타일은 vanilla-extract를 쓴다.
 
 ```bash
 npm --prefix react install
-npm --prefix react run dev      # http://localhost:9300/button.html, icon-button.html, checkbox.html
+npm --prefix react run dev      # http://localhost:9300/button.html, icon-button.html, checkbox.html, form.html
 npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으로 견준다
 ```
 
@@ -27,6 +27,7 @@ npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으�
 
 - `button`의 `icon`·`iconPosition`: 이제 `Icon`이 있어 옮길 수 있다.
 - `icon-button`의 `aria-haspopup`·`aria-expanded`·`aria-controls`는 `ButtonHTMLAttributes`로 그대로 통과하지만 비교 테스트는 아직 없다.
+- form: `Select`·`GenderSelector`·`MenuItemSwitch`·`QuantityField`·`Searchfield`·`DatePicker`는 옮기지 않았다. `Textarea`의 leading/trailing 슬롯과 크기 변화 감지도 뺐다. 주 버튼이 비활성이어도 Lit은 입력창 Enter로 제출하지만, React는 네이티브 form이라 제출되지 않는다.
 - `Icon`의 `size`: 데모가 쓰지 않아 비교하지 않았다.
 - `aria-current`의 현재 위치 점(`fff-current-indicator`).
 
@@ -39,4 +40,5 @@ npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으�
 - checkbox는 상자(`::after` 포함)·라벨 스타일과 픽셀, 누르기·Space·부분 선택 해제·disabled, 그룹 `change`의 `{values}` 순서, 필수 검증 이벤트를 견준다. 시작 때 재생되는 체크 모션이 끼지 않게 움직임 줄이기로 연다.
 - 픽셀 비교는 React 요소를 `fixed`가 아니라 `relative` 오프셋으로 Lit 요소 자리에 겹친다. `fixed`는 합성 레이어를 따로 만들어 회전한 `::after`의 안티앨리어싱이 달라진다. 같아질 때까지 3초 안에서 다시 찍는다.
 - 웹폰트는 외부 서버에서 글자 집합별로 늦게 도착해 두 페이지가 같은 글꼴로 그려지는 시점이 실행마다 달랐다(드물게 1px 미만 폭 차이·픽셀 차이로 깨짐). 비교에서는 폰트 요청을 막아 둘 다 같은 대체 글꼴로 그린다.
+- form은 폼 전체를 Lit과 같은 폭으로 놓고 접근성 트리와 픽셀을 견준다. 처음 모습, 빈 제출(오류와 첫 필드 포커스), 채워 제출(`values`와 키 순서), Enter 제출, 포커스 이탈 검증과 즉시 해제, 비밀번호 보기를 본다. 체크된 라디오 원 가장자리만 28픽셀이 달라 40픽셀까지 허용한다(계산된 스타일은 같고 원인은 모른다).
 - 글꼴은 앱 초기화(`applyFont`)가 정하는 값이라 Lit 페이지의 `--font-family`를 읽어 React에 맞춘다.

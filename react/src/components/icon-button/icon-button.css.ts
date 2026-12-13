@@ -47,7 +47,13 @@ export const iconButtonBaseStyles = style({
       opacity: 'var(--interaction-disabled-opacity)',
       cursor: 'not-allowed',
     },
-    // 범용 아이콘 버튼은 선택돼도 아이콘이 그대로라 색만으로는 눌린 상태가 약하다. 면도 함께 채운다.
+  },
+})
+
+// 눌림 표시는 범용 IconButton만 갖는다. 같은 기반을 쓰는 RevealButton은 눌려도 모양이 그대로다.
+// 선택돼도 아이콘이 그대로라 색만으로는 약해 면도 함께 채운다.
+export const iconButtonPressedStyles = style({
+  selectors: {
     '&[aria-pressed="true"]': {
       vars: {
         [tokens.backgroundColor]: 'var(--interaction-selected-background-color)',

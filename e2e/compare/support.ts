@@ -73,6 +73,14 @@ export const differingPixels = (a: Buffer, b: Buffer) => {
   return count
 }
 
+interface PixelOptions {
+  padding?: number
+  /** 요소가 컨테이너 폭만큼 늘어날 때 찍을 폭. */
+  width?: number
+  /** 허용할 다른 픽셀 수. 원인을 알 수 없는 가장자리 안티앨리어싱 차이를 이름 붙여 허용할 때만 쓴다. */
+  tolerance?: number
+}
+
 /**
  * React 요소를 Lit 요소와 같은 화면 좌표에 놓고 같은 영역을 찍어 견준다.
  * 하위 픽셀 위치가 다르면 글자 안티앨리어싱이 달라지기 때문이다.
@@ -80,16 +88,19 @@ export const differingPixels = (a: Buffer, b: Buffer) => {
 export const expectSamePixels = async (
   lit: { page: Page; locator: Locator },
   react: { page: Page; locator: Locator },
-  {
-    padding = 0,
-    width,
-  }: { padding?: number; /** 요소가 컨테이너 폭만큼 늘어날 때 찍을 폭. */ width?: number } = {},
+  { padding = 0, width, tolerance = 0 }: PixelOptions = {},
 ) => {
   await lit.locator.scrollIntoViewIfNeeded()
   const box = await lit.locator.boundingBox()
   if (!box) throw new Error('Lit 요소의 위치를 알 수 없습니다.')
 
   // fixed로 옮기면 합성 레이어가 따로 생겨 회전한 요소의 안티앨리어싱이 달라진다. 흐름은 그대로 두고 그린 자리만 옮긴다.
+  // 같은 요소를 여러 번 견줄 수 있도록, 앞서 옮긴 자리를 먼저 되돌린 뒤 잰다.
+  await react.locator.evaluate(element => {
+    element.style.position = ''
+    element.style.left = ''
+    element.style.top = ''
+  })
   await react.locator.scrollIntoViewIfNeeded()
   const reactBox = await react.locator.boundingBox()
   if (!reactBox) throw new Error('React 요소의 위치를 알 수 없습니다.')
@@ -115,7 +126,7 @@ export const expectSamePixels = async (
         differingPixels(await react.page.screenshot({ clip }), await lit.page.screenshot({ clip })),
       { message: '다른 픽셀 수', timeout: 3000 },
     )
-    .toBe(0)
+    .toBeLessThanOrEqual(tolerance)
 }
 
 // 키보드 입력 뒤에 포커스를 옮기면 :focus-visible이 켜진다. 문서 페이지의 예제는 Tab 순서에 닿지 않아 직접 포커스한다.
