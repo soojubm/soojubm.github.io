@@ -1,0 +1,6 @@
+export { Tabs } from './tabs'
+export type { TabsProps } from './tabs'
+export { TabList } from './tab-list'
+export type { TabItem, TabListProps, TabListVariant } from './tab-list'
+export { TabPanel } from './tab-panel'
+export type { TabPanelProps } from './tab-panel'

@@ -11,6 +11,8 @@ interface DomRovingFocusOptions {
   itemSelector: string
   orientation?: Orientation
   wrap?: boolean
+  /** 기준 항목을 나타내는 attribute. 기본은 라디오의 `aria-checked`다. */
+  selectedAttribute?: string
   /** 키보드로 포커스를 옮긴 뒤 부른다. 이동이 곧 선택인 radiogroup이 쓴다. */
   onFocusMove?: (item: HTMLElement) => void
 }
@@ -20,11 +22,17 @@ const isFocusable = (item: HTMLElement) =>
 
 /**
  * 컨테이너 안의 항목 중 하나만 Tab 순서에 두고 방향키·Home·End로 항목 사이를 옮겨 다니게 하는 훅.
- * 항목마다 컴포넌트가 달라 상태 대신 DOM의 `tabindex`를 직접 맞추며, 기준 항목은 `aria-checked="true"`다.
+ * 항목마다 컴포넌트가 달라 상태 대신 DOM의 `tabindex`를 직접 맞추며, 기준 항목은 `selectedAttribute`(기본 `aria-checked`)가 `true`인 것이다.
  */
 export function useDomRovingFocus(
   containerRef: RefObject<HTMLElement | null>,
-  { itemSelector, orientation = 'vertical', wrap = false, onFocusMove }: DomRovingFocusOptions,
+  {
+    itemSelector,
+    orientation = 'vertical',
+    wrap = false,
+    selectedAttribute = 'aria-checked',
+    onFocusMove,
+  }: DomRovingFocusOptions,
 ) {
   const getItems = () =>
     Array.from(containerRef.current?.querySelectorAll<HTMLElement>(itemSelector) ?? [])
@@ -33,7 +41,7 @@ export function useDomRovingFocus(
     resolveTabStop(
       items.map(isFocusable),
       items.indexOf(document.activeElement as HTMLElement),
-      items.findIndex(item => item.getAttribute('aria-checked') === 'true'),
+      items.findIndex(item => item.getAttribute(selectedAttribute) === 'true'),
     )
 
   // 렌더 뒤 항목이 갱신되면 tab stop 하나만 tabindex=0으로 유지한다.

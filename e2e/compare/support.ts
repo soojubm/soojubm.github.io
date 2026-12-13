@@ -11,13 +11,15 @@ interface OpenBothOptions {
   icons?: IconStub
   /** 전환·애니메이션을 바로 끝나게 해, 시작 때 재생되는 모션이 화면 비교에 끼지 않게 한다. */
   reducedMotion?: boolean
+  /** Lit 문서 페이지의 탭 패널을 모두 보이게 한다. 패널 전환을 견줄 때는 끈다. */
+  revealPanels?: boolean
 }
 
 /** 같은 시간·테마·아이콘으로 Lit 문서 페이지와 React 데모를 연다. */
 export const openBoth = async (
   lit: Page,
   react: Page,
-  { id, icons = 'blank', reducedMotion = false }: OpenBothOptions,
+  { id, icons = 'blank', reducedMotion = false, revealPanels = true }: OpenBothOptions,
 ) => {
   // 웹폰트는 외부 서버에서 글자 집합 단위로 늦게 도착해, 두 페이지가 같은 글꼴로 그려지는 시점이 실행마다 달라진다.
   // 두 구현을 견주는 데 글꼴은 변수가 아니므로 막아서, 둘 다 같은 대체 글꼴로 그린다.
@@ -31,7 +33,7 @@ export const openBoth = async (
   await Promise.all([lit, react].map(page => page.emulateMedia({ reducedMotion: motion })))
 
   await openPage(lit, id, { icons })
-  await revealTabPanels(lit)
+  if (revealPanels) await revealTabPanels(lit)
 
   // 글꼴은 앱 초기화(applyFont)가 정하는 값이라 컴포넌트 비교 밖이다. Lit 페이지의 값을 그대로 쓴다.
   const fontFamily = await lit.evaluate(() =>
