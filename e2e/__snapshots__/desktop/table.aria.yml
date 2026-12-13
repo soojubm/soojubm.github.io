@@ -147,7 +147,7 @@
   - button "soojubm soojubm.github.io"
 - main:
   - heading "Table" [level=1]
-  - paragraph: 표와 관련된 컴포넌트 및 패턴들.
+  - paragraph: 행과 열로 데이터를 정리하는 컴포넌트입니다. 사용자는 같은 항목의 값을 나란히 비교하고 원하는 값을 찾을 수 있습니다.
   - text: Products
   - button "가져오기"
   - button "추가하기"

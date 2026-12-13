@@ -200,7 +200,7 @@
   - separator
   - text: heading? string description? string primaryAction? ActionConfig secondaryAction? ActionConfig
   - heading "Flex" [level=2]
-  - text: 배치만 맡는 유틸리티 컴포넌트입니다. 자식을 가로나 세로 한 줄로 놓습니다.
+  - text: 자식을 가로나 세로 한 줄로 놓는 레이아웃입니다.
   - group "direction":
     - button "row" [pressed]
     - button "column"
@@ -214,7 +214,7 @@
   - text: "/direction 'row' 'column' justify-content 'flex-start' 'center' 'flex-end' 'space-between' 'space-around' align-items 'flex-start' 'center' 'flex-end' 'stretch' 'baseline' gap '0' '1' '2' '\\d+' '\\d+' '8' '6' '3' '4' '\\d+' 'subsection' 'section' 'section-large' as 'div' 'header' 'section' 'footer' 'nav' wrap 'nowrap' 'wrap' 'wrap-reverse' stretch boolean slot: default\\? HTMLElement/"
   - button "...펼쳐서 더보기"
   - heading "Grid" [level=2]
-  - text: 배치만 맡는 유틸리티 컴포넌트입니다. 반복되는 항목을 열 단위로 놓습니다.
+  - text: 반복되는 항목을 열로 나누어 놓는 레이아웃입니다.
   - group "columns":
     - button "columns 2"
     - button "columns 3" [pressed]

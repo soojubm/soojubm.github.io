@@ -175,7 +175,7 @@
     - code: "<fff-select label=\"릴리스 채널\" description=\"Stable 외 채널은 새 기능을 먼저 받는 대신 문제가 생길 수 있습니다.\" value=\"stable\" .options=${[ { value: 'stable', label: 'Stable' }, { value: 'beta', label: 'Beta' }, { value: 'alpha', label: 'Alpha' }, { value: 'canary', label: 'Canary' }, { value: 'nightly', label: 'Nightly' }, { value: 'rc', label: 'Release Candidate' }, ]} ></fff-select>"
     - button "복사"
     - button "...펼쳐서 더보기"
-  - text: "open boolean options OptionItem[] value? string variant 'secondary' 'tertiary' placement 'top-start' 'top-end' 'bottom-start' 'bottom-end' label? string description? string aria-label? string show() method close() method toggle() method @change CustomEvent detail: value @toggle CustomEvent<{ open: boolean }>"
+  - text: "open boolean options OptionItem[] value? string name? string variant 'secondary' 'tertiary' placement 'top-start' 'top-end' 'bottom-start' 'bottom-end' label? string description? string aria-label? string show() method close() method toggle() method @change CustomEvent detail: value @toggle CustomEvent<{ open: boolean }>"
   - button "...펼쳐서 더보기"
   - heading "Interactive - selection" [level=3]
   - text: 여러 옵션 중 하나만 선택할 수 있으며, 선택된 값은 트리거에 보입니다. 옵션을 고르면 목록이 닫히고 값이 바로 반영됩니다.

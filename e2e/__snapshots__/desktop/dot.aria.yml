@@ -168,8 +168,8 @@
     - paragraph: 8px
     - paragraph: dot-background-color
     - paragraph: foreground-subtle-color
-  - heading "Stateful" [level=3]
-  - text: 접속 여부나 새 소식처럼 대상의 지금 상태를 나타냅니다.
+  - heading "Stateful - semantic" [level=3]
+  - text: 접속 여부나 새 소식처럼 대상의 지금 상태입니다.
   - heading "StatusDot" [level=2]
   - text: 실시간으로 바뀌는 항목의 상태를 알립니다. 사용자는 목록을 훑기만 해도 먼저 볼 항목을 골라냅니다.
   - tablist:
@@ -199,7 +199,7 @@
   - separator
   - text: variant 'todo' 'in-progress' 'done' 'blocked'
   - heading "CurrentIndicator" [level=2]
-  - text: 현재 항목을 가리킵니다.
+  - text: 현재 항목입니다.
   - navigation "페이지 이동":
     - button "이전"
     - button "1 페이지로 이동"

@@ -164,8 +164,8 @@
   - button "...펼쳐서 더보기"
   - text: "avatar-icon? IconName heading? string description? string role 'alert' 'status' primaryAction? ActionConfig secondaryAction? ActionConfig slot: default? HTMLElement"
   - button "...펼쳐서 더보기"
-  - heading "Feedback" [level=3]
-  - text: 사용자 행동이나 시스템 상태의 결과를 알립니다. 사용자는 결과를 확인한 자리에서 다음 행동으로 넘어갑니다.
+  - heading "Stateful - data" [level=3]
+  - text: 요청이 성공으로 끝났는지 실패로 끝났는지를 resolved·rejected 상태로 구분합니다. 사용자는 요청이 어떻게 끝났는지 확인합니다.
   - heading "언제 사용하나요" [level=3]
   - text: 주문 완료·예약 확정·가입 완료·결제 성공처럼 작업의 결과를 알릴 때, 그리고 빈 콘텐츠나 오류처럼 화면이 비어 결과를 대신 설명해야 할 때 사용합니다.
   - heading "Related" [level=2]

@@ -85,7 +85,7 @@
           - paragraph: 개인정보처리방침에 동의합니다.
           - checkbox "[선택] 광고성 정보 수신 동의"
           - paragraph: "[선택] 광고성 정보 수신 동의"
-      - button "이메일 주소로 가입" [disabled]
+      - button "이메일 주소로 가입"
   - tabpanel "재설정":
     - heading "Reset Your Password" [level=2]
     - text: 비밀번호가 기억이 안 나세요? 걱정 말아요! 임시 비밀번호를 이메일로 보내드릴게요.

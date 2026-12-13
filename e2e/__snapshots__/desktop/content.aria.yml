@@ -160,14 +160,16 @@
     - code: INTERACTIVE_ACTION
     - code: INTERACTIVE_SELECTION
     - code: INTERACTIVE_INPUT
-    - code: FEEDBACK
+    - code: INTERACTIVE_FILE
     - code: GLANCEABLE
     - code: STRUCTURAL
     - code: CONTEXTUAL
     - code: REPRESENTATIVE
     - code: MODALITY
     - code: TRANSIENT
-    - code: STATEFUL
+    - code: STATEFUL_SEMANTIC
+    - code: STATEFUL_SELECTION
+    - code: STATEFUL_DATA
     - code: DISCLOSURE
     - code: GROUPABLE
     - code: HIERARCHICAL

@@ -184,7 +184,7 @@
     - code: <fff-textfield placeholder="Placeholder"></fff-textfield> <fff-textfield placeholder="Disabled" disabled></fff-textfield> <fff-textfield value="Invalid" placeholder="Placeholder..." aria-invalid="true" validation-text="이미 등록된 이메일입니다." ></fff-textfield>
     - button "복사"
     - button "...펼쳐서 더보기"
-  - text: "value? string name? string placeholder? string label? string description? string validation-text? string size 'small' 'medium' optional boolean hidden-label boolean disabled boolean required boolean minlength? number maxlength? number pattern? string validator? FieldValidator aria-invalid? 'true' 'false' 'grammar' 'spelling' type 'text' 'search' 'tel' 'url' 'email' 'password' 'number' 'date' 'time' 'datetime-local' 'month' 'week' 'color' 'hidden' @input CustomEvent detail: value @validation-change CustomEvent detail: valid"
+  - text: "value? string name? string placeholder? string label? string description? string validation-text? string size 'small' 'medium' optional boolean hidden-label boolean disabled boolean required boolean minlength? number maxlength? number pattern? string validator? FieldValidator aria-invalid? 'true' 'false' 'grammar' 'spelling' type 'text' 'search' 'tel' 'url' 'email' 'password' 'number' 'date' 'time' 'datetime-local' 'month' 'week' 'color' 'hidden' @input CustomEvent detail: value @validation-change CustomEvent detail: valid, validationText"
   - button "...펼쳐서 더보기"
   - group "토큰":
     - paragraph: input-height
@@ -203,6 +203,8 @@
     - paragraph: interaction-focus-outline
   - heading "Interactive - input" [level=3]
   - text: 제한된 선택지가 아니라 자유 형식 값을 받고, 규칙을 어긴 입력값에는 오류를 표시합니다. 오류 메시지는 해당 필드와 연결합니다. 불필요한 입력은 사용자 여정을 가로막으므로 모든 필드를 필수로 두고, 분명한 이점이 있을 때만 "선택 입력"을 표시한 선택 필드를 둡니다.
+  - heading "Stateful - semantic" [level=3]
+  - text: 입력값에 고칠 곳이 있으면 오류 상태로 구분합니다. 사용자는 어느 필드를 고쳐야 하는지 필드에서 바로 알아봅니다.
   - heading "DatePicker" [level=2]
   - text: 날짜를 직접 입력하거나 달력에서 고릅니다. 요일이나 앞뒤 일정을 보며 정해야 하는 날짜에 사용하고, 생년월일처럼 이미 외우고 있는 날짜는 직접 입력받습니다. 날짜
   - textbox "날짜"
@@ -258,7 +260,7 @@
   - code: <fff-passwordfield label="비밀번호" placeholder="비밀번호를 입력하세요" description="8자 이상, 영문·숫자·특수문자를 포함하세요." ></fff-passwordfield>
   - button "복사"
   - separator
-  - text: "value? string name? string placeholder? string label? string description? string validation-text? string size 'small' 'medium' optional boolean hidden-label boolean disabled boolean required boolean minlength? number maxlength? number pattern? string validator? FieldValidator aria-invalid? 'true' 'false' 'grammar' 'spelling' @input CustomEvent detail: value @validation-change CustomEvent detail: valid"
+  - text: "value? string name? string placeholder? string label? string description? string validation-text? string size 'small' 'medium' optional boolean hidden-label boolean disabled boolean required boolean minlength? number maxlength? number pattern? string validator? FieldValidator aria-invalid? 'true' 'false' 'grammar' 'spelling' @input CustomEvent detail: value @validation-change CustomEvent detail: valid, validationText"
   - button "...펼쳐서 더보기"
   - heading "SearchField" [level=2]
   - searchbox "궁금한 인물이나 이슈가 있나요?"

@@ -84,13 +84,13 @@
     - group "warning tokens":
       - paragraph: foreground-warning-color
       - paragraph: orange800
-    - text: error aria-invalid 오류, 실패, 수정이 필요한 상태를 나타냅니다. 입력값이 유효하지 않으면 aria-invalid로 표시합니다.
+    - text: error aria-invalid 오류, 실패, 수정이 필요한 상태입니다. 입력값이 유효하지 않으면 aria-invalid로 표시합니다.
     - group "error tokens":
       - paragraph: foreground-danger-color
       - paragraph: red800
     - text: success info done 사용처가 없어 정의하지 않았습니다. 성공은 방금 한 작업이 끝났다는 것을, 안내는 알아 두면 좋은 보조 정보를, 완료는 더 할 일이 남지 않았다는 것을 알립니다.
     - heading "데이터 상태" [level=3]
-    - text: 데이터를 요청한 뒤 화면이 거치는 상태입니다. idle 아무 요청도 하지 않은 대기·초기 상태입니다. pending fff-spinner 데이터를 가져오는 중이며, 진행 중임을 보여 줍니다. resolved 데이터를 성공적으로 가져와 정상 UI를 노출합니다. rejected fff-result 데이터를 가져오지 못했습니다. 이유와 다시 시도를 제시합니다. empty fff-result 완료되었으나 데이터가 0건입니다. 빈 상태와 다음 행동을 제시합니다.
+    - text: 데이터를 요청하고 결과를 받기까지 사용자에게 보이는 상태입니다. idle 아무 요청도 하지 않은 대기·초기 상태입니다. pending fff-spinner 데이터를 가져오는 중이며, 진행 중임을 보여 줍니다. resolved 데이터를 성공적으로 가져와 정상 UI를 노출합니다. rejected fff-result 데이터를 가져오지 못했습니다. 이유와 다시 시도를 제시합니다. empty fff-result 완료되었으나 데이터가 0건입니다. 빈 상태와 다음 행동을 제시합니다.
   - tabpanel "Selection":
     - heading "단일 선택" [level=3]
     - text: "선택 옵션 가운데 하나만 고르며, 다른 선택 옵션을 고르면 이전 선택이 해제됩니다. value: string fff-radio-group options fff-radio-card-group children fff-toggle-button-group options fff-select options fff-filter-button-group options fff-menu-item-radio-group options"

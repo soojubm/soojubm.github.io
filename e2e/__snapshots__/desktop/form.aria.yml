@@ -147,11 +147,10 @@
   - button "soojubm soojubm.github.io"
 - main:
   - heading "Form" [level=1]
-  - paragraph: 입력 필드를 한 폼으로 묶고 관련된 필드끼리 그룹을 나누는 컴포넌트입니다. 사용자는 어떤 정보를 입력하고 제출하는지 개괄할 수 있습니다.
+  - paragraph: 입력 필드를 한 폼으로 묶고 같은 주제의 필드끼리 그룹을 나누는 컴포넌트입니다. 사용자는 제출하기 전에 어떤 정보를 입력해야 하는지 한눈에 볼 수 있습니다.
   - form "프로필":
+    - switch "즉시 예약 호스트 승인을 기다릴 필요 없이 예약할 수 있는 숙소"
     - group "기본 정보":
-      - textbox "닉네임"
-      - paragraph: 서비스에서 다른 사용자에게 보이는 이름입니다.
       - group "성별":
         - button "기타" [pressed]
         - button "여성"
@@ -170,10 +169,12 @@
       - paragraph: 배송 가능한 국가만 표시됩니다.
     - button "저장"
   - separator
-  - code: "<fff-form aria-label=\"프로필\" .primaryAction=${{ label: '저장', onClick: () => {} }}> <fff-form-fieldset aria-label=\"기본 정보\" gap=\"6\"> <fff-textfield label=\"닉네임\" description=\"서비스에서 다른 사용자에게 보이는 이름입니다.\" placeholder=\"수줍이\" ></fff-textfield> <fff-form-field label=\"성별\"> <fff-gender-selector stretch></fff-gender-selector> </fff-form-field> </fff-form-fieldset> <fff-form-fieldset aria-label=\"선택 정보\" gap=\"6\"> <fff-form-field label=\"관심 주제\" optional description=\"여러 개를 선택할 수 있습니다.\"> <fff-checkbox-group name=\"topics\" .options=${[ { value: 'tech', label: '기술' }, { value: 'design', label: '디자인' }, { value: 'biz', label: '비즈니스' }, ]} ></fff-checkbox-group> </fff-form-field> <fff-select label=\"국가\" description=\"배송 가능한 국가만 표시됩니다.\" .options=${[ { value: 'kr', label: '대한민국' }, { value: 'jp', label: '일본' }, { value: 'us', label: '미국' }, ]} ></fff-select> </fff-form-fieldset> </fff-form>"
+  - code: "<fff-form aria-label=\"프로필\" .primaryAction=${{ label: '저장' }}> <fff-menu-item-switch size=\"medium\" icon=\"calendar\" label=\"즉시 예약\" value=\"instant\" description=\"호스트 승인을 기다릴 필요 없이 예약할 수 있는 숙소\" ></fff-menu-item-switch> <fff-form-fieldset aria-label=\"기본 정보\" gap=\"6\"> <fff-form-field label=\"성별\"> <fff-gender-selector stretch></fff-gender-selector> </fff-form-field> </fff-form-fieldset> <fff-form-fieldset aria-label=\"선택 정보\" gap=\"6\"> <fff-form-field label=\"관심 주제\" optional description=\"여러 개를 선택할 수 있습니다.\"> <fff-checkbox-group name=\"topics\" .options=${[ { value: 'tech', label: '기술' }, { value: 'design', label: '디자인' }, { value: 'biz', label: '비즈니스' }, ]} ></fff-checkbox-group> </fff-form-field> <fff-select label=\"국가\" description=\"배송 가능한 국가만 표시됩니다.\" .options=${[ { value: 'kr', label: '대한민국' }, { value: 'jp', label: '일본' }, { value: 'us', label: '미국' }, ]} ></fff-select> </fff-form-fieldset> </fff-form>"
   - button "복사"
   - button "...펼쳐서 더보기"
-  - text: "primaryAction? ActionConfig slot: default? HTMLElement"
+  - text: "primaryAction? Pick<ActionConfig, 'label' 'disabled'> @submit CustomEvent<{ values: Record<string, string string[] boolean> }> slot: default? HTMLElement"
+  - heading "Structural" [level=3]
+  - text: 입력 필드를 주제별 그룹으로 나누고 제출 액션을 한 자리에 모읍니다. 사용자는 입력할 정보를 그룹 단위로 훑고, 다 채운 뒤 어디서 제출하는지 헤매지 않습니다.
   - heading "Anatomy" [level=2]
   - form "배송 정보":
     - group "배송지":
@@ -184,47 +185,37 @@
   - text: 1 2 3 4 5 6
   - list:
     - listitem: 1 필드 묶음 — 관련된 필드를 묶어 폼에 넣습니다.
-    - listitem: 2 레이블 — 입력 항목의 이름을 나타냅니다.
+    - listitem: 2 레이블 — 입력 항목의 이름입니다.
     - listitem: 3 컨트롤 — 레이블이 없는 컨트롤 하나를 필드에 넣습니다. Textfield 계열과 Select는 감싸지 않고 필드 묶음에 바로 넣습니다.
     - listitem: 4 설명 텍스트 — 입력을 돕는 정보를 안내합니다.
     - listitem: 5 검증 텍스트 — 오류나 검증 결과를 전달합니다.
     - listitem: 6 주요 액션 — 저장처럼 폼을 마치는 버튼입니다.
-  - heading "Filter" [level=2]
-  - form "필터":
-    - group "필터":
-      - switch "즉시 예약 호스트 승인을 기다릴 필요 없이 예약할 수 있는 숙소"
-      - text: 예산
-      - radiogroup "예산":
-        - radio /\d+,\d+원 미만/
-        - paragraph: /\d+,\d+원 미만/
-        - radio /\d+,\d+원 미만/
-        - paragraph: /\d+,\d+원 미만/
-        - radio /\d+,\d+원 미만/
-        - paragraph: /\d+,\d+원 미만/
-      - text: 평수
-      - group "평수":
-        - button /\d+평 미만/
-        - button /\d+평/
-        - button /\d+평/
-      - text: 접근성 편의
-      - group "접근성 편의":
-        - checkbox "게스트 출입구에 계단이나 문턱 없음"
-        - paragraph: 게스트 출입구에 계단이나 문턱 없음
-        - checkbox "너비 81cm 이상의 게스트 출입구"
-        - paragraph: 너비 81cm 이상의 게스트 출입구
-        - checkbox "휠체어 접근 가능 주차 공간"
-        - paragraph: 휠체어 접근 가능 주차 공간
-      - paragraph: 호스트가 제공하고 에어비앤비에서 검토한 정보입니다.
-    - button /숙소 \d+개 표시/
+  - heading "제출과 검증" [level=2]
+  - text: 저장 버튼을 누르거나 입력창에서 Enter를 누르면 모든 필드를 한꺼번에 검증합니다. 통과하지 못한 필드가 있으면 첫 번째 필드로 포커스가 이동하고, 모두 통과해야 입력값이 전달됩니다.
+  - form "가입 정보":
+    - textbox "이메일"
+    - textbox "비밀번호"
+    - button "비밀번호 보기"
+    - button "국가 대한민국"
+    - radiogroup "요금제":
+      - radio "베이직"
+      - paragraph: 베이직
+      - radio "프리미엄"
+      - paragraph: 프리미엄
+    - text: 관심 주제
+    - group "관심 주제":
+      - checkbox "기술"
+      - paragraph: 기술
+      - checkbox "디자인"
+      - paragraph: 디자인
+    - textbox "소개"
+    - checkbox "이용약관에 동의합니다"
+    - paragraph: 이용약관에 동의합니다
+    - button "저장"
   - separator
-  - code: "/<fff-form aria-label=\"필터\" \\.primaryAction=\\$\\{\\{ label: '숙소 \\d+개 표시', onClick: \\(\\) => \\{\\} \\}\\}> <fff-form-fieldset aria-label=\"필터\" gap=\"6\"> <fff-menu-item-switch size=\"medium\" icon=\"calendar\" label=\"즉시 예약\" value=\"instant\" description=\"호스트 승인을 기다릴 필요 없이 예약할 수 있는 숙소\" ><\\/fff-menu-item-switch> <fff-form-field label=\"예산\"> <fff-radio-group name=\"budget\" \\.options=\\$\\{\\[ \\{ value: '\\d+', label: '\\d+,\\d+원 미만' \\}, \\{ value: '\\d+', label: '\\d+,\\d+원 미만' \\}, \\{ value: '\\d+', label: '\\d+,\\d+원 미만' \\}, \\]\\} ><\\/fff-radio-group> <\\/fff-form-field> <fff-form-field label=\"평수\"> <fff-toggle-button-group \\.options=\\$\\{\\[ \\{ value: '\\d+', label: '\\d+평 미만' \\}, \\{ value: '\\d+', label: '\\d+평' \\}, \\{ value: '\\d+', label: '\\d+평' \\}, \\]\\} ><\\/fff-toggle-button-group> <\\/fff-form-field> <fff-form-field label=\"접근성 편의\" description=\"호스트가 제공하고 에어비앤비에서 검토한 정보입니다\\.\" > <fff-checkbox-group \\.options=\\$\\{\\[ \\{ value: 'no-stairs', label: '게스트 출입구에 계단이나 문턱 없음' \\}, \\{ value: 'entrance-width', label: '너비 81cm 이상의 게스트 출입구' \\}, \\{ value: 'parking', label: '휠체어 접근 가능 주차 공간' \\}, \\]\\} ><\\/fff-checkbox-group> <\\/fff-form-field> <\\/fff-form-fieldset> <\\/fff-form>/"
+  - code: "/<fff-form aria-label=\"가입 정보\" \\.primaryAction=\\$\\{\\{ label: '저장' \\}\\}> <fff-textfield name=\"email\" type=\"email\" label=\"이메일\" placeholder=\"soojubm@gmail\\.com\" required ><\\/fff-textfield> <fff-passwordfield name=\"password\" label=\"비밀번호\" minlength=\"8\" required ><\\/fff-passwordfield> <fff-select name=\"country\" label=\"국가\" \\.options=\\$\\{\\[\\{ value: 'kr', label: '대한민국' \\}, \\{ value: 'jp', label: '일본' \\}\\]\\} ><\\/fff-select> <fff-form-field label=\"요금제\"> <fff-radio-group name=\"plan\" required \\.options=\\$\\{\\[\\{ value: 'basic', label: '베이직' \\}, \\{ value: 'premium', label: '프리미엄' \\}\\]\\} ><\\/fff-radio-group> <\\/fff-form-field> <fff-form-field label=\"관심 주제\"> <fff-checkbox-group name=\"topics\" required \\.options=\\$\\{\\[\\{ value: 'tech', label: '기술' \\}, \\{ value: 'design', label: '디자인' \\}\\]\\} ><\\/fff-checkbox-group> <\\/fff-form-field> <fff-textarea name=\"bio\" label=\"소개\" minlength=\"\\d+\" required><\\/fff-textarea> <fff-form-field> <fff-checkbox name=\"terms\" required>이용약관에 동의합니다<\\/fff-checkbox> <\\/fff-form-field> <\\/fff-form>/"
   - button "복사"
   - button "...펼쳐서 더보기"
-  - heading "제출과 검증" [level=2]
-  - note:
-    - text: 제출 흐름과 필드 검증 연결을 만들지 않았다 지금의
-    - code: fff-form
-    - text: 은 폼 영역의 의미와 간격만 맡습니다. 제출 시 필드 값을 모으고 검증 결과를 필드에 나눠 주는 동작은 아직 정하지 않았습니다.
   - heading "Related" [level=2]
   - link "# Input":
     - /url: input.html

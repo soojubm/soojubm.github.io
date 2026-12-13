@@ -189,7 +189,7 @@
     - code: "<fff-checkbox-group name=\"state\" .options=${[ { value: 'unchecked', label: 'Unchecked' }, { value: 'checked', label: 'Checked' }, { value: 'disabled', label: 'Disabled', disabled: true }, { value: 'disabled-checked', label: 'Disabled checked', disabled: true }, ]} .values=${['checked', 'disabled-checked']} ></fff-checkbox-group> <fff-checkbox indeterminate>Indeterminate</fff-checkbox>"
     - button "복사"
     - button "...펼쳐서 더보기"
-  - text: "name? string value? string size 'medium' 'large' checked boolean disabled boolean indeterminate boolean fff-checkbox-group options OptionItem[] fff-checkbox-group values string[] fff-checkbox-group name? string fff-checkbox-group size 'medium' 'large' fff-checkbox-group label? string fff-checkbox-group hide-label boolean fff-checkbox-group aria-label? string fff-checkbox-group aria-description? string @change CustomEvent detail: checked @fff-checkbox-group change CustomEvent detail: values"
+  - text: "name? string value? string size 'medium' 'large' checked boolean disabled boolean indeterminate boolean required boolean fff-checkbox-group options OptionItem[] fff-checkbox-group values string[] fff-checkbox-group name? string fff-checkbox-group required boolean fff-checkbox-group size 'medium' 'large' fff-checkbox-group label? string fff-checkbox-group hide-label boolean fff-checkbox-group aria-label? string fff-checkbox-group aria-description? string @change CustomEvent detail: checked @fff-checkbox-group change CustomEvent detail: values @validation-change CustomEvent detail: valid, validationText"
   - button "...펼쳐서 더보기"
   - group "토큰":
     - paragraph: checkbox-width
@@ -203,7 +203,9 @@
     - paragraph: checkbox-background-color
     - paragraph: background-base-color
   - heading "Interactive - selection" [level=3]
-  - text: 여러 선택지에서 여럿을 고를 수 있고, 선택 여부는 checked 상태로 드러납니다. 미리 선택된 기본값은 편향된 데이터를 모을 위험이 있어 두지 않습니다.
+  - text: 여러 선택지에서 여럿을 고를 수 있습니다. 미리 선택된 기본값은 편향된 데이터를 모을 위험이 있어 두지 않습니다.
+  - heading "Stateful - selection" [level=3]
+  - text: checked 상태로 선택 여부를 드러냅니다. 사용자는 어떤 선택지가 골라졌는지 확인합니다.
   - heading "Glanceable" [level=3]
   - text: 옵션 목록을 파악하기 쉽게 수직 정렬합니다. 레이블은 최대 2단어로 작성합니다.
   - heading "TermsAgreement" [level=2]
@@ -223,11 +225,12 @@
     - checkbox "생년월일"
     - paragraph: 생년월일
   - separator
-  - code: "<fff-terms-agreement name=\"terms\" .options=${[ { value: 'terms5', label: '이용약관 동의 (필수)' }, { value: 'terms6', label: '개인정보 수집/이용 동의' }, { value: 'terms7', label: '개인정보 제3자 제공 동의' }, ]} > 모두 동의합니다 (선택동의 포함) </fff-terms-agreement> <fff-surface variant=\"outlined\"> <fff-checkbox-group name=\"terms-detail\" .options=${[{ value: 'gender', label: '성별' }, { value: 'birth', label: '생년월일' }]} ></fff-checkbox-group> </fff-surface>"
+  - code: "<fff-terms-agreement name=\"terms\" .options=${[ { value: 'terms5', label: '이용약관 동의 (필수)', required: true }, { value: 'terms6', label: '개인정보 수집/이용 동의' }, { value: 'terms7', label: '개인정보 제3자 제공 동의' }, ]} > 모두 동의합니다 (선택동의 포함) </fff-terms-agreement> <fff-surface variant=\"outlined\"> <fff-checkbox-group name=\"terms-detail\" .options=${[{ value: 'gender', label: '성별' }, { value: 'birth', label: '생년월일' }]} ></fff-checkbox-group> </fff-surface>"
   - button "복사"
   - button "...펼쳐서 더보기"
   - separator
-  - text: "options OptionItem[] values string[] name? string @change CustomEvent detail: values"
+  - text: "options TermsOption[] values string[] name? string @validation-change CustomEvent detail: valid, validationText @change CustomEvent detail: values"
+  - button "...펼쳐서 더보기"
   - heading "접근성" [level=3]
   - list:
     - listitem:

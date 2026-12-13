@@ -154,8 +154,8 @@
   - code: <fff-spinner></fff-spinner> <fff-spinner variant="section" label="불러오는 중"></fff-spinner>
   - button "복사"
   - text: variant 'element' 'section' label? string
-  - heading "Feedback" [level=3]
-  - text: 작업이 진행 중이며 시스템이 응답하고 있음을 보여 줍니다.
+  - heading "Stateful - data" [level=3]
+  - text: 요청의 결과를 기다리는 pending 상태입니다. 사용자는 화면이 멈춘 것이 아니라 처리 중임을 알아봅니다.
   - heading "ProcessStatus" [level=2]
   - text: 진행률을 알 수 없는 작업의 상태를 항목별로 알립니다. 경과 시간처럼 기다릴지 판단할 근거를 글로 주고, 여러 단계가 이어지면 지나온 단계·지금 단계·남은 단계를 한 목록에 두어 어디까지 왔는지 가늠하게 합니다.
   - list:

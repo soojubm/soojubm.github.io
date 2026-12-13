@@ -174,7 +174,7 @@
     - separator
     - code: <fff-textarea placeholder="Placeholder"></fff-textarea> <fff-textarea placeholder="Disabled" disabled></fff-textarea> <fff-textarea value="Invalid" aria-invalid="true"></fff-textarea>
     - button "복사"
-  - text: "value? string name? string placeholder? string label? string description? string rows number maxlength? number optional boolean disabled boolean aria-invalid? 'true' 'false' 'grammar' 'spelling' slot=\"leading\"? 입력 영역 위쪽 액션 slot=\"trailing\"? 입력 영역 아래쪽 액션 @input CustomEvent detail: value"
+  - text: "value? string name? string placeholder? string label? string description? string rows number maxlength? number minlength? number required boolean validation-text? string optional boolean disabled boolean aria-invalid? 'true' 'false' 'grammar' 'spelling' slot=\"leading\"? 입력 영역 위쪽 액션 slot=\"trailing\"? 입력 영역 아래쪽 액션 @input CustomEvent detail: value @validation-change CustomEvent detail: valid, validationText"
   - button "...펼쳐서 더보기"
   - group "토큰":
     - paragraph: input-height
