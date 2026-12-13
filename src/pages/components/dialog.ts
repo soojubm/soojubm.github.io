@@ -28,14 +28,9 @@ const componentProps: ComponentPropItemData[] = [
 
 const componentFeatures: ComponentFeatureItem[] = [
   {
-    heading: 'Feedback',
-    description:
-      '되돌리기 어려운 작업을 실행하기 전에 그 결과를 알리고 확인을 받습니다. 확인 없이 끝나는 결과는 토스트나 인라인 메시지가 전합니다.',
-  },
-  {
     heading: 'Modality',
     description:
-      '다이얼로그는 modal이라 열린 동안 뒤 화면을 조작할 수 없고, 확인이 필요한 작업이므로 배경 클릭으로는 닫히지 않습니다. 다른 다이얼로그 위에 겹쳐 열지 않습니다.',
+      '다이얼로그는 modal이라 열린 동안 뒤 화면을 조작할 수 없고, 되돌리기 어려운 작업을 실행하기 전에 확인을 받으므로 배경 클릭으로는 닫히지 않습니다. 다른 다이얼로그 위에 겹쳐 열지 않습니다.',
   },
 ]
 

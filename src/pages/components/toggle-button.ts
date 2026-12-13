@@ -41,8 +41,7 @@ const componentProps: ComponentPropItemData[] = [
 const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Interactive - selection',
-    description:
-      '누를 때마다 눌림 여부가 바뀌어 선택 여부를 드러냅니다. 그룹에서는 하나만 선택됩니다.',
+    description: '누를 때마다 켜고 끕니다. 그룹에서는 하나만 선택됩니다.',
   },
   {
     heading: 'Stateful - selection',

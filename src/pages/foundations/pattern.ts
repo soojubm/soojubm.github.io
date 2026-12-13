@@ -8,6 +8,7 @@ import { collectionPanel } from './pattern/collection'
 import { commercePanel } from './pattern/commerce'
 import { conversationPanel } from './pattern/conversation'
 import { disclosurePanel } from './pattern/disclosure'
+import { feedbackPanel } from './pattern/feedback'
 import { searchPanel } from './pattern/search'
 
 import './pattern.css'
@@ -31,11 +32,12 @@ const main = html`
           { value: 'conversation', label: 'Conversation' },
           { value: 'commerce', label: 'Commerce' },
           { value: 'card', label: 'Card' },
+          { value: 'feedback', label: 'Feedback' },
         ]}
       ></fff-tab-list>
 
       ${disclosurePanel} ${searchPanel} ${collectionPanel} ${conversationPanel} ${commercePanel}
-      ${cardPanel}
+      ${cardPanel} ${feedbackPanel}
     </fff-page-body>
   </fff-main>
 `

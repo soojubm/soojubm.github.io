@@ -43,13 +43,9 @@ const dropAreaProps: ComponentPropItemData[] = [
 
 const componentFeatures: ComponentFeatureItem[] = [
   {
-    heading: 'Input - file',
-    description: '파일을 받습니다. 첨부한 목록을 보여 주고, 파일마다 따로 지울 수 있게 합니다.',
-  },
-  {
-    heading: 'Feedback',
+    heading: 'Interactive - file',
     description:
-      '허용 형식과 용량은 고르기 전에 알리고, 첨부에 실패하면 그 이유를 따로 설명합니다.',
+      '파일을 받습니다. 첨부한 목록을 보여 주고, 파일마다 따로 지울 수 있게 합니다. 허용 형식과 용량은 고르기 전에 알리고, 첨부에 실패하면 그 이유를 따로 설명합니다.',
   },
   {
     heading: 'Stateful - data',

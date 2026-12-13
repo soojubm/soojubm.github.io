@@ -29,7 +29,7 @@ const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Interactive - selection',
     description:
-      '여러 선택지에서 여럿을 고를 수 있고, 선택 여부는 checked 상태로 드러납니다. 미리 선택된 기본값은 편향된 데이터를 모을 위험이 있어 두지 않습니다.',
+      '여러 선택지에서 여럿을 고를 수 있습니다. 미리 선택된 기본값은 편향된 데이터를 모을 위험이 있어 두지 않습니다.',
   },
   {
     heading: 'Stateful - selection',

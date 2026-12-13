@@ -96,7 +96,7 @@ export const ICON_CATALOG = {
     INTERACTIVE_ACTION: 'hand-point',
     INTERACTIVE_SELECTION: 'checkmark',
     INTERACTIVE_INPUT: 'pen',
-    FEEDBACK: 'bell',
+    INTERACTIVE_FILE: 'cloud-down',
     GLANCEABLE: 'eye',
     STRUCTURAL: 'grid',
     CONTEXTUAL: 'pinpoint',

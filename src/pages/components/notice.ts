@@ -21,11 +21,6 @@ const componentProps: ComponentPropItemData[] = [
 
 const componentFeatures: ComponentFeatureItem[] = [
   {
-    heading: 'Feedback',
-    description:
-      '화면의 상태나 사용자가 알아야 할 정보를 알립니다. 사용자는 하던 일을 멈추지 않고 알림을 확인한 뒤 필요하면 바로 대응합니다.',
-  },
-  {
     heading: 'Stateful - semantic',
     description:
       '알리는 내용이 안내인지 주의인지 오류인지를 상태로 구분합니다. 사용자는 문구를 읽기 전에도 얼마나 급한 내용인지 가늠합니다.',

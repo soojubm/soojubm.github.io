@@ -13,10 +13,6 @@ const componentProps = componentPropsOf('fff-spinner')
 
 const componentFeatures: ComponentFeatureItem[] = [
   {
-    heading: 'Feedback',
-    description: '작업이 진행 중이며 시스템이 응답하고 있음을 보여 줍니다.',
-  },
-  {
     heading: 'Stateful - data',
     description:
       '요청의 결과를 기다리는 pending 상태입니다. 사용자는 화면이 멈춘 것이 아니라 처리 중임을 알아봅니다.',
