@@ -1,10 +1,10 @@
-# React 시험 (button, icon-button, checkbox, form, select, menu-item, popover, sheet, dialog)
+# React 시험 (button, icon-button, checkbox, form, select, menu-item, popover, sheet, dialog, tooltip)
 
 Lit 구현을 React로 다시 쓸 때의 변환 규칙을 `button`과 `icon-button`(icon, tooltip 포함), `checkbox`(group 포함), `form`(form-field·fieldset·textfield·passwordfield·textarea·radio-group 포함), `select`(popover 포함), `menu-item`(group·action·link·checkbox·switch·radio, avatar·list-item 포함)로 시험한 폴더다. 스타일은 vanilla-extract를 쓴다.
 
 ```bash
 npm --prefix react install
-npm --prefix react run dev      # http://localhost:9300/button.html, icon-button.html, checkbox.html, form.html, select.html, menu-item.html, popover.html, sheet.html, dialog.html
+npm --prefix react run dev      # http://localhost:9300/button.html, icon-button.html, checkbox.html, form.html, select.html, menu-item.html, popover.html, sheet.html, dialog.html, tooltip.html
 npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으로 견준다
 ```
 
@@ -64,4 +64,5 @@ npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으�
 - popover는 네 방향 placement가 같은 자리·크기·픽셀로 열리는지, 트리거 토글과 `aria-expanded`, ESC·바깥 클릭·Tab 이탈과 포커스 복귀, `toggle` 이벤트(열 때·닫을 때 한 번씩), 공간이 모자랄 때 뒤집기를 견준다. 열림을 `open`으로 바깥이 쥘 수도 있고(Select), `id`를 주면 `aria-controls` 트리거로 스스로 열고 닫는다(Lit과 같다). `MoreMenu`·`ThemeSelector`와 좁은 화면 sheet는 옮기지 않았다.
 - sheet는 네 방향 placement가 같은 자리·크기·접근성 트리·픽셀로 열리는지, 열림 중 배경 스크롤 잠금, ESC·배경·닫기 버튼으로 닫힘과 포커스 복귀, Tab이 뒤 화면에 닿지 않음, `toggle` 이벤트, 드래그로 닫기를 견준다. `width="large"`·`full-width`·`Dialog`와 겹쳐 열린 모달(ESC 한 겹씩, inert 중첩)은 옮기지 않았고 Lit 예제에도 없어 비교하지 않았다. Lit은 패널 shadow 안(제목·드래그 핸들)을 눌러도 host로 재지정돼 닫히지만 React는 배경만 닫으므로 그 부분은 React 쪽만 확인한다.
 - dialog는 두 예제(Alert·Confirm)의 접근성 트리(`alertdialog`)와 패널 위치·크기·픽셀, 배경을 눌러도 닫히지 않고 ESC로만 닫힘, 액션 뒤 포커스 복귀, Tab 가둠, 스크롤 잠금, `toggle` 이벤트를 견준다. 패널·footer·본문 스타일은 `sheet`의 것을 함께 쓴다(Lit도 같은 컨트롤러와 스타일을 쓴다). `children`(slot) 예제는 Lit 페이지에 없어 비교하지 않았다.
+- tooltip은 정보 설명형(긴 내용, 접근성 이름이 있는 아이콘)과 세 정렬(`bottom-start`·`bottom`·`bottom-end`)의 말풍선 위치·크기·접근성 트리·안쪽 픽셀·계산된 스타일, 트리거의 `aria-description`(이름과 같으면 연결하지 않음), 마우스와 키보드 포커스로 열고 닫기를 견준다. 말풍선 바깥(모서리·그림자)에는 Lit 문서 페이지의 배경과 예제 상자 테두리가 비쳐 안쪽만 픽셀로 견주고 그림자는 `box-shadow` 값으로 견준다. Lit은 트리거를 DOM에서 찾아 설명을 달지만 React는 자식 하나가 곧 대상이다.
 - 글꼴은 앱 초기화(`applyFont`)가 정하는 값이라 Lit 페이지의 `--font-family`를 읽어 React에 맞춘다.
