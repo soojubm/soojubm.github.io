@@ -22,11 +22,16 @@ import {
 export type PopoverPlacement = keyof typeof popoverPlacementStyles
 
 export interface PopoverProps {
-  open: boolean
-  /** 외부 클릭·ESC·포커스 이탈로 스스로 닫힐 때 알린다. 여는 것은 트리거의 몫이다. */
-  onClose: () => void
-  /** 위치를 재는 기준 요소. 바깥 클릭이 이 요소를 누르면 트리거가 토글을 맡도록 닫지 않는다. */
-  anchor: HTMLElement | null
+  /** 정하면 열림을 바깥이 쥔다. 정하지 않으면 `aria-controls`로 가리키는 트리거가 열고 닫는다. */
+  open?: boolean
+  /** 트리거가 `aria-controls`로 가리키는 id. 열림을 스스로 가질 때 트리거를 찾는 데 쓴다. */
+  id?: string
+  /** 외부 클릭·ESC·포커스 이탈로 스스로 닫힐 때 알린다. 열림을 바깥이 쥘 때 이 알림으로 닫는다. */
+  onClose?: () => void
+  /** 열림이 바뀔 때마다 알린다. */
+  onToggle?: (detail: { open: boolean }) => void
+  /** 위치를 재는 기준 요소. 바깥 클릭이 이 요소를 누르면 트리거가 토글을 맡도록 닫지 않는다. 생략하면 첫 트리거다. */
+  anchor?: HTMLElement | null
   /** 선호하는 열 방향. 그쪽 공간이 모자라 화면 밖으로 넘치면 반대쪽으로 뒤집어 연다. */
   placement?: PopoverPlacement
   /** 패널 크기 토큰(`--overlay-panel-*`)을 바깥에서 정할 때 쓴다. */
@@ -40,13 +45,24 @@ const LIST_SELECTOR = '[role="listbox"], [role="menu"]'
 
 // 트리거에 앵커되는 non-modal 표면. portal로 문서 끝에 놓여 조상의 transform·stacking context에 갇히지 않는다.
 export function Popover({
-  open,
+  open: controlledOpen,
+  id,
   onClose,
-  anchor,
+  onToggle,
+  anchor: anchorProp,
   placement = 'bottom-start',
   style,
   children,
 }: PopoverProps) {
+  const [innerOpen, setInnerOpen] = useState(false)
+  const [triggerAnchor, setTriggerAnchor] = useState<HTMLElement | null>(null)
+  const open = controlledOpen ?? innerOpen
+  const anchor = anchorProp ?? triggerAnchor
+  const toggleRef = useRef<boolean | undefined>(undefined)
+  const close = () => {
+    if (controlledOpen === undefined) setInnerOpen(false)
+    onClose?.()
+  }
   const hostRef = useRef<HTMLDivElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const returnFocusRef = useRef<HTMLElement | null>(null)
@@ -94,6 +110,29 @@ export function Popover({
     }
   }, [open, anchor, placement])
 
+  // 트리거: aria-controls로 이 popover를 가리키는 요소를 눌러 토글하고, 열림을 aria-expanded로 알린다.
+  useEffect(() => {
+    if (!id || controlledOpen !== undefined) return
+
+    const triggers = Array.from(document.querySelectorAll<HTMLElement>(`[aria-controls="${id}"]`))
+    const toggle = () => setInnerOpen(current => !current)
+    triggers.forEach(trigger => {
+      trigger.addEventListener('click', toggle)
+      trigger.setAttribute('aria-expanded', String(open))
+    })
+    setTriggerAnchor(triggers[0] ?? null)
+    return () => triggers.forEach(trigger => trigger.removeEventListener('click', toggle))
+  }, [id, controlledOpen, open])
+
+  // 렌더가 끝날 때마다 직전 열림 값과 비교해 알리므로, 어느 경로로 바뀌어도 한 번씩 나간다. 첫 렌더는 기록만 한다.
+  useEffect(() => {
+    const was = toggleRef.current
+    toggleRef.current = open
+    if (was === undefined || was === open) return
+
+    onToggle?.({ open })
+  }, [open])
+
   // 외부 클릭: 표면과 기준 요소를 뺀 곳을 누르면 닫는다.
   useEffect(() => {
     if (!open) return
@@ -103,10 +142,10 @@ export function Popover({
       if (hostRef.current && path.includes(hostRef.current)) return
       if (anchor && path.includes(anchor)) return
 
-      onClose()
+      close()
     }
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') close()
     }
 
     document.addEventListener('pointerdown', handlePointerDown)
@@ -115,7 +154,7 @@ export function Popover({
       document.removeEventListener('pointerdown', handlePointerDown)
       document.removeEventListener('keydown', handleKeyDown)
     }
-  }, [open, anchor, onClose])
+  }, [open, anchor])
 
   // 열리면 포커스를 표면 안으로 옮기고 돌아갈 요소를 기억한다. 포커스가 표면 안에 있던 채로 닫히면 트리거로 돌린다.
   useEffect(() => {
@@ -157,7 +196,7 @@ export function Popover({
     setTimeout(() => {
       if (hostRef.current?.matches(':focus-within')) return
 
-      onClose()
+      close()
       returnFocus()
     }, 0)
   }
@@ -175,6 +214,7 @@ export function Popover({
   return createPortal(
     <div
       ref={hostRef}
+      id={id}
       tabIndex={-1}
       className={popoverStyles}
       style={hostStyle}

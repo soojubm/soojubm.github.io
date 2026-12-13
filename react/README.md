@@ -1,10 +1,10 @@
-# React 시험 (button, icon-button, checkbox, form, select, menu-item)
+# React 시험 (button, icon-button, checkbox, form, select, menu-item, popover)
 
 Lit 구현을 React로 다시 쓸 때의 변환 규칙을 `button`과 `icon-button`(icon, tooltip 포함), `checkbox`(group 포함), `form`(form-field·fieldset·textfield·passwordfield·textarea·radio-group 포함), `select`(popover 포함), `menu-item`(group·action·link·checkbox·switch·radio, avatar·list-item 포함)로 시험한 폴더다. 스타일은 vanilla-extract를 쓴다.
 
 ```bash
 npm --prefix react install
-npm --prefix react run dev      # http://localhost:9300/button.html, icon-button.html, checkbox.html, form.html, select.html, menu-item.html
+npm --prefix react run dev      # http://localhost:9300/button.html, icon-button.html, checkbox.html, form.html, select.html, menu-item.html, popover.html
 npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으로 견준다
 ```
 
@@ -59,4 +59,5 @@ npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으�
 - form은 폼 전체를 Lit과 같은 폭으로 놓고 접근성 트리와 픽셀을 견준다. 처음 모습, 빈 제출(오류와 첫 필드 포커스), 채워 제출(`values`와 키 순서), Enter 제출, 포커스 이탈 검증과 즉시 해제, 비밀번호 보기를 본다. 체크된 라디오 원 가장자리만 28픽셀이 달라 40픽셀까지 허용한다(계산된 스타일은 같고 원인은 모른다).
 - select는 닫힌 트리거(이름·스타일·화면)와 열린 목록(접근성 트리·픽셀), 방향키·Home·End·Enter·Esc·Tab·바깥 클릭, `change`·`toggle` 이벤트(같은 값 재선택은 `change` 없음), 네 방향 placement와 공간이 모자랄 때 뒤집기, label·description 연결을 견준다. 열린 목록은 두 트리거를 같은 화면 좌표에 맞춘 뒤 둥근 모서리 3px 안쪽부터 견준다(모서리 바깥에는 페이지 배경이 비친다). form 데모에는 Select를 넣어 폼 값 수집까지 견준다.
 - menu-item은 아홉 묶음(크기·리딩·비활성·공유·더보기·알림 설정·테마·공개 범위·링크)과 destructive·switch 단독 행의 접근성 트리와 픽셀을 견준다. Tab 순서(활성 행 하나), 방향키·Home·End(메뉴는 경계에서 멈추고 라디오는 순환하며 옮기는 즉시 선택), Enter·Space 실행, 비활성 행, hover·포커스 링, 링크 속성, 선택 모양과 `change` 이벤트(`{values}`·`{value}`·`{checked}`)를 본다. 테마 선택 라디오 원만 form과 같은 28픽셀 차이가 있어 40픽셀까지 허용한다.
+- popover는 네 방향 placement가 같은 자리·크기·픽셀로 열리는지, 트리거 토글과 `aria-expanded`, ESC·바깥 클릭·Tab 이탈과 포커스 복귀, `toggle` 이벤트(열 때·닫을 때 한 번씩), 공간이 모자랄 때 뒤집기를 견준다. 열림을 `open`으로 바깥이 쥘 수도 있고(Select), `id`를 주면 `aria-controls` 트리거로 스스로 열고 닫는다(Lit과 같다). `MoreMenu`·`ThemeSelector`와 좁은 화면 sheet는 옮기지 않았다.
 - 글꼴은 앱 초기화(`applyFont`)가 정하는 값이라 Lit 페이지의 `--font-family`를 읽어 React에 맞춘다.
