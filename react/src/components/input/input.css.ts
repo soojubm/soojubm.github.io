@@ -80,6 +80,15 @@ export const inputElementStyles = style({
       opacity: 'var(--interaction-disabled-opacity)',
       cursor: 'not-allowed',
     },
+    '&[type="date"]': { display: 'block', maxHeight: 'var(--size-48)' },
+    // 기본 달력 버튼은 숨기고 입력 전체를 눌러 달력을 연다.
+    '&[type="date"]::-webkit-calendar-picker-indicator': {
+      width: '100%',
+      opacity: 0,
+      position: 'absolute',
+      left: 0,
+      bottom: 0,
+    },
   },
 })
 
@@ -109,6 +118,7 @@ export const textareaControlStyles = style({
 
 export const textareaFooterStyles = style({
   display: 'flex',
+  marginBlockStart: 'var(--space-1)',
   alignItems: 'flex-start',
   gap: 'var(--space-2)',
 })
