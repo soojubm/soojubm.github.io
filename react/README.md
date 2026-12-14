@@ -1,10 +1,10 @@
-# React 시험 (button, icon-button, checkbox, form, select, menu-item, popover, sheet, dialog, tooltip, toast, tab-list, slider)
+# React 시험 (문서 페이지 컴포넌트)
 
-Lit 구현을 React로 다시 쓸 때의 변환 규칙을 `button`과 `icon-button`(icon, tooltip 포함), `checkbox`(group 포함), `form`(form-field·fieldset·textfield·passwordfield·textarea·radio-group 포함), `select`(popover 포함), `menu-item`(group·action·link·checkbox·switch·radio, avatar·list-item 포함)로 시험한 폴더다. 스타일은 vanilla-extract를 쓴다.
+Lit 구현을 React로 다시 쓸 때의 변환 규칙을 `button`과 `icon-button`(icon, tooltip 포함), `checkbox`(group 포함), `form`(form-field·fieldset·textfield·passwordfield·textarea·radio-group 포함), `select`(popover 포함), `menu-item`(group·action·link·checkbox·switch·radio, avatar·list-item 포함)로 시험한 뒤, 같은 방식으로 나머지 문서 페이지 컴포넌트(dot·tag·text·separator·switch·toggle-button·surface·spinner·link·input·textarea·notice·result·step·breadcrumb·content-section·image·bottom-bar·top-bar·table·file-uploader)까지 옮긴 폴더다. 스타일은 vanilla-extract를 쓴다. 도메인 컴포넌트(`domains/`)는 옮기지 않았다.
 
 ```bash
 npm --prefix react install
-npm --prefix react run dev      # http://localhost:9300/button.html, icon-button.html, checkbox.html, form.html, select.html, menu-item.html, popover.html, sheet.html, dialog.html, tooltip.html, toast.html, tab-list.html, slider.html
+npm --prefix react run dev      # http://localhost:9300/button.html, icon-button.html, checkbox.html, form.html, select.html, menu-item.html, popover.html, sheet.html, dialog.html, tooltip.html, toast.html, tab-list.html, slider.html 등 `react/*.html`
 npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으로 견준다
 ```
 
@@ -49,7 +49,10 @@ npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으�
 - select: 좁은 화면의 bottom sheet(`fff-sheet`)는 옮기지 않아 넓은 화면의 popover만 있다. 옵션의 `icon`도 뺐다. 열린 popover가 겹칠 때 ESC를 맨 위 하나만 받게 하는 쌓기도 옮기지 않았다(지금은 열린 popover가 모두 닫힌다).
 - menu-item: 그룹을 폼에 등록하는 일(`name`·`value`)과 `focus()`는 옮기지 않았다. `Avatar`의 `status` 점과 `ListItem`의 `description` slot도 뺐다. 그룹 `gap="1"`은 비교하지 않았다.
 - `Icon`의 `size`: 데모가 쓰지 않아 비교하지 않았다.
-- `aria-current`의 현재 위치 점(`fff-current-indicator`).
+- top-bar: 더보기 메뉴(도메인 컴포넌트)가 붙은 예제는 옮기지 않았다.
+- table: 문서 예제의 행은 도메인 컴포넌트를 쓰므로, 시험은 같은 열 정의와 같은 구성의 행을 두 쪽에 직접 넣어 견준다.
+- file-uploader: 단일 선택(`multiple` 없음)에서 첫 파일만 받는 동작은 예제가 `multiple`이라 견주지 못했다.
+- result의 `max-width`와 breadcrumb의 현재 쪽 글자색·`nowrap`, content-section의 작은 제목 간격, bottom-bar의 현재 항목 색은 문서 예제에서 관찰되지 않아 견주지 못했다.
 
 ## 비교 테스트 (`e2e/compare/button.spec.ts`)
 
@@ -71,3 +74,5 @@ npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으�
 - tab-list는 pill·text·line 세 변형의 접근성 트리와 픽셀(선택 모양·인디케이터·점), 탭을 눌러 선택과 패널이 바뀜과 `change`(이미 고른 탭을 다시 눌러도 없음), 방향키·Home·End로 옮기면 선택이 따라오고 끝에서 순환함, 선택된 탭만 Tab 순서에 들어감, 패널의 이름과 탭 스톱, 키보드 포커스 링을 견준다. line 변형만 기준선과 인디케이터가 만나는 곳에서 실행마다 1픽셀이 달라져 3픽셀까지 허용한다. 가로 스크롤 힌트(`overflow` 예제)와 `search-param`(URL 연동)은 옮기지 않았다. 페이지 전환용 탭은 `openBoth`의 `revealPanels: false`로 Lit의 패널 강제 노출을 끈다.
 - slider는 접근성 트리·값 문구(천 단위 구분과 단위)·모양(손잡이·채움 길이)·포커스 링, 방향키·Home·End로 값이 바뀜, `input`(옮길 때마다)·`change`(확정할 때) 이벤트, 끌어서 옮기기, 라벨을 눌러 포커스하기를 견준다. `RangeSlider`는 옮기지 않았다.
 - 글꼴은 앱 초기화(`applyFont`)가 정하는 값이라 Lit 페이지의 `--font-family`를 읽어 React에 맞춘다.
+- 나머지 컴포넌트의 시험도 같은 틀이다: 접근성 트리와 픽셀을 견주고, 픽셀로 드러나지 않는 것(아이콘 이름은 `icons: 'box'`에서 빈 상자라서 Lit의 `name`과 React의 mask URL로, 포커스 링·hover는 계산된 값으로)은 따로 견준다. 시험이 실제로 잡는지 소스를 일부러 어긋나게 해 확인했다.
+- 공유 조각: `useSelectionIndicator`(tab-list의 인디케이터와 같은 계산, bottom-bar가 쓴다), `CurrentIndicator`(breadcrumb·bottom-bar의 현재 위치 점), `scrollbarSelectors`(table과 스크롤 영역의 스크롤바 모양).
