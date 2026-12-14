@@ -31,14 +31,30 @@ const componentReferences: ComponentReferenceItemData[] = [
   },
 ]
 
-const componentProps: ComponentPropItemData[] = [
-  ...componentPropsOf('fff-file-uploader'),
+const attachmentItemEvents: ComponentPropItemData[] = [
+  { name: 'remove', type: 'CustomEvent', kind: 'event' },
+  { name: 'retry', type: 'CustomEvent', kind: 'event' },
+]
+
+const attachmentItemProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-attachment-item'),
+  ...attachmentItemEvents,
+].map(prop => ({ ...prop, usedBy: ['fff-attachment-item'] }))
+
+const dropAreaEvents: ComponentPropItemData[] = [
   { name: 'change', type: 'CustomEvent detail: files', kind: 'event' },
 ]
 
 const dropAreaProps: ComponentPropItemData[] = [
   ...componentPropsOf('fff-drop-area'),
+  ...dropAreaEvents,
+].map(prop => ({ ...prop, usedBy: ['fff-drop-area'] }))
+
+const componentProps: ComponentPropItemData[] = [
+  ...componentPropsOf('fff-file-uploader'),
   { name: 'change', type: 'CustomEvent detail: files', kind: 'event' },
+  ...dropAreaProps,
+  ...attachmentItemProps,
 ]
 
 const componentFeatures: ComponentFeatureItem[] = [
@@ -81,12 +97,6 @@ const handleRetry = (event: Event) => {
   }, 300)
 }
 
-const attachmentListProps: ComponentPropItemData[] = [
-  ...componentPropsOf('fff-attachment-item'),
-  { name: 'remove', type: 'CustomEvent', kind: 'event' },
-  { name: 'retry', type: 'CustomEvent', kind: 'event' },
-]
-
 const main = html`
   <fff-main>
     <fff-page-header
@@ -95,7 +105,50 @@ const main = html`
     ></fff-page-header>
 
     <fff-component-example>
-      <fff-file-uploader accept=".jpg,.png" max-size="500kb" multiple></fff-file-uploader>
+      <fff-flex direction="column" gap="4">
+        <fff-flex direction="column" gap="2">
+          <fff-drop-area
+            accept=".jpg,.png"
+            description="JPG, PNG"
+            multiple
+            @change=${handleDropAreaChange}
+          ></fff-drop-area>
+          <div aria-live="polite"></div>
+        </fff-flex>
+        <fff-keyword-tag-group
+          .keywords=${[
+            '.jpg, .png 파일만 올릴 수 있습니다.',
+            '파일 최대 용량은 500kb입니다.',
+            '4개 파일을 선택했습니다.',
+          ]}
+        ></fff-keyword-tag-group>
+        <fff-attachment-item-list heading="첨부한 파일">
+          <fff-attachment-item
+            file-name="sample-photo.png"
+            file-size="70.4 KB"
+            preview-url=${soojubmImage}
+            type="image/png"
+          ></fff-attachment-item>
+          <fff-attachment-item
+            file-name="sample-document.pdf"
+            file-size="46.9 KB"
+            type="application/pdf"
+          ></fff-attachment-item>
+          <fff-attachment-item
+            file-name="sample-video.mp4"
+            file-size="1.1 MB"
+            type="video/mp4"
+            progress="45"
+          ></fff-attachment-item>
+          <fff-attachment-item
+            file-name="sample-report.pdf"
+            file-size="2.4 MB"
+            type="application/pdf"
+            error="업로드 실패"
+            @retry=${handleRetry}
+          ></fff-attachment-item>
+        </fff-attachment-item-list>
+      </fff-flex>
     </fff-component-example>
 
     <fff-component-props .props=${componentProps}></fff-component-props>
@@ -120,54 +173,6 @@ const main = html`
       </fff-content-section>
     </fff-component-guide>
 
-    <fff-component-section
-      category="semantic"
-      .props=${attachmentListProps}
-      heading="AttachmentItemList"
-      description="미리보기가 의미 있는 이미지는 썸네일로, 그 외 파일은 유형과 크기로 표현합니다."
-    >
-      <fff-attachment-item-list heading="첨부한 파일">
-        <fff-attachment-item
-          file-name="sample-photo.png"
-          file-size="70.4 KB"
-          preview-url=${soojubmImage}
-          type="image/png"
-        ></fff-attachment-item>
-        <fff-attachment-item
-          file-name="sample-document.pdf"
-          file-size="46.9 KB"
-          type="application/pdf"
-        ></fff-attachment-item>
-        <fff-attachment-item
-          file-name="sample-video.mp4"
-          file-size="1.1 MB"
-          type="video/mp4"
-          progress="45"
-        ></fff-attachment-item>
-        <fff-attachment-item
-          file-name="sample-report.pdf"
-          file-size="2.4 MB"
-          type="application/pdf"
-          error="업로드 실패"
-          @retry=${handleRetry}
-        ></fff-attachment-item>
-      </fff-attachment-item-list>
-    </fff-component-section>
-
-    <fff-component-section
-      category="semantic"
-      .props=${dropAreaProps}
-      heading="Drag and Drop Area"
-      description="파일을 끌어다 놓아 첨부하는 영역입니다. 끌어다 놓기 어려운 환경에서는 영역을 눌러 고릅니다."
-    >
-      <fff-drop-area
-        accept=".jpg,.png"
-        description="JPG, PNG"
-        multiple
-        @change=${handleDropAreaChange}
-      ></fff-drop-area>
-      <div aria-live="polite"></div>
-    </fff-component-section>
     <fff-component-related .items=${relatedComponents}></fff-component-related>
     <fff-component-references .items=${componentReferences}></fff-component-references>
     <fff-component-pager></fff-component-pager>
