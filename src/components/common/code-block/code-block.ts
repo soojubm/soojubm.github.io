@@ -8,6 +8,22 @@ import { codeBlockStyles } from '@/components/common/code-block/code-block.style
 import { resetStyles } from '@/stylesheets/shared.styles'
 import '@/components/common/icon-button/semantics/copy-button'
 
+// Lit 바인딩 값(${...}, 한 단계 중첩까지)을 속성값으로 인식시킨다. 따옴표가 섞여 있으면 태그 전체가 매칭에서 빠진다.
+const bindingValue = String.raw`\$\{(?:[^{}]|\{[^{}]*\})*\}`
+const markupTag = (Prism.languages.markup as unknown as Record<string, unknown>).tag as {
+  pattern: RegExp
+  inside: Record<string, { pattern: RegExp }>
+}
+markupTag.pattern = new RegExp(
+  markupTag.pattern.source.replace(`(?:"[^"]*"|`, `(?:${bindingValue}|"[^"]*"|`),
+)
+markupTag.inside['attr-value'].pattern = new RegExp(
+  markupTag.inside['attr-value'].pattern.source.replace(
+    `(?:"[^"]*"|`,
+    `(?:${bindingValue}|"[^"]*"|`,
+  ),
+)
+
 export type CodeBlockVariant = 'default' | 'plain'
 
 @customElement('fff-code-block')
