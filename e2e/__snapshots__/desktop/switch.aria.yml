@@ -173,8 +173,8 @@
     - paragraph: background-base-color
   - heading "Interactive - selection" [level=3]
   - text: 조작하는 즉시 켜고 끄므로 저장 버튼과 함께 제공하지 않고, 콘텐츠 전환·필터 맥락에 쓰지 않습니다.
-  - heading "Stateful - selection" [level=3]
-  - text: 켜짐과 꺼짐이 checked 상태로 드러납니다. 사용자는 설정이 지금 켜져 있는지 확인합니다.
+  - heading "State - checked" [level=3]
+  - text: 컨트롤의 on/off 값이 켜져 있음을 표시. 설정의 켜짐과 꺼짐을 표현하는 맥락에서 갖습니다. 눌러서 켜고 끄는 버튼은 Pressed, 값을 고르는 컨트롤은 Checked를 씁니다.
   - heading "레이블은 스위치 오른쪽에 둔다" [level=3]
   - text: 왼쪽에 두면 사용자가 스위치를 먼저 조작한 뒤에야 무엇을 바꾸는지 알게 됩니다. Do 스위치 오른쪽의 레이블이 바로 무엇을 켜고 끄는지 알려 준다 Don't 레이블이 왼쪽에 있으면 스위치가 무엇을 바꾸는지 늦게 읽힌다
   - heading "접근성" [level=3]

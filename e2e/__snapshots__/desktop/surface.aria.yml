@@ -202,7 +202,7 @@
   - heading "Structural" [level=3]
   - text: 같은 주제의 정보를 하나의 면으로 묶어 다른 정보와 구분합니다. 요소 사이에 여백만 필요한 곳에는 레이아웃 컴포넌트를 씁니다.
   - heading "Hierarchical" [level=3]
-  - text: 같은 화면의 영역 사이에 존재감의 단계를 세워 정보 레이어의 상하 관계를 드러냅니다. 단계가 높을수록 앞에 놓인 정보로 보여, 사용자는 어느 영역부터 볼지 감각으로 정합니다. 그 깊이의 변화는 영역을 누를 수 있는지 알려 주는 기표로도 작동합니다.
+  - text: 같은 화면의 영역 사이에 존재감의 단계를 세워 정보 레이어의 상하 관계를 드러냅니다. 단계가 높을수록 앞에 놓인 정보로 보입니다. 그 깊이의 변화는 영역을 누를 수 있는지 알려 주는 기표로도 작동합니다.
   - heading "시각보정이 필요해요" [level=3]
   - text: 제목이 들어간 면은 아래쪽 여백을 조금 더 줘 위아래가 같아 보이게 합니다. Do text-block 아래에 마진을 4px 더 줘 위아래가 같아 보이게 한다 Don't 보정 전에는 아래쪽 여백이 위쪽보다 좁아 보인다
   - heading "FeedSurface" [level=2]
@@ -251,7 +251,7 @@
   - button "복사"
   - button "...펼쳐서 더보기"
   - separator
-  - text: /direction 'row' 'column' gap\? '0' '1' '2' '\d+' '\d+' '8' '6' '3' '4' '\d+' 'subsection' 'section' 'section-large' hide-scrollbar boolean hint-size 'small' 'medium'/
+  - text: /direction 'row' 'column' gap\? '0' '1' '2' '\d+' '\d+' '8' '3' '4' '6' '\d+' 'subsection' 'section' 'section-large' hide-scrollbar boolean hint-size 'small' 'medium'/
   - button "...펼쳐서 더보기"
   - heading "Marquee" [level=2]
   - text: 콘텐츠를 가로로 끊김 없이 반복해 흘려보내는 영역입니다. 모션 줄이기를 켠 환경에서는 움직이지 않습니다.
@@ -279,7 +279,7 @@
   - button "복사"
   - button "...펼쳐서 더보기"
   - separator
-  - text: /direction 'left' 'right' gap '0' '1' '2' '\d+' '\d+' '8' '6' '3' '4' '\d+' 'subsection' 'section' 'section-large' height\? string speed number pause-on-hover boolean/
+  - text: /direction 'left' 'right' gap '0' '1' '2' '\d+' '\d+' '8' '3' '4' '6' '\d+' 'subsection' 'section' 'section-large' height\? string speed number pause-on-hover boolean/
   - button "...펼쳐서 더보기"
   - heading "Related" [level=2]
   - link "# Sheet":

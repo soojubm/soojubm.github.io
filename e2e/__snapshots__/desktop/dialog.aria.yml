@@ -175,9 +175,18 @@
     - paragraph: transparent
     - paragraph: backdrop-filter
     - paragraph: blur(0px)
-  - heading "Modality" [level=3]
-  - text: 다이얼로그는 modal이라 열린 동안 뒤 화면을 조작할 수 없고, 되돌리기 어려운 작업을 실행하기 전에 확인을 받으므로 배경 클릭으로는 닫히지 않습니다. 다른 다이얼로그 위에 겹쳐 열지 않습니다.
-  - heading "접근성" [level=3]
+  - heading "Behaviors" [level=3]
+  - list:
+    - listitem:
+      - img
+      - text: 열린 동안 뒤 화면을 조작할 수 없는 modal이다.
+    - listitem:
+      - img
+      - text: 되돌리기 어려운 작업을 실행하기 전에 확인을 받으므로 배경 클릭으로는 닫히지 않는다.
+    - listitem:
+      - img
+      - text: 다른 다이얼로그 위에 겹쳐 열지 않는다.
+  - heading "Keyboard and screen reader" [level=3]
   - list:
     - listitem:
       - img

@@ -235,10 +235,10 @@
     - paragraph: foreground-subtle-color
   - heading "Interactive - selection" [level=3]
   - text: 여러 탭 중 하나를 골라 그 내용을 봅니다. 페이지 링크, 콘텐츠 정렬, 콘텐츠 필터 또는 탭투스크롤로 사용하지 마세요.
-  - heading "Stateful - selection" [level=3]
-  - text: selected 상태로 지금 보고 있는 탭을 드러냅니다. 사용자는 어느 탭의 내용을 보고 있는지 확인합니다.
   - heading "Glanceable" [level=3]
   - text: 최대 2단어를 넘지 않도록 작성하고 두 줄이 되지 않도록 작성합니다.
+  - heading "State - selected" [level=3]
+  - text: fff-selected-indicator 목록에서 고른 항목임을 표시. 지금 보고 있는 탭을 표현하는 맥락에서 갖습니다.
   - heading "플로우 설계 패턴" [level=3]
   - text: 탭은 6개 이내로 둡니다. 항목이 더 많으면 목록으로 나열하고, 항목을 눌러 다음 화면으로 넘어가게 합니다.
   - heading "탭과 필터의 구분" [level=3]

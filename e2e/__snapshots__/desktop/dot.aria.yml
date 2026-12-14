@@ -158,18 +158,16 @@
     - button "...펼쳐서 더보기"
   - tabpanel "Size":
     - separator
-    - code: /<fff-dot tone="blue" size="6"><\/fff-dot> <fff-dot tone="blue" size="8"><\/fff-dot> <fff-dot tone="blue" size="\d+"><\/fff-dot> <fff-dot tone="blue" size="\d+"><\/fff-dot>/
+    - code: /<fff-dot tone="blue" size="8"><\/fff-dot> <fff-dot tone="blue" size="\d+"><\/fff-dot> <fff-dot tone="blue" size="\d+"><\/fff-dot>/
     - button "복사"
-  - text: /tone 'default' 'gold' 'green' 'yellow' 'red' 'blue' 'purple' 'pink' 'orange' 'cyan' 'gray' size '\d+' '\d+' '8' '6'/
+  - text: /tone 'default' 'gold' 'green' 'yellow' 'red' 'blue' 'purple' 'pink' 'orange' 'cyan' 'gray' size '\d+' '\d+' '8'/
   - group "토큰":
     - paragraph: dot-width
-    - paragraph: 8px
+    - paragraph: size-8
     - paragraph: dot-height
-    - paragraph: 8px
+    - paragraph: size-8
     - paragraph: dot-background-color
     - paragraph: foreground-subtle-color
-  - heading "Stateful - semantic" [level=3]
-  - text: 접속 여부나 새 소식처럼 대상의 지금 상태입니다.
   - heading "StatusDot" [level=2]
   - text: 실시간으로 바뀌는 항목의 상태를 알립니다. 사용자는 목록을 훑기만 해도 먼저 볼 항목을 골라냅니다.
   - tablist:

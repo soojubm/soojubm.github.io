@@ -180,7 +180,7 @@
   - heading "Modality" [level=3]
   - text: 배경 상호작용을 차단하며, backdrop·ESC·닫기 버튼으로 사용자가 흐름을 빠져나갈 수 있어야 합니다.
   - heading "Contextual" [level=3]
-  - text: 현재 페이지 위에 열려 backdrop 너머로 보던 화면이 그대로 남습니다. 사용자는 페이지를 옮기지 않고 하위 작업을 마친 뒤, 방금 있던 자리로 돌아옵니다.
+  - text: 현재 페이지 위에 열려 backdrop 너머로 보던 화면이 그대로 남고, 닫으면 방금 있던 자리로 돌아옵니다.
   - heading "안전마진을 고려하세요" [level=3]
   - text: 패널이 닿은 화면 변에는 노치·홈 인디케이터 영역만큼 여백이 더해집니다. footer 유무와 상관없이 같은 여백이 유지되므로, footer나 사용하는 쪽에서 따로 두지 않습니다.
   - heading "접근성" [level=3]

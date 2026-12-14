@@ -313,11 +313,7 @@
       - img
       - text: 마커는 check 변형을 사용합니다.
   - separator
-  - deletion: /₩ \d+,\d+/
-  - insertion: /₩ \d+,\d+/
-  - text: /\(\d+%\)/
-  - separator
-  - code: "/<div> <fff-text-list variant=\"number\" \\.texts=\\$\\{\\[ '순서가 있는 리스트의 첫 번째 항목', '절차나 우선순위처럼 순서가 의미를 갖는 콘텐츠에 사용합니다\\.', '마커는 number 변형을 사용합니다\\.', \\]\\} ><\\/fff-text-list> <fff-separator level=\"element\"><\\/fff-separator> <fff-text-list variant=\"check\" \\.texts=\\$\\{\\['체크리스트 항목', '완료, 충족, 포함 같은 긍정적인 상태를 나타낼 때 사용합니다\\.', '마커는 check 변형을 사용합니다\\.'\\]\\} ><\\/fff-text-list> <fff-separator level=\"element\"><\\/fff-separator> <fff-product-price size=\"large\" original-price=\"₩ \\d+,\\d+\" price=\"₩ \\d+,\\d+\" discount=\"\\d+%\" ><\\/fff-product-price> <\\/div>/"
+  - code: "<div> <fff-text-list variant=\"number\" .texts=${[ '순서가 있는 리스트의 첫 번째 항목', '절차나 우선순위처럼 순서가 의미를 갖는 콘텐츠에 사용합니다.', '마커는 number 변형을 사용합니다.', ]} ></fff-text-list> <fff-separator level=\"element\"></fff-separator> <fff-text-list variant=\"check\" .texts=${['체크리스트 항목', '완료, 충족, 포함 같은 긍정적인 상태를 나타낼 때 사용합니다.', '마커는 check 변형을 사용합니다.']} ></fff-text-list> </div>"
   - button "복사"
   - button "...펼쳐서 더보기"
   - separator

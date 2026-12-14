@@ -199,8 +199,6 @@
     - paragraph: /calc\(font-line-height-\d+ - font-size-\d+\)/
   - heading "Structural" [level=3]
   - text: 반복되는 행의 구조를 하나로 고정합니다. 상호작용 없이 레이아웃만 맡는 표현 전용 행입니다.
-  - heading "Groupable" [level=3]
-  - text: 같은 성격의 행이 여럿일 때 하나의 목록으로 묶어 씁니다.
   - heading "menu-item과의 차이" [level=3]
   - text: list-item은 행의 골격만 그립니다. menu-item 계열은 이 골격을 바탕으로, 눌러서 명령을 실행하는 행입니다.
   - list:

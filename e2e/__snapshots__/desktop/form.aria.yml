@@ -174,7 +174,7 @@
   - button "...펼쳐서 더보기"
   - text: "primaryAction? Pick<ActionConfig, 'label' 'disabled'> @submit CustomEvent<{ values: Record<string, string string[] boolean> }> slot: default? HTMLElement"
   - heading "Structural" [level=3]
-  - text: 입력 필드를 주제별 그룹으로 나누고 제출 액션을 한 자리에 모읍니다. 사용자는 입력할 정보를 그룹 단위로 훑고, 다 채운 뒤 어디서 제출하는지 헤매지 않습니다.
+  - text: 입력 필드를 주제별 그룹으로 나누고 제출 액션을 한 자리에 모읍니다.
   - heading "Anatomy" [level=2]
   - form "배송 정보":
     - group "배송지":
