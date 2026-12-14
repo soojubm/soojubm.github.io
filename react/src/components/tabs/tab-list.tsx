@@ -2,9 +2,9 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 
 import { useDomRovingFocus } from '../../hooks/use-dom-roving-focus'
 import { cx } from '../../styles/cx'
+import { Dot } from '../dot'
 import {
   tabContentStyles,
-  tabDotStyles,
   tabIndicatorStyles,
   tabIndicatorVariantStyles,
   tabListBaseStyles,
@@ -90,7 +90,7 @@ export function TabList({ tabs, variant = 'line' }: TabListProps) {
         ref={indicatorRef}
         className={cx(tabIndicatorStyles, tabIndicatorVariantStyles[variant])}
       >
-        {variant === 'text' && <span aria-hidden="true" className={tabDotStyles} />}
+        {variant === 'text' && <Dot tone="gray" />}
       </div>
       {tabs.map(tab => (
         <div

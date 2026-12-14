@@ -66,16 +66,6 @@ export const tabIndicatorVariantStyles = styleVariants({
   },
 })
 
-// fff-dot(tone gray, size 6)
-export const tabDotStyles = style({
-  display: 'inline-block',
-  flexShrink: 0,
-  width: 6,
-  height: 6,
-  borderRadius: '50%',
-  backgroundColor: 'var(--background-strong-color)',
-})
-
 export const tabStyles = style({
   vars: {
     '--tab-height': 'var(--size-32)',

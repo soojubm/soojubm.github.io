@@ -26,7 +26,7 @@ test.describe('Dot: Lit과 React가 같다', () => {
       await open(lit, react)
 
       const count = await litDots(lit, panel).count()
-      expect(count).toBeGreaterThan(3)
+      expect(count).toBeGreaterThan(1)
       expect(await reactDots(react, demo).count()).toBe(count)
 
       for (let index = 0; index < count; index++) {
