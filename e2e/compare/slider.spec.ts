@@ -96,6 +96,21 @@ test.describe('Slider: Lit과 React가 같다', () => {
     await expectSamePixels(lit, react)
   })
 
+  test('키보드로 포커스하면 손잡이에 포커스 링이 같게 그려진다', async ({ page: lit, context }) => {
+    const react = await context.newPage()
+    await open(lit, react)
+
+    for (const page of [lit, react]) {
+      await page.keyboard.press('Tab')
+      await sliderOf(page).focus()
+      // 마우스 포인터가 올라가 hover 모양이 섞이지 않게 비킨다.
+      await page.mouse.move(1, 1)
+      await page.keyboard.press('ArrowRight')
+      await page.keyboard.press('ArrowLeft')
+    }
+    await expectSamePixels(lit, react)
+  })
+
   test('방향키는 step만큼, Home·End는 양 끝으로 옮기고 값 문구를 갱신한다', async ({
     page: lit,
     context,
