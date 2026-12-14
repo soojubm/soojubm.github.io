@@ -36,7 +36,17 @@ const componentReferences: ComponentReferenceItemData[] = [
 
 const componentProps = componentPropsOf('fff-text')
 
-const componentFeatures: ComponentFeatureItem[] = []
+const componentFeatures: ComponentFeatureItem[] = [
+  {
+    heading: 'Hierarchy',
+    description:
+      '정보의 우선순위를 단계로 나눠, 사용자가 무엇부터 읽어야 하는지 알 수 있게 합니다.',
+    rules: [
+      '크기는 제목·본문·핵심 수치의 최소 단계로 나눈다.',
+      '제목은 크기가 아니라 level로 정한다.',
+    ],
+  },
+]
 
 const textBlockProps: ComponentPropItemData[] = componentPropsOf('fff-text-block')
 
