@@ -205,6 +205,7 @@
   - text: 같은 화면의 영역 사이에 존재감의 단계를 세워 정보 레이어의 상하 관계를 드러냅니다. 단계가 높을수록 앞에 놓인 정보로 보입니다. 그 깊이의 변화는 영역을 누를 수 있는지 알려 주는 기표로도 작동합니다.
   - heading "시각보정이 필요해요" [level=3]
   - text: 제목이 들어간 면은 아래쪽 여백을 조금 더 줘 위아래가 같아 보이게 합니다. Do text-block 아래에 마진을 4px 더 줘 위아래가 같아 보이게 한다 Don't 보정 전에는 아래쪽 여백이 위쪽보다 좁아 보인다
+  - separator
   - heading "FeedSurface" [level=2]
   - feed:
     - article:
@@ -281,6 +282,7 @@
   - separator
   - text: /direction 'left' 'right' gap '0' '1' '2' '\d+' '\d+' '8' '3' '4' '6' '\d+' 'subsection' 'section' 'section-large' height\? string speed number pause-on-hover boolean/
   - button "...펼쳐서 더보기"
+  - separator
   - heading "Related" [level=2]
   - link "# Sheet":
     - /url: sheet.html

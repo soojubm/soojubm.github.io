@@ -215,6 +215,7 @@
     - listitem:
       - img
       - text: 불완전한 폼도 제출하게 둔다. 비활성화된 버튼은 두지 않고, 오류 메시지로 무엇이 잘못됐는지 알린다.
+  - separator
   - heading "Button Group" [level=2]
   - text: 같은 결정에 속한 액션을 한 묶음으로 둡니다.
   - list:
@@ -322,6 +323,7 @@
     - /url: toggle-button.html
   - link "# Link":
     - /url: link.html
+  - separator
   - heading "References" [level=2]
   - link "Android - HorizontalScrollView":
     - /url: https://developer.android.com/reference/android/widget/HorizontalScrollView

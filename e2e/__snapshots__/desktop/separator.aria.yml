@@ -152,10 +152,11 @@
   - text: 또는
   - separator
   - separator
-  - code: <fff-grid columns="2"> <div> <fff-ui-placeholder></fff-ui-placeholder> <fff-separator level="element">또는</fff-separator> <fff-ui-placeholder></fff-ui-placeholder> </div> <div> <fff-ui-placeholder></fff-ui-placeholder> <fff-separator level="section"></fff-separator> <fff-ui-placeholder></fff-ui-placeholder> </div> </fff-grid>
+  - separator
+  - code: <fff-grid columns="3"> <div> <fff-ui-placeholder></fff-ui-placeholder> <fff-separator level="element">또는</fff-separator> <fff-ui-placeholder></fff-ui-placeholder> </div> <div> <fff-ui-placeholder></fff-ui-placeholder> <fff-separator level="section"></fff-separator> <fff-ui-placeholder></fff-ui-placeholder> </div> <div> <fff-ui-placeholder></fff-ui-placeholder> <fff-separator level="section" variant="wave"></fff-separator> <fff-ui-placeholder></fff-ui-placeholder> </div> </fff-grid>
   - button "복사"
   - button "...펼쳐서 더보기"
-  - text: "level 'element' 'section' slot: default? HTMLElement"
+  - text: "level 'element' 'section' variant 'line' 'wave' slot: default? HTMLElement"
   - group "토큰":
     - paragraph: separator-margin
     - paragraph: space-3
@@ -173,11 +174,13 @@
     - listitem:
       - img
       - text: 레이블은 선과 별개의 텍스트로 읽히므로, '또는'처럼 앞뒤 맥락을 이어 주는 말만 둔다.
+  - separator
   - heading "Bullet" [level=2]
   - text: /단어 사이의 구분선입니다\. 콤마·콜론·슬래시·따옴표·괄호처럼 항목을 나열하는 맥락에 쓰며, 텍스트를 드래그해 복사할 때 선택되지 않습니다\. 업로드 중 3\/\d+개 [\d,.]+[bkmBKM]+ \d+[hmsp]+/
   - separator
   - code: /<fff-text>업로드 중<\/fff-text> <fff-bullet><\/fff-bullet> <fff-text>3\/\d+개<\/fff-text> <fff-bullet><\/fff-bullet> <fff-text>[\d,.]+[bkmBKM]+ \d+[hmsp]+<\/fff-text>/
   - button "복사"
+  - separator
   - heading "Related" [level=2]
   - link "# List Item":
     - /url: list-item.html

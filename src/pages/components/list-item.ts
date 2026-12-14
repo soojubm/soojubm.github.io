@@ -100,8 +100,6 @@ const settingItemProps = componentPropsOf('fff-setting-item')
 
 const castListProps = componentPropsOf('fff-cast-list')
 
-const orderProductItemProps = componentPropsOf('fff-order-product-item')
-
 const main = html`
   <fff-main>
     <fff-page-header
@@ -335,27 +333,6 @@ const main = html`
       description="작품에 참여한 인물을 나타내는 행입니다. 행 전체가 인물 상세로 가는 링크이고, 명령이 아닌 탐색이라 메뉴가 아닌 목록으로 다룹니다."
     >
       <fff-cast-list .casts=${casts}></fff-cast-list>
-    </fff-component-section>
-
-    <fff-component-section
-      category="semantic"
-      .props=${orderProductItemProps}
-      heading="OrderProductItem"
-      description="주문할 상품 하나를 나타내는 행입니다. 장바구니·주문서·주문완료가 같은 행을 써서, 사용자는 단계가 바뀌어도 같은 상품을 알아볼 수 있습니다."
-    >
-      <fff-list-item-group>
-        <fff-order-product-item
-          image-src="/src/images/cake_gosum.jpg"
-          name="뉴닉이 풀어 쓴 경제상식사전"
-          option="평생 소장"
-          price="₩ 11,900"
-        ></fff-order-product-item>
-        <fff-order-product-item
-          image-src="/src/images/cake_gosum.jpg"
-          name="가격을 따로 두는 경우"
-          option="평생 소장"
-        ></fff-order-product-item>
-      </fff-list-item-group>
     </fff-component-section>
     <fff-component-related .items=${relatedComponents}></fff-component-related>
     <fff-component-references .items=${componentReferences}></fff-component-references>

@@ -13,7 +13,7 @@ export class ComponentRelated extends LitElement {
   static styles = css`
     :host {
       display: block;
-      padding-block: var(--space-section);
+      padding-bottom: var(--space-section);
     }
   `
   @property({ type: String }) heading = 'Related'
@@ -21,6 +21,7 @@ export class ComponentRelated extends LitElement {
 
   render() {
     return html`
+      <fff-separator variant="wave" level="section"></fff-separator>
       <fff-flex direction="column" gap="2">
         <fff-heading level="2">${this.heading}</fff-heading>
         <fff-button-group>

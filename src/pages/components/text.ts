@@ -42,8 +42,6 @@ const textBlockProps: ComponentPropItemData[] = componentPropsOf('fff-text-block
 
 const headingsProps = componentPropsOf('fff-heading')
 
-const textCaptionProps = componentPropsOf('fff-image')
-
 const paragraphProps = componentPropsOf('fff-paragraph')
 
 const readMoreTextProps = componentPropsOf('fff-read-more-paragraph')
@@ -180,11 +178,10 @@ const main = html`
 
     <fff-component-section
       category="semantic"
-      .props=${textCaptionProps}
       heading="Caption"
-      description="보조 설명, 메타 정보, 이미지 캡션처럼 낮은 위계의 텍스트입니다."
+      description="본문을 보조하는 낮은 위계의 텍스트입니다."
     >
-      <fff-image ratio="16:9" caption="이미지 하단에 배치되는 설명 텍스트"></fff-image>
+      <fff-caption>복수 선택할 수 있습니다</fff-caption>
     </fff-component-section>
 
     <fff-component-section

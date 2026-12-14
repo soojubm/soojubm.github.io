@@ -36,7 +36,7 @@ const main = html`
     ></fff-page-header>
 
     <fff-component-example>
-      <fff-grid columns="2">
+      <fff-grid columns="3">
         <div>
           <fff-ui-placeholder></fff-ui-placeholder>
           <fff-separator level="element">또는</fff-separator>
@@ -46,6 +46,12 @@ const main = html`
         <div>
           <fff-ui-placeholder></fff-ui-placeholder>
           <fff-separator level="section"></fff-separator>
+          <fff-ui-placeholder></fff-ui-placeholder>
+        </div>
+
+        <div>
+          <fff-ui-placeholder></fff-ui-placeholder>
+          <fff-separator level="section" variant="wave"></fff-separator>
           <fff-ui-placeholder></fff-ui-placeholder>
         </div>
       </fff-grid>

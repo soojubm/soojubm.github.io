@@ -136,6 +136,19 @@ const exampleCodesOf = (content: TemplateResult) => {
   return Array.from(examples, ([, , body]) => toExampleCode(body, held))
 }
 
+// guide 아래에서 가이드와 예시 섹션을 나눈다. 뒤에 Related가 바로 오면 Related의 구분선을 쓴다.
+const insertGuideSeparator = () => {
+  const guide = document.querySelector('fff-main > fff-component-guide')
+  const next = guide?.nextElementSibling
+  if (!guide || !next) return
+  if (next.localName === 'fff-component-related') return
+
+  const separator = document.createElement('fff-separator')
+  separator.setAttribute('variant', 'wave')
+  separator.setAttribute('level', 'section')
+  guide.after(separator)
+}
+
 /**
  * 컴포넌트 문서 페이지를 렌더하고, 각 예시의 템플릿에서 사용 코드를 만들어 채운다.
  * 코드는 화면에 그린 마크업과 바인딩 값을 그대로 따른다.
@@ -150,6 +163,7 @@ export const renderComponentPage = (
     examples.forEach((example, index) => {
       example.code = codes[index]
     })
+    insertGuideSeparator()
     options.initialize?.()
   }
 

@@ -11,8 +11,6 @@ const relatedComponents: ComponentRelatedItemData[] = [
 
 const componentProps = componentPropsOf('fff-spinner')
 
-const processStatusProps = componentPropsOf('fff-process-status')
-
 const componentStates: ComponentStateItem[] = [
   {
     state: 'pending',
@@ -40,20 +38,6 @@ const main = html`
       .states=${componentStates}
     ></fff-component-feature-list>
 
-    <fff-component-section
-      category="semantic"
-      .props=${processStatusProps}
-      heading="ProcessStatus"
-      description="진행률을 알 수 없는 작업의 상태를 항목별로 알립니다. 경과 시간처럼 기다릴지 판단할 근거를 글로 주고, 여러 단계가 이어지면 지나온 단계·지금 단계·남은 단계를 한 목록에 두어 어디까지 왔는지 가늠하게 합니다."
-    >
-      <fff-process-status
-        .items=${[
-          { label: '업로드 중', time: '1m 04s' },
-          { variant: 'success', label: '동기화 완료', time: '3m 20s' },
-          { variant: 'error', label: '업로드 실패' },
-        ]}
-      ></fff-process-status>
-    </fff-component-section>
     <fff-component-related .items=${relatedComponents}></fff-component-related>
     <fff-component-pager></fff-component-pager>
   </fff-main>

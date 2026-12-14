@@ -207,14 +207,10 @@
   - separator
   - text: heading? string description? string level '1' '2' '3' '4' centered boolean
   - heading "Caption" [level=2]
-  - text: 보조 설명, 메타 정보, 이미지 캡션처럼 낮은 위계의 텍스트입니다.
-  - figure "이미지 하단에 배치되는 설명 텍스트"
+  - text: 본문을 보조하는 낮은 위계의 텍스트입니다. 복수 선택할 수 있습니다
   - separator
-  - code: /<fff-image ratio="\d+:9" caption="이미지 하단에 배치되는 설명 텍스트"><\/fff-image>/
+  - code: <fff-caption>복수 선택할 수 있습니다</fff-caption>
   - button "복사"
-  - separator
-  - text: /src\? string alt\? string ratio '1:1' '\d+:9' '4:3' 'full' loading 'eager' 'lazy' fetchpriority 'high' 'low' 'auto' href\? string caption\? string/
-  - button "...펼쳐서 더보기"
   - heading "Paragraph / ParagraphGroup" [level=2]
   - text: 본문(Body). kicker/overline/eyebrow
   - paragraph: 카드의 부제나 출처 설명처럼 본문보다 한 단계 낮은 보조 정보를 전달합니다.
@@ -330,6 +326,7 @@
   - code: <fff-paragraph> 열림 상태는 <fff-code>open</fff-code> 속성에 반영하고, 겹침 순서는 <fff-code>--material-zindex-popover</fff-code> 토큰으로 정합니다. </fff-paragraph>
   - button "복사"
   - button "...펼쳐서 더보기"
+  - separator
   - heading "Related" [level=2]
   - link "# Content Section":
     - /url: content-section.html

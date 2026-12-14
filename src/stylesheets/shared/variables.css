@@ -120,6 +120,7 @@
   --background-strong-color: var(--gray800);
 
   --border-base-color: var(--gray200);
+  --border-strong-color: var(--gray300);
 
   --foreground-base-color: var(--gray800);
   --foreground-subtle-color: var(--gray400);
@@ -303,6 +304,7 @@
     inset 0 0 0 2px var(--background-base-color);
 
   --border-base-color: var(--gray800);
+  --border-strong-color: var(--gray400);
 
   --border: var(--border-width) solid var(--border-base-color);
 }
@@ -324,6 +326,7 @@
   --brutal-border: var(--border-width) solid var(--brutal-border-color);
 
   --border-base-color: var(--gray1000);
+  --border-strong-color: var(--gray1000);
   --border: var(--brutal-border);
   --border-transparent: var(--brutal-border);
   --material-chrome-border: var(--border);

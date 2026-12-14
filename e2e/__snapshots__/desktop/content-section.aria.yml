@@ -229,6 +229,7 @@
   - separator
   - text: "/columns GridColumns column-min-width\\? string gap '0' '1' '2' '\\d+' '\\d+' '8' '6' '3' '4' '\\d+' 'subsection' 'section' 'section-large' slot: default\\? HTMLElement/"
   - button "...펼쳐서 더보기"
+  - separator
   - heading "Related" [level=2]
   - link "# Text":
     - /url: text.html
