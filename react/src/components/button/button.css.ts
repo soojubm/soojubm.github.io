@@ -64,6 +64,19 @@ export const buttonBaseStyles = style({
   },
 })
 
+/** 누름 상태는 표준 aria-pressed로 표현하므로, 스킨도 해당 attribute selector를 단일 기준으로 둔다. */
+export const buttonSelectedStyles = style({
+  selectors: {
+    '&[aria-pressed="true"]': {
+      vars: {
+        [tokens.backgroundColor]: 'var(--interaction-selected-background-color)',
+        [tokens.textColor]: 'var(--interaction-selected-foreground-color)',
+        [tokens.border]: 'var(--border-selected)',
+      },
+    },
+  },
+})
+
 export const buttonVariantStyles = styleVariants({
   primary: {
     vars: {
