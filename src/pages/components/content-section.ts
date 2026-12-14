@@ -50,6 +50,12 @@ const componentFeatures: ComponentFeatureItem[] = [
   },
 ]
 
+const renderSlot = (label: string) => html`
+  <fff-ui-placeholder variant="slot" style="--ui-placeholder-height: var(--size-32)">
+    <fff-text size="12" weight="bold">${label}</fff-text>
+  </fff-ui-placeholder>
+`
+
 const main = html`
   <fff-main>
     <fff-page-header
@@ -125,6 +131,33 @@ const main = html`
         </fff-flex>
       </fff-content-section>
     </fff-component-guide>
+
+    <fff-component-anatomy
+      .parts=${[
+        '제목 — 구획이 무엇에 대한 것인지 이름을 붙입니다.',
+        '설명 — 제목 아래에서 구획이 다루는 내용을 안내합니다.',
+        '목록 — 설명에 이어 짚어 줄 항목을 하나씩 나열합니다.',
+        '액션 — 제목 줄에서 구획 전체에 대한 동작을 제공합니다.',
+        '본문 — 구획의 내용입니다.',
+      ]}
+      .markers=${[
+        { placement: 'inline-start', offset: '0.75rem' },
+        { placement: 'inline-start', offset: '2.75rem' },
+        { placement: 'inline-start', offset: '4.75rem' },
+        { placement: 'inline-end', offset: '0.75rem' },
+        { placement: 'inline-start', offset: '9.6rem' },
+      ]}
+    >
+      <fff-content-section
+        heading-level="3"
+        heading="섹션 제목"
+        description="설명 아래에 목록과 본문이 이어집니다."
+        .texts=${['항목마다 한 가지만 씁니다.', '순서가 중요하면 number를 씁니다.']}
+      >
+        <fff-link slot="action" href="./post.html">모두 보기</fff-link>
+        ${renderSlot('slot: default — 본문')}
+      </fff-content-section>
+    </fff-component-anatomy>
 
     <fff-component-section
       category="semantic"
