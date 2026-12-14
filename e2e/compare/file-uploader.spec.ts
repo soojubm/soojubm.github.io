@@ -190,4 +190,48 @@ test.describe('FileUploader: Lit과 React가 같다', () => {
     await litDrop(lit).evaluate(element => element.removeAttribute('dragging'))
     expect(litColors).not.toBe(await colors(litDrop(lit).locator('label')))
   })
+  test('multiple이 없으면 끌어다 놓은 파일 중 첫 파일만 받는다', async ({ page: lit, context }) => {
+    const react = await context.newPage()
+    await open(lit, react)
+
+    // 문서 예제는 모두 multiple이라, Lit 쪽에는 multiple 없는 영역을 만들어 같은 입력을 준다.
+    const litNames = await lit.evaluate(() => {
+      const area = document.createElement('fff-drop-area') as HTMLElement
+      area.setAttribute('accept', '.png')
+      document.body.append(area)
+      const received: string[][] = []
+      area.addEventListener('change', event =>
+        received.push((event as CustomEvent<{ files: File[] }>).detail.files.map(f => f.name)),
+      )
+      const transfer = new DataTransfer()
+      transfer.items.add(new File(['x'], 'a.png', { type: 'image/png' }))
+      transfer.items.add(new File(['x'], 'b.png', { type: 'image/png' }))
+      area.dispatchEvent(
+        new DragEvent('drop', {
+          bubbles: true,
+          cancelable: true,
+          composed: true,
+          dataTransfer: transfer,
+        }),
+      )
+      return received
+    })
+    await react.locator('[data-demo="drop-single"] > div').evaluate(element => {
+      const transfer = new DataTransfer()
+      transfer.items.add(new File(['x'], 'a.png', { type: 'image/png' }))
+      transfer.items.add(new File(['x'], 'b.png', { type: 'image/png' }))
+      element.dispatchEvent(
+        new DragEvent('drop', {
+          bubbles: true,
+          cancelable: true,
+          composed: true,
+          dataTransfer: transfer,
+        }),
+      )
+    })
+
+    expect(litNames).toEqual([['a.png']])
+    const events = await react.evaluate(() => (window as unknown as { events: unknown[] }).events)
+    expect(events).toContainEqual({ type: 'drop-single', detail: ['a.png'] })
+  })
 })

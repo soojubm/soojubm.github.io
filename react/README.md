@@ -51,7 +51,6 @@ npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으�
 - `Icon`의 `size`: 데모가 쓰지 않아 비교하지 않았다.
 - top-bar: 더보기 메뉴(도메인 컴포넌트)가 붙은 예제는 옮기지 않았다.
 - table: 문서 예제의 행은 도메인 컴포넌트를 쓰므로, 시험은 같은 열 정의와 같은 구성의 행을 두 쪽에 직접 넣어 견준다.
-- file-uploader: 단일 선택(`multiple` 없음)에서 첫 파일만 받는 동작은 예제가 `multiple`이라 견주지 못했다.
 - result의 `max-width`와 breadcrumb의 현재 쪽 글자색·`nowrap`, content-section의 작은 제목 간격, bottom-bar의 현재 항목 색은 문서 예제에서 관찰되지 않아 견주지 못했다.
 
 ## 비교 테스트 (`e2e/compare/button.spec.ts`)

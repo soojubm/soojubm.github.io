@@ -63,6 +63,14 @@ function Demo() {
           />
         </AttachmentItemList>
       </div>
+      <div data-demo="drop-single">
+        <DropArea
+          accept=".jpg,.png"
+          onChange={detail =>
+            window.events.push({ type: 'drop-single', detail: detail.files.map(f => f.name) })
+          }
+        />
+      </div>
       <div data-demo="drop">
         <DropArea
           accept=".jpg,.png"
