@@ -68,43 +68,110 @@ const main = html`
       description="입력 필드를 한 폼으로 묶고 같은 주제의 필드끼리 그룹을 나누는 컴포넌트입니다. 사용자는 제출하기 전에 어떤 정보를 입력해야 하는지 한눈에 볼 수 있습니다."
     ></fff-page-header>
 
-    <fff-component-example>
-      <fff-form aria-label="프로필" .primaryAction=${primaryAction}>
-        <fff-menu-item-switch
-          size="medium"
-          icon=${ICON_NAMES.DATE}
-          label="즉시 예약"
-          value="instant"
-          description="호스트 승인을 기다릴 필요 없이 예약할 수 있는 숙소"
-        ></fff-menu-item-switch>
-        <fff-form-fieldset aria-label="기본 정보" gap="6">
-          <fff-form-field label="성별">
-            <fff-gender-selector stretch></fff-gender-selector>
-          </fff-form-field>
-        </fff-form-fieldset>
-        <fff-form-fieldset aria-label="선택 정보" gap="6">
-          <fff-form-field label="관심 주제" optional description="여러 개를 선택할 수 있습니다.">
-            <fff-checkbox-group
-              name="topics"
+    <fff-flex direction="column" gap="4">
+      <fff-tab-list
+        value="default"
+        variant="pill"
+        .tabs=${[
+          { value: 'default', label: 'Default' },
+          { value: 'validation', label: 'Validation' },
+        ]}
+      ></fff-tab-list>
+      <fff-tab-panel value="default">
+        <fff-component-example>
+          <fff-form aria-label="프로필" .primaryAction=${primaryAction}>
+            <fff-menu-item-switch
+              size="medium"
+              icon=${ICON_NAMES.DATE}
+              label="즉시 예약"
+              value="instant"
+              description="호스트 승인을 기다릴 필요 없이 예약할 수 있는 숙소"
+            ></fff-menu-item-switch>
+            <fff-form-fieldset aria-label="기본 정보" gap="6">
+              <fff-form-field label="성별">
+                <fff-gender-selector stretch></fff-gender-selector>
+              </fff-form-field>
+            </fff-form-fieldset>
+            <fff-form-fieldset aria-label="선택 정보" gap="6">
+              <fff-form-field
+                label="관심 주제"
+                optional
+                description="여러 개를 선택할 수 있습니다."
+              >
+                <fff-checkbox-group
+                  name="topics"
+                  .options=${[
+                    { value: 'tech', label: '기술' },
+                    { value: 'design', label: '디자인' },
+                    { value: 'biz', label: '비즈니스' },
+                  ]}
+                ></fff-checkbox-group>
+              </fff-form-field>
+              <fff-select
+                label="국가"
+                description="배송 가능한 국가만 표시됩니다."
+                .options=${[
+                  { value: 'kr', label: '대한민국' },
+                  { value: 'jp', label: '일본' },
+                  { value: 'us', label: '미국' },
+                ]}
+              ></fff-select>
+            </fff-form-fieldset>
+          </fff-form>
+        </fff-component-example>
+      </fff-tab-panel>
+      <fff-tab-panel value="validation">
+        <fff-component-example>
+          <fff-form aria-label="가입 정보" .primaryAction=${primaryAction}>
+            <fff-textfield
+              name="email"
+              type="email"
+              label="이메일"
+              placeholder="soojubm@gmail.com"
+              required
+            ></fff-textfield>
+            <fff-passwordfield
+              name="password"
+              label="비밀번호"
+              minlength="8"
+              required
+            ></fff-passwordfield>
+            <fff-select
+              name="country"
+              label="국가"
               .options=${[
-                { value: 'tech', label: '기술' },
-                { value: 'design', label: '디자인' },
-                { value: 'biz', label: '비즈니스' },
+                { value: 'kr', label: '대한민국' },
+                { value: 'jp', label: '일본' },
               ]}
-            ></fff-checkbox-group>
-          </fff-form-field>
-          <fff-select
-            label="국가"
-            description="배송 가능한 국가만 표시됩니다."
-            .options=${[
-              { value: 'kr', label: '대한민국' },
-              { value: 'jp', label: '일본' },
-              { value: 'us', label: '미국' },
-            ]}
-          ></fff-select>
-        </fff-form-fieldset>
-      </fff-form>
-    </fff-component-example>
+            ></fff-select>
+            <fff-form-field label="요금제">
+              <fff-radio-group
+                name="plan"
+                required
+                .options=${[
+                  { value: 'basic', label: '베이직' },
+                  { value: 'premium', label: '프리미엄' },
+                ]}
+              ></fff-radio-group>
+            </fff-form-field>
+            <fff-form-field label="관심 주제">
+              <fff-checkbox-group
+                name="topics"
+                required
+                .options=${[
+                  { value: 'tech', label: '기술' },
+                  { value: 'design', label: '디자인' },
+                ]}
+              ></fff-checkbox-group>
+            </fff-form-field>
+            <fff-textarea name="bio" label="소개" minlength="10" required></fff-textarea>
+            <fff-form-field>
+              <fff-checkbox name="terms" required>이용약관에 동의합니다</fff-checkbox>
+            </fff-form-field>
+          </fff-form>
+        </fff-component-example>
+      </fff-tab-panel>
+    </fff-flex>
 
     <fff-component-props .props=${formProps}></fff-component-props>
 
@@ -172,58 +239,6 @@ const main = html`
       </fff-form>
     </fff-component-anatomy>
 
-    <fff-component-section
-      heading="제출과 검증"
-      description="저장 버튼을 누르거나 입력창에서 Enter를 누르면 모든 필드를 한꺼번에 검증합니다. 통과하지 못한 필드가 있으면 첫 번째 필드로 포커스가 이동하고, 모두 통과해야 입력값이 전달됩니다."
-    >
-      <fff-form aria-label="가입 정보" .primaryAction=${primaryAction}>
-        <fff-textfield
-          name="email"
-          type="email"
-          label="이메일"
-          placeholder="soojubm@gmail.com"
-          required
-        ></fff-textfield>
-        <fff-passwordfield
-          name="password"
-          label="비밀번호"
-          minlength="8"
-          required
-        ></fff-passwordfield>
-        <fff-select
-          name="country"
-          label="국가"
-          .options=${[
-            { value: 'kr', label: '대한민국' },
-            { value: 'jp', label: '일본' },
-          ]}
-        ></fff-select>
-        <fff-form-field label="요금제">
-          <fff-radio-group
-            name="plan"
-            required
-            .options=${[
-              { value: 'basic', label: '베이직' },
-              { value: 'premium', label: '프리미엄' },
-            ]}
-          ></fff-radio-group>
-        </fff-form-field>
-        <fff-form-field label="관심 주제">
-          <fff-checkbox-group
-            name="topics"
-            required
-            .options=${[
-              { value: 'tech', label: '기술' },
-              { value: 'design', label: '디자인' },
-            ]}
-          ></fff-checkbox-group>
-        </fff-form-field>
-        <fff-textarea name="bio" label="소개" minlength="10" required></fff-textarea>
-        <fff-form-field>
-          <fff-checkbox name="terms" required>이용약관에 동의합니다</fff-checkbox>
-        </fff-form-field>
-      </fff-form>
-    </fff-component-section>
     <fff-component-related .items=${relatedComponents}></fff-component-related>
     <fff-component-references .items=${componentReferences}></fff-component-references>
     <fff-component-pager></fff-component-pager>
