@@ -1,4 +1,4 @@
-import { createElement, type ReactNode } from 'react'
+import { createElement, type AriaRole, type ReactNode } from 'react'
 
 import { cx } from '../../styles/cx'
 import {
@@ -24,6 +24,7 @@ export interface TextProps {
   centered?: boolean
   maxLines?: TextMaxLines
   id?: string
+  role?: AriaRole
   className?: string
   children?: ReactNode
 }
@@ -37,6 +38,7 @@ export function Text({
   centered = false,
   maxLines = '',
   id,
+  role,
   className,
   children,
 }: TextProps) {
@@ -44,6 +46,7 @@ export function Text({
     as,
     {
       id,
+      role,
       className: cx(
         textStyles,
         textColorStyles[color],
