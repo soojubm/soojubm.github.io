@@ -402,43 +402,44 @@ const main = html`
       </fff-fixed-top>
 
       <!-- 마케팅 스토리: 중앙 정렬 + 특징 -->
-      <fff-grid id="detail" columns="1" gap="4">
-        <fff-flex direction="column" align-items="center" gap="3">
+      <fff-flex id="detail" direction="column" gap="3">
+        <fff-flex justify-content="center">
           <fff-tag tone="purple">Why prebiotics?</fff-tag>
-          <fff-text-block
-            centered
-            level="2"
-            heading="Prebiotics are fibers that feed good bacteria"
-            description="And good bacteria creates a healthy oral environment. In addition to positively impacting the things you can taste and feel, like fresher breath and less sensitive teeth, a balanced oral environment is directly linked to cardiovascular, respiratory, and immune health."
-          ></fff-text-block>
         </fff-flex>
-        <fff-feature-group columns="4">
-          <fff-feature
-            centered
-            icon=${ICON_NAMES.FLOWER}
-            heading="Tangerine Oil"
-            description="A microbial substrate that has a positive impact on the oral environment"
-          ></fff-feature>
-          <fff-feature
-            centered
-            icon=${ICON_NAMES.SPARKS}
-            heading="Tangerine Oil"
-            description="A microbial substrate that has a positive impact on the oral environment"
-          ></fff-feature>
-          <fff-feature
-            centered
-            icon=${ICON_NAMES.FAVORITE}
-            heading="Tangerine Oil"
-            description="A microbial substrate that has a positive impact on the oral environment"
-          ></fff-feature>
-          <fff-feature
-            centered
-            icon=${ICON_NAMES.LIKE}
-            heading="Tangerine Oil"
-            description="A microbial substrate that has a positive impact on the oral environment"
-          ></fff-feature>
-        </fff-feature-group>
-      </fff-grid>
+        <fff-content-section
+          centered
+          heading-level="2"
+          heading="Prebiotics are fibers that feed good bacteria"
+          description="And good bacteria creates a healthy oral environment. In addition to positively impacting the things you can taste and feel, like fresher breath and less sensitive teeth, a balanced oral environment is directly linked to cardiovascular, respiratory, and immune health."
+        >
+          <fff-feature-group columns="4">
+            <fff-feature
+              centered
+              icon=${ICON_NAMES.FLOWER}
+              heading="Tangerine Oil"
+              description="A microbial substrate that has a positive impact on the oral environment"
+            ></fff-feature>
+            <fff-feature
+              centered
+              icon=${ICON_NAMES.SPARKS}
+              heading="Tangerine Oil"
+              description="A microbial substrate that has a positive impact on the oral environment"
+            ></fff-feature>
+            <fff-feature
+              centered
+              icon=${ICON_NAMES.FAVORITE}
+              heading="Tangerine Oil"
+              description="A microbial substrate that has a positive impact on the oral environment"
+            ></fff-feature>
+            <fff-feature
+              centered
+              icon=${ICON_NAMES.LIKE}
+              heading="Tangerine Oil"
+              description="A microbial substrate that has a positive impact on the oral environment"
+            ></fff-feature>
+          </fff-feature-group>
+        </fff-content-section>
+      </fff-flex>
 
       <!-- 마케팅 스토리: 이미지 + 텍스트 -->
       <fff-grid columns="2" gap="8">
@@ -455,43 +456,44 @@ const main = html`
 
       <!-- 마케팅 스토리: bleed 배경 + 특징 -->
       <fff-surface variant="filled" bleed="full">
-        <fff-grid columns="1" gap="4">
-          <fff-flex direction="column" align-items="center" gap="3">
+        <fff-flex direction="column" gap="3">
+          <fff-flex justify-content="center">
             <fff-tag tone="purple">Why prebiotics?</fff-tag>
-            <fff-text-block
-              centered
-              level="2"
-              heading="Prebiotics are fibers that feed good bacteria"
-              description="And good bacteria creates a healthy oral environment. In addition to positively impacting the things you can taste and feel, like fresher breath and less sensitive teeth, a balanced oral environment is directly linked to cardiovascular, respiratory, and immune health."
-            ></fff-text-block>
           </fff-flex>
-          <fff-feature-group columns="4">
-            <fff-feature
-              centered
-              icon=${ICON_NAMES.LIKE}
-              heading="Tangerine Oil"
-              description="A microbial substrate that has a positive impact on the oral environment"
-            ></fff-feature>
-            <fff-feature
-              centered
-              icon=${ICON_NAMES.FAVORITE}
-              heading="Tangerine Oil"
-              description="A microbial substrate that has a positive impact on the oral environment"
-            ></fff-feature>
-            <fff-feature
-              centered
-              icon=${ICON_NAMES.FLOWER}
-              heading="Tangerine Oil"
-              description="A microbial substrate that has a positive impact on the oral environment"
-            ></fff-feature>
-            <fff-feature
-              centered
-              icon=${ICON_NAMES.SPARKS}
-              heading="Tangerine Oil"
-              description="A microbial substrate that has a positive impact on the oral environment"
-            ></fff-feature>
-          </fff-feature-group>
-        </fff-grid>
+          <fff-content-section
+            centered
+            heading-level="2"
+            heading="Prebiotics are fibers that feed good bacteria"
+            description="And good bacteria creates a healthy oral environment. In addition to positively impacting the things you can taste and feel, like fresher breath and less sensitive teeth, a balanced oral environment is directly linked to cardiovascular, respiratory, and immune health."
+          >
+            <fff-feature-group columns="4">
+              <fff-feature
+                centered
+                icon=${ICON_NAMES.LIKE}
+                heading="Tangerine Oil"
+                description="A microbial substrate that has a positive impact on the oral environment"
+              ></fff-feature>
+              <fff-feature
+                centered
+                icon=${ICON_NAMES.FAVORITE}
+                heading="Tangerine Oil"
+                description="A microbial substrate that has a positive impact on the oral environment"
+              ></fff-feature>
+              <fff-feature
+                centered
+                icon=${ICON_NAMES.FLOWER}
+                heading="Tangerine Oil"
+                description="A microbial substrate that has a positive impact on the oral environment"
+              ></fff-feature>
+              <fff-feature
+                centered
+                icon=${ICON_NAMES.SPARKS}
+                heading="Tangerine Oil"
+                description="A microbial substrate that has a positive impact on the oral environment"
+              ></fff-feature>
+            </fff-feature-group>
+          </fff-content-section>
+        </fff-flex>
       </fff-surface>
 
       <!-- 마케팅 스토리: 이미지 + 텍스트 -->

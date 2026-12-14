@@ -37,10 +37,15 @@ export class ContentSection extends LitElement {
       flex-direction: column;
       gap: var(--space-2);
     }
+
+    :host([centered]) .intro {
+      flex: 1;
+    }
   `
   @property({ type: String }) heading = ''
   @property({ type: Number, attribute: 'heading-level', reflect: true }) headingLevel = 2
   @property({ type: String }) description = ''
+  @property({ type: Boolean, reflect: true }) centered = false
   @property({ attribute: false }) texts?: Array<string | TemplateResult>
   @property({ type: String }) variant: ListMarkerVariant = 'check'
 
@@ -52,6 +57,7 @@ export class ContentSection extends LitElement {
             level=${String(this.headingLevel) as TextBlockLevel}
             heading=${this.heading}
             description=${this.description}
+            ?centered=${this.centered}
           ></fff-text-block>
           ${this.renderTexts()}
         </div>

@@ -69,6 +69,7 @@ const main = html`
         variant="pill"
         .tabs=${[
           { value: 'default', label: 'Default' },
+          { value: 'centered', label: 'Centered' },
           { value: 'icon-header', label: 'Icon Header' },
         ]}
       ></fff-tab-list>
@@ -81,6 +82,20 @@ const main = html`
             .texts=${['항목마다 한 가지만 씁니다.', '순서가 중요하면 number를 씁니다.']}
           >
             <fff-link slot="action" href="./post.html">모두 보기</fff-link>
+            <fff-ui-placeholder variant="slot">
+              <fff-text size="12" weight="bold">slot: default — 본문</fff-text>
+            </fff-ui-placeholder>
+          </fff-content-section>
+        </fff-component-example>
+      </fff-tab-panel>
+      <fff-tab-panel value="centered">
+        <fff-component-example>
+          <fff-content-section
+            centered
+            heading-level="3"
+            heading="섹션 제목"
+            description="가운데 정렬한 제목과 설명 아래에 본문이 이어집니다."
+          >
             <fff-ui-placeholder variant="slot">
               <fff-text size="12" weight="bold">slot: default — 본문</fff-text>
             </fff-ui-placeholder>
