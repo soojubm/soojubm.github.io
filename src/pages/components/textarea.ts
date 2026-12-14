@@ -67,16 +67,16 @@ const main = html`
         variant="pill"
         .tabs=${[
           { value: 'default', label: 'Default' },
-          { value: 'label', label: 'With Label' },
+          { value: 'description', label: 'With Description' },
           { value: 'state', label: 'State' },
         ]}
       ></fff-tab-list>
       <fff-tab-panel value="default">
         <fff-component-example>
-          <fff-textarea placeholder="자유롭게 적어주세요"></fff-textarea>
+          <fff-textarea label="자기소개" placeholder="자유롭게 적어주세요"></fff-textarea>
         </fff-component-example>
       </fff-tab-panel>
-      <fff-tab-panel value="label">
+      <fff-tab-panel value="description">
         <fff-component-example>
           <fff-flex direction="column" gap="6">
             <fff-textarea
@@ -92,9 +92,13 @@ const main = html`
       <fff-tab-panel value="state">
         <fff-component-example>
           <fff-flex direction="column" gap="3">
-            <fff-textarea placeholder="Placeholder"></fff-textarea>
-            <fff-textarea placeholder="Disabled" disabled></fff-textarea>
-            <fff-textarea value="Invalid" aria-invalid="true"></fff-textarea>
+            <fff-textarea label="Placeholder" placeholder="자유롭게 적어주세요"></fff-textarea>
+            <fff-textarea
+              label="Disabled"
+              placeholder="자유롭게 적어주세요"
+              disabled
+            ></fff-textarea>
+            <fff-textarea label="Invalid" value="Invalid" aria-invalid="true"></fff-textarea>
           </fff-flex>
         </fff-component-example>
       </fff-tab-panel>
