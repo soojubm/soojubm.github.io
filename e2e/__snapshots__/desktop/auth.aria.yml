@@ -34,14 +34,16 @@
     - form "로그인":
       - group "로그인 정보":
         - textbox "이메일"
-        - link "비밀번호를 잊으셨나요?":
-          - /url: "#"
         - textbox "비밀번호"
         - button "비밀번호 보기"
         - checkbox "로그인 상태 유지"
         - paragraph: 로그인 상태 유지
       - paragraph: 가입하지 않은 이메일이거나 잘못된 비밀번호입니다.
       - button "로그인"
+      - paragraph:
+        - text: 비밀번호를 잊으셨나요?
+        - link "비밀번호 찾기":
+          - /url: "#"
       - paragraph:
         - text: 계정이 없으신가요?
         - link "지금 가입하기":
