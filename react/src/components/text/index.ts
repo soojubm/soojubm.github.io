@@ -1,3 +1,5 @@
 export { Text } from './text'
 export type { TextAs, TextProps } from './text'
 export type { TextColor, TextMaxLines, TextSize, TextWeight } from './text.css'
+export { TextList } from './text-list'
+export type { ListMarkerVariant, TextListProps } from './text-list'
