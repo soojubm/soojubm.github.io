@@ -29,7 +29,8 @@
 - **섹션 description은 코드 예제가 이미 보여 주는 내용을 되풀이하지 않는다.** 사용한 prop·기본값·구성 요소를 나열하는 설명은 쓰지 않고, 코드만으로 알 수 없는 의도와 사용 조건만 쓴다.
 - **사용 코드는 손으로 적지 않는다.** 컴포넌트 페이지를 `renderComponentPage`로 렌더하면 `fff-component-example`·`fff-component-section`의 템플릿에서 코드가 만들어진다. 예시에 넣은 마크업이 그대로 코드가 되므로, 사용법이 아닌 요소는 예시 안에 두지 않는다.
 - **섹션은 기반 컴포넌트의 페이지에 둔다.** 아이콘 버튼 계열(ToTopButton 등)은 button이 아니라 icon-button 페이지에 전시한다.
-- **`Stateful` 특성은 Foundations interaction의 상태 갈래로 나누고, 설명에는 그 갈래의 상태 이름을 쓴다.** 의미 상태(warning·error·success)는 `Stateful - semantic`, 결과·선택 상태(pressed·checked·selected·current)는 `Stateful - selection`, 데이터 상태(pending·resolved·rejected·empty)는 `Stateful - data`다. 조작 상태(hover·focus·active·disabled)는 모든 인터랙티브 컴포넌트가 갖는 것이라 특성으로 붙이지 않는다. 갈래에 없는 상태가 필요하면 컴포넌트 페이지가 아니라 Foundations에 먼저 추가한다.
+- **컴포넌트가 갖는 상태는 특징 목록에 Foundations interaction의 상태 카드로 싣는다.** `fff-component-feature-list`의 `states`에 상태 이름을 주면 카드가 그대로 놓이고, 카드의 설명만으로 맥락이 드러나지 않을 때만 그 컴포넌트의 맥락을 덧붙인다. 구현이 없는 상태와, 모든 인터랙티브 컴포넌트가 갖는 조작 상태(hover·focus·active·disabled)는 싣지 않는다. 카드에 없는 상태가 필요하면 컴포넌트 페이지가 아니라 Foundations에 먼저 추가한다.
+- **특징 설명에는 사용자가 얻는 이점을 덧붙이지 않는다.** "훑어서 알아본다"처럼 이점이 다른 특징(`Glanceable` 등)의 몫이면 설명이 겹친다. 지우면 사용자가 판단 규칙을 잃는 특징만 카드로 둔다. 상태나 묶음처럼 페이지의 섹션과 예제가 이미 보여 주는 것은 특징으로 올리지 않는다.
 - **초안 메모와 `TODO`는 본문에 두지 않는다.** 정리되지 않은 조각은 지우거나, 남길 가치가 있으면 `fff-component-notice`로 전시한다.
 - **sub-component는 별도 열기 흐름 없이 섹션 안에 직접 전시한다.**
 - **예외와 미결은 코드 주석 대신 해당 컴포넌트를 전시하는 섹션에 `fff-component-notice`로 전시한다.**

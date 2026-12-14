@@ -25,15 +25,6 @@ const componentFeatures: ComponentFeatureItem[] = [
     description:
       '사용자·브랜드·객체를 시각적으로 대변합니다. 이미지를 불러오지 못해도 대체 표현으로 정체성을 유지합니다.',
   },
-  {
-    heading: 'Stateful - semantic',
-    description:
-      '접속 여부처럼 대상의 지금 상태를 함께 담은 아바타입니다. 사용자는 대상이 누구인지와 지금 어떤 상태인지를 한 자리에서 확인합니다.',
-  },
-  {
-    heading: 'Groupable',
-    description: '하나의 대상에 여럿이 함께할 때 묶어 씁니다.',
-  },
 ]
 
 const groupAvatars: AvatarItem[] = [

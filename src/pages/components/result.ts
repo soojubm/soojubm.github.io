@@ -1,8 +1,8 @@
 import { html } from 'lit'
 
 import type {
-  ComponentFeatureItem,
   ComponentPropItemData,
+  ComponentStateItem,
   ComponentRelatedItemData,
 } from '@/components/domains/component'
 import type { ActionConfig } from '@/types'
@@ -20,14 +20,6 @@ const componentProps: ComponentPropItemData[] = [
   { name: 'slot: default', type: 'HTMLElement', optional: true },
 ]
 
-const componentFeatures: ComponentFeatureItem[] = [
-  {
-    heading: 'Stateful - data',
-    description:
-      '요청이 성공으로 끝났는지 실패로 끝났는지를 resolved·rejected 상태로 구분합니다. 사용자는 요청이 어떻게 끝났는지 확인합니다.',
-  },
-]
-
 const primaryAction: ActionConfig = {
   label: '주문내역 보기',
   onClick: () => {},
@@ -37,6 +29,15 @@ const secondaryAction: ActionConfig = {
   label: '홈으로',
   onClick: () => {},
 }
+
+const componentStates: ComponentStateItem[] = [
+  {
+    state: 'rejected',
+  },
+  {
+    state: 'empty',
+  },
+]
 
 const main = html`
   <fff-main>
@@ -67,7 +68,10 @@ const main = html`
 
     <fff-component-props .props=${componentProps}></fff-component-props>
 
-    <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
+    <fff-component-feature-list
+      component="fff-result"
+      .states=${componentStates}
+    ></fff-component-feature-list>
 
     <fff-component-guide>
       <fff-text-block

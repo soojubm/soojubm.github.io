@@ -49,16 +49,12 @@ const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Interactive - action',
     description:
-      '과업을 마무리하는 최종 행동이라, 한 번 실행하면 같은 화면에서 다시 실행하지 않습니다. 단, 전송에 실패했다면 다시 실행할 수 있습니다. 결과가 화면 변화로 드러나면 그 변화가 곧 알림이라 따로 알리지 않습니다. 로그인한 뒤 홈으로 이동해 피드가 보이면, 사용자는 로그인됐다는 것을 압니다.',
+      '결과가 화면 변화로 드러나면 그 변화가 곧 알림이라 따로 알리지 않습니다. 로그인한 뒤 홈으로 이동해 피드가 보이면 로그인됐다는 알림을 따로 두지 않습니다.',
   },
   {
     heading: 'Hierarchical',
     description:
-      '같은 화면의 행동 사이에 중요도 순서를 세웁니다. 가장 중요한 행동 하나만 primary로 두어, 사용자는 무엇부터 눌러야 하는지 알 수 있습니다.',
-  },
-  {
-    heading: 'Groupable',
-    description: '같은 결정에 속한 행동이 여럿일 때 묶어 씁니다.',
+      '같은 화면의 행동 사이에 중요도 순서를 세웁니다. 가장 중요한 행동 하나만 primary로 둡니다.',
   },
 ]
 
@@ -171,16 +167,20 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-guide>
-      <fff-paragraph-group>
+      <fff-content-section
+        heading-level="3"
+        heading="Behaviors"
+        .texts=${[
+          '과업을 마무리하는 최종 행동이라, 한 번 실행하면 같은 화면에서 다시 실행하지 않는다. 단, 전송에 실패했다면 다시 실행할 수 있다.',
+          '불완전한 폼도 제출하게 둔다. 비활성화된 버튼은 두지 않고, 오류 메시지로 무엇이 잘못됐는지 알린다.',
+        ]}
+      ></fff-content-section>
+
+      <!-- <fff-paragraph-group>
         <fff-component-aka
           .items=${['Tag', 'Pill', 'Badge', 'Token', 'Label', 'Pick Button']}
         ></fff-component-aka>
-      </fff-paragraph-group>
-      <fff-text-block
-        level="3"
-        heading="불완전한 폼도 제출하게 둔다"
-        description="비활성화된 버튼은 두지 않고, 오류 메시지로 무엇이 잘못됐는지 알립니다."
-      ></fff-text-block>
+      </fff-paragraph-group> -->
     </fff-component-guide>
 
     <fff-component-section

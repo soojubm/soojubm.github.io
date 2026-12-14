@@ -2,6 +2,7 @@ import { html } from 'lit'
 
 import type {
   ComponentFeatureItem,
+  ComponentStateItem,
   ComponentPropItemData,
   ComponentRelatedItemData,
 } from '@/components/domains/component'
@@ -21,19 +22,22 @@ const componentProps: ComponentPropItemData[] = [
 
 const componentFeatures: ComponentFeatureItem[] = [
   {
-    heading: 'Stateful - semantic',
-    description:
-      '알리는 내용이 안내인지 주의인지 오류인지를 상태로 구분합니다. 사용자는 문구를 읽기 전에도 얼마나 급한 내용인지 가늠합니다.',
-  },
-  {
     heading: 'Contextual',
-    description:
-      '알리려는 내용 바로 곁에 놓여, 사용자는 보던 맥락을 떠나지 않고 안내를 확인합니다.',
+    description: '알리려는 내용 바로 곁에 놓입니다.',
   },
 ]
 
 const primaryAction: ActionConfig = { label: '갱신하기', onClick: () => {} }
 const secondaryAction: ActionConfig = { label: '나중에', onClick: () => {} }
+
+const componentStates: ComponentStateItem[] = [
+  {
+    state: 'warning',
+  },
+  {
+    state: 'error',
+  },
+]
 
 const main = html`
   <fff-main>
@@ -93,7 +97,10 @@ const main = html`
       .tokenStates=${['variant']}
     ></fff-component-props>
 
-    <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
+    <fff-component-feature-list
+      .features=${componentFeatures}
+      .states=${componentStates}
+    ></fff-component-feature-list>
 
     <fff-component-related .items=${relatedComponents}></fff-component-related>
     <fff-component-pager></fff-component-pager>

@@ -7,7 +7,7 @@ export class ComponentGuide extends LitElement {
     :host {
       display: flex;
       flex-direction: column;
-      gap: var(--space-section);
+      gap: var(--space-subsection);
       margin-top: var(--space-section);
       scroll-margin-top: calc(var(--navbar-height) + var(--layout-main-space-top));
     }

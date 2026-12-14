@@ -20,14 +20,6 @@ const componentFeatures: ComponentFeatureItem[] = [
     description:
       '누르거나 지우는 상호작용이 없는 읽기 전용 정보입니다. 사용자는 화면을 훑는 것만으로 상태·긴급도 같은 부가 정보를 알아봅니다.',
   },
-  {
-    heading: 'Groupable',
-    description: '하나의 대상을 여러 갈래로 부연할 때 묶어 씁니다.',
-  },
-  {
-    heading: 'Stateful - semantic',
-    description: '검토 중·완료처럼 대상의 지금 상태입니다.',
-  },
 ]
 
 const tones = Object.keys(tagToneStyles)

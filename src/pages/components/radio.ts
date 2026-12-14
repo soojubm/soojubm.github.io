@@ -2,6 +2,7 @@ import { html } from 'lit'
 
 import type {
   ComponentFeatureItem,
+  ComponentStateItem,
   ComponentPropItemData,
   ComponentReferenceItemData,
   ComponentRelatedItemData,
@@ -47,11 +48,6 @@ const componentFeatures: ComponentFeatureItem[] = [
       '여러 선택지 중 하나만 고르며, 그룹이 단일 선택을 보장합니다. 미리 선택된 기본값은 편향된 데이터를 모을 위험이 있으니, 기본값을 꼭 두어야 하면 첫 번째 옵션으로 둡니다.',
   },
   {
-    heading: 'Stateful - selection',
-    description:
-      '그룹에서 고른 옵션 하나가 checked 상태로 드러납니다. 사용자는 지금 고른 선택지가 무엇인지 확인합니다.',
-  },
-  {
     heading: 'Glanceable',
     description:
       '옵션을 세로로 늘어놓아 목록을 쉽게 훑게 합니다. 옵션은 5개까지 두고, 그보다 많으면 Select나 가로로 스크롤되는 칩을 씁니다.',
@@ -67,6 +63,13 @@ const membershipOptions: OptionItem[] = [
 const radioCardProps: ComponentPropItemData[] = [
   ...componentPropsOf('fff-radio-card-group'),
   { name: 'change', type: 'CustomEvent detail: value', kind: 'event' },
+]
+
+const componentStates: ComponentStateItem[] = [
+  {
+    state: 'checked',
+    description: '여러 선택지 중 고른 하나를 표현하는 맥락에서 갖습니다.',
+  },
 ]
 
 const main = html`
@@ -129,7 +132,10 @@ const main = html`
       .tokenStates=${['size']}
     ></fff-component-props>
 
-    <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
+    <fff-component-feature-list
+      .features=${componentFeatures}
+      .states=${componentStates}
+    ></fff-component-feature-list>
 
     <fff-component-section
       category="semantic"

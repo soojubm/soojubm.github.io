@@ -1,15 +1,24 @@
 import { LitElement, css, html, nothing } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
+import type { StateName } from '@/components/domains/component/state-card'
+
 import '@/components/common'
 import { ICON_NAMES } from '@/components/common'
 import '@/components/domains/component/figure-card'
+import '@/components/domains/component/state-card'
 
 export interface ComponentFeatureItem {
   heading: string
   description: string
   // 설명(무엇인지) 아래에 해야 할 일을 체크리스트로 덧붙인다.
   rules?: string[]
+}
+
+export interface ComponentStateItem {
+  state: StateName
+  // 상태 카드의 설명만으로 맥락이 드러나지 않을 때만 덧붙인다.
+  description?: string
 }
 
 // 컴포넌트 특성(heading)마다 쓰는 아이콘. 목록에 없는 heading은 INFO로 둔다.
@@ -24,11 +33,7 @@ const FEATURE_ICONS: Record<string, string> = {
   Representative: ICON_NAMES.REPRESENTATIVE,
   Modality: ICON_NAMES.MODALITY,
   Transient: ICON_NAMES.TRANSIENT,
-  'Stateful - semantic': ICON_NAMES.STATEFUL_SEMANTIC,
-  'Stateful - selection': ICON_NAMES.STATEFUL_SELECTION,
-  'Stateful - data': ICON_NAMES.STATEFUL_DATA,
   Disclosure: ICON_NAMES.DISCLOSURE,
-  Groupable: ICON_NAMES.GROUPABLE,
   Hierarchical: ICON_NAMES.HIERARCHICAL,
 }
 
@@ -48,10 +53,12 @@ export class ComponentFeatureList extends LitElement {
       font-family: var(--font-family-code);
     }
   `
+  @property({ type: String }) component = ''
   @property({ attribute: false }) features: ComponentFeatureItem[] = []
+  @property({ attribute: false }) states: ComponentStateItem[] = []
 
   render() {
-    if (!this.features.length) return nothing
+    if (!this.features.length && !this.states.length) return nothing
 
     return html`
       <fff-grid columns="3" gap="8">
@@ -66,6 +73,21 @@ export class ComponentFeatureList extends LitElement {
               <fff-text slot="tags" as="h3" size="14">${feature.heading}</fff-text>
               ${this.renderRules(feature.rules)}
             </fff-figure-card>
+          `,
+        )}
+        ${this.states.map(
+          ({ state, description }) => html`
+            <fff-state-card
+              state=${state}
+              component=${this.component}
+              heading=${`State - ${state}`}
+            >
+              ${description
+                ? html`
+                    <fff-text size="14">${description}</fff-text>
+                  `
+                : nothing}
+            </fff-state-card>
           `,
         )}
       </fff-grid>

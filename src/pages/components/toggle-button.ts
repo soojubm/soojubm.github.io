@@ -2,6 +2,7 @@ import { html } from 'lit'
 
 import type {
   ComponentFeatureItem,
+  ComponentStateItem,
   ComponentPropItemData,
   ComponentReferenceItemData,
   ComponentRelatedItemData,
@@ -42,11 +43,6 @@ const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Interactive - selection',
     description: '누를 때마다 켜고 끕니다. 그룹에서는 하나만 선택됩니다.',
-  },
-  {
-    heading: 'Stateful - selection',
-    description:
-      'pressed 상태로 눌려 켜져 있는지를 드러냅니다. 사용자는 이 옵션이 지금 적용 중인지 확인합니다.',
   },
 ]
 
@@ -119,6 +115,14 @@ const followButtonProps = componentPropsOf('fff-follow-button')
 
 const bookmarkButtonProps = componentPropsOf('fff-bookmark-button')
 
+const componentStates: ComponentStateItem[] = [
+  {
+    state: 'pressed',
+    description:
+      '맥락이 다른 액션을 묶어 제공할 때는 단일선택·다중선택·삭제·펼침메뉴 같은 성격을 기표로 충분히 드러낸다.',
+  },
+]
+
 const main = html`
   <fff-main>
     <fff-page-header
@@ -146,20 +150,13 @@ const main = html`
       .tokenElements=${['fff-toggle-button']}
     ></fff-component-props>
 
-    <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
+    <fff-component-feature-list
+      .features=${componentFeatures}
+      .states=${componentStates}
+    ></fff-component-feature-list>
 
     <fff-component-guide>
-      <fff-text-list
-        .texts=${[
-          '맥락이 다른 액션을 묶어 제공할 때는 단일선택·다중선택·삭제·펼침메뉴 같은 성격을 기표로 충분히 드러낸다.',
-        ]}
-      ></fff-text-list>
-
-      <fff-content-section
-        heading-level="3"
-        heading="접근성"
-        .texts=${['아이콘만 보이는 항목도 보조기술에는 이름이 읽히도록 항목마다 레이블을 준다.']}
-      >
+      <fff-content-section heading-level="3" heading="접근성">
         <fff-flex direction="column" gap="4">
           <fff-flex gap="3" align-items="center">
             <fff-code-tag>Tab Key</fff-code-tag>

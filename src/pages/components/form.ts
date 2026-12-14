@@ -47,8 +47,7 @@ const formProps: ComponentPropItemData[] = [
 const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Structural',
-    description:
-      '입력 필드를 주제별 그룹으로 나누고 제출 액션을 한 자리에 모읍니다. 사용자는 입력할 정보를 그룹 단위로 훑고, 다 채운 뒤 어디서 제출하는지 헤매지 않습니다.',
+    description: '입력 필드를 주제별 그룹으로 나누고 제출 액션을 한 자리에 모읍니다.',
   },
 ]
 

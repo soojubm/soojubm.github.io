@@ -2,6 +2,7 @@ import { html } from 'lit'
 
 import type {
   ComponentFeatureItem,
+  ComponentStateItem,
   ComponentPropItemData,
   ComponentRelatedItemData,
 } from '@/components/domains/component'
@@ -24,10 +25,12 @@ const componentFeatures: ComponentFeatureItem[] = [
     description:
       '조작하는 즉시 켜고 끄므로 저장 버튼과 함께 제공하지 않고, 콘텐츠 전환·필터 맥락에 쓰지 않습니다.',
   },
+]
+
+const componentStates: ComponentStateItem[] = [
   {
-    heading: 'Stateful - selection',
-    description:
-      '켜짐과 꺼짐이 checked 상태로 드러납니다. 사용자는 설정이 지금 켜져 있는지 확인합니다.',
+    state: 'checked',
+    description: '설정의 켜짐과 꺼짐을 표현하는 맥락에서 갖습니다.',
   },
 ]
 
@@ -52,7 +55,10 @@ const main = html`
       .tokenElements=${['fff-switch']}
     ></fff-component-props>
 
-    <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
+    <fff-component-feature-list
+      .features=${componentFeatures}
+      .states=${componentStates}
+    ></fff-component-feature-list>
 
     <fff-component-guide>
       <fff-content-section

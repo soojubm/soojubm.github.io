@@ -1,7 +1,6 @@
 import { html } from 'lit'
 
 import type {
-  ComponentFeatureItem,
   ComponentPropItemData,
   ComponentRelatedItemData,
 } from '@/components/domains/component'
@@ -24,14 +23,6 @@ const componentProps: ComponentPropItemData[] = [
   { name: 'slot: default', type: 'HTMLElement', optional: true },
   ...openStateMethods,
   { name: 'toggle', type: 'CustomEvent<{ open: boolean }>', kind: 'event' },
-]
-
-const componentFeatures: ComponentFeatureItem[] = [
-  {
-    heading: 'Modality',
-    description:
-      '다이얼로그는 modal이라 열린 동안 뒤 화면을 조작할 수 없고, 되돌리기 어려운 작업을 실행하기 전에 확인을 받으므로 배경 클릭으로는 닫히지 않습니다. 다른 다이얼로그 위에 겹쳐 열지 않습니다.',
-  },
 ]
 
 const closeDialog = (id: string) => () => {
@@ -74,12 +65,20 @@ const main = html`
       .tokenElements=${['fff-dialog']}
     ></fff-component-props>
 
-    <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
-
     <fff-component-guide>
       <fff-content-section
         heading-level="3"
-        heading="접근성"
+        heading="Behaviors"
+        .texts=${[
+          '열린 동안 뒤 화면을 조작할 수 없는 modal이다.',
+          '되돌리기 어려운 작업을 실행하기 전에 확인을 받으므로 배경 클릭으로는 닫히지 않는다.',
+          '다른 다이얼로그 위에 겹쳐 열지 않는다.',
+        ]}
+      ></fff-content-section>
+
+      <fff-content-section
+        heading-level="3"
+        heading="Keyboard and screen reader"
         .texts=${[
           '열리면 포커스가 다이얼로그로 옮겨 가고 뒤 화면에는 닿지 않아, 키보드 사용자도 확인을 건너뛰지 않는다.',
           '닫히면 포커스가 다이얼로그를 연 자리로 돌아와 하던 일을 이어 간다.',

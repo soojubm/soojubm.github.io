@@ -2,6 +2,7 @@ import { html } from 'lit'
 
 import type {
   ComponentFeatureItem,
+  ComponentStateItem,
   ComponentPropItemData,
   ComponentReferenceItemData,
   ComponentRelatedItemData,
@@ -67,15 +68,6 @@ const componentFeatures: ComponentFeatureItem[] = [
     heading: 'Interactive - selection',
     description: '옵션을 고르거나 켜고 끕니다.',
   },
-  {
-    heading: 'Stateful - selection',
-    description:
-      '고른 옵션과 켜진 항목이 checked 상태로 드러납니다. 사용자는 어떤 항목이 지금 적용 중인지 확인합니다.',
-  },
-  {
-    heading: 'Groupable',
-    description: '같은 주제의 명령이나 옵션이 여럿일 때 묶어 씁니다.',
-  },
 ]
 
 const notificationOptions: MenuOptionItem[] = [
@@ -118,6 +110,13 @@ const menuRadioGroupProps: ComponentPropItemData[] = [
 const menuSwitchProps = componentPropsOf('fff-menu-item-switch')
 
 const menuLinkProps = componentPropsOf('fff-menu-item-link')
+
+const componentStates: ComponentStateItem[] = [
+  {
+    state: 'checked',
+    description: '고른 옵션이나 켜진 항목을 표현하는 맥락에서 갖습니다.',
+  },
+]
 
 const main = html`
   <fff-main>
@@ -191,7 +190,10 @@ const main = html`
       .tokenElements=${['fff-menu-item-action']}
     ></fff-component-props>
 
-    <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
+    <fff-component-feature-list
+      .features=${componentFeatures}
+      .states=${componentStates}
+    ></fff-component-feature-list>
 
     <fff-component-guide>
       <fff-content-section heading-level="3" heading="접근성">

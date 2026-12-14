@@ -1,7 +1,6 @@
 import { html } from 'lit'
 
 import type {
-  ComponentFeatureItem,
   ComponentPropItemData,
   ComponentRelatedItemData,
 } from '@/components/domains/component'
@@ -20,19 +19,6 @@ const relatedComponents: ComponentRelatedItemData[] = [
 const componentProps: ComponentPropItemData[] = [
   ...componentPropsOf('fff-toast'),
   ...openStateMethods,
-]
-
-const componentFeatures: ComponentFeatureItem[] = [
-  {
-    heading: 'Transient',
-    description:
-      '배경 상호작용을 막지 않고 잠깐 나타났다가 표시 시간이 지나면 자동으로 닫힙니다. 포인터나 포커스가 올라와 있는 동안은 시간이 멈추고 벗어나면 처음부터 다시 흐르며, 열려 있을 때 다시 부르면 시간이 처음부터 다시 흐릅니다.',
-  },
-  {
-    heading: 'Stateful - data',
-    description:
-      '요청이 끝난 결과를 resolved·rejected 상태로 구분합니다. 사용자는 행동이 성공했는지 실패했는지 확인합니다.',
-  },
 ]
 
 const main = html`
@@ -54,19 +40,27 @@ const main = html`
       .tokenElements=${['fff-toast']}
     ></fff-component-props>
 
-    <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
-
     <fff-component-guide>
       <fff-content-section
         heading-level="3"
-        heading="언제 사용하나요"
+        heading="When to use"
         description="복사·저장·삭제처럼 사용자가 한 행동의 결과를 짧게 알릴 때 사용합니다."
         .texts=${['놓쳐도 흐름에 지장이 없는 피드백이어야 한다']}
       ></fff-content-section>
 
       <fff-content-section
         heading-level="3"
-        heading="접근성"
+        heading="Behaviors"
+        .texts=${[
+          '배경 상호작용을 막지 않고 잠깐 나타났다가 표시 시간이 지나면 자동으로 닫힌다.',
+          '포인터나 포커스가 올라와 있는 동안은 표시 시간이 멈추고, 벗어나면 처음부터 다시 흐른다.',
+          '열려 있을 때 다시 부르면 표시 시간이 처음부터 다시 흐른다.',
+        ]}
+      ></fff-content-section>
+
+      <fff-content-section
+        heading-level="3"
+        heading="Screen reader"
         .texts=${[
           '화면 낭독기는 읽던 내용을 끊지 않고 마친 뒤에 알림을 읽어, 사용자는 하던 일을 멈추지 않고 결과를 듣는다.',
         ]}

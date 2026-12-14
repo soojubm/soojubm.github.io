@@ -47,11 +47,6 @@ const componentFeatures: ComponentFeatureItem[] = [
     description:
       '파일을 받습니다. 첨부한 목록을 보여 주고, 파일마다 따로 지울 수 있게 합니다. 허용 형식과 용량은 고르기 전에 알리고, 첨부에 실패하면 그 이유를 따로 설명합니다.',
   },
-  {
-    heading: 'Stateful - data',
-    description:
-      '첨부가 끝난 파일을 성공과 실패(rejected)로 구분합니다. 사용자는 어떤 파일이 올라가지 않았는지 확인합니다.',
-  },
 ]
 
 // 예제용 목록: 받은 파일 이름을 영역 아래에 보여 준다.

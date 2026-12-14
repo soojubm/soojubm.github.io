@@ -2,6 +2,7 @@ import { html } from 'lit'
 
 import type {
   ComponentFeatureItem,
+  ComponentStateItem,
   ComponentPropItemData,
   ComponentRelatedItemData,
 } from '@/components/domains/component'
@@ -32,11 +33,6 @@ const componentFeatures: ComponentFeatureItem[] = [
       '여러 선택지에서 여럿을 고를 수 있습니다. 미리 선택된 기본값은 편향된 데이터를 모을 위험이 있어 두지 않습니다.',
   },
   {
-    heading: 'Stateful - selection',
-    description:
-      'checked 상태로 선택 여부를 드러냅니다. 사용자는 어떤 선택지가 골라졌는지 확인합니다.',
-  },
-  {
     heading: 'Glanceable',
     description: '옵션 목록을 파악하기 쉽게 수직 정렬합니다. 레이블은 최대 2단어로 작성합니다.',
   },
@@ -46,6 +42,13 @@ const termsProps: ComponentPropItemData[] = [
   ...componentPropsOf('fff-terms-agreement'),
   { name: 'validation-change', type: 'CustomEvent detail: valid, validationText', kind: 'event' },
   { name: 'change', type: 'CustomEvent detail: values', kind: 'event' },
+]
+
+const componentStates: ComponentStateItem[] = [
+  {
+    state: 'checked',
+    description: '여러 선택지에서 고른 것을 표현하는 맥락에서 갖습니다.',
+  },
 ]
 
 const main = html`
@@ -116,7 +119,10 @@ const main = html`
       .tokenStates=${['size']}
     ></fff-component-props>
 
-    <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
+    <fff-component-feature-list
+      .features=${componentFeatures}
+      .states=${componentStates}
+    ></fff-component-feature-list>
 
     <fff-component-section
       category="semantic"

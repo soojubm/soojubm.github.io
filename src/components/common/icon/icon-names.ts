@@ -103,11 +103,7 @@ export const ICON_CATALOG = {
     REPRESENTATIVE: 'person-circle',
     MODALITY: 'monitor',
     TRANSIENT: 'stopwatch',
-    STATEFUL_SEMANTIC: 'exclamation-circle',
-    STATEFUL_SELECTION: 'checkmark-circle',
-    STATEFUL_DATA: 'hourglass',
     DISCLOSURE: 'angle-down',
-    GROUPABLE: 'list',
     HIERARCHICAL: 'flag',
   },
 

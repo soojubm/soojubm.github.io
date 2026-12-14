@@ -1,6 +1,6 @@
 import { html } from 'lit'
 
-import type { ComponentFeatureItem, ComponentRelatedItemData } from '@/components/domains/component'
+import type { ComponentRelatedItemData, ComponentStateItem } from '@/components/domains/component'
 
 import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
 
@@ -11,15 +11,13 @@ const relatedComponents: ComponentRelatedItemData[] = [
 
 const componentProps = componentPropsOf('fff-spinner')
 
-const componentFeatures: ComponentFeatureItem[] = [
+const processStatusProps = componentPropsOf('fff-process-status')
+
+const componentStates: ComponentStateItem[] = [
   {
-    heading: 'Stateful - data',
-    description:
-      '요청의 결과를 기다리는 pending 상태입니다. 사용자는 화면이 멈춘 것이 아니라 처리 중임을 알아봅니다.',
+    state: 'pending',
   },
 ]
-
-const processStatusProps = componentPropsOf('fff-process-status')
 
 const main = html`
   <fff-main>
@@ -37,7 +35,10 @@ const main = html`
 
     <fff-component-props .props=${componentProps}></fff-component-props>
 
-    <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
+    <fff-component-feature-list
+      component="fff-spinner"
+      .states=${componentStates}
+    ></fff-component-feature-list>
 
     <fff-component-section
       category="semantic"

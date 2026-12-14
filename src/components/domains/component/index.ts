@@ -13,6 +13,7 @@ import '@/components/domains/component/flex-preview'
 import '@/components/domains/component/grid-preview'
 import '@/components/domains/component/bottom-sheet-preview'
 import '@/components/domains/component/component-feature-list'
+import '@/components/domains/component/state-card'
 import '@/components/domains/component/color-token'
 import '@/components/domains/component/figure-card'
 import '@/components/domains/component/icon-specimen'
@@ -27,7 +28,10 @@ import '@/components/domains/component/component-usage'
 import '@/components/domains/component/component-notice'
 import '@/components/domains/component/component-toc'
 
-export type { ComponentFeatureItem } from '@/components/domains/component/component-feature-list'
+export type {
+  ComponentFeatureItem,
+  ComponentStateItem,
+} from '@/components/domains/component/component-feature-list'
 export type { ComponentPropItemData } from '@/components/domains/component/component-props'
 export type { IconSpecimenRole } from '@/components/domains/component/icon-specimen'
 export {

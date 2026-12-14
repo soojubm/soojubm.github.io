@@ -63,7 +63,7 @@ const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Contextual',
     description:
-      '현재 페이지 위에 열려 backdrop 너머로 보던 화면이 그대로 남습니다. 사용자는 페이지를 옮기지 않고 하위 작업을 마친 뒤, 방금 있던 자리로 돌아옵니다.',
+      '현재 페이지 위에 열려 backdrop 너머로 보던 화면이 그대로 남고, 닫으면 방금 있던 자리로 돌아옵니다.',
   },
 ]
 
