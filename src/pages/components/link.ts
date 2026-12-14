@@ -28,7 +28,8 @@ const componentProps: ComponentPropItemData[] = [
 const componentFeatures: ComponentFeatureItem[] = [
   {
     heading: 'Interactive - action',
-    description: '누르면 다른 위치로 이동합니다. 상호작용 가능함은 일관된 기표로 드러냅니다.',
+    description:
+      '누르면 다른 위치로 이동합니다. text button과 달리 항상 텍스트 단락 안에서 사용하며, 상호작용 가능함은 일관된 기표로 드러냅니다.',
   },
 ]
 
@@ -61,12 +62,7 @@ const main = html`
       .tokenElements=${['fff-link']}
     ></fff-component-props>
 
-    <fff-component-guide>
-      <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
-      <fff-text-list
-        .texts=${['Link는 text button과 달리 항상 텍스트 단락 안에서 사용한다.']}
-      ></fff-text-list>
-    </fff-component-guide>
+    <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-section
       category="semantic"
