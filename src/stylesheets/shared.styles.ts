@@ -52,6 +52,30 @@ export const backgroundLayerStyles = css`
 `
 
 /**
+ * hover 때 배경이 요소 밖으로 번지는 카드의 선언. 카드 선택자 안에 펼쳐 쓴다.
+ * 번지는 정도는 --hover-surface-inset으로 바꾸고, 레이어와 hover 상태는 아래 두 선언이 맡는다.
+ */
+export const hoverSurfaceStyles = css`
+  --hover-surface-background-color: transparent;
+  --hover-surface-inset: var(--space-3);
+
+  ${layerContainerStyles};
+`
+
+/** hoverSurfaceStyles를 쓴 카드의 ::before 선택자 안에 펼쳐 쓴다. */
+export const hoverSurfaceLayerStyles = css`
+  border-radius: var(--border-radius);
+  background-color: var(--hover-surface-background-color);
+  ${backgroundLayerStyles};
+  inset: calc(var(--hover-surface-inset) * -1);
+`
+
+/** hoverSurfaceStyles를 쓴 카드의 hover 선택자 안에 펼쳐 쓴다. */
+export const hoverSurfaceActiveStyles = css`
+  --hover-surface-background-color: var(--interaction-hover-background-color);
+`
+
+/**
  * 화면에서만 감추고 접근성 트리에는 남기는 선언. 감출 요소의 선택자 안에 펼쳐 쓴다.
  * display·visibility로 감추면 스크린리더에서도 사라지므로 클립으로 밀어낸다.
  */

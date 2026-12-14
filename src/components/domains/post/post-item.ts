@@ -18,10 +18,14 @@ export class PostItem extends LitElement {
       }
 
       .link {
-        --post-link-inset: var(--space-3);
-
         flex-direction: column;
         gap: var(--space-4);
+      }
+
+      .detail {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
       }
     `,
   ]
@@ -35,13 +39,15 @@ export class PostItem extends LitElement {
   render() {
     const body = html`
       <fff-image src=${this.thumbnail} ratio="1:1"></fff-image>
-      <fff-heading level=${this.headingLevel}>${this.heading}</fff-heading>
-      <fff-meta-item-group layout="inline">
-        <fff-text>${this.category}</fff-text>
-        <time datetime=${this.datetime}>
-          <fff-text color="light">${this.formattedDatetime}</fff-text>
-        </time>
-      </fff-meta-item-group>
+      <div class="detail">
+        <fff-heading level=${this.headingLevel}>${this.heading}</fff-heading>
+        <fff-meta-item-group layout="inline">
+          <fff-text>${this.category}</fff-text>
+          <time datetime=${this.datetime}>
+            <fff-text color="light">${this.formattedDatetime}</fff-text>
+          </time>
+        </fff-meta-item-group>
+      </div>
     `
 
     if (!this.href) {

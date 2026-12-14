@@ -4,7 +4,12 @@ import { ifDefined } from 'lit/directives/if-defined.js'
 
 import type { AriaBoolean, AriaHasPopup, AriaIdRef } from '@/types'
 
-import { focusRingStyles } from '@/stylesheets/shared.styles'
+import {
+  focusRingStyles,
+  hoverSurfaceActiveStyles,
+  hoverSurfaceLayerStyles,
+  hoverSurfaceStyles,
+} from '@/stylesheets/shared.styles'
 import '@/components/common'
 
 export type PortfolioItemLayout = 'grid' | 'list'
@@ -19,19 +24,19 @@ export class PortfolioItem extends LitElement {
     }
 
     article {
-      --portfolio-item-transform: none;
-
       display: flex;
       flex-direction: column;
       width: 100%;
       gap: var(--space-2);
-      position: relative;
-      transform: var(--portfolio-item-transform);
-      transition: transform var(--transition-duration) var(--transition-easing);
+      ${hoverSurfaceStyles};
     }
 
-    article[role='button']:hover {
-      --portfolio-item-transform: var(--interaction-hover-translate-y);
+    article::before {
+      ${hoverSurfaceLayerStyles};
+    }
+
+    article:hover {
+      ${hoverSurfaceActiveStyles};
     }
 
     article[role='button']:focus-visible {

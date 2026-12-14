@@ -13,6 +13,11 @@ export const userSnippetStyles = css`
     flex-direction: column;
   }
 
+  /* 이름과 설명의 line-height가 만드는 빈 줄 간격을 좁힌다. */
+  fff-paragraph {
+    margin-top: var(--space-1-minus);
+  }
+
   fff-accent-tag {
     position: absolute;
     left: var(--space-1-minus);

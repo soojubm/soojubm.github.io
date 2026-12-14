@@ -2,6 +2,11 @@ import { LitElement, css, html, nothing } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 import { ifDefined } from 'lit/directives/if-defined.js'
 
+import {
+  hoverSurfaceActiveStyles,
+  hoverSurfaceLayerStyles,
+  hoverSurfaceStyles,
+} from '@/stylesheets/shared.styles'
 import '@/components/common'
 
 @customElement('fff-stream-card')
@@ -11,6 +16,15 @@ export class StreamCard extends LitElement {
       display: flex;
       flex-direction: column;
       gap: var(--space-3);
+      ${hoverSurfaceStyles};
+    }
+
+    :host::before {
+      ${hoverSurfaceLayerStyles};
+    }
+
+    :host(:hover) {
+      ${hoverSurfaceActiveStyles};
     }
 
     .channel {
