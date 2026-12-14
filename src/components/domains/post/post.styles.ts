@@ -22,7 +22,7 @@ export const postLinkStyles = css`
     border-radius: var(--border-radius);
     background-color: var(--post-link-background-color);
     ${backgroundLayerStyles};
-    inset: 0 calc(var(--post-link-inset) * -1);
+    inset: calc(var(--post-link-inset) * -1);
   }
 
   a.link:hover {

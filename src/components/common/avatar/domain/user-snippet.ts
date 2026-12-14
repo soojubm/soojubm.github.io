@@ -27,7 +27,7 @@ export class UserSnippet extends LitElement {
       ></fff-user-avatar>
       ${this.renderTag()}
       <div class="detail">
-        <fff-text size="24">${this.name}</fff-text>
+        <fff-text size="18" weight="bold">${this.name}</fff-text>
         ${this.renderDescription()}
         <fff-text size="12">${this.email}</fff-text>
         <fff-text size="12">${this.phone}</fff-text>

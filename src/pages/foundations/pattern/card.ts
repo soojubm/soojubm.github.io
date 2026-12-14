@@ -95,24 +95,6 @@ export const cardPanel = html`
         </fff-grid>
       </fff-content-section>
 
-      <fff-content-section heading-level="3" heading="아바타가 있는 카드">
-        <fff-grid columns="3" gap="6">
-          <fff-figure-card
-            description="채널이나 작성자가 있는 콘텐츠에서 아바타로 누구의 콘텐츠인지 먼저 알립니다."
-          >
-            <fff-flex slot="figure" align-items="center" gap="3">
-              <fff-user-avatar name="듀단" src="/src/images/soojubm.png"></fff-user-avatar>
-              <fff-flex direction="column">
-                <fff-text color="light">듀단.</fff-text>
-                <fff-heading level="4">메이플 쇼케이스 다시보기</fff-heading>
-              </fff-flex>
-            </fff-flex>
-            <fff-code-tag slot="tags" tone="blue">fff-user-avatar</fff-code-tag>
-            <fff-code-tag slot="tags">fff-stream-card</fff-code-tag>
-          </fff-figure-card>
-        </fff-grid>
-      </fff-content-section>
-
       <fff-content-section heading-level="3" heading="Pricing">
         <fff-grid columns="3">
           <fff-pricing-card

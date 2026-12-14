@@ -18,6 +18,8 @@ export class PostItem extends LitElement {
       }
 
       .link {
+        --post-link-inset: var(--space-3);
+
         flex-direction: column;
         gap: var(--space-4);
       }
