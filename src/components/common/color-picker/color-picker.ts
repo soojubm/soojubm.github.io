@@ -36,10 +36,11 @@ export class ColorPicker extends LitElement {
       <fff-color-chip
         value=${option.value}
         color=${option.color}
-        aria-label=${option.label}
         .pressed=${live(this.color === option.value)}
         @change=${this.handleColorChange}
-      ></fff-color-chip>
+      >
+        ${option.label}
+      </fff-color-chip>
     `
   }
 
