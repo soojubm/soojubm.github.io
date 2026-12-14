@@ -8,6 +8,8 @@ const REQUIRED_TEXT = '필수 선택 항목입니다.'
 interface RequiredValidationOptions {
   required: boolean
   isEmpty: () => boolean
+  /** 오류 문구. 정하지 않으면 필수 선택 문구를 쓴다. */
+  text?: string
   onValidationChange?: (detail: ValidationChange) => void
 }
 
@@ -15,12 +17,13 @@ interface RequiredValidationOptions {
 export function useRequiredValidation({
   required,
   isEmpty,
+  text = REQUIRED_TEXT,
   onValidationChange,
 }: RequiredValidationOptions) {
-  const { validate, revalidate } = useFieldValidity({
-    getError: () => (required && isEmpty() ? REQUIRED_TEXT : ''),
+  const { validityText, validate, revalidate } = useFieldValidity({
+    getError: () => (required && isEmpty() ? text : ''),
     onValidationChange,
   })
 
-  return { validate, revalidate }
+  return { validityText, validate, revalidate }
 }
