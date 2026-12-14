@@ -87,6 +87,20 @@ const main = html`
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
+    <fff-component-guide>
+      <fff-content-section heading-level="3" heading="접근성">
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>alt</fff-code-tag>
+            <fff-paragraph>
+              이미지가 전하는 내용을 적는다. 비워 두면 장식으로 읽히지 않으므로, 옆에 같은 내용이
+              글로 있을 때만 비운다.
+            </fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
+    </fff-component-guide>
+
     <fff-component-section
       heading="Caption"
       description="이미지 아래에 짧은 설명을 덧붙입니다. 출처나 촬영 정보처럼 이미지를 보조하는 내용만 넣고, 본문으로 읽을 텍스트는 넣지 않습니다."

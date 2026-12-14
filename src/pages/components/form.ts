@@ -110,6 +110,34 @@ const main = html`
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
+    <fff-component-guide>
+      <fff-content-section heading-level="3" heading="접근성">
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>aria-label</fff-code-tag>
+            <fff-paragraph>
+              이름을 주면 보조기술 사용자가 이 영역이 무엇을 입력하는 양식인지 안다. 주제별로 묶은
+              필드도 이름을 주어 어느 주제의 입력인지 안다.
+            </fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Enter Key</fff-code-tag>
+            <fff-paragraph>
+              입력란에서 누르면 제출한다. 한글을 조합하는 중에는 글자를 확정하는 키이므로 제출하지
+              않는다.
+            </fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Focus</fff-code-tag>
+            <fff-paragraph>
+              제출할 때 규칙을 어긴 필드가 있으면 첫 필드로 초점이 옮겨져, 키보드와 보조기술
+              사용자가 오류 위치를 바로 안다.
+            </fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
+    </fff-component-guide>
+
     <fff-component-anatomy
       style="--component-anatomy-width: 100%"
       .parts=${[

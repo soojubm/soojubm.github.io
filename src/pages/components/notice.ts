@@ -102,6 +102,31 @@ const main = html`
       .states=${componentStates}
     ></fff-component-feature-list>
 
+    <fff-component-guide>
+      <fff-content-section heading-level="3" heading="접근성">
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>role="note"</fff-code-tag>
+            <fff-paragraph>
+              곁에 두는 보충 안내다. 읽는 흐름에 끼어들지 않고 그 자리에서 읽힌다.
+            </fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>role="status"</fff-code-tag>
+            <fff-paragraph>
+              사용자가 하던 일을 멈추지 않고, 읽던 문장이 끝나면 바뀐 내용을 알린다.
+            </fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>role="alert"</fff-code-tag>
+            <fff-paragraph>
+              지금 알아야 하는 오류와 경고를 바로 읽어, 놓치지 않게 한다.
+            </fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
+    </fff-component-guide>
+
     <fff-component-related .items=${relatedComponents}></fff-component-related>
     <fff-component-pager></fff-component-pager>
   </fff-main>

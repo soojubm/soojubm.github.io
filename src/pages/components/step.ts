@@ -1,6 +1,6 @@
 import { html } from 'lit'
 
-import type { ComponentRelatedItemData } from '@/components/domains/component'
+import type { ComponentRelatedItemData, ComponentFeatureItem } from '@/components/domains/component'
 import type { StepItemData } from '@/components/indicators/step/step'
 
 import { componentPropsOf, renderComponentPage } from '@/components/domains/component'
@@ -47,6 +47,14 @@ const verticalItems: StepItemData[] = [
 
 const timelineProps = componentPropsOf('fff-timeline-item')
 
+const componentFeatures: ComponentFeatureItem[] = [
+  {
+    heading: 'Structural',
+    description:
+      '단계를 순서대로 늘어놓고 현재 단계를 따로 표시해, 작업 전체에서 지금 위치를 알 수 있게 합니다.',
+  },
+]
+
 const main = html`
   <fff-main>
     <fff-page-header
@@ -78,6 +86,26 @@ const main = html`
     </fff-flex>
 
     <fff-component-props .props=${componentProps}></fff-component-props>
+
+    <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
+
+    <fff-component-guide>
+      <fff-content-section heading-level="3" heading="접근성">
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>aria-current</fff-code-tag>
+            <fff-paragraph>
+              진행 중인 단계에 준다. 표시로만 구분하면 보조기술 사용자는 지금 어느 단계인지 알 수
+              없다.
+            </fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>role="list"</fff-code-tag>
+            <fff-paragraph>단계를 목록으로 읽어, 전체 단계 수와 순서를 안다.</fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
+    </fff-component-guide>
 
     <fff-component-section
       category="semantic"

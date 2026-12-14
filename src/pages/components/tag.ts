@@ -90,6 +90,25 @@ const main = html`
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
+    <fff-component-guide>
+      <fff-content-section heading-level="3" heading="접근성">
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>tone</fff-code-tag>
+            <fff-paragraph>
+              색은 보조기술에 전달되지 않으므로, 상태나 긴급도는 태그의 글에도 쓴다.
+            </fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>Tab Key</fff-code-tag>
+            <fff-paragraph>
+              멈추지 않는다. 읽기 전용이라 키보드 사용자가 할 일 없는 곳에서 멈추지 않는다.
+            </fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
+    </fff-component-guide>
+
     <fff-component-section
       category="semantic"
       heading="MostPopularTag"

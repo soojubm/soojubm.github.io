@@ -35,6 +35,26 @@ const main = html`
 
     <fff-component-feature-list .states=${componentStates}></fff-component-feature-list>
 
+    <fff-component-guide>
+      <fff-content-section heading-level="3" heading="접근성">
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>role="status"</fff-code-tag>
+            <fff-paragraph>
+              불러오는 중임을 보조기술 사용자도 알아, 비어 있는 화면으로 오해하지 않는다.
+            </fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>label</fff-code-tag>
+            <fff-paragraph>
+              무엇을 기다리는지 이름으로 바꿔 쓴다. 눈에 보이는 라벨은 읽히지 않아 같은 말이 두 번
+              읽히지 않는다.
+            </fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
+    </fff-component-guide>
+
     <fff-component-related .items=${relatedComponents}></fff-component-related>
     <fff-component-pager></fff-component-pager>
   </fff-main>

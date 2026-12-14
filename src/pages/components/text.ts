@@ -140,6 +140,20 @@ const main = html`
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
+    <fff-component-guide>
+      <fff-content-section heading-level="3" heading="접근성">
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>level</fff-code-tag>
+            <fff-paragraph>
+              제목은 level로 정한다. 보조기술 사용자는 제목 단계로 문서 구조를 따라 움직이므로, 글자
+              크기만 키우면 제목으로 인식되지 않는다.
+            </fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
+    </fff-component-guide>
+
     <fff-component-section
       category="semantic"
       .props=${headingsProps}

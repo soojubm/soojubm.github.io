@@ -173,6 +173,32 @@ const main = html`
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
+    <fff-component-guide>
+      <fff-content-section heading-level="3" heading="접근성">
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>aria-label</fff-code-tag>
+            <fff-paragraph>
+              텍스트가 없어 이 이름이 버튼의 이름이다. 이름이 없으면 보조기술 사용자는 무슨 버튼인지
+              알 수 없다.
+            </fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>aria-pressed</fff-code-tag>
+            <fff-paragraph>켜고 끄는 버튼이면 지금 켜져 있는지 알린다.</fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>aria-expanded</fff-code-tag>
+            <fff-paragraph>눌러 여는 패널이 있으면 지금 열려 있는지 알린다.</fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>aria-current</fff-code-tag>
+            <fff-paragraph>현재 위치를 가리키는 버튼이면 지금 있는 곳임을 알린다.</fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
+    </fff-component-guide>
+
     <fff-component-section
       category="semantic"
       heading="HamburgerButton"

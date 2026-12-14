@@ -102,6 +102,24 @@ const main = html`
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
+    <fff-component-guide>
+      <fff-content-section heading-level="3" heading="접근성">
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>role="alert"</fff-code-tag>
+            <fff-paragraph>첨부에 실패한 이유를 바로 읽어, 실패를 놓치지 않는다.</fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>aria-label</fff-code-tag>
+            <fff-paragraph>
+              업로드 진행률과 다시 올리기는 파일 이름과 함께 읽혀, 여러 파일 중 어느 파일의 동작인지
+              안다.
+            </fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
+    </fff-component-guide>
+
     <fff-component-section
       category="semantic"
       .props=${attachmentListProps}

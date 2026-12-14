@@ -148,6 +148,33 @@ const main = html`
       .states=${componentStates}
     ></fff-component-feature-list>
 
+    <fff-component-guide>
+      <fff-content-section heading-level="3" heading="접근성">
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>label</fff-code-tag>
+            <fff-paragraph>
+              필드마다 입력란에 연결한다. 보조기술 사용자가 입력란에 들어갈 때 무엇을 적는 곳인지
+              안다.
+            </fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>aria-describedby</fff-code-tag>
+            <fff-paragraph>
+              설명과 오류 메시지를 입력란에 연결한다. 입력 규칙과 오류 이유를 입력란에서 바로
+              듣는다.
+            </fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>aria-invalid</fff-code-tag>
+            <fff-paragraph>
+              규칙을 어긴 값을 오류로 알린다. 색을 구별하기 어려운 사용자도 오류 상태를 안다.
+            </fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
+    </fff-component-guide>
+
     <fff-component-section
       category="semantic"
       .props=${datePickerSectionProps}

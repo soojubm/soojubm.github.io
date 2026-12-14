@@ -5,6 +5,7 @@ import type { ChartLegendItem } from '@/components/domains/chart/chart-legend'
 import type {
   ComponentPropItemData,
   ComponentRelatedItemData,
+  ComponentFeatureItem,
 } from '@/components/domains/component'
 
 import {
@@ -46,6 +47,14 @@ const currentIndicatorProps: ComponentPropItemData[] = [
 ]
 
 const chartLegendProps = componentPropsOf('fff-chart-legend')
+
+const componentFeatures: ComponentFeatureItem[] = [
+  {
+    heading: 'Glanceable',
+    description:
+      '상호작용 없는 읽기 전용 신호입니다. 사용자는 목록을 훑는 것만으로 상태나 종류를 알아봅니다.',
+  },
+]
 
 const main = html`
   <fff-main>
@@ -96,6 +105,22 @@ const main = html`
       .tokenElements=${['fff-dot']}
       .tokenStates=${['size', 'tone']}
     ></fff-component-props>
+
+    <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
+
+    <fff-component-guide>
+      <fff-content-section heading-level="3" heading="접근성">
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>aria-hidden</fff-code-tag>
+            <fff-paragraph>
+              장식이라 보조기술에 전달되지 않는다. 상태를 점으로만 전하면 보조기술 사용자는 알 수
+              없으므로, 같은 뜻을 옆의 글로도 쓴다.
+            </fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
+    </fff-component-guide>
 
     <fff-component-section
       category="semantic"

@@ -135,6 +135,20 @@ const main = html`
       .states=${componentStates}
     ></fff-component-feature-list>
 
+    <fff-component-guide>
+      <fff-content-section heading-level="3" heading="접근성">
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>aria-label</fff-code-tag>
+            <fff-paragraph>
+              옆에 이름이 글로 없을 때 준다. 이름이 없으면 보조기술 사용자는 누구의 아바타인지 알 수
+              없고, 이름이 이미 옆에 있으면 주지 않아 같은 이름이 두 번 읽히지 않는다.
+            </fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
+    </fff-component-guide>
+
     <fff-component-section
       category="semantic"
       heading="UserAvatar"

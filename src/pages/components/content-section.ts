@@ -3,6 +3,7 @@ import { html } from 'lit'
 import type {
   ComponentPropItemData,
   ComponentRelatedItemData,
+  ComponentFeatureItem,
 } from '@/components/domains/component'
 
 import '@/components/domains/ui-placeholder'
@@ -36,6 +37,18 @@ const gridProps: ComponentPropItemData[] = [
 const contentSectionListProps = componentPropsOf('fff-content-section-list')
 
 const heroProps = componentPropsOf('fff-hero-section')
+
+const componentFeatures: ComponentFeatureItem[] = [
+  {
+    heading: 'Structural',
+    description: '제목·설명·본문을 한 구획으로 묶고, 구획 사이의 간격을 맡습니다.',
+  },
+  {
+    heading: 'Hierarchical',
+    description:
+      '구획마다 문서 구조 안의 단계를 갖습니다. 하위 구획은 한 단계 낮은 제목과 좁은 간격으로 이어져 같은 묶음으로 읽힙니다.',
+  },
+]
 
 const main = html`
   <fff-main>
@@ -89,6 +102,29 @@ const main = html`
     </fff-flex>
 
     <fff-component-props .props=${contentSectionProps}></fff-component-props>
+
+    <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
+
+    <fff-component-guide>
+      <fff-content-section heading-level="3" heading="접근성">
+        <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>heading-level</fff-code-tag>
+            <fff-paragraph>
+              구획마다 문서 구조 안의 단계를 준다. 보조기술 사용자는 제목 단위로 건너뛰며 필요한
+              구획으로 간다.
+            </fff-paragraph>
+          </fff-flex>
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>heading</fff-code-tag>
+            <fff-paragraph>
+              구획 머리를 직접 만들 때는 제목 태그로 감싼다. 감싸지 않으면 그 구획은 제목 단위
+              탐색에서 빠진다.
+            </fff-paragraph>
+          </fff-flex>
+        </fff-flex>
+      </fff-content-section>
+    </fff-component-guide>
 
     <fff-component-section
       category="semantic"
