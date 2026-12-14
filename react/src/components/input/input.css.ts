@@ -116,6 +116,18 @@ export const textareaControlStyles = style({
   gap: 0,
 })
 
+// leading·trailing 슬롯: 입력 위·아래에 오른쪽 정렬로 놓이는 동작 자리.
+export const textareaActionsStyles = style({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'flex-end',
+  gap: 'var(--space-2)',
+})
+
+export const textareaLeadingStyles = style({ paddingBlockStart: 'var(--input-padding-block)' })
+
+export const textareaTrailingStyles = style({ paddingBlockEnd: 'var(--input-padding-block)' })
+
 export const textareaFooterStyles = style({
   display: 'flex',
   marginBlockStart: 'var(--space-1)',

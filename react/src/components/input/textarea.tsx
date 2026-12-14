@@ -1,4 +1,4 @@
-import { useLayoutEffect, type TextareaHTMLAttributes } from 'react'
+import { useLayoutEffect, type ReactNode, type TextareaHTMLAttributes } from 'react'
 
 import type { ValidationChange } from '../../hooks/use-field-validity'
 import { useTextField } from '../../hooks/use-text-field'
@@ -7,10 +7,13 @@ import { FieldDescription, FieldLabel, FieldValidation } from './field-parts'
 import {
   inputControlStyles,
   inputRootStyles,
+  textareaActionsStyles,
   textareaControlStyles,
   textareaCountStyles,
   textareaElementStyles,
   textareaFooterStyles,
+  textareaLeadingStyles,
+  textareaTrailingStyles,
 } from './input.css'
 
 const MAX_VISIBLE_ROWS = 5
@@ -41,6 +44,10 @@ export interface TextareaProps
   maxLength?: number
   onInput?: (detail: { value: string }) => void
   onValidationChange?: (detail: ValidationChange) => void
+  /** 입력 위에 놓는 동작. Lit의 `slot="leading"`이다. */
+  leading?: ReactNode
+  /** 입력 아래에 놓는 동작. Lit의 `slot="trailing"`이다. */
+  trailing?: ReactNode
 }
 
 export function Textarea({
@@ -50,12 +57,14 @@ export function Textarea({
   description,
   validationText,
   optional = false,
-  rows = 2,
+  rows: rowsProp,
   required,
   minLength,
   maxLength,
   onInput,
   onValidationChange,
+  leading,
+  trailing,
   name,
   disabled,
   placeholder,
@@ -73,6 +82,8 @@ export function Textarea({
     onInput,
     onValidationChange,
   })
+  // 동작 줄이 높이를 보태므로 입력 영역은 1줄에서 시작한다.
+  const rows = rowsProp ?? (leading || trailing ? 1 : 2)
   const ariaInvalid = rest['aria-invalid'] ?? (field.invalid ? 'true' : undefined)
 
   // 내용에 맞춰 rows 범위 안에서 높이를 맞춘다.
@@ -103,6 +114,9 @@ export function Textarea({
         </FieldLabel>
       )}
       <div className={cx(inputControlStyles, textareaControlStyles)} aria-invalid={ariaInvalid}>
+        {leading && (
+          <div className={cx(textareaActionsStyles, textareaLeadingStyles)}>{leading}</div>
+        )}
         <textarea
           {...rest}
           ref={field.elementRef}
@@ -119,6 +133,9 @@ export function Textarea({
           onChange={field.handleInput}
           onBlur={field.handleFocusOut}
         />
+        {trailing && (
+          <div className={cx(textareaActionsStyles, textareaTrailingStyles)}>{trailing}</div>
+        )}
       </div>
       {hasFooter && (
         <div className={textareaFooterStyles}>

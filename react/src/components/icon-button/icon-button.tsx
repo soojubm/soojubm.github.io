@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes } from 'react'
+import type { ButtonHTMLAttributes, Ref } from 'react'
 
 import { Icon } from '../icon/icon'
 import { Tooltip, type TooltipPlacement } from '../tooltip/tooltip'
@@ -22,6 +22,7 @@ export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
   size?: IconButtonSize
   destructive?: boolean
   tooltipPlacement?: TooltipPlacement
+  ref?: Ref<HTMLButtonElement>
 }
 
 export function IconButton({
@@ -32,6 +33,7 @@ export function IconButton({
   tooltipPlacement = 'bottom-start',
   type = 'button',
   className,
+  ref,
   ...rest
 }: IconButtonProps) {
   const classNames = [
@@ -46,7 +48,7 @@ export function IconButton({
 
   return (
     <Tooltip content={rest['aria-label']} placement={tooltipPlacement}>
-      <button type={type} className={classNames.filter(Boolean).join(' ')} {...rest}>
+      <button ref={ref} type={type} className={classNames.filter(Boolean).join(' ')} {...rest}>
         <Icon name={icon} />
       </button>
     </Tooltip>
