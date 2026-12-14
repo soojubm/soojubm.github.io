@@ -71,3 +71,9 @@ const toneVars = (tone: ToneStyle) => ({
 export const tagToneVariantStyles = styleVariants(tagToneStyles, tone => ({
   vars: toneVars(tone),
 }))
+
+export const tagGroupStyles = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: 'var(--space-1)',
+})
