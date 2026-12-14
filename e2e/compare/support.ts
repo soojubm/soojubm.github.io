@@ -8,6 +8,8 @@ const REACT_URL = `http://localhost:${process.env.E2E_REACT_PORT ?? 9300}`
 interface OpenBothOptions {
   /** Lit 문서 페이지 id이자 React 데모 html 이름. */
   id: string
+  /** React 데모와 견줄 Lit 페이지 id. 문서 페이지가 없는 도메인 컴포넌트는 그 요소를 쓰는 다른 페이지를 연다. */
+  litId?: string
   icons?: IconStub
   /** 전환·애니메이션을 바로 끝나게 해, 시작 때 재생되는 모션이 화면 비교에 끼지 않게 한다. */
   reducedMotion?: boolean
@@ -19,7 +21,7 @@ interface OpenBothOptions {
 export const openBoth = async (
   lit: Page,
   react: Page,
-  { id, icons = 'blank', reducedMotion = false, revealPanels = true }: OpenBothOptions,
+  { id, litId = id, icons = 'blank', reducedMotion = false, revealPanels = true }: OpenBothOptions,
 ) => {
   // 웹폰트는 외부 서버에서 글자 집합 단위로 늦게 도착해, 두 페이지가 같은 글꼴로 그려지는 시점이 실행마다 달라진다.
   // 두 구현을 견주는 데 글꼴은 변수가 아니므로 막아서, 둘 다 같은 대체 글꼴로 그린다.
@@ -32,7 +34,7 @@ export const openBoth = async (
   const motion = reducedMotion ? 'reduce' : 'no-preference'
   await Promise.all([lit, react].map(page => page.emulateMedia({ reducedMotion: motion })))
 
-  await openPage(lit, id, { icons })
+  await openPage(lit, litId, { icons })
   if (revealPanels) await revealTabPanels(lit)
 
   // 글꼴은 앱 초기화(applyFont)가 정하는 값이라 컴포넌트 비교 밖이다. Lit 페이지의 값을 그대로 쓴다.
