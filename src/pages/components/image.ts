@@ -54,31 +54,53 @@ const main = html`
       description="콘텐츠의 성격을 대표하는 이미지나 미디어를 미리 보여 주는 컴포넌트입니다. 사용자는 콘텐츠를 열기 전에 무엇에 대한 것인지 알아볼 수 있습니다."
     ></fff-page-header>
 
-    <fff-component-example full-width contained>
-      <fff-grid columns="4" column-min-width="160px" gap="4">
-        <fff-flex direction="column" gap="2">
-          <fff-paragraph>1:1</fff-paragraph>
-          <fff-image src="/src/images/temp.png" alt="멋진 풍경" ratio="1:1"></fff-image>
-        </fff-flex>
-        <fff-flex direction="column" gap="2">
-          <fff-paragraph>4:3</fff-paragraph>
+    <fff-flex direction="column" gap="4">
+      <fff-tab-list
+        value="ratio"
+        variant="pill"
+        .tabs=${[
+          { value: 'ratio', label: 'Ratio' },
+          { value: 'caption', label: 'Caption' },
+        ]}
+      ></fff-tab-list>
+      <fff-tab-panel value="ratio">
+        <fff-component-example full-width contained>
+          <fff-grid columns="4" column-min-width="160px" gap="4">
+            <fff-flex direction="column" gap="2">
+              <fff-paragraph>1:1</fff-paragraph>
+              <fff-image src="/src/images/temp.png" alt="멋진 풍경" ratio="1:1"></fff-image>
+            </fff-flex>
+            <fff-flex direction="column" gap="2">
+              <fff-paragraph>4:3</fff-paragraph>
+              <fff-image
+                src="/src/images/temp.png"
+                alt="멋진 풍경"
+                ratio="4:3"
+                href="/video/1025"
+              ></fff-image>
+            </fff-flex>
+            <fff-flex direction="column" gap="2">
+              <fff-paragraph>16:9</fff-paragraph>
+              <fff-image src="/src/images/temp.png" alt="멋진 풍경" ratio="16:9"></fff-image>
+            </fff-flex>
+            <fff-flex direction="column" gap="2">
+              <fff-paragraph>full</fff-paragraph>
+              <fff-image src="/src/images/temp.png" alt="멋진 풍경" ratio="full"></fff-image>
+            </fff-flex>
+          </fff-grid>
+        </fff-component-example>
+      </fff-tab-panel>
+      <fff-tab-panel value="caption">
+        <fff-component-example>
           <fff-image
             src="/src/images/temp.png"
-            alt="멋진 풍경"
-            ratio="4:3"
-            href="/video/1025"
+            alt="노을 지는 협재 해변"
+            ratio="16:9"
+            caption="제주 협재 해변, 2024년 봄"
           ></fff-image>
-        </fff-flex>
-        <fff-flex direction="column" gap="2">
-          <fff-paragraph>16:9</fff-paragraph>
-          <fff-image src="/src/images/temp.png" alt="멋진 풍경" ratio="16:9"></fff-image>
-        </fff-flex>
-        <fff-flex direction="column" gap="2">
-          <fff-paragraph>full</fff-paragraph>
-          <fff-image src="/src/images/temp.png" alt="멋진 풍경" ratio="full"></fff-image>
-        </fff-flex>
-      </fff-grid>
-    </fff-component-example>
+        </fff-component-example>
+      </fff-tab-panel>
+    </fff-flex>
 
     <fff-component-props
       .props=${componentProps}
@@ -101,17 +123,6 @@ const main = html`
       </fff-content-section>
     </fff-component-guide>
 
-    <fff-component-section
-      heading="Caption"
-      description="이미지 아래에 짧은 설명을 덧붙입니다. 출처나 촬영 정보처럼 이미지를 보조하는 내용만 넣고, 본문으로 읽을 텍스트는 넣지 않습니다."
-    >
-      <fff-image
-        src="/src/images/temp.png"
-        alt="노을 지는 협재 해변"
-        ratio="16:9"
-        caption="제주 협재 해변, 2024년 봄"
-      ></fff-image>
-    </fff-component-section>
     <fff-component-related .items=${relatedComponents}></fff-component-related>
     <fff-component-references .items=${componentReferences}></fff-component-references>
     <fff-component-pager></fff-component-pager>

@@ -79,6 +79,7 @@ export class Image extends LitElement {
   @property({ type: String }) loading: ImageLoading = 'lazy'
   @property({ type: String, attribute: 'fetchpriority' }) fetchPriority: ImageFetchPriority = 'auto'
   @property({ type: String }) href = ''
+  /** 출처나 촬영 정보처럼 이미지를 보조하는 짧은 설명. 본문으로 읽을 텍스트는 넣지 않는다. */
   @property({ type: String }) caption = ''
   @state() private hasError = false
   private fallbackImage =
