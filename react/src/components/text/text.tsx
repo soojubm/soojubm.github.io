@@ -23,6 +23,8 @@ export interface TextProps {
   color?: TextColor
   centered?: boolean
   maxLines?: TextMaxLines
+  id?: string
+  className?: string
   children?: ReactNode
 }
 
@@ -34,11 +36,14 @@ export function Text({
   color = 'inherit',
   centered = false,
   maxLines = '',
+  id,
+  className,
   children,
 }: TextProps) {
   return createElement(
     as,
     {
+      id,
       className: cx(
         textStyles,
         textColorStyles[color],
@@ -46,6 +51,7 @@ export function Text({
         textWeightStyles[weight],
         centered && textCenteredStyles,
         textMaxLinesStyles[maxLines],
+        className,
       ),
     },
     children,

@@ -25,7 +25,8 @@ export interface ListItemAvatar {
 export interface ListItemProps {
   size?: ListItemSize
   label?: string
-  description?: string
+  /** 둘째 줄 설명. 강조 같은 마크업이 필요하면 노드로 준다(Lit의 `slot="description"`). */
+  description?: ReactNode
   icon?: string
   emoji?: string
   avatar?: ListItemAvatar

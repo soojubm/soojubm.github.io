@@ -44,3 +44,10 @@ export const textMaxLinesStyles = styleVariants({
   '2': { ...clamp, WebkitLineClamp: '2' },
   '3': { ...clamp, WebkitLineClamp: '3' },
 })
+
+export const highlightStyles = style({
+  display: 'inline',
+  background: 'none',
+  color: 'var(--foreground-base-color)',
+  fontWeight: 'var(--font-weight-bold)',
+})
