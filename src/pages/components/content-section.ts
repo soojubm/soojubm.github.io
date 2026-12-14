@@ -44,41 +44,51 @@ const main = html`
       description="제목과 본문을 한 구획으로 묶는 컴포넌트입니다. 구획마다 문서 구조 안의 단계를 가지므로, 사용자는 제목 단위로 훑으며 필요한 구획으로 넘어갈 수 있습니다."
     ></fff-page-header>
 
-    <fff-component-example>
-      <fff-content-section
-        heading-level="3"
-        heading="섹션 제목"
-        description="설명 아래에 목록과 본문이 이어집니다."
-        .texts=${['항목마다 한 가지만 씁니다.', '순서가 중요하면 number를 씁니다.']}
-      >
-        <fff-link slot="action" href="./post.html">모두 보기</fff-link>
-        <fff-ui-placeholder variant="slot">
-          <fff-text size="12" weight="bold">slot: default — 본문</fff-text>
-        </fff-ui-placeholder>
-      </fff-content-section>
-    </fff-component-example>
+    <fff-flex direction="column" gap="4">
+      <fff-tab-list
+        value="default"
+        variant="pill"
+        .tabs=${[
+          { value: 'default', label: 'Default' },
+          { value: 'icon-header', label: 'Icon Header' },
+        ]}
+      ></fff-tab-list>
+      <fff-tab-panel value="default">
+        <fff-component-example>
+          <fff-content-section
+            heading-level="3"
+            heading="섹션 제목"
+            description="설명 아래에 목록과 본문이 이어집니다."
+            .texts=${['항목마다 한 가지만 씁니다.', '순서가 중요하면 number를 씁니다.']}
+          >
+            <fff-link slot="action" href="./post.html">모두 보기</fff-link>
+            <fff-ui-placeholder variant="slot">
+              <fff-text size="12" weight="bold">slot: default — 본문</fff-text>
+            </fff-ui-placeholder>
+          </fff-content-section>
+        </fff-component-example>
+      </fff-tab-panel>
+      <fff-tab-panel value="icon-header">
+        <fff-component-example>
+          <fff-flex direction="column" gap="2">
+            <h3 style="font: inherit">
+              <fff-list-item
+                .avatar=${{ variant: 'tertiary' }}
+                size="medium"
+                icon=${ICON_NAMES.USER}
+                label="계정 정보"
+                description="로그인에 사용하는 이메일과 비밀번호"
+              ></fff-list-item>
+            </h3>
+            <fff-ui-placeholder variant="slot">
+              <fff-text size="12" weight="bold">본문</fff-text>
+            </fff-ui-placeholder>
+          </fff-flex>
+        </fff-component-example>
+      </fff-tab-panel>
+    </fff-flex>
 
     <fff-component-props .props=${contentSectionProps}></fff-component-props>
-
-    <fff-component-section
-      heading="아이콘 헤더"
-      description="설정 화면처럼 아이콘으로 구획을 찾는 곳에서 씁니다. 헤더를 제목 태그로 감싸야 보조기술 사용자가 구획 단위로 건너뛸 수 있습니다."
-    >
-      <fff-flex direction="column" gap="2">
-        <h3 style="font: inherit">
-          <fff-list-item
-            .avatar=${{ variant: 'tertiary' }}
-            size="medium"
-            icon=${ICON_NAMES.USER}
-            label="계정 정보"
-            description="로그인에 사용하는 이메일과 비밀번호"
-          ></fff-list-item>
-        </h3>
-        <fff-ui-placeholder variant="slot">
-          <fff-text size="12" weight="bold">본문</fff-text>
-        </fff-ui-placeholder>
-      </fff-flex>
-    </fff-component-section>
 
     <fff-component-section
       category="semantic"

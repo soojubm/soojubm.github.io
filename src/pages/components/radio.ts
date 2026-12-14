@@ -170,12 +170,14 @@ const main = html`
     </fff-component-section>
 
     <fff-component-guide>
-      <fff-content-section
-        heading-level="3"
-        heading="접근성"
-        .texts=${['그룹에 이름을 주면 보조기술 사용자가 무엇을 고르는지 알 수 있다.']}
-      >
+      <fff-content-section heading-level="3" heading="접근성">
         <fff-flex direction="column" gap="4">
+          <fff-flex gap="3" align-items="center">
+            <fff-code-tag>aria-label</fff-code-tag>
+            <fff-paragraph>
+              그룹에 이름을 주면 보조기술 사용자가 무엇을 고르는지 알 수 있다.
+            </fff-paragraph>
+          </fff-flex>
           <fff-flex gap="3" align-items="center">
             <fff-code-tag>Tab Key</fff-code-tag>
             <fff-paragraph>
