@@ -60,11 +60,21 @@
     - figure
     - text: "gray100 #f5f5f5"
     - figure
+    - text: "gray150 #ebebeb"
+    - figure
     - text: "gray200 #e4e4e4"
+    - figure
+    - text: "gray300 #d3d4d5"
     - figure
     - text: "gray400 #8c8c8c"
     - figure: primary
     - text: "/gray800 #\\d+/"
+    - figure
+    - text: "gray850 #2b2b2b"
+    - figure
+    - text: "/gray900 #\\d+/"
+    - figure
+    - text: "/gray1000 #\\d+/"
     - figure
     - text: "green-gray100 #f5f6f5"
     - figure
@@ -74,13 +84,21 @@
     - figure
     - text: "green-gray800 #303b35"
     - figure
+    - text: "green-gray850 #292f2c"
+    - figure
+    - text: "green-gray900 #1f2321"
+    - figure
     - text: "blue800 #1a6fd4"
     - figure
     - text: "green800 #1b995c"
     - figure
+    - text: "red300 #fca5a5"
+    - figure
     - text: "red800 #c51635"
     - figure: accent
     - text: "yellow800 #ffd700"
+    - figure
+    - text: "orange300 #fdba74"
     - figure
     - text: "orange800 #c75300"
   - separator
@@ -89,6 +107,10 @@
     - text: background-warning-color orange800
     - figure: foreground-on-danger-color gray0 5.9:1
     - text: background-danger-color red800
+    - figure
+    - text: background-success-color green800
+    - figure
+    - text: background-info-color blue800
     - figure: /foreground-base-color gray800 \d+\.\d+:1 foreground-subtle-color gray400 3\.4:1 foreground-warning-color orange800 4\.5:1 foreground-danger-color red800 5\.9:1/
     - text: background-base-color gray0
     - figure: /foreground-base-color gray800 \d+\.\d+:1 foreground-warning-color orange800 4\.1:1 foreground-danger-color red800 5\.4:1/
@@ -104,7 +126,7 @@
   - separator
   - group "선택 상태 색 토큰":
     - figure
-    - text: interaction-selected-background-color primary-subtle-color
+    - text: interaction-selected-background-color gray150
     - figure
     - text: interaction-selected-foreground-color gray800
     - figure
@@ -268,12 +290,10 @@
     - paragraph: border-selected
     - paragraph: border-width solid interaction-selected-border-color
   - heading "Material" [level=2]
-  - text: /표면이 뒤 배경에서 떠 보이는 정도와 겹칠 때의 순서를 정합니다\. 사용하는 쪽은 그림자·blur·투명도를 색과 조합한 티어를 쓰고, 원시 값은 티어를 정의할 때만 씁니다\. 티어가 정하지 않은 속성은 base를 따릅니다\. shadow-4 shadow-\d+ shadow-\d+ blur-\d+ blur-\d+ opacity-\d+ opacity-\d+/
+  - text: /표면이 뒤 배경에서 떠 보이는 정도와 겹칠 때의 순서를 정합니다\. 사용하는 쪽은 그림자·blur·투명도를 색과 조합한 티어를 쓰고, 원시 값은 티어를 정의할 때만 씁니다\. 티어가 정하지 않은 속성은 base를 따릅니다\. shadow-4 shadow-\d+ blur-\d+ blur-\d+ opacity-\d+ opacity-\d+/
   - group "재질 Primitive Token":
     - paragraph: shadow-4
     - paragraph: /0 2px 4px rgb\(0 0 0 \/ \d+%\)/
-    - paragraph: /shadow-\d+/
-    - paragraph: /0 4px 12px rgb\(0 0 0 \/ \d+%\)/
     - paragraph: /shadow-\d+/
     - paragraph: /0 16px 32px rgb\(0 0 0 \/ \d+%\)/
     - paragraph: /blur-\d+/
@@ -336,7 +356,7 @@
     - paragraph: material-zindex-toast
     - paragraph: /\d+/
   - heading "Transition" [level=2]
-  - text: 모든 모션은 기본 duration과 easing을 함께 씁니다. 열리는 모션은 더 길게 열고, 패널이 나타나는 transform만 살짝 튀는 open easing을 씁니다. 순차 등장은 delay로 시차를 둡니다. 스테이지에 포인터를 올리면 값마다 움직임이 어떻게 다른지 비교할 수 있습니다. transition-duration · transition-easing transition-duration-open · transition-easing-open delay 없음 transition-delay-first transition-delay-second
+  - text: 모든 모션은 easing 하나를 씁니다. 열리는 모션은 duration을 더 길게 두고, 순차 등장은 delay로 시차를 둡니다. 끝없이 도는 모션은 loop duration을 쓰고, 일정한 속도로 도는 spinner만 linear입니다. 스테이지에 포인터를 올리면 값마다 움직임이 어떻게 다른지 비교할 수 있습니다. transition-duration · transition-easing transition-duration-open · transition-easing delay 없음 transition-delay-first transition-delay-second
   - group:
     - paragraph: transition-duration
     - paragraph: /\d+[hmsp]+/
@@ -344,32 +364,14 @@
     - paragraph: /\d+[hmsp]+/
     - paragraph: transition-duration-close
     - paragraph: transition-duration
+    - paragraph: transition-duration-loop
+    - paragraph: /[\d,.]+[hmsp]+/
     - paragraph: transition-easing
     - paragraph: cubic-bezier(0.4, 0, 0.2, 1)
-    - paragraph: transition-easing-open
-    - paragraph: /cubic-bezier\(\d+\.\d+, \d+\.\d+, 0\.4, 1\)/
     - paragraph: transition-delay-first
     - paragraph: /[\d,.]+[hmsp]+/
     - paragraph: transition-delay-second
     - paragraph: /[\d,.]+[hmsp]+/
-  - table "반복 모션이 쓰는 값":
-    - rowgroup:
-      - row "컴포넌트 duration easing delay":
-        - columnheader "컴포넌트"
-        - columnheader "duration"
-        - columnheader "easing"
-        - columnheader "delay"
-    - rowgroup:
-      - row /spinner [\d,.]+[hmsp]+ linear 없음/:
-        - rowheader "spinner"
-        - cell /[\d,.]+[hmsp]+/
-        - cell "linear"
-        - cell "없음"
-      - row /typing-indicator [\d,.]+[hmsp]+ ease transition-delay-first, transition-delay-second/:
-        - rowheader "typing-indicator"
-        - cell /[\d,.]+[hmsp]+/
-        - cell "ease"
-        - cell "transition-delay-first, transition-delay-second"
   - heading "References" [level=2]
   - link "W3C - Design Tokens Format Module":
     - /url: https://design-tokens.github.io/community-group/format

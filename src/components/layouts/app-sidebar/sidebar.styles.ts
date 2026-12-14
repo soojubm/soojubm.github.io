@@ -29,7 +29,6 @@ export const sidebarStyles = css`
 
   :host([open]) nav {
     transition-duration: var(--transition-duration-open);
-    transition-timing-function: var(--transition-easing-open);
   }
 
   /* 아이콘이 navbar의 햄버거 버튼과 같은 세로줄에 오도록 왼쪽 여백을 navbar와 맞춘다.
@@ -65,7 +64,7 @@ export const sidebarStyles = css`
     transform: translateX(calc(var(--space-2) * -1));
     transition: opacity var(--transition-duration-close) var(--transition-easing),
       transform var(--transition-duration-close) var(--transition-easing),
-      visibility var(--transition-duration-close);
+      visibility var(--transition-duration-close) var(--transition-easing);
   }
 
   /* 전체 목록은 레일 자리 없이 화면 가장자리에서 시작하고, 항목은 햄버거 버튼과 같은 세로줄에 맞춘다 */
@@ -81,7 +80,6 @@ export const sidebarStyles = css`
     transform: none;
     transition-property: opacity, transform;
     transition-duration: var(--transition-duration-open);
-    transition-timing-function: var(--transition-easing-open);
   }
 
   /* 재질은 ::before 레이어가 소유한다. 표면에 backdrop-filter를 두면 사용자 메뉴 popover의 blur가 죽는다 */

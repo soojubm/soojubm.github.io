@@ -42,7 +42,7 @@ export const overlayHiddenStyles = css`
 export const overlayVisibleStyles = css`
   opacity: 1;
   visibility: visible;
-  transition: opacity var(--transition-duration-open) var(--transition-easing-open), visibility 0s;
+  transition: opacity var(--transition-duration-open) var(--transition-easing), visibility 0s;
 `
 
 /**
@@ -200,7 +200,7 @@ export const sheetPositionStyles = css`
   /* 닫힘 상태의 placement 규칙과 선택자 무게가 같으므로, open을 함께 걸어 열림 규칙이 이기게 한다 */
   :host([open][placement]) .panel {
     transform: none;
-    transition: transform var(--transition-duration-open) var(--transition-easing-open);
+    transition: transform var(--transition-duration-open) var(--transition-easing);
   }
 `
 
@@ -278,8 +278,8 @@ export const popoverPositionStyles = css`
     visibility: visible;
     pointer-events: auto;
     transform: scale(1);
-    transition: opacity var(--transition-duration-open) var(--transition-easing-open),
-      transform var(--transition-duration-open) var(--transition-easing-open), visibility 0s;
+    transition: opacity var(--transition-duration-open) var(--transition-easing),
+      transform var(--transition-duration-open) var(--transition-easing), visibility 0s;
   }
 
   .panel[data-placement='bottom-end'],

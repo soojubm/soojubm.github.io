@@ -1,6 +1,7 @@
 import { html } from 'lit'
 
 import '../cta-arrow.css'
+import '../newneek.css'
 import './newneek-sheet.css'
 
 export const newneekSheet = html`

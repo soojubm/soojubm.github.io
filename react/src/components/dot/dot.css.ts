@@ -5,9 +5,7 @@ import { tagToneStyles } from '../tag/tag.css'
 // 점이 갖는 크기 단계.
 export const dotSizes = {
   '16': 'var(--size-16)',
-  '12': '12px',
   '8': '8px',
-  '6': '6px',
 } as const
 
 export type DotSize = keyof typeof dotSizes

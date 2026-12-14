@@ -107,7 +107,7 @@ export const popoverPanelStyles = style({
       pointerEvents: 'auto',
       transform: 'scale(1)',
       transition:
-        'opacity var(--transition-duration-open) var(--transition-easing-open), transform var(--transition-duration-open) var(--transition-easing-open), visibility 0s',
+        'opacity var(--transition-duration-open) var(--transition-easing), transform var(--transition-duration-open) var(--transition-easing), visibility 0s',
     },
   },
 })

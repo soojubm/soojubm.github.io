@@ -41,7 +41,7 @@ export class Main extends LitElement {
       isolation: isolate;
       /* 본문 바로가기로 이동했을 때 고정된 navbar가 본문 위쪽을 가리지 않게 한다. */
       scroll-margin-top: var(--navbar-height);
-      transition: padding-left var(--sidebar-transition-duration) var(--sidebar-transition-easing);
+      transition: padding-left var(--sidebar-transition-duration) var(--transition-easing);
     }
 
     ${unsafeCSS(buildAttributeRules('background', mainBackgroundTokens))}

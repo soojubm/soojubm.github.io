@@ -40,7 +40,7 @@ export class Spinner extends LitElement {
       border-top-color: var(--spinner-indicator-color);
       border-radius: 50%;
       box-sizing: border-box;
-      animation: spin 0.8s linear infinite;
+      animation: spin var(--transition-duration-loop) linear infinite;
     }
 
     .label {

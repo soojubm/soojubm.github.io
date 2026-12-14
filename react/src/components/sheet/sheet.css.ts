@@ -49,8 +49,7 @@ export const sheetStyles = style({
       opacity: 1,
       visibility: 'visible',
       pointerEvents: 'auto',
-      transition:
-        'opacity var(--transition-duration-open) var(--transition-easing-open), visibility 0s',
+      transition: 'opacity var(--transition-duration-open) var(--transition-easing), visibility 0s',
     },
   },
 })
@@ -155,7 +154,7 @@ export const sheetPlacementStyles = styleVariants({
 // 닫힘 상태의 placement 규칙과 선택자 무게가 같으므로, 정의 순서로 열림 규칙이 이기게 한다
 export const sheetPanelOpenStyles = style({
   transform: 'none',
-  transition: 'transform var(--transition-duration-open) var(--transition-easing-open)',
+  transition: 'transform var(--transition-duration-open) var(--transition-easing)',
 })
 
 // sheet-header의 padding-block 안에 겹쳐, 아래로 끌어 닫는 제스처의 진입점 역할만 한다

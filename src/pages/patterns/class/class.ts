@@ -1,6 +1,7 @@
 import { html } from 'lit'
 
 import '../cta-arrow.css'
+import '../newneek.css'
 import './class.css'
 import { renderPage } from '@/components/layouts/base-layouts'
 import '@/components/common'

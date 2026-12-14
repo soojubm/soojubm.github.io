@@ -158,9 +158,9 @@
     - button "...펼쳐서 더보기"
   - tabpanel "Size":
     - separator
-    - code: /<fff-dot tone="blue" size="8"><\/fff-dot> <fff-dot tone="blue" size="\d+"><\/fff-dot> <fff-dot tone="blue" size="\d+"><\/fff-dot>/
+    - code: /<fff-dot tone="blue" size="8"><\/fff-dot> <fff-dot tone="blue" size="\d+"><\/fff-dot>/
     - button "복사"
-  - text: /tone 'default' 'gold' 'green' 'yellow' 'red' 'blue' 'purple' 'pink' 'orange' 'cyan' 'gray' size '\d+' '\d+' '8'/
+  - text: /tone 'default' 'gold' 'green' 'yellow' 'red' 'blue' 'purple' 'pink' 'orange' 'cyan' 'gray' size '\d+' '8'/
   - group "토큰":
     - paragraph: dot-width
     - paragraph: size-8

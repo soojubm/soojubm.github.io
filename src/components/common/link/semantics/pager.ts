@@ -39,7 +39,7 @@ export class Pager extends LitElement {
       }
 
       a:hover {
-        --pager-transform: var(--interaction-hover-translate-y);
+        --pager-transform: var(--interaction-hover-transform);
       }
 
       a[rel='next'] {

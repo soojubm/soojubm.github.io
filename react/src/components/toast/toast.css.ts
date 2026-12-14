@@ -60,7 +60,7 @@ export const toastStyles = style({
       pointerEvents: 'auto',
       transform: 'translateX(-50%) translateY(0)',
       transition:
-        'opacity var(--transition-duration) var(--transition-easing-open), transform var(--transition-duration) var(--transition-easing-open), visibility 0s',
+        'opacity var(--transition-duration) var(--transition-easing), transform var(--transition-duration) var(--transition-easing), visibility 0s',
     },
   },
 })

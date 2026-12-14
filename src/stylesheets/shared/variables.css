@@ -40,19 +40,28 @@
 
   --gray0: #fff;
   --gray100: #f5f5f5;
+  --gray150: #ebebeb;
   --gray200: #e4e4e4;
+  --gray300: #d3d4d5;
   --gray400: #8c8c8c;
   --gray800: #343434;
+  --gray850: #2b2b2b;
+  --gray900: #212121;
+  --gray1000: #000;
   /* 초록 틴트 회색. 그린 테마의 Semantic Token이 gray 대신 참조한다. */
   --green-gray100: #f5f6f5;
   --green-gray200: #e3e6e4;
   --green-gray400: #8a908d;
   --green-gray800: #303b35;
+  --green-gray850: #292f2c;
+  --green-gray900: #1f2321;
 
   --blue800: #1a6fd4;
   --green800: #1b995c;
+  --red300: #fca5a5;
   --red800: #c51635;
   --yellow800: #ffd700;
+  --orange300: #fdba74;
   --orange800: #c75300;
 
   /* 카테고리컬 컬러의 원시값. 두 테마가 같은 파스텔을 쓰므로 그 위 글자색은 gray800으로 고정한다. 아래 category 토큰이 참조한다. */
@@ -78,17 +87,16 @@
   --category-7-background-color: var(--red100);
   --category-8-background-color: var(--purple100);
 
-  --newneek-color: #fb7800;
-  --newneek-gray-color: #ebebeb;
-  --newneek-line-color: #000;
   --primary-color: var(--gray800);
-  --primary-subtle-color: #ebebeb;
+  --primary-subtle-color: var(--gray150);
   --accent-color: var(--yellow800);
   --background-warning-color: var(--orange800);
   --foreground-warning-color: var(--orange800);
   --background-danger-color: var(--red800);
   --foreground-danger-color: var(--red800);
   --border-danger-color: var(--red800);
+  --background-success-color: var(--green800);
+  --background-info-color: var(--blue800);
 
   /*
    * 시멘틱 컬러.
@@ -105,7 +113,7 @@
   --interaction-hover-background-color: var(--gray100);
   --interaction-disabled-opacity: var(--opacity-50);
   /* 채울 배경이 없는 클릭 가능한 떠 있는 표면은 hover에서 배경 대신 이 값만큼 떠오른다. */
-  --interaction-hover-translate-y: translateY(-2px);
+  --interaction-hover-transform: translateY(-2px);
 
   --background-base-color: var(--gray0);
   --background-subtle-color: var(--gray100);
@@ -158,7 +166,6 @@
   /* 재질 원시값. 값의 종류와 크기로 이름 짓고 테마가 건드리지 않는다.
      소비처는 원시값을 직접 쓰지 않고, 아래 material 티어가 색 토큰과 조합해 내보낸다. */
   --shadow-4: 0 2px 4px rgb(0 0 0 / 15%);
-  --shadow-12: 0 4px 12px rgb(0 0 0 / 15%);
   --shadow-32: 0 16px 32px rgb(0 0 0 / 24%);
   --blur-20: 20px;
   --blur-28: 28px;
@@ -211,14 +218,15 @@
   --material-zindex-tooltip: 900; /* 포인터·포커스를 따라 잠깐 뜨는 설명: 모든 표면 위 */
   --material-zindex-toast: 1000; /* 알림, 스낵바: 항상 최상단 */
 
-  /* 모션은 기본 duration을 쓰고, easing은 기본과 오버슈트하는 open easing으로 나뉜다. 열고 닫는 방향이 갈리는 모션만 아래 open·close duration을 쓴다. */
+  /* 모션은 easing 하나를 모두 함께 쓴다. 열고 닫는 방향이 갈리는 모션만 아래 open·close duration을 쓴다. */
   --transition-duration: 180ms;
   /* 열릴 때는 내용이 자리 잡는 걸 볼 수 있게 기본보다 조금 더 천천히 연다. */
   --transition-duration-open: 360ms;
   /* 닫힐 때는 사용자의 다음 행동을 막지 않도록 기본 속도로 빠르게 닫는다. */
   --transition-duration-close: var(--transition-duration);
+  /* 끝없이 도는 모션의 한 주기. 움직임 줄이기에서도 0으로 만들지 않아, 로딩 표시가 멈추지 않는다. */
+  --transition-duration-loop: 0.8s;
   --transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-easing-open: cubic-bezier(0.18, 1.25, 0.4, 1);
 
   --transition-delay-first: 0.2s;
   --transition-delay-second: 0.4s;
@@ -261,10 +269,10 @@
 }
 
 :root [data-theme='dark'] {
-  --foreground-warning-color: #fdba74;
-  --foreground-danger-color: #fca5a5;
+  --foreground-warning-color: var(--orange300);
+  --foreground-danger-color: var(--red300);
 
-  --foreground-base-color: #d3d4d5;
+  --foreground-base-color: var(--gray300);
   --foreground-subtle-color: var(--gray400);
   --foreground-on-strong-color: var(--gray800);
   --foreground-on-primary-color: var(--gray800);
@@ -280,8 +288,8 @@
   --interaction-selected-border-color: var(--background-strong-color);
   --border-selected: var(--border-width) solid var(--interaction-selected-border-color);
 
-  --background-base-color: rgb(33, 33, 33);
-  --background-subtle-color: #2b2b2b;
+  --background-base-color: var(--gray900);
+  --background-subtle-color: var(--gray850);
   --background-strong-color: var(--gray0);
 
   --material-base-background-color: var(--background-base-color);
@@ -301,8 +309,8 @@
 
 /* 그린은 어두운 배경에서도 보이므로 다크 테마의 블랙 뒤집기를 되돌리고, 배경·보더는 초록 틴트로 둔다. */
 :root.color-green [data-theme='dark'] {
-  --background-base-color: rgb(31, 35, 33);
-  --background-subtle-color: #292f2c;
+  --background-base-color: var(--green-gray900);
+  --background-subtle-color: var(--green-gray850);
   --primary-color: var(--green800);
   --primary-subtle-color: var(--green-gray800);
   --foreground-on-primary-color: var(--gray0);
@@ -312,10 +320,10 @@
 }
 
 :root [data-theme='brutal'] {
-  --brutal-border-color: #000;
+  --brutal-border-color: var(--gray1000);
   --brutal-border: var(--border-width) solid var(--brutal-border-color);
 
-  --border-base-color: #000;
+  --border-base-color: var(--gray1000);
   --border: var(--brutal-border);
   --border-transparent: var(--brutal-border);
   --material-chrome-border: var(--border);

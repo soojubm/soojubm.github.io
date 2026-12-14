@@ -265,7 +265,7 @@ fff-example-stage:hover .stagger-item {
 .kind-figure[data-tier='primitive'][data-kind='material']::after {
   content: '';
   background: var(--background-base-color);
-  box-shadow: var(--shadow-12);
+  box-shadow: var(--shadow-4);
 }
 
 .kind-figure[data-tier='primitive'][data-kind='material']::after {

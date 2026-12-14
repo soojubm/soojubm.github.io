@@ -5,9 +5,7 @@ import { tagToneStyles, type TagTone } from '@/components/common/tag/tag.styles'
 /** 점이 갖는 크기 단계. 점을 조합하는 컴포넌트도 이 안에서만 크기를 고른다. */
 export const dotSizes = {
   '16': 'var(--size-16)',
-  '12': '12px',
-  '8': '8px',
-  '6': '6px',
+  '8': 'var(--size-8)',
 } as const
 
 export type DotSize = keyof typeof dotSizes

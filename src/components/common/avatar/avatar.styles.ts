@@ -23,10 +23,9 @@ const avatarSizeTokens: AttributeTokens<Exclude<AvatarSize, '40'>> = {
   },
 }
 
-/** 상태 점은 아바타가 클수록 커지며, 점이 정한 크기 단계 안에서 고른다. */
-const avatarStatusSizeTokens: AttributeTokens<Extract<AvatarSize, '80' | '48'>> = {
+/** 상태 점은 80에서만 키우고, 나머지 크기는 점의 기본 크기를 따른다. */
+const avatarStatusSizeTokens: AttributeTokens<Extract<AvatarSize, '80'>> = {
   '80': dotSizeTokens['16'],
-  '48': dotSizeTokens['12'],
 }
 
 const avatarShapeTokens: AttributeTokens<Exclude<AvatarShape, 'square'>> = {

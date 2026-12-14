@@ -64,7 +64,7 @@ export class TabList extends LitElement {
     if (this.variant !== 'text') return nothing
 
     return html`
-      <fff-dot tone="gray" size="6"></fff-dot>
+      <fff-dot tone="gray"></fff-dot>
     `
   }
 

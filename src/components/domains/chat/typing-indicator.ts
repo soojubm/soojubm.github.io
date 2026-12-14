@@ -1,7 +1,7 @@
-import { LitElement, css, html, unsafeCSS } from 'lit'
+import { LitElement, css, html } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
-import { dotSizes, dotStyles } from '@/components/common/dot/dot.styles'
+import { dotStyles } from '@/components/common/dot/dot.styles'
 
 @customElement('fff-typing-indicator')
 export class TypingIndicator extends LitElement {
@@ -11,14 +11,12 @@ export class TypingIndicator extends LitElement {
       gap: var(--space-1);
     }
 
-    /* 점은 dot 계열의 크기 단계에서 고르고, 색은 놓인 자리의 글자색을 따른다. */
+    /* 점의 크기는 dot 기본값을 따르고, 색은 놓인 자리의 글자색을 따른다. */
     span {
       ${dotStyles}
-      --dot-width: ${unsafeCSS(dotSizes['6'])};
-      --dot-height: ${unsafeCSS(dotSizes['6'])};
       --dot-background-color: currentColor;
 
-      animation: chatting 0.6s 0s ease infinite;
+      animation: chatting var(--transition-duration-loop) 0s var(--transition-easing) infinite;
     }
 
     span:nth-of-type(2) {

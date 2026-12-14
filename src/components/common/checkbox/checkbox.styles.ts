@@ -51,7 +51,7 @@ export const checkboxCheckedStyles = css`
 
   &::after {
     transform: rotate(-50deg) scale(1);
-    animation: checkmark var(--transition-duration) ease-out;
+    animation: checkmark var(--transition-duration) var(--transition-easing);
   }
 `
 

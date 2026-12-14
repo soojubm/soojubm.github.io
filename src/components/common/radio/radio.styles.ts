@@ -36,7 +36,7 @@ export const radioIndicatorStyles = css`
 export const radioCheckedStyles = css`
   --radio-background-color: var(--interaction-selected-foreground-color);
   --radio-border: var(--border-selected);
-  animation: radiomark var(--transition-duration) ease-out;
+  animation: radiomark var(--transition-duration) var(--transition-easing);
   box-shadow: 0 0 0 calc(var(--radio-width) / 4) var(--background-base-color) inset;
 `
 

@@ -58,8 +58,7 @@ export const tooltipBubbleStyles = style({
     '&[data-open="true"]': {
       opacity: 1,
       visibility: 'visible',
-      transition:
-        'opacity var(--transition-duration-open) var(--transition-easing-open), visibility 0s',
+      transition: 'opacity var(--transition-duration-open) var(--transition-easing), visibility 0s',
     },
   },
 })

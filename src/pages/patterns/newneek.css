@@ -1,0 +1,6 @@
+/* stylelint-disable color-no-hex -- 포트폴리오 사례의 브랜드 색 정의 파일이므로 hex 값 허용 */
+:root {
+  --newneek-color: #fb7800;
+  --newneek-gray-color: var(--gray150);
+  --newneek-line-color: var(--gray1000);
+}

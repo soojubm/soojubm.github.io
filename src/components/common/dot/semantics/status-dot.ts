@@ -6,10 +6,10 @@ import { buildAttributeRules } from '@/utils'
 
 // 작은 점 하나로 상태를 알려야 해서, 배경용 tone이 아니라 진한 색을 쓴다.
 const statusDotColors = {
-  live: 'var(--red800)',
-  online: 'var(--green800)',
+  live: 'var(--background-danger-color)',
+  online: 'var(--background-success-color)',
   new: 'var(--accent-color)',
-  unread: 'var(--blue800)',
+  unread: 'var(--background-info-color)',
 } as const
 
 export type StatusDotVariant = keyof typeof statusDotColors

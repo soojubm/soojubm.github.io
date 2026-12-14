@@ -39,18 +39,16 @@ export class FaqItem extends LitElement {
         transition: padding var(--transition-duration-close) var(--transition-easing);
       }
 
-      /* 열릴 때만 open duration과 easing으로 펼친다 */
+      /* 열릴 때만 open duration으로 펼친다 */
       :host([open]) {
         & .answer {
           grid-template-rows: 1fr;
           transition-duration: var(--transition-duration-open);
-          transition-timing-function: var(--transition-easing-open);
         }
         & .answer > div {
           padding-top: var(--space-2);
           padding-bottom: var(--space-2);
           transition-duration: var(--transition-duration-open);
-          transition-timing-function: var(--transition-easing-open);
         }
       }
     `,

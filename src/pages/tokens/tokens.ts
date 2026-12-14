@@ -69,7 +69,6 @@ const documentedElsewhere = [
   /^interaction-/, // 색 토큰은 Color 섹션이, 나머지는 Interaction 페이지가 상태별로 소개한다
   /^(primary|accent|warning|danger|foreground)-/, // Color 섹션에 태그·대비쌍으로 나온다
   /^control-/, // control pill의 모양값
-  /^newneek-/, // 포트폴리오 사례 전용 브랜드 색
 ]
 
 const groupedTokens = () => {
@@ -355,31 +354,8 @@ const renderMotionStage = (tracks: MotionTrack[]) =>
 
 const motionTracks: MotionTrack[] = [
   { duration: 'transition-duration', easing: 'transition-easing' },
-  { duration: 'transition-duration-open', easing: 'transition-easing-open' },
+  { duration: 'transition-duration-open', easing: 'transition-easing' },
 ]
-
-// 끝없이 반복되는 모션이 쓰는 값. 상태 전환이 아니라 transition 토큰을 쓰지 않는 값이 많아 메모로 남긴다.
-const loopingMotionColumns = [
-  { label: '컴포넌트', width: '160px' },
-  { label: 'duration', width: '100px' },
-  { label: 'easing', width: '100px' },
-  { label: 'delay', width: '260px' },
-]
-
-const loopingMotionRows = html`
-  <tr>
-    <th scope="row">spinner</th>
-    <td>0.8s</td>
-    <td>linear</td>
-    <td>없음</td>
-  </tr>
-  <tr>
-    <th scope="row">typing-indicator</th>
-    <td>0.6s</td>
-    <td>ease</td>
-    <td>transition-delay-first, transition-delay-second</td>
-  </tr>
-`
 
 // 순서대로 나타나는 항목이 첫 항목 뒤에 늦게 시작하는 정도. 첫 항목은 delay 없이 시작한다.
 const staggerDelays = [undefined, 'transition-delay-first', 'transition-delay-second']
@@ -422,7 +398,7 @@ const renderLegend = (items: LegendItem[]) => html`
     ${items.map(
       ({ label, tone }) => html`
         <fff-flex align-items="center" gap="2">
-          <fff-dot tone=${tone} size="12"></fff-dot>
+          <fff-dot tone=${tone}></fff-dot>
           <fff-caption>${label}</fff-caption>
         </fff-flex>
       `,
@@ -818,7 +794,7 @@ const main = html`
 
       <fff-token-section
         heading="Transition"
-        description="모든 모션은 기본 duration과 easing을 함께 씁니다. 열리는 모션은 더 길게 열고, 패널이 나타나는 transform만 살짝 튀는 open easing을 씁니다. 순차 등장은 delay로 시차를 둡니다. 스테이지에 포인터를 올리면 값마다 움직임이 어떻게 다른지 비교할 수 있습니다."
+        description="모든 모션은 easing 하나를 씁니다. 열리는 모션은 duration을 더 길게 두고, 순차 등장은 delay로 시차를 둡니다. 끝없이 도는 모션은 loop duration을 쓰고, 일정한 속도로 도는 spinner만 linear입니다. 스테이지에 포인터를 올리면 값마다 움직임이 어떻게 다른지 비교할 수 있습니다."
       >
         <fff-example-stage>
           <fff-flex direction="column" gap="4">${renderMotionStage(motionTracks)}</fff-flex>
@@ -827,11 +803,6 @@ const main = html`
           <fff-flex gap="6">${renderStaggerStage()}</fff-flex>
         </fff-example-stage>
         <fff-token-group>${renderTokenItems(sectionTokens('transition'))}</fff-token-group>
-        <fff-table
-          caption="반복 모션이 쓰는 값"
-          .columns=${loopingMotionColumns}
-          .rows=${loopingMotionRows}
-        ></fff-table>
       </fff-token-section>
 
       <fff-component-references .items=${componentReferences}></fff-component-references>

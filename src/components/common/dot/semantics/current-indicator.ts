@@ -28,7 +28,7 @@ export class CurrentIndicator extends LitElement {
     return html`
       <fff-tooltip content="현재 위치" placement="bottom">
         <span slot="trigger">
-          <fff-dot tone="gray" size="6"></fff-dot>
+          <fff-dot tone="gray"></fff-dot>
         </span>
       </fff-tooltip>
     `
