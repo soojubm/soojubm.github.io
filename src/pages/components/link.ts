@@ -61,9 +61,8 @@ const main = html`
       .tokenElements=${['fff-link']}
     ></fff-component-props>
 
-    <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
-
     <fff-component-guide>
+      <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
       <fff-text-list
         .texts=${['Link는 text button과 달리 항상 텍스트 단락 안에서 사용한다.']}
       ></fff-text-list>

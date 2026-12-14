@@ -253,17 +253,7 @@ const main = html`
       .props=${metaItemGroupProps}
       heading="Meta Item Group"
     >
-      <fff-tab-list
-        slot="tabs"
-        value="column"
-        variant="pill"
-        .tabs=${[
-          { value: 'column', label: 'Column' },
-          { value: 'inline', label: 'Inline' },
-          { value: 'stacked', label: 'Stacked' },
-        ]}
-      ></fff-tab-list>
-      <fff-tab-panel value="column">
+      <fff-flex direction="column" gap="6">
         <fff-meta-item-group
           direction="column"
           .items=${[
@@ -272,8 +262,6 @@ const main = html`
             { label: '총 결제 금액', value: '₩ 16,000' },
           ]}
         ></fff-meta-item-group>
-      </fff-tab-panel>
-      <fff-tab-panel value="inline">
         <fff-meta-item-group
           layout="inline"
           .items=${[
@@ -283,8 +271,6 @@ const main = html`
             { label: '러닝타임', value: '103분' },
           ]}
         ></fff-meta-item-group>
-      </fff-tab-panel>
-      <fff-tab-panel value="stacked">
         <fff-meta-item-group
           layout="stacked"
           .items=${[
@@ -293,7 +279,7 @@ const main = html`
             { label: '등급', value: '18세 이상' },
           ]}
         ></fff-meta-item-group>
-      </fff-tab-panel>
+      </fff-flex>
     </fff-component-section>
 
     <fff-component-section

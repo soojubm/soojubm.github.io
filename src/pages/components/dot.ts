@@ -103,16 +103,7 @@ const main = html`
       heading="StatusDot"
       description="실시간으로 바뀌는 항목의 상태를 알립니다. 사용자는 목록을 훑기만 해도 먼저 볼 항목을 골라냅니다."
     >
-      <fff-tab-list
-        slot="tabs"
-        value="variant"
-        variant="pill"
-        .tabs=${[
-          { value: 'variant', label: 'Variant' },
-          { value: 'avatar', label: 'Avatar' },
-        ]}
-      ></fff-tab-list>
-      <fff-tab-panel value="variant">
+      <fff-flex direction="column" gap="6">
         <fff-flex gap="4" align-items="center">
           ${statusVariants.map(
             variant => html`
@@ -123,8 +114,6 @@ const main = html`
             `,
           )}
         </fff-flex>
-      </fff-tab-panel>
-      <fff-tab-panel value="avatar">
         <fff-flex gap="4" align-items="flex-end">
           ${userAvatarSizes.map(
             size => html`
@@ -140,7 +129,7 @@ const main = html`
             `,
           )}
         </fff-flex>
-      </fff-tab-panel>
+      </fff-flex>
     </fff-component-section>
 
     <fff-component-section

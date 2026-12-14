@@ -186,42 +186,25 @@ const main = html`
       .props=${toggleGroupProps}
       heading="ToggleButtonGroup"
     >
-      <fff-tab-list
-        slot="tabs"
-        value="label"
-        variant="pill"
-        .tabs=${[
-          { value: 'label', label: 'Label' },
-          { value: 'icon', label: 'Icon' },
-          { value: 'icon-label', label: 'Icon + Label' },
-          { value: 'disabled', label: 'Disabled' },
-        ]}
-      ></fff-tab-list>
-      <fff-tab-panel value="label">
+      <fff-flex direction="column" gap="6">
         <fff-toggle-button-group
           value="grid"
           .options=${labelOnlyViewOptions}
         ></fff-toggle-button-group>
-      </fff-tab-panel>
-      <fff-tab-panel value="icon">
         <fff-toggle-button-group
           hidden-label
           value="grid"
           .options=${iconOnlyViewOptions}
         ></fff-toggle-button-group>
-      </fff-tab-panel>
-      <fff-tab-panel value="icon-label">
         <fff-toggle-button-group
           value="grid"
           .options=${labeledIconViewOptions}
         ></fff-toggle-button-group>
-      </fff-tab-panel>
-      <fff-tab-panel value="disabled">
         <fff-toggle-button-group
           value="compact"
           .options=${densityOptions}
         ></fff-toggle-button-group>
-      </fff-tab-panel>
+      </fff-flex>
     </fff-component-section>
 
     <fff-component-section
@@ -250,29 +233,18 @@ const main = html`
       heading="FilterButtonGroup"
       description="콘텐츠 필터링을 위한 옵션 버튼입니다. 그룹으로 묶어 단일 선택 또는 다중 선택을 지원합니다."
     >
-      <fff-tab-list
-        slot="tabs"
-        value="single"
-        variant="pill"
-        .tabs=${[
-          { value: 'single', label: 'Single' },
-          { value: 'multiple', label: 'Multiple' },
-        ]}
-      ></fff-tab-list>
-      <fff-tab-panel value="single">
+      <fff-flex direction="column" gap="6">
         <fff-filter-button-group
           mode="single"
           .values=${orderStatusValues}
           .options=${orderStatusOptions}
         ></fff-filter-button-group>
-      </fff-tab-panel>
-      <fff-tab-panel value="multiple">
         <fff-filter-button-group
           mode="multiple"
           .values=${genreValues}
           .options=${genreOptions}
         ></fff-filter-button-group>
-      </fff-tab-panel>
+      </fff-flex>
     </fff-component-section>
 
     <fff-component-section
@@ -290,16 +262,7 @@ const main = html`
       heading="ColorChip"
       description="색 하나를 고르는 토글입니다. 이름을 화면에 함께 보여 주면 색을 구분하기 어려운 사용자도 이름으로 고를 수 있습니다. 이름을 보여 주지 않을 때는 보조기술 사용자를 위해 색 이름을 따로 전합니다."
     >
-      <fff-tab-list
-        slot="tabs"
-        value="color"
-        variant="pill"
-        .tabs=${[
-          { value: 'color', label: 'Color' },
-          { value: 'label', label: 'Label' },
-        ]}
-      ></fff-tab-list>
-      <fff-tab-panel value="color">
+      <fff-flex direction="column" gap="6">
         <fff-button-group>
           <fff-color-chip
             value="black"
@@ -309,8 +272,6 @@ const main = html`
           ></fff-color-chip>
           <fff-color-chip value="green" color="var(--green800)" aria-label="그린"></fff-color-chip>
         </fff-button-group>
-      </fff-tab-panel>
-      <fff-tab-panel value="label">
         <fff-grid columns="2" gap="6">
           ${colorChipOptions.map(
             option => html`
@@ -324,7 +285,7 @@ const main = html`
             `,
           )}
         </fff-grid>
-      </fff-tab-panel>
+      </fff-flex>
     </fff-component-section>
 
     <fff-component-section category="semantic" .props=${followButtonProps} heading="FollowButton">
