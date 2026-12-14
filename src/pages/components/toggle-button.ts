@@ -156,7 +156,19 @@ const main = html`
     ></fff-component-feature-list>
 
     <fff-component-guide>
-      <fff-content-section heading-level="3" heading="접근성">
+      <fff-content-section
+        heading-level="3"
+        heading="When to use"
+        description="켜고 끄는 설정을 한 번의 클릭으로 전환하거나, 묶어서 하나를 고를 때 사용합니다."
+      ></fff-content-section>
+
+      <fff-content-section
+        heading-level="3"
+        heading="Behaviors"
+        .texts=${['누를 때마다 눌림 상태가 바뀐다.']}
+      ></fff-content-section>
+
+      <fff-content-section heading-level="3" heading="Keyboard and screen reader">
         <fff-flex direction="column" gap="4">
           <fff-flex gap="3" align-items="center">
             <fff-code-tag>Tab Key</fff-code-tag>

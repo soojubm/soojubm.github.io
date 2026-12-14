@@ -110,6 +110,12 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-guide>
+      <fff-content-section
+        heading-level="3"
+        heading="When to use"
+        description="용어의 뜻이나 정보의 근거를 필요한 순간에만 덧붙일 때 사용합니다."
+      ></fff-content-section>
+
       <fff-text-list
         .texts=${[
           'hover뿐 아니라 키보드 포커스로도 열 수 있어야 한다.',

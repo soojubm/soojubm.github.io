@@ -110,7 +110,19 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-guide>
-      <fff-content-section heading-level="3" heading="접근성">
+      <fff-content-section
+        heading-level="3"
+        heading="When to use"
+        description="콘텐츠를 열기 전에 무엇에 대한 것인지 미리 보여 줄 때 사용합니다."
+      ></fff-content-section>
+
+      <fff-content-section
+        heading-level="3"
+        heading="Behaviors"
+        .texts=${['이미지를 불러오지 못하면 대체 이미지를 보인다.']}
+      ></fff-content-section>
+
+      <fff-content-section heading-level="3" heading="Screen reader">
         <fff-flex direction="column" gap="4">
           <fff-flex gap="3" align-items="center">
             <fff-code-tag>alt</fff-code-tag>

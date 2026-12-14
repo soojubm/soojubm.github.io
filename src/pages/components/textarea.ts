@@ -112,7 +112,22 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-guide>
-      <fff-content-section heading-level="3" heading="접근성">
+      <fff-content-section
+        heading-level="3"
+        heading="When to use"
+        description="후기나 댓글처럼 여러 줄의 긴 글을 입력받을 때 사용합니다. 한 줄 값은 Input을 사용합니다."
+      ></fff-content-section>
+
+      <fff-content-section
+        heading-level="3"
+        heading="Behaviors"
+        .texts=${[
+          '입력한 줄 수에 맞춰 높이가 늘어난다.',
+          '입력창을 벗어날 때 규칙을 검증한다. 오류가 표시된 뒤에는 입력할 때마다 다시 검증해, 고치는 즉시 오류가 사라진다.',
+        ]}
+      ></fff-content-section>
+
+      <fff-content-section heading-level="3" heading="Screen reader">
         <fff-flex direction="column" gap="4">
           <fff-flex gap="3" align-items="center">
             <fff-code-tag>label</fff-code-tag>

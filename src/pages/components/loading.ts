@@ -36,7 +36,13 @@ const main = html`
     <fff-component-feature-list .states=${componentStates}></fff-component-feature-list>
 
     <fff-component-guide>
-      <fff-content-section heading-level="3" heading="접근성">
+      <fff-content-section
+        heading-level="3"
+        heading="When to use"
+        description="작업이 끝나기를 기다리는 동안 요청이 처리되고 있음을 알릴 때 사용합니다."
+      ></fff-content-section>
+
+      <fff-content-section heading-level="3" heading="Screen reader">
         <fff-flex direction="column" gap="4">
           <fff-flex gap="3" align-items="center">
             <fff-code-tag>role="status"</fff-code-tag>

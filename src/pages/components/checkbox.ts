@@ -153,7 +153,22 @@ const main = html`
     </fff-component-section>
 
     <fff-component-guide>
-      <fff-content-section heading-level="3" heading="접근성">
+      <fff-content-section
+        heading-level="3"
+        heading="When to use"
+        description="여러 항목을 골라 조합을 만들거나 약관처럼 하나의 동의를 표시할 때 사용합니다. 하나만 골라야 하면 Radio를 사용합니다."
+      ></fff-content-section>
+
+      <fff-content-section
+        heading-level="3"
+        heading="Behaviors"
+        .texts=${[
+          '일부만 선택된 상태에서 누르면 그 표시가 먼저 풀린 뒤 선택이 바뀐다.',
+          '필수 항목은 선택이 바뀔 때마다 다시 검증한다.',
+        ]}
+      ></fff-content-section>
+
+      <fff-content-section heading-level="3" heading="Keyboard and screen reader">
         <fff-flex direction="column" gap="4">
           <fff-flex gap="3" align-items="center">
             <fff-code-tag>aria-label</fff-code-tag>

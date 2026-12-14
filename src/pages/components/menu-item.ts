@@ -196,7 +196,13 @@ const main = html`
     ></fff-component-feature-list>
 
     <fff-component-guide>
-      <fff-content-section heading-level="3" heading="접근성">
+      <fff-content-section
+        heading-level="3"
+        heading="When to use"
+        description="메뉴 안에서 지금 실행할 수 있는 명령이나 옵션을 보여 줄 때 사용합니다."
+      ></fff-content-section>
+
+      <fff-content-section heading-level="3" heading="Keyboard and screen reader">
         <fff-flex direction="column" gap="4">
           <fff-flex gap="3" align-items="center">
             <fff-code-tag>Tab Key</fff-code-tag>

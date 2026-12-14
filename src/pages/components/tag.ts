@@ -91,7 +91,13 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-guide>
-      <fff-content-section heading-level="3" heading="접근성">
+      <fff-content-section
+        heading-level="3"
+        heading="When to use"
+        description="인접한 정보를 상태·분류·키워드로 부연할 때 사용합니다."
+      ></fff-content-section>
+
+      <fff-content-section heading-level="3" heading="Screen reader">
         <fff-flex direction="column" gap="4">
           <fff-flex gap="3" align-items="center">
             <fff-code-tag>tone</fff-code-tag>

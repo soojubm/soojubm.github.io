@@ -156,7 +156,22 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-guide>
-      <fff-content-section heading-level="3" heading="접근성">
+      <fff-content-section
+        heading-level="3"
+        heading="When to use"
+        description="사용자가 기기의 파일을 첨부하고, 제출하기 전에 첨부한 목록을 바로잡아야 할 때 사용합니다."
+      ></fff-content-section>
+
+      <fff-content-section
+        heading-level="3"
+        heading="Behaviors"
+        .texts=${[
+          '허용 형식이 아닌 파일은 걸러 내고, 올릴 수 없는 파일의 이름을 안내한다.',
+          '첨부한 파일은 하나씩 지울 수 있고, 실패한 파일은 다시 올릴 수 있다.',
+        ]}
+      ></fff-content-section>
+
+      <fff-content-section heading-level="3" heading="Screen reader">
         <fff-flex direction="column" gap="4">
           <fff-flex gap="3" align-items="center">
             <fff-code-tag>role="alert"</fff-code-tag>

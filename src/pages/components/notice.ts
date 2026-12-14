@@ -103,7 +103,13 @@ const main = html`
     ></fff-component-feature-list>
 
     <fff-component-guide>
-      <fff-content-section heading-level="3" heading="접근성">
+      <fff-content-section
+        heading-level="3"
+        heading="When to use"
+        description="하던 일 곁에서 상태나 주의할 점을 알릴 때 사용합니다. 사용자가 한 행동의 결과를 잠깐 알릴 때는 Toast를 사용합니다."
+      ></fff-content-section>
+
+      <fff-content-section heading-level="3" heading="Screen reader">
         <fff-flex direction="column" gap="4">
           <fff-flex gap="3" align-items="center">
             <fff-code-tag>role="note"</fff-code-tag>

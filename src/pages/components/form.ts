@@ -178,7 +178,19 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-guide>
-      <fff-content-section heading-level="3" heading="접근성">
+      <fff-content-section
+        heading-level="3"
+        heading="When to use"
+        description="여러 필드를 입력받아 한 번에 제출할 때 사용합니다."
+      ></fff-content-section>
+
+      <fff-content-section
+        heading-level="3"
+        heading="Behaviors"
+        .texts=${['제출하면 모든 필드를 한꺼번에 검증하고, 모두 통과해야 입력값이 전달된다.']}
+      ></fff-content-section>
+
+      <fff-content-section heading-level="3" heading="Keyboard and screen reader">
         <fff-flex direction="column" gap="4">
           <fff-flex gap="3" align-items="center">
             <fff-code-tag>aria-label</fff-code-tag>

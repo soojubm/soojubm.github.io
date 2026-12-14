@@ -79,7 +79,19 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-guide>
-      <fff-content-section heading-level="3" heading="접근성">
+      <fff-content-section
+        heading-level="3"
+        heading="When to use"
+        description="범위 안에서 값을 가늠하며 고를 때 사용합니다. 정확한 숫자를 입력해야 하면 Input을 사용합니다."
+      ></fff-content-section>
+
+      <fff-content-section
+        heading-level="3"
+        heading="Behaviors"
+        .texts=${['끄는 동안 바뀌는 값을 바로 알리고, 손을 떼면 값을 확정한다.']}
+      ></fff-content-section>
+
+      <fff-content-section heading-level="3" heading="Keyboard and screen reader">
         <fff-flex direction="column" gap="4">
           <fff-flex gap="3" align-items="center">
             <fff-code-tag>Tab Key</fff-code-tag>

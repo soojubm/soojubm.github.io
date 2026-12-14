@@ -149,7 +149,21 @@ const main = html`
     ></fff-component-feature-list>
 
     <fff-component-guide>
-      <fff-content-section heading-level="3" heading="접근성">
+      <fff-content-section
+        heading-level="3"
+        heading="When to use"
+        description="한 줄의 자유 형식 값을 입력받을 때 사용합니다. 긴 글은 Textarea를, 정해진 선택지에서 고르는 값은 Select를 사용합니다."
+      ></fff-content-section>
+
+      <fff-content-section
+        heading-level="3"
+        heading="Behaviors"
+        .texts=${[
+          '입력창을 벗어날 때 규칙을 검증한다. 오류가 표시된 뒤에는 입력할 때마다 다시 검증해, 고치는 즉시 오류가 사라진다.',
+        ]}
+      ></fff-content-section>
+
+      <fff-content-section heading-level="3" heading="Screen reader">
         <fff-flex direction="column" gap="4">
           <fff-flex gap="3" align-items="center">
             <fff-code-tag>label</fff-code-tag>

@@ -174,7 +174,13 @@ const main = html`
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
 
     <fff-component-guide>
-      <fff-content-section heading-level="3" heading="접근성">
+      <fff-content-section
+        heading-level="3"
+        heading="When to use"
+        description="좁은 공간에서 복사·삭제처럼 반복되는 보조 행동을 실행할 때 사용합니다. 화면의 핵심 행동은 레이블이 보이는 Button을 사용합니다."
+      ></fff-content-section>
+
+      <fff-content-section heading-level="3" heading="Screen reader">
         <fff-flex direction="column" gap="4">
           <fff-flex gap="3" align-items="center">
             <fff-code-tag>aria-label</fff-code-tag>

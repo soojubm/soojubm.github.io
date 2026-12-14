@@ -136,7 +136,19 @@ const main = html`
     ></fff-component-feature-list>
 
     <fff-component-guide>
-      <fff-content-section heading-level="3" heading="접근성">
+      <fff-content-section
+        heading-level="3"
+        heading="When to use"
+        description="사용자나 회사처럼 정보의 주체가 누구인지 알려야 할 때 사용합니다."
+      ></fff-content-section>
+
+      <fff-content-section
+        heading-level="3"
+        heading="Behaviors"
+        .texts=${['이미지나 아이콘이 없으면 기본 프로필 아이콘을 보인다.']}
+      ></fff-content-section>
+
+      <fff-content-section heading-level="3" heading="Screen reader">
         <fff-flex direction="column" gap="4">
           <fff-flex gap="3" align-items="center">
             <fff-code-tag>aria-label</fff-code-tag>

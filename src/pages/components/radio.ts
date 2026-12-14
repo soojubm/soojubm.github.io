@@ -170,7 +170,22 @@ const main = html`
     </fff-component-section>
 
     <fff-component-guide>
-      <fff-content-section heading-level="3" heading="접근성">
+      <fff-content-section
+        heading-level="3"
+        heading="When to use"
+        description="서로 배타적인 옵션 중 하나를 고를 때 사용합니다. 여러 개를 고를 수 있으면 Checkbox를 사용합니다."
+      ></fff-content-section>
+
+      <fff-content-section
+        heading-level="3"
+        heading="Behaviors"
+        .texts=${[
+          '한 옵션을 고르면 같은 그룹의 다른 선택이 해제된다.',
+          '필수 그룹은 선택이 바뀔 때마다 다시 검증한다.',
+        ]}
+      ></fff-content-section>
+
+      <fff-content-section heading-level="3" heading="Keyboard and screen reader">
         <fff-flex direction="column" gap="4">
           <fff-flex gap="3" align-items="center">
             <fff-code-tag>aria-label</fff-code-tag>

@@ -67,7 +67,13 @@ const main = html`
     <fff-component-guide>
       <fff-content-section
         heading-level="3"
-        heading="접근성"
+        heading="When to use"
+        description="서로 다른 맥락 사이를 나눌 때 사용합니다."
+      ></fff-content-section>
+
+      <fff-content-section
+        heading-level="3"
+        heading="Screen reader"
         .texts=${[
           '화면 낭독기는 구분선이 놓인 자리에서 구분선이라고 알려, 보조기술 사용자도 맥락이 바뀌는 지점을 안다.',
           "레이블은 선과 별개의 텍스트로 읽히므로, '또는'처럼 앞뒤 맥락을 이어 주는 말만 둔다.",
