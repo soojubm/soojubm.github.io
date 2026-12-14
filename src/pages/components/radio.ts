@@ -118,7 +118,7 @@ const main = html`
                 name="membership-disabled"
                 value="premium"
                 disabled
-                .options=${membershipOptions.slice(0, 2)}
+                .options=${membershipOptions}
               ></fff-radio-group>
             </fff-flex>
           </fff-flex>
