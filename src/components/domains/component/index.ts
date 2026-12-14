@@ -23,7 +23,6 @@ import '@/components/domains/component/token-section'
 import '@/components/domains/component/example-stage'
 import '@/components/domains/component/token-swatches'
 import '@/components/domains/component/type-specimen'
-import '@/components/domains/component/component-usage'
 import '@/components/domains/component/component-notice'
 import '@/components/domains/component/component-toc'
 
