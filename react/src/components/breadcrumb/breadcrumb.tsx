@@ -1,15 +1,8 @@
 import { Fragment } from 'react'
 
-import { Dot } from '../dot'
+import { CurrentIndicator } from '../dot'
 import { Text } from '../text'
-import { Tooltip } from '../tooltip'
-import {
-  breadcrumbCurrentIndicatorStyles,
-  breadcrumbCurrentIndicatorTriggerStyles,
-  breadcrumbDividerStyles,
-  breadcrumbItemStyles,
-  breadcrumbStyles,
-} from './breadcrumb.css'
+import { breadcrumbDividerStyles, breadcrumbItemStyles, breadcrumbStyles } from './breadcrumb.css'
 
 export interface BreadcrumbItem {
   label: string
@@ -35,7 +28,7 @@ export function Breadcrumb({
         return (
           <Fragment key={item.label}>
             {renderItem(item, isLast)}
-            {isLast && renderCurrentIndicator()}
+            {isLast && <CurrentIndicator />}
             {!isLast && (
               <i className={breadcrumbDividerStyles} aria-hidden="true">
                 {divider}
@@ -60,18 +53,6 @@ function renderItem(item: BreadcrumbItem, isLast: boolean) {
   return (
     <span className={breadcrumbItemStyles} aria-current={isLast ? 'page' : undefined}>
       <Text>{item.label}</Text>
-    </span>
-  )
-}
-
-function renderCurrentIndicator() {
-  return (
-    <span className={breadcrumbCurrentIndicatorStyles} aria-hidden="true">
-      <Tooltip content="현재 위치" placement="bottom">
-        <span className={breadcrumbCurrentIndicatorTriggerStyles}>
-          <Dot tone="gray" />
-        </span>
-      </Tooltip>
     </span>
   )
 }
