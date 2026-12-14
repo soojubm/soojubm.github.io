@@ -47,9 +47,12 @@ const main = html`
                 placeholder="soojubm@gmail.com"
                 required
               ></fff-textfield>
-              <fff-passwordfield name="password" label="비밀번호" placeholder="8자리 이상" required>
-                <fff-link slot="link" href="#">비밀번호를 잊으셨나요?</fff-link>
-              </fff-passwordfield>
+              <fff-passwordfield
+                name="password"
+                label="비밀번호"
+                placeholder="8자리 이상"
+                required
+              ></fff-passwordfield>
               <fff-checkbox name="remember">로그인 상태 유지</fff-checkbox>
             </fff-form-fieldset>
 
@@ -59,12 +62,20 @@ const main = html`
 
             <fff-button variant="primary" size="large" full-width type="submit">로그인</fff-button>
 
-            <fff-link-prompt
-              centered
-              message="계정이 없으신가요?"
-              link-label="지금 가입하기"
-              href="#"
-            ></fff-link-prompt>
+            <fff-flex direction="column" align-items="center" gap="2">
+              <fff-link-prompt
+                centered
+                message="비밀번호를 잊으셨나요?"
+                link-label="비밀번호 찾기"
+                href="#"
+              ></fff-link-prompt>
+              <fff-link-prompt
+                centered
+                message="계정이 없으신가요?"
+                link-label="지금 가입하기"
+                href="#"
+              ></fff-link-prompt>
+            </fff-flex>
           </fff-form>
         </fff-auth-layout>
       </fff-tab-panel>

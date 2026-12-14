@@ -3,3 +3,8 @@ fff-tab-panel {
   width: 100%;
   max-width: var(--layout-width-narrow);
 }
+
+/* 소셜 로그인과 이메일 폼 사이 "또는" 구분선이 답답하지 않도록 간격을 넓힌다. */
+fff-separator {
+  --separator-margin: var(--space-4);
+}

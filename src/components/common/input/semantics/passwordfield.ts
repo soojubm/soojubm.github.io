@@ -20,7 +20,6 @@ export class PasswordField extends withTextfieldState(LitElement) {
   render() {
     return html`
       ${renderFieldLabel(this.inputId, this.label, this.optional)}
-      <slot name="link"></slot>
       <div
         class="textfield-control"
         aria-invalid=${ifDefined(this.resolvedAriaInvalid ?? undefined)}
