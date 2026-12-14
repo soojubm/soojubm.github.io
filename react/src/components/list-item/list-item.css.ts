@@ -161,3 +161,15 @@ export const listItemInteractiveStyles = style({
 })
 
 export const listItemFillStyles = style({ flex: 1 })
+
+export const listItemGroupStyles = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 'var(--space-3)',
+})
+
+export const listItemGroupGapStyles = styleVariants({
+  '0': { gap: 0 },
+  '2': { gap: 'var(--space-2)' },
+  '3': {},
+})
