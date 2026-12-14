@@ -24,9 +24,12 @@ export type StateName =
   | 'resolved'
   | 'rejected'
   | 'empty'
+  | 'entity'
 
 type StateCardData = {
   state: StateName
+  /** 특징 카드 제목에 상태 이름 대신 쓰는 이름. */
+  label?: string
   selectors: string[]
   /** 같은 카드를 함께 쓰는 다른 상태 이름. 상태 태그와 같은 색으로 나란히 보인다. */
   aliases?: string[]
@@ -156,6 +159,26 @@ const dataStates: StateCardData[] = [
   },
 ]
 
+const statusDots = ['online', 'live', 'new', 'unread'].map(
+  variant => html`
+    <fff-status-dot variant=${variant}></fff-status-dot>
+  `,
+)
+
+const entityStates: StateCardData[] = [
+  {
+    state: 'entity',
+    label: '개체 상태',
+    selectors: [],
+    aliases: ['online', 'live', 'new', 'unread'],
+    description: '사람이나 콘텐츠 같은 개체가 지금 어떤 상태에 있는지를 표시.',
+    figure: html`
+      ${statusDots}
+    `,
+    tokens: [],
+  },
+]
+
 const resultStates: StateCardData[] = [
   {
     state: 'pressed',
@@ -195,9 +218,19 @@ export const stateFamilyNames = {
   result: resultStates.map(({ state }) => state),
   semantic: semanticStates.map(({ state }) => state),
   data: dataStates.map(({ state }) => state),
+  entity: entityStates.map(({ state }) => state),
 }
 
-const stateCards = [...operationStates, ...resultStates, ...semanticStates, ...dataStates]
+const stateCards = [
+  ...operationStates,
+  ...resultStates,
+  ...semanticStates,
+  ...dataStates,
+  ...entityStates,
+]
+
+export const stateLabel = (state: StateName) =>
+  stateCards.find(card => card.state === state)?.label ?? state
 
 // 상태가 쓰는 토큰을 카드 안에 이름·값으로 보여 준다. 토큰이 없는 상태는 그리지 않는다.
 export const renderStateTokens = (state: string, tokens: string[]) => {
@@ -312,48 +345,60 @@ export class StateCard extends LitElement {
       left: var(--space-3);
     }
 
-    /* 데이터 상태는 도형 칸 없이 아이콘만 보인다. */
+    /* 데이터 상태와 개체 상태는 도형 칸 없이 아이콘이나 점만 보인다. */
     .state-figure[data-state='idle']::before,
     .state-figure[data-state='pending']::before,
     .state-figure[data-state='resolved']::before,
     .state-figure[data-state='rejected']::before,
-    .state-figure[data-state='empty']::before {
+    .state-figure[data-state='empty']::before,
+    .state-figure[data-state='entity']::before {
       display: none;
     }
   `
   @property({ type: String }) state: StateName = 'hover'
-  // 이 컴포넌트의 문서 페이지에서는 자기 자신을 가리키는 태그를 뺀다.
-  @property({ type: String }) component = ''
   // 있으면 상태 이름·선택자 태그 대신 특징 카드처럼 제목 하나로 보인다.
   @property({ type: String }) heading = ''
+  // 특징 카드(heading)에서 Foundations 설명 대신 컴포넌트가 쓴 설명을 보인다.
+  @property({ type: String }) description = ''
 
   render() {
     const card = stateCards.find(({ state }) => state === this.state)
     if (!card) return nothing
 
-    const {
-      state,
-      selectors,
-      aliases = [],
-      description,
-      tokens,
-      note,
-      figure,
-      components = [],
-    } = card
+    if (this.heading) return this.renderFeatureCard(card, this.description || card.description)
 
+    return this.renderFoundationsCard(card)
+  }
+
+  // 특징 카드는 Foundations 상태의 이름과 그림만 가져오고, 선택자·토큰·구현 컴포넌트는 싣지 않는다.
+  private renderFeatureCard({ state, figure }: StateCardData, description: string) {
     return html`
       <fff-figure-card description=${description}>
         <span class="state-figure" slot="figure" data-state=${state}>${figure}</span>
-        ${this.heading ? this.renderHeading() : this.renderStateTags(state, aliases, selectors)}
-        ${components
-          .filter(name => name !== this.component)
-          .map(
-            component => html`
-              <fff-code-tag slot="tags" tone="green">${component}</fff-code-tag>
-            `,
-          )}
-        <slot></slot>
+        ${this.renderHeading()}
+      </fff-figure-card>
+    `
+  }
+
+  private renderFoundationsCard({
+    state,
+    selectors,
+    aliases = [],
+    description,
+    tokens,
+    note,
+    figure,
+    components = [],
+  }: StateCardData) {
+    return html`
+      <fff-figure-card description=${description}>
+        <span class="state-figure" slot="figure" data-state=${state}>${figure}</span>
+        ${this.renderStateTags(state, aliases, selectors)}
+        ${components.map(
+          component => html`
+            <fff-code-tag slot="tags" tone="green">${component}</fff-code-tag>
+          `,
+        )}
         ${note
           ? html`
               <fff-caption>${note}</fff-caption>

@@ -68,10 +68,7 @@ const main = html`
 
     <fff-component-props .props=${componentProps}></fff-component-props>
 
-    <fff-component-feature-list
-      component="fff-result"
-      .states=${componentStates}
-    ></fff-component-feature-list>
+    <fff-component-feature-list .states=${componentStates}></fff-component-feature-list>
 
     <fff-component-guide>
       <fff-text-block

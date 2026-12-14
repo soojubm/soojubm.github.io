@@ -174,6 +174,14 @@ const main = html`
           >
             <fff-grid columns="4" gap="6">${stateFamilyNames.data.map(renderStateCard)}</fff-grid>
           </fff-content-section>
+
+          <fff-content-section
+            heading-level="3"
+            heading="개체 상태"
+            description="사람이나 콘텐츠 같은 개체가 지금 어떤 상태에 있는지를 알립니다."
+          >
+            <fff-grid columns="4" gap="6">${stateFamilyNames.entity.map(renderStateCard)}</fff-grid>
+          </fff-content-section>
         </fff-content-section-list>
       </fff-tab-panel>
 

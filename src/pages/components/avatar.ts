@@ -1,6 +1,10 @@
 import { html } from 'lit'
 
-import type { ComponentFeatureItem, ComponentRelatedItemData } from '@/components/domains/component'
+import type {
+  ComponentFeatureItem,
+  ComponentRelatedItemData,
+  ComponentStateItem,
+} from '@/components/domains/component'
 
 import {
   AVATAR_SIZES,
@@ -18,6 +22,13 @@ const relatedComponents: ComponentRelatedItemData[] = [
 ]
 
 const componentProps = componentPropsOf('fff-avatar')
+
+const componentStates: ComponentStateItem[] = [
+  {
+    state: 'entity',
+    description: '아바타가 대변하는 개체의 접속·실시간·새 항목·읽지 않음 상태를 알립니다.',
+  },
+]
 
 const componentFeatures: ComponentFeatureItem[] = [
   {
@@ -119,7 +130,10 @@ const main = html`
       .tokenStates=${['variant', 'size', 'shape']}
     ></fff-component-props>
 
-    <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
+    <fff-component-feature-list
+      .features=${componentFeatures}
+      .states=${componentStates}
+    ></fff-component-feature-list>
 
     <fff-component-section
       category="semantic"

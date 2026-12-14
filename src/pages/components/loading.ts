@@ -33,10 +33,7 @@ const main = html`
 
     <fff-component-props .props=${componentProps}></fff-component-props>
 
-    <fff-component-feature-list
-      component="fff-spinner"
-      .states=${componentStates}
-    ></fff-component-feature-list>
+    <fff-component-feature-list .states=${componentStates}></fff-component-feature-list>
 
     <fff-component-related .items=${relatedComponents}></fff-component-related>
     <fff-component-pager></fff-component-pager>

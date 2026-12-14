@@ -1,12 +1,13 @@
 import { LitElement, css, html, nothing } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
+import { ifDefined } from 'lit/directives/if-defined.js'
 
 import type { StateName } from '@/components/domains/component/state-card'
 
 import '@/components/common'
 import { ICON_NAMES } from '@/components/common'
 import '@/components/domains/component/figure-card'
-import '@/components/domains/component/state-card'
+import { stateLabel } from '@/components/domains/component/state-card'
 
 export interface ComponentFeatureItem {
   heading: string
@@ -17,7 +18,7 @@ export interface ComponentFeatureItem {
 
 export interface ComponentStateItem {
   state: StateName
-  // 상태 카드의 설명만으로 맥락이 드러나지 않을 때만 덧붙인다.
+  // 없으면 Foundations 상태의 설명을 보인다.
   description?: string
 }
 
@@ -53,7 +54,6 @@ export class ComponentFeatureList extends LitElement {
       font-family: var(--font-family-code);
     }
   `
-  @property({ type: String }) component = ''
   @property({ attribute: false }) features: ComponentFeatureItem[] = []
   @property({ attribute: false }) states: ComponentStateItem[] = []
 
@@ -79,15 +79,9 @@ export class ComponentFeatureList extends LitElement {
           ({ state, description }) => html`
             <fff-state-card
               state=${state}
-              component=${this.component}
-              heading=${`State - ${state}`}
-            >
-              ${description
-                ? html`
-                    <fff-text size="14">${description}</fff-text>
-                  `
-                : nothing}
-            </fff-state-card>
+              heading=${`State - ${stateLabel(state)}`}
+              description=${ifDefined(description)}
+            ></fff-state-card>
           `,
         )}
       </fff-grid>
