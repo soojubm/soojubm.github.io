@@ -342,6 +342,7 @@ export const searchPanel = html`
         ]}
       ></fff-content-section>
 
+      <fff-separator variant="wave" level="section"></fff-separator>
       <fff-component-references .items=${searchReferences}></fff-component-references>
     </fff-content-section-list>
   </fff-tab-panel>

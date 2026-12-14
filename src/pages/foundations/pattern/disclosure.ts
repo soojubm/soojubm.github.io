@@ -149,6 +149,7 @@ export const disclosurePanel = html`
         </fff-flex>
       </fff-content-section>
 
+      <fff-separator variant="wave" level="section"></fff-separator>
       <fff-component-references .items=${disclosureReferences}></fff-component-references>
     </fff-content-section-list>
   </fff-tab-panel>

@@ -605,6 +605,7 @@ const main = html`
         </fff-example-stage>
       </fff-content-section>
 
+      <fff-separator variant="wave" level="section"></fff-separator>
       <fff-token-section heading="Color" description="색은 면과 글자의 역할과 상태를 구분합니다.">
         <fff-notice
           description="권장 명도 대비. WCAG 2.1 AA 기준 일반 텍스트 4.5:1 이상, 큰 텍스트(24px 이상, 굵게는 18.66px 이상)·아이콘·테두리 3:1 이상"
@@ -805,6 +806,7 @@ const main = html`
         <fff-token-group>${renderTokenItems(sectionTokens('transition'))}</fff-token-group>
       </fff-token-section>
 
+      <fff-separator variant="wave" level="section"></fff-separator>
       <fff-component-references .items=${componentReferences}></fff-component-references>
     </fff-flex>
 
