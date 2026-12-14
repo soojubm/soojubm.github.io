@@ -17,6 +17,8 @@ interface ComponentTocItem {
 const BLOCK_HEADINGS: Record<string, string> = {
   'fff-component-feature-list': 'Features',
   'fff-component-guide': 'Guide',
+  'fff-component-related': 'Related',
+  'fff-component-references': 'References',
 }
 // 시멘틱 컴포넌트는 그룹을 만들지 않고 항목 이름 앞에 붙여 구분한다.
 const SEMANTIC_PREFIX = 'Semantic - '
@@ -24,6 +26,8 @@ const TARGET_SELECTOR = [
   'fff-main > fff-component-feature-list',
   'fff-main > fff-component-guide',
   'fff-main > fff-component-section[heading]',
+  'fff-main > fff-component-related',
+  'fff-main > fff-component-references',
 ].join(', ')
 // 페이지 맨 위(헤더·예시·props)로 이동하는 항목. 본문 바로가기와 같은 id를 쓴다.
 const OVERVIEW_ITEM: ComponentTocItem = { id: 'main', heading: 'Overview', isSemantic: false }
@@ -139,11 +143,20 @@ export class ComponentToc extends LitElement {
   }
 
   private collectSections() {
-    const targets = Array.from(document.querySelectorAll<HTMLElement>(TARGET_SELECTOR))
+    const targets = Array.from(document.querySelectorAll<HTMLElement>(TARGET_SELECTOR)).filter(
+      target => !this.isEmptyReferences(target),
+    )
     const usedIds = new Set<string>([OVERVIEW_ITEM.id])
     const items = targets.map(target => this.toItem(target, usedIds))
     this.items = [OVERVIEW_ITEM, ...items]
     this.observeSections(targets)
+  }
+
+  // 항목이 없으면 아무것도 그리지 않으므로 목차에서도 뺀다.
+  private isEmptyReferences(target: HTMLElement) {
+    if (target.localName !== 'fff-component-references') return false
+
+    return !(target as HTMLElement & { items: unknown[] }).items.length
   }
 
   private toItem(target: HTMLElement, usedIds: Set<string>): ComponentTocItem {
