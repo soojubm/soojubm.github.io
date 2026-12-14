@@ -100,7 +100,7 @@ export class MediaList extends LitElement {
 
   private renderCount(total: number) {
     return html`
-      <fff-paragraph size="small" color="light">${total} ${this.unit}</fff-paragraph>
+      <fff-paragraph role="status" size="small" color="light">${total} ${this.unit}</fff-paragraph>
     `
   }
 

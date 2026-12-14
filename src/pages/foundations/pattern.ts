@@ -9,6 +9,7 @@ import { commercePanel } from './pattern/commerce'
 import { conversationPanel } from './pattern/conversation'
 import { disclosurePanel } from './pattern/disclosure'
 import { feedbackPanel } from './pattern/feedback'
+import { listPanel } from './pattern/list'
 import { searchPanel } from './pattern/search'
 
 import './pattern.css'
@@ -29,6 +30,7 @@ const main = html`
           { value: 'disclosure', label: 'Disclosure' },
           { value: 'search', label: 'Search' },
           { value: 'collection', label: 'Collection' },
+          { value: 'list', label: 'List' },
           { value: 'conversation', label: 'Conversation' },
           { value: 'commerce', label: 'Commerce' },
           { value: 'card', label: 'Card' },
@@ -36,8 +38,8 @@ const main = html`
         ]}
       ></fff-tab-list>
 
-      ${disclosurePanel} ${searchPanel} ${collectionPanel} ${conversationPanel} ${commercePanel}
-      ${cardPanel} ${feedbackPanel}
+      ${disclosurePanel} ${searchPanel} ${collectionPanel} ${listPanel} ${conversationPanel}
+      ${commercePanel} ${cardPanel} ${feedbackPanel}
     </fff-page-body>
   </fff-main>
 `
