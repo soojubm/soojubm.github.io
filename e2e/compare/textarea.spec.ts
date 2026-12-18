@@ -66,10 +66,13 @@ test.describe('Textarea: Lit과 React가 같다', () => {
     await litFields(lit, 'description')
       .first()
       .evaluate(e => e.scrollIntoView({ block: 'center' }))
-    await react.locator('main').evaluate(main => (main.style.visibility = 'hidden'))
+    // 숨기기와 보이기를 나눠 부르면 그 사이에 포커스가 풀릴 수 있어 한 번에 바꾼다.
     await reactFields(react, 'description')
       .first()
-      .evaluate(element => (element.style.visibility = 'visible'))
+      .evaluate(element => {
+        element.closest('main')!.style.visibility = 'hidden'
+        element.style.visibility = 'visible'
+      })
     await expectSamePixels(
       { page: lit, locator: litFields(lit, 'description').first() },
       { page: react, locator: reactFields(react, 'description').first() },
