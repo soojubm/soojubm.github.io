@@ -6,6 +6,7 @@ import { tagToneStyles, type TagTone } from '@/components/common/tag/tag.styles'
 export const dotSizes = {
   '16': 'var(--size-16)',
   '8': 'var(--size-8)',
+  '4': '4px',
 } as const
 
 export type DotSize = keyof typeof dotSizes
