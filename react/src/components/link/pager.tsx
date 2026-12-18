@@ -1,6 +1,6 @@
 import { ICON_NAMES } from '../../../../src/components/common/icon/icon-names'
 import { Icon } from '../icon'
-import { TextBlock } from '../text/text-block'
+import { Text } from '../text'
 import { pagerLinkStyles, pagerStyles } from './pager.css'
 
 export interface PagerLink {
@@ -22,7 +22,14 @@ export function Pager({ previous, next, 'aria-label': ariaLabel }: PagerProps) {
     return (
       <a rel={rel} href={link.href} className={pagerLinkStyles}>
         <Icon name={rel === 'prev' ? ICON_NAMES.PREVIOUS : ICON_NAMES.NEXT} />
-        <TextBlock level="3" heading={link.heading} description={link.description} />
+        <div>
+          <Text as="h3" size="18" weight="bold">
+            {link.heading}
+          </Text>
+          <div>
+            <Text size="14">{link.description}</Text>
+          </div>
+        </div>
       </a>
     )
   }

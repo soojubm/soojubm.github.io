@@ -4,7 +4,8 @@ import { customElement, property } from 'lit/decorators.js'
 import '@/components/common/icon'
 import { ICON_NAMES } from '@/components/common/icon/icon-names'
 import { surfaceBaseStyles } from '@/components/common/surface/surface.styles'
-import '@/components/common/text/semantics/text-block'
+import '@/components/common/text/semantics/heading'
+import '@/components/common/text/text'
 import { MEDIA } from '@/constants'
 import { resetStyles } from '@/stylesheets/shared.styles'
 
@@ -47,10 +48,6 @@ export class Pager extends LitElement {
         text-align: right;
       }
 
-      a[rel='next'] fff-text-block {
-        align-items: flex-end;
-      }
-
       @media ${MEDIA.compact} {
         :host {
           flex-direction: column-reverse;
@@ -81,11 +78,10 @@ export class Pager extends LitElement {
           name=${rel === 'prev' ? ICON_NAMES.PREVIOUS : ICON_NAMES.NEXT}
           aria-hidden="true"
         ></fff-icon>
-        <fff-text-block
-          level="3"
-          heading=${link.heading}
-          description=${link.description}
-        ></fff-text-block>
+        <div>
+          <fff-heading level="3">${link.heading}</fff-heading>
+          <fff-text size="14">${link.description}</fff-text>
+        </div>
       </a>
     `
   }

@@ -1,4 +1,4 @@
-import { globalStyle, style } from '@vanilla-extract/css'
+import { style } from '@vanilla-extract/css'
 
 import { surfaceStyles } from '../surface/surface.css'
 
@@ -31,5 +31,3 @@ export const pagerLinkStyles = style([
     },
   },
 ])
-
-globalStyle(`${pagerLinkStyles}[rel="next"] > div`, { alignItems: 'flex-end' })
