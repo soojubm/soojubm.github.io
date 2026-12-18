@@ -45,9 +45,9 @@ npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으�
 
 - `domains/`의 `chat`(채팅)과 `component/`(문서 페이지 틀).
 - `icon-button`의 `aria-haspopup`·`aria-expanded`·`aria-controls`는 `ButtonHTMLAttributes`로 그대로 통과하지만 비교 테스트는 아직 없다.
-- form: `GenderSelector`·`MenuItemSwitch`·`QuantityField`·`Searchfield`·`DatePicker`는 옮기지 않았다. `Textarea`의 leading/trailing 슬롯과 크기 변화 감지도 뺐다. 주 버튼이 비활성이어도 Lit은 입력창 Enter로 제출하지만, React는 네이티브 form이라 제출되지 않는다.
+- form: `GenderSelector`·`MenuItemSwitch`·`QuantityField`·`Searchfield`·`DatePicker`는 옮기지 않았다. `Textarea`의 크기 변화 감지는 뺐다. leading/trailing 동작은 같은 이름의 prop으로 받는다. 주 버튼이 비활성이어도 Lit은 입력창 Enter로 제출하지만, React는 네이티브 form이라 제출되지 않는다.
 - select: 좁은 화면의 bottom sheet(`fff-sheet`)는 옮기지 않아 넓은 화면의 popover만 있다. 옵션의 `icon`도 뺐다. 열린 popover가 겹칠 때 ESC를 맨 위 하나만 받게 하는 쌓기도 옮기지 않았다(지금은 열린 popover가 모두 닫힌다).
-- menu-item: 그룹을 폼에 등록하는 일(`name`·`value`)과 `focus()`는 옮기지 않았다. `Avatar`의 `status` 점과 `ListItem`의 `description` slot도 뺐다. 그룹 `gap="1"`은 비교하지 않았다.
+- menu-item: 그룹을 폼에 등록하는 일(`name`·`value`)과 `focus()`는 옮기지 않았다. `Avatar`의 `status` 점도 뺐다. `ListItem`의 `description` slot은 `description`에 노드를 주는 것으로 대신한다. 그룹 `gap="1"`은 비교하지 않았다.
 - `Icon`의 `size`: 데모가 쓰지 않아 비교하지 않았다.
 - top-bar: 더보기 메뉴(도메인 컴포넌트)가 붙은 예제는 옮기지 않았다.
 - table: 문서 예제의 행은 도메인 컴포넌트를 쓰므로, 시험은 같은 열 정의와 같은 구성의 행을 두 쪽에 직접 넣어 견준다.
@@ -65,7 +65,7 @@ npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으�
 - form은 폼 전체를 Lit과 같은 폭으로 놓고 접근성 트리와 픽셀을 견준다. 처음 모습, 빈 제출(오류와 첫 필드 포커스), 채워 제출(`values`와 키 순서), Enter 제출, 포커스 이탈 검증과 즉시 해제, 비밀번호 보기를 본다. 체크된 라디오 원 가장자리만 28픽셀이 달라 40픽셀까지 허용한다(계산된 스타일은 같고 원인은 모른다).
 - select는 닫힌 트리거(이름·스타일·화면)와 열린 목록(접근성 트리·픽셀), 방향키·Home·End·Enter·Esc·Tab·바깥 클릭, `change`·`toggle` 이벤트(같은 값 재선택은 `change` 없음), 네 방향 placement와 공간이 모자랄 때 뒤집기, label·description 연결을 견준다. 열린 목록은 두 트리거를 같은 화면 좌표에 맞춘 뒤 둥근 모서리 3px 안쪽부터 견준다(모서리 바깥에는 페이지 배경이 비친다). form 데모에는 Select를 넣어 폼 값 수집까지 견준다.
 - menu-item은 아홉 묶음(크기·리딩·비활성·공유·더보기·알림 설정·테마·공개 범위·링크)과 destructive·switch 단독 행의 접근성 트리와 픽셀을 견준다. Tab 순서(활성 행 하나), 방향키·Home·End(메뉴는 경계에서 멈추고 라디오는 순환하며 옮기는 즉시 선택), Enter·Space 실행, 비활성 행, hover·포커스 링, 링크 속성, 선택 모양과 `change` 이벤트(`{values}`·`{value}`·`{checked}`)를 본다. 테마 선택 라디오 원만 form과 같은 28픽셀 차이가 있어 40픽셀까지 허용한다.
-- popover는 네 방향 placement가 같은 자리·크기·픽셀로 열리는지, 트리거 토글과 `aria-expanded`, ESC·바깥 클릭·Tab 이탈과 포커스 복귀, `toggle` 이벤트(열 때·닫을 때 한 번씩), 공간이 모자랄 때 뒤집기를 견준다. 열림을 `open`으로 바깥이 쥘 수도 있고(Select), `id`를 주면 `aria-controls` 트리거로 스스로 열고 닫는다(Lit과 같다). `MoreMenu`·`ThemeSelector`와 좁은 화면 sheet는 옮기지 않았다.
+- popover는 네 방향 placement가 같은 자리·크기·픽셀로 열리는지, 트리거 토글과 `aria-expanded`, ESC·바깥 클릭·Tab 이탈과 포커스 복귀, `toggle` 이벤트(열 때·닫을 때 한 번씩), 공간이 모자랄 때 뒤집기를 견준다. 열림을 `open`으로 바깥이 쥘 수도 있고(Select), `id`를 주면 `aria-controls` 트리거로 스스로 열고 닫는다(Lit과 같다). `ThemeSelector`와 좁은 화면 sheet는 옮기지 않았다. `MoreMenu`는 popover만 옮겼다.
 - sheet는 네 방향 placement가 같은 자리·크기·접근성 트리·픽셀로 열리는지, 열림 중 배경 스크롤 잠금, ESC·배경·닫기 버튼으로 닫힘과 포커스 복귀, Tab이 뒤 화면에 닿지 않음, `toggle` 이벤트, 드래그로 닫기를 견준다. `width="large"`·`full-width`·`Dialog`와 겹쳐 열린 모달(ESC 한 겹씩, inert 중첩)은 옮기지 않았고 Lit 예제에도 없어 비교하지 않았다. Lit은 패널 shadow 안(제목·드래그 핸들)을 눌러도 host로 재지정돼 닫히지만 React는 배경만 닫으므로 그 부분은 React 쪽만 확인한다.
 - dialog는 두 예제(Alert·Confirm)의 접근성 트리(`alertdialog`)와 패널 위치·크기·픽셀, 배경을 눌러도 닫히지 않고 ESC로만 닫힘, 액션 뒤 포커스 복귀, Tab 가둠, 스크롤 잠금, `toggle` 이벤트를 견준다. 패널·footer·본문 스타일은 `sheet`의 것을 함께 쓴다(Lit도 같은 컨트롤러와 스타일을 쓴다). `children`(slot) 예제는 Lit 페이지에 없어 비교하지 않았다.
 - tooltip은 정보 설명형(긴 내용, 접근성 이름이 있는 아이콘)과 세 정렬(`bottom-start`·`bottom`·`bottom-end`)의 말풍선 위치·크기·접근성 트리·안쪽 픽셀·계산된 스타일, 트리거의 `aria-description`(이름과 같으면 연결하지 않음), 마우스와 키보드 포커스로 열고 닫기를 견준다. 말풍선 바깥(모서리·그림자)에는 Lit 문서 페이지의 배경과 예제 상자 테두리가 비쳐 안쪽만 픽셀로 견주고 그림자는 `box-shadow` 값으로 견준다. Lit은 트리거를 DOM에서 찾아 설명을 달지만 React는 자식 하나가 곧 대상이다.
@@ -82,4 +82,5 @@ Lit 쪽에 문서 페이지가 없는 도메인 컴포넌트는 그 요소를 �
 
 - `litId`가 `pattern`인 것: media-card, search, commerce, stream-card, media-list, chart, portfolio-item. `post`는 `post`, `ui-placeholder`는 `separator`, `comment`는 `pricing`, `terms-agreement`는 `checkbox`다.
 - Lit의 `fff-avatar`가 남기는 보이지 않는 이니셜, `fff-highlight`가 이름에 넣는 공백은 시험에서 맞춰 견준다.
+- post의 이전·다음 글은 `Pager`(`components/link`)를 쓴다.
 - 검색 제안의 가로 스크롤 버튼(`fff-scroll`)과 `fff-more-button` 메뉴의 bottom sheet 전환은 옮기지 않았다.
