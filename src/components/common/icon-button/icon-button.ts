@@ -9,7 +9,7 @@ import type { AriaBoolean, AriaCurrent, AriaHasPopup, AriaIdRef } from '@/types'
 
 import {
   iconButtonSelectedStyles,
-  iconButtonStyles,
+  iconButtonBaseStyles,
 } from '@/components/common/icon-button/icon-button.styles'
 import { renderIconButton } from '@/components/common/icon-button/icon-button.utils'
 import { resetStyles } from '@/stylesheets/shared.styles'
@@ -21,7 +21,7 @@ export type IconButtonSize = Extract<ComponentSize, 'small' | 'medium'>
 export class IconButton extends LitElement {
   static styles = [
     resetStyles,
-    iconButtonStyles,
+    iconButtonBaseStyles,
     iconButtonSelectedStyles,
     // 범용 아이콘 버튼은 선택돼도 아이콘이 그대로라 색만으로는 눌린 상태가 약하다. 면도 함께 채운다.
     css`

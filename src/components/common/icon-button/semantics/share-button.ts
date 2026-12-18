@@ -3,7 +3,7 @@ import { customElement } from 'lit/decorators.js'
 
 import { ICON_NAMES } from '@/components/common/icon/icon-names'
 import {
-  iconButtonStyles,
+  iconButtonBaseStyles,
   iconButtonVariantSkin,
 } from '@/components/common/icon-button/icon-button.styles'
 import { iconActionElement } from '@/components/common/icon-button/icon-button.utils'
@@ -17,7 +17,7 @@ export class ShareButton extends iconActionElement({
 }) {
   static styles = [
     resetStyles,
-    iconButtonStyles,
+    iconButtonBaseStyles,
     css`
       :host {
         ${iconButtonVariantSkin('tertiary')}

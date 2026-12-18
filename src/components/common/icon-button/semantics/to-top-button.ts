@@ -4,7 +4,7 @@ import { customElement } from 'lit/decorators.js'
 import { ICON_NAMES } from '@/components/common/icon/icon-names'
 import {
   iconButtonElevatedSkinStyles,
-  iconButtonStyles,
+  iconButtonBaseStyles,
 } from '@/components/common/icon-button/icon-button.styles'
 import { renderIconButton } from '@/components/common/icon-button/icon-button.utils'
 import { MEDIA_QUERY } from '@/constants'
@@ -12,7 +12,7 @@ import { resetStyles } from '@/stylesheets/shared.styles'
 
 @customElement('fff-to-top-button')
 export class ToTopButton extends LitElement {
-  static styles = [resetStyles, iconButtonStyles, iconButtonElevatedSkinStyles]
+  static styles = [resetStyles, iconButtonBaseStyles, iconButtonElevatedSkinStyles]
 
   render() {
     return renderIconButton({

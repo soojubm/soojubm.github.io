@@ -6,14 +6,14 @@ import type { AriaBoolean, AriaHasPopup, AriaIdRef } from '@/types'
 import { ICON_NAMES } from '@/components/common/icon/icon-names'
 import {
   iconButtonElevatedSkinStyles,
-  iconButtonStyles,
+  iconButtonBaseStyles,
 } from '@/components/common/icon-button/icon-button.styles'
 import { renderIconButton } from '@/components/common/icon-button/icon-button.utils'
 import { resetStyles } from '@/stylesheets/shared.styles'
 
 @customElement('fff-more-button')
 export class MoreButton extends LitElement {
-  static styles = [resetStyles, iconButtonStyles, iconButtonElevatedSkinStyles]
+  static styles = [resetStyles, iconButtonBaseStyles, iconButtonElevatedSkinStyles]
   @property({ type: String, attribute: 'aria-label' }) ariaLabel = '더보기'
   @property({ type: String, attribute: 'aria-expanded' }) ariaExpanded: AriaBoolean = 'false'
   @property({ type: String, attribute: 'aria-controls' }) ariaControls: AriaIdRef = null

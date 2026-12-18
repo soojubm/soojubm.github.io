@@ -7,7 +7,7 @@ import type { AriaCurrent } from '@/types'
 import '@/components/common/dot/semantics/current-indicator'
 import { dotBelowStyles } from '@/components/common/dot/dot.styles'
 import {
-  iconButtonStyles,
+  iconButtonBaseStyles,
   iconButtonVariantSkin,
 } from '@/components/common/icon-button/icon-button.styles'
 import { resetStyles } from '@/stylesheets/shared.styles'
@@ -16,7 +16,7 @@ import { resetStyles } from '@/stylesheets/shared.styles'
 export class PageButton extends LitElement {
   static styles = [
     resetStyles,
-    iconButtonStyles,
+    iconButtonBaseStyles,
     css`
       :host {
         ${iconButtonVariantSkin('tertiary')}

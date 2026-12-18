@@ -5,7 +5,7 @@ import type { TooltipPlacement } from '@/components/overlay/tooltip/tooltip'
 
 import { ICON_NAMES } from '@/components/common/icon/icon-names'
 import {
-  iconButtonStyles,
+  iconButtonBaseStyles,
   iconButtonVariantSkin,
 } from '@/components/common/icon-button/icon-button.styles'
 import { renderIconButton } from '@/components/common/icon-button/icon-button.utils'
@@ -21,7 +21,7 @@ const COPIED_DURATION = 1500
 export class CopyButton extends LitElement {
   static styles = [
     resetStyles,
-    iconButtonStyles,
+    iconButtonBaseStyles,
     css`
       :host {
         ${iconButtonVariantSkin('tertiary')}

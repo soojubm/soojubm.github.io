@@ -7,7 +7,7 @@ import { withTogglePressed } from '@/components/common/button/button.utils'
 import { ICON_NAMES } from '@/components/common/icon/icon-names'
 import {
   iconButtonSelectedStyles,
-  iconButtonStyles,
+  iconButtonBaseStyles,
   iconButtonVariantSkin,
 } from '@/components/common/icon-button/icon-button.styles'
 import { renderIconButton } from '@/components/common/icon-button/icon-button.utils'
@@ -18,7 +18,7 @@ import { resetStyles } from '@/stylesheets/shared.styles'
 export class BookmarkButton extends withTogglePressed(LitElement) {
   static styles = [
     resetStyles,
-    iconButtonStyles,
+    iconButtonBaseStyles,
     iconButtonSelectedStyles,
     css`
       :host {

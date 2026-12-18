@@ -100,7 +100,7 @@ const main = html`
                 ${code('fff-current-indicator')}는 ${code('fff-dot')}을 렌더링한다.
               `,
               html`
-                ${code('fff-dismiss-button')}은 ${code('iconButtonStyles')}와
+                ${code('fff-dismiss-button')}은 ${code('iconButtonBaseStyles')}와
                 ${code('renderIconButton')}을 조합한다.
               `,
             ]}

@@ -42,7 +42,7 @@ const iconButtonElevatedHoverStyles = css`
 
 /**
  * close/more/next/prev/to-top-button처럼 elevated 스킨을 그대로 쓰는 계열이 공유하는 스킨.
- * iconButtonStyles의 기본(secondary)값 위에 얹어 쓴다.
+ * iconButtonBaseStyles의 기본(secondary)값 위에 얹어 쓴다.
  */
 export const iconButtonElevatedSkinStyles = css`
   :host {
@@ -65,7 +65,7 @@ export const iconButtonSelectedStyles = css`
 `
 
 /** icon-button 계열의 기반 스타일. 자체 button을 렌더하는 파생 컴포넌트가 hover·포커스·비활성을 빠뜨리지 않도록 buttonInteractiveStyles를 함께 입힌다. */
-export const iconButtonStyles = css`
+export const iconButtonBaseStyles = css`
   :host {
     display: inline-flex;
     --icon-button-width: var(--size-32);

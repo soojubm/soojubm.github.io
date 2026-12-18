@@ -4,7 +4,7 @@ import { customElement, property } from 'lit/decorators.js'
 import { ICON_NAMES } from '@/components/common/icon/icon-names'
 import {
   iconButtonSizeSkin,
-  iconButtonStyles,
+  iconButtonBaseStyles,
 } from '@/components/common/icon-button/icon-button.styles'
 import { renderIconButton } from '@/components/common/icon-button/icon-button.utils'
 import { resetStyles } from '@/stylesheets/shared.styles'
@@ -13,7 +13,7 @@ import { resetStyles } from '@/stylesheets/shared.styles'
 export class ClearButton extends LitElement {
   static styles = [
     resetStyles,
-    iconButtonStyles,
+    iconButtonBaseStyles,
     css`
       :host {
         ${iconButtonSizeSkin('small')};

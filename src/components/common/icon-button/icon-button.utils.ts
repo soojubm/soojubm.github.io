@@ -8,7 +8,7 @@ import type { AriaBoolean, AriaCurrent, AriaHasPopup, AriaIdRef } from '@/types'
 
 import {
   iconButtonElevatedSkinStyles,
-  iconButtonStyles,
+  iconButtonBaseStyles,
 } from '@/components/common/icon-button/icon-button.styles'
 import { resetStyles } from '@/stylesheets/shared.styles'
 import { type Constructor, emit } from '@/utils'
@@ -105,7 +105,7 @@ export const renderIconButton = ({
 
 const iconActionStyles: CSSResultGroup = [
   resetStyles,
-  iconButtonStyles,
+  iconButtonBaseStyles,
   iconButtonElevatedSkinStyles,
 ]
 

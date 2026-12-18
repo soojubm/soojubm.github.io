@@ -2,14 +2,14 @@ import { LitElement, html } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 
 import { ICON_NAMES } from '@/components/common/icon/icon-names'
-import { iconButtonStyles } from '@/components/common/icon-button/icon-button.styles'
+import { iconButtonBaseStyles } from '@/components/common/icon-button/icon-button.styles'
 import { resetStyles } from '@/stylesheets/shared.styles'
 import { toggleState } from '@/utils'
 import '@/components/common/icon'
 
 @customElement('fff-reveal-button')
 export class RevealButton extends LitElement {
-  static styles = [resetStyles, iconButtonStyles]
+  static styles = [resetStyles, iconButtonBaseStyles]
   @property({ type: Boolean }) revealed = false
   @property({ type: Boolean }) disabled = false
 
