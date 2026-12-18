@@ -79,52 +79,21 @@ const main = html`
       description="옵션 목록에서 하나만 고르는 선택 컨트롤입니다. 한 옵션을 고르면 그룹 안의 다른 선택이 해제되므로, 사용자는 모든 선택지를 한눈에 비교한 뒤 서로 배타적인 옵션 중 하나를 확실하게 고를 수 있습니다."
     ></fff-page-header>
 
-    <fff-flex direction="column" gap="4">
-      <fff-tab-list
-        value="size"
-        variant="pill"
-        .tabs=${[
-          { value: 'size', label: 'Size' },
-          { value: 'state', label: 'State' },
-        ]}
-      ></fff-tab-list>
-      <fff-tab-panel value="size">
-        <fff-component-example>
-          <fff-flex direction="column" gap="4">
-            <fff-radio-group
-              name="membership-size-default"
-              value="basic"
-              .options=${membershipOptions.slice(0, 2)}
-            ></fff-radio-group>
-            <fff-radio-group
-              name="membership-size-large"
-              size="large"
-              value="basic"
-              .options=${membershipOptions.slice(0, 2)}
-            ></fff-radio-group>
-          </fff-flex>
-        </fff-component-example>
-      </fff-tab-panel>
-      <fff-tab-panel value="state">
-        <fff-component-example>
-          <fff-flex direction="column" gap="6">
-            <fff-flex direction="column" gap="4">
-              <fff-radio-group
-                name="membership-option-disabled"
-                value="premium"
-                .options=${membershipOptions}
-              ></fff-radio-group>
-              <fff-radio-group
-                name="membership-disabled"
-                value="premium"
-                disabled
-                .options=${membershipOptions}
-              ></fff-radio-group>
-            </fff-flex>
-          </fff-flex>
-        </fff-component-example>
-      </fff-tab-panel>
-    </fff-flex>
+    <fff-component-example>
+      <fff-flex direction="column" gap="4">
+        <fff-radio-group
+          name="membership-size-default"
+          value="basic"
+          .options=${membershipOptions}
+        ></fff-radio-group>
+        <fff-radio-group
+          name="membership-size-large"
+          size="large"
+          value="basic"
+          .options=${membershipOptions}
+        ></fff-radio-group>
+      </fff-flex>
+    </fff-component-example>
 
     <fff-component-props
       .props=${componentProps}
@@ -137,43 +106,11 @@ const main = html`
       .states=${componentStates}
     ></fff-component-feature-list>
 
-    <fff-component-section
-      category="semantic"
-      .props=${radioCardProps}
-      heading="RadioCard"
-      description="레이블만으로 부족해 가격·배지·설명을 넣어야 할 때, 면 전체를 선택지로 만듭니다."
-    >
-      <fff-radio-card-group name="license" value="standard">
-        <fff-radio-card value="standard" checked>
-          <fff-text-block
-            level="4"
-            heading="Standard License"
-            description="개인·사내 프로젝트에 사용할 수 있습니다."
-          ></fff-text-block>
-          <fff-flex align-items="center" gap="2">
-            <fff-text>₩ 2,000</fff-text>
-            <fff-tag>460P 적립</fff-tag>
-          </fff-flex>
-        </fff-radio-card>
-        <fff-radio-card value="extended">
-          <fff-text-block
-            level="4"
-            heading="Extended License"
-            description="재판매·배포용 제품에 포함할 수 있습니다."
-          ></fff-text-block>
-          <fff-flex align-items="center" gap="2">
-            <fff-text>₩ 12,000</fff-text>
-            <fff-tag>2,760P 적립</fff-tag>
-          </fff-flex>
-        </fff-radio-card>
-      </fff-radio-card-group>
-    </fff-component-section>
-
     <fff-component-guide>
       <fff-content-section
         heading-level="3"
         heading="When to use"
-        description="서로 배타적인 옵션 중 하나를 고를 때 사용합니다. 여러 개를 고를 수 있으면 Checkbox를 사용합니다."
+        description="서로 배타적인 옵션 중 하나를 고를 때 사용합니다."
       ></fff-content-section>
 
       <fff-content-section
@@ -206,6 +143,39 @@ const main = html`
         </fff-flex>
       </fff-content-section>
     </fff-component-guide>
+
+    <fff-component-section
+      category="semantic"
+      .props=${radioCardProps}
+      heading="RadioCard"
+      description="레이블만으로 부족해 가격·배지·설명을 넣어야 할 때, 면 전체를 선택지로 만듭니다."
+    >
+      <fff-radio-card-group name="membership-card" value="basic">
+        <fff-radio-card value="basic" checked>
+          <fff-text-block
+            level="4"
+            heading="베이직 요금제"
+            description="개인·사내 프로젝트에 사용할 수 있습니다."
+          ></fff-text-block>
+          <fff-flex align-items="center" gap="2">
+            <fff-text>₩ 2,000</fff-text>
+            <fff-tag>460P 적립</fff-tag>
+          </fff-flex>
+        </fff-radio-card>
+        <fff-radio-card value="premium">
+          <fff-text-block
+            level="4"
+            heading="프리미엄 요금제"
+            description="재판매·배포용 제품에 포함할 수 있습니다."
+          ></fff-text-block>
+          <fff-flex align-items="center" gap="2">
+            <fff-text>₩ 12,000</fff-text>
+            <fff-tag>2,760P 적립</fff-tag>
+          </fff-flex>
+        </fff-radio-card>
+      </fff-radio-card-group>
+    </fff-component-section>
+
     <fff-component-related .items=${relatedComponents}></fff-component-related>
     <fff-component-references .items=${componentReferences}></fff-component-references>
     <fff-component-pager></fff-component-pager>

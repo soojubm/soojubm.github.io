@@ -24,6 +24,10 @@ export class ComponentReferences extends LitElement {
       display: flex;
       flex-direction: column;
     }
+
+    fff-button-group {
+      gap: var(--space-3);
+    }
   `
   @property({ type: String }) heading = 'References'
   @property({ attribute: false }) items:
