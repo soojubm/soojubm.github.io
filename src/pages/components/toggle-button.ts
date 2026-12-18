@@ -148,6 +148,7 @@ const main = html`
     <fff-component-props
       .props=${componentProps}
       .tokenElements=${['fff-toggle-button']}
+      .tokenStyles=${['buttonBaseStyles']}
     ></fff-component-props>
 
     <fff-component-feature-list
@@ -196,6 +197,7 @@ const main = html`
     <fff-component-section
       category="semantic"
       .props=${toggleGroupProps}
+      .tokenStyles=${['buttonBaseStyles']}
       heading="ToggleButtonGroup"
     >
       <fff-flex direction="column" gap="6">
@@ -242,6 +244,7 @@ const main = html`
     <fff-component-section
       category="semantic"
       .props=${filterGroupProps}
+      .tokenStyles=${['buttonBaseStyles']}
       heading="FilterButtonGroup"
       description="콘텐츠 필터링을 위한 옵션 버튼입니다. 그룹으로 묶어 단일 선택 또는 다중 선택을 지원합니다."
     >
@@ -300,13 +303,19 @@ const main = html`
       </fff-flex>
     </fff-component-section>
 
-    <fff-component-section category="semantic" .props=${followButtonProps} heading="FollowButton">
+    <fff-component-section
+      category="semantic"
+      .props=${followButtonProps}
+      .tokenStyles=${['buttonBaseStyles']}
+      heading="FollowButton"
+    >
       <fff-follow-button></fff-follow-button>
     </fff-component-section>
 
     <fff-component-section
       category="semantic"
       .props=${bookmarkButtonProps}
+      .tokenStyles=${['iconButtonBaseStyles']}
       heading="BookmarkButton"
     >
       <fff-button-group>

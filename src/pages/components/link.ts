@@ -89,6 +89,7 @@ const main = html`
     <fff-component-section
       category="semantic"
       .props=${pagerSectionProps}
+      .tokenStyles=${['surfaceBaseStyles']}
       heading="Pager"
       description="순서가 있는 콘텐츠에서 이전·다음 콘텐츠로 이어 가는 링크입니다. 목적지의 제목을 보여 주므로, 사용자는 어디로 가는지 알고 이동할 수 있습니다. 내비게이션 이름과 링크 문구는 콘텐츠에 맞게 사용하는 쪽이 정합니다."
     >

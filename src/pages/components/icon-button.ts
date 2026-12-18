@@ -167,6 +167,7 @@ const main = html`
 
     <fff-component-props
       .props=${componentProps}
+      .tokenStyles=${['iconButtonBaseStyles']}
       .tokenElements=${['fff-icon-button']}
       .tokenStates=${['variant', 'size']}
     ></fff-component-props>
@@ -209,6 +210,7 @@ const main = html`
       category="semantic"
       heading="HamburgerButton"
       .props=${hamburgerProps}
+      .tokenStyles=${['iconButtonBaseStyles']}
       description="내비게이션 메뉴를 여닫습니다."
     >
       <fff-hamburger-button aria-controls="hamburger-menu-example"></fff-hamburger-button>
@@ -219,6 +221,7 @@ const main = html`
       category="semantic"
       heading="MoreButton"
       .props=${moreProps}
+      .tokenStyles=${['iconButtonBaseStyles']}
       description="추가 액션 메뉴를 엽니다."
     >
       <fff-more-button></fff-more-button>
@@ -228,6 +231,7 @@ const main = html`
       category="semantic"
       heading="PrevButton, NextButton"
       .props=${prevNextProps}
+      .tokenStyles=${['iconButtonBaseStyles']}
       description="이전·다음 항목으로 이동합니다."
     >
       <fff-button-group>
@@ -240,6 +244,7 @@ const main = html`
       category="semantic"
       heading="Close Button"
       .props=${closeProps}
+      .tokenStyles=${['iconButtonBaseStyles']}
       description="레이어를 닫습니다."
     >
       <fff-close-button></fff-close-button>
@@ -249,6 +254,7 @@ const main = html`
       category="semantic"
       heading="Dismiss Button"
       .props=${dismissProps}
+      .tokenStyles=${['iconButtonBaseStyles']}
       description="배너·알림·토스트를 화면에서 치웁니다. 콘텐츠 자체는 지우지 않습니다."
     >
       <fff-dismiss-button></fff-dismiss-button>
@@ -258,6 +264,7 @@ const main = html`
       category="semantic"
       heading="Delete Button / Remove Button"
       .props=${deleteProps}
+      .tokenStyles=${['iconButtonBaseStyles']}
       description="항목을 영구 삭제합니다. 다이얼로그로 확인하므로 버튼은 눈에 띄지 않게 둡니다."
     >
       <fff-delete-button tooltip-placement="bottom"></fff-delete-button>
@@ -267,6 +274,7 @@ const main = html`
       category="semantic"
       heading="Copy Button"
       .props=${copyProps}
+      .tokenStyles=${['iconButtonBaseStyles']}
       description="텍스트를 클립보드에 복사합니다. 복사되면 잠시 완료 상태로 바뀌어, 따로 알리지 않아도 복사됐음을 전합니다."
     >
       <fff-copy-button tooltip-placement="bottom" value="copied text"></fff-copy-button>
@@ -276,6 +284,7 @@ const main = html`
       category="semantic"
       heading="Clear Button"
       .props=${clearProps}
+      .tokenStyles=${['iconButtonBaseStyles']}
       description="검색 입력값을 지웁니다."
     >
       <fff-clear-button aria-label="입력 지우기"></fff-clear-button>
@@ -283,6 +292,7 @@ const main = html`
     <fff-component-section
       category="semantic"
       heading="ToTopButton"
+      .tokenStyles=${['iconButtonBaseStyles']}
       description="페이지의 최상단으로 스크롤합니다."
     >
       <fff-to-top-button></fff-to-top-button>
@@ -291,6 +301,7 @@ const main = html`
       category="semantic"
       heading="Share Button"
       .props=${shareProps}
+      .tokenStyles=${['iconButtonBaseStyles']}
       description="콘텐츠를 공유합니다. 무엇을 어떻게 공유할지는 사용하는 쪽이 정합니다."
     >
       <fff-share-button tooltip-placement="bottom"></fff-share-button>

@@ -161,6 +161,7 @@ const main = html`
     <fff-component-props
       .props=${componentProps}
       .tokenElements=${['fff-button']}
+      .tokenStyles=${['buttonBaseStyles']}
       .tokenStates=${['variant', 'size']}
     ></fff-component-props>
 
@@ -233,6 +234,7 @@ const main = html`
     <fff-component-section
       category="semantic"
       .props=${addButtonProps}
+      .tokenStyles=${['surfaceBaseStyles']}
       heading="AddButton"
       description="새 항목을 추가합니다."
     >

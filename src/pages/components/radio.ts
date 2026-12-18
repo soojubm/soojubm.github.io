@@ -98,6 +98,7 @@ const main = html`
     <fff-component-props
       .props=${componentProps}
       .tokenElements=${['fff-radio']}
+      .tokenStyles=${['inputVisuallyHiddenStyles']}
       .tokenStates=${['size']}
     ></fff-component-props>
 
@@ -147,6 +148,7 @@ const main = html`
     <fff-component-section
       category="semantic"
       .props=${radioCardProps}
+      .tokenStyles=${['surfaceBaseStyles', 'inputVisuallyHiddenStyles']}
       heading="RadioCard"
       description="레이블만으로 부족해 가격·배지·설명을 넣어야 할 때, 면 전체를 선택지로 만듭니다."
     >

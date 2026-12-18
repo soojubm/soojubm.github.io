@@ -141,6 +141,7 @@ const main = html`
     <fff-component-props
       .props=${componentProps}
       .tokenElements=${['fff-textfield']}
+      .tokenStyles=${['inputBaseStyles']}
     ></fff-component-props>
 
     <fff-component-feature-list
@@ -218,6 +219,7 @@ const main = html`
     <fff-component-section
       category="semantic"
       .props=${quantityFieldProps}
+      .tokenStyles=${['inputBaseStyles']}
       heading="QuantityField"
       description="범위가 정해진 수량을 입력받습니다. 직접 입력하지 않고도 한 단계씩 값을 바꿀 수 있습니다."
     >
@@ -239,6 +241,7 @@ const main = html`
     <fff-component-section
       category="semantic"
       .props=${passwordFieldProps}
+      .tokenStyles=${['inputBaseStyles']}
       heading="PasswordField"
       description="비밀번호를 받는 입력 필드입니다."
       .checks=${[
@@ -252,7 +255,12 @@ const main = html`
       ></fff-passwordfield>
     </fff-component-section>
 
-    <fff-component-section category="semantic" .props=${searchFieldProps} heading="SearchField">
+    <fff-component-section
+      category="semantic"
+      .props=${searchFieldProps}
+      .tokenStyles=${['inputBaseStyles']}
+      heading="SearchField"
+    >
       <fff-flex direction="column" gap="3">
         <fff-searchfield placeholder="궁금한 인물이나 이슈가 있나요?"></fff-searchfield>
         <fff-searchfield size="small" placeholder="작은 검색 필드"></fff-searchfield>

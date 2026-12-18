@@ -107,6 +107,7 @@ const main = html`
     <fff-component-props
       .props=${componentProps}
       .tokenElements=${['fff-textarea']}
+      .tokenStyles=${['inputBaseStyles']}
     ></fff-component-props>
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>

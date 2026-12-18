@@ -61,6 +61,8 @@ export class ComponentProps extends LitElement {
   @property({ attribute: false }) props: ComponentPropItemData[] = []
   /** 공개 토큰을 prop 아래에 카드로 보여 줄 컴포넌트 태그. */
   @property({ attribute: false }) tokenElements: string[] = []
+  /** 토큰 카드 맨 앞에 이름을 보여 줄 공유 스타일. */
+  @property({ attribute: false }) tokenStyles: string[] = []
   /** 토큰 카드가 기본값 기준으로 값을 보여 줄 prop 이름. 기본값은 선언에서 읽는다. */
   @property({ attribute: false }) tokenStates: string[] = []
   /** 다른 면 안에 담길 때 자기 틀의 여백과 모서리를 없앤다. */
@@ -79,13 +81,18 @@ export class ComponentProps extends LitElement {
   render() {
     return html`
       <section class="component-props component-content-frame">
-        <fff-component-collapse>
-          <div class="component-props-list">
-            ${this.props.map(prop => this.renderPropItem(prop))}
-          </div>
-        </fff-component-collapse>
-        ${this.renderTokens()}
+        ${this.renderPropList()} ${this.renderTokens()}
       </section>
+    `
+  }
+
+  private renderPropList() {
+    if (!this.props.length) return nothing
+
+    return html`
+      <fff-component-collapse>
+        <div class="component-props-list">${this.props.map(prop => this.renderPropItem(prop))}</div>
+      </fff-component-collapse>
     `
   }
 
@@ -102,11 +109,18 @@ export class ComponentProps extends LitElement {
           `,
       ),
     )
-    if (!items.length) return nothing
+    if (!items.length && !this.tokenStyles.length) return nothing
+
+    const styleItems = this.tokenStyles.map(
+      name =>
+        html`
+          <fff-token-item key="styles" .styleName=${name}></fff-token-item>
+        `,
+    )
 
     return html`
       <div class="component-tokens">
-        <fff-token-group aria-label="토큰">${items}</fff-token-group>
+        <fff-token-group aria-label="토큰">${styleItems}${items}</fff-token-group>
       </div>
     `
   }

@@ -116,6 +116,7 @@ const main = html`
     <fff-component-props
       .props=${componentProps}
       .tokenElements=${['fff-checkbox']}
+      .tokenStyles=${['inputVisuallyHiddenStyles']}
       .tokenStates=${['size']}
     ></fff-component-props>
 

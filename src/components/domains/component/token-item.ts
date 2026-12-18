@@ -24,6 +24,8 @@ export class TokenItem extends LitElement {
   private themeChange = new ThemeChangeController(this)
   @property({ type: String }) key = ''
   @property({ type: String }) element = ''
+  /** 토큰 값 대신 보여 줄 공유 스타일 이름. */
+  @property({ type: String }) styleName = ''
   /** `element`의 variant·size처럼 값을 바꾸는 속성과 그 값. */
   @property({ attribute: false }) state: Record<string, string> = {}
   @internalState() private value = ''
@@ -57,6 +59,7 @@ export class TokenItem extends LitElement {
   }
 
   private renderValue() {
+    if (this.styleName) return `...${this.styleName}`
     if (this.element) return componentTokenValue(this.element, this.key, this.state)
 
     return displayTokenValue(this.key, this)

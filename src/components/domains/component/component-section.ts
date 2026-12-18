@@ -37,6 +37,8 @@ export class ComponentSection extends LitElement {
   @property({ type: String }) code = ''
   @property({ attribute: false }) checks: string[] = []
   @property({ attribute: false }) props: ComponentPropItemData[] = []
+  /** 토큰 카드로 이름을 보여 줄 공유 스타일. */
+  @property({ attribute: false }) tokenStyles: string[] = []
   @property({ type: String, reflect: true }) width: 'narrow' | '' = ''
   @property({ type: Boolean, attribute: 'full-width', reflect: true }) fullWidth = false
 
@@ -71,11 +73,15 @@ export class ComponentSection extends LitElement {
   }
 
   private renderProps() {
-    if (!this.props.length) return nothing
+    if (!this.props.length && !this.tokenStyles.length) return nothing
 
     return html`
       <fff-separator></fff-separator>
-      <fff-component-props flush .props=${this.props}></fff-component-props>
+      <fff-component-props
+        flush
+        .props=${this.props}
+        .tokenStyles=${this.tokenStyles}
+      ></fff-component-props>
     `
   }
 }

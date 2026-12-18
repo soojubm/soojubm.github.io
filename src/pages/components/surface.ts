@@ -184,6 +184,7 @@ const main = html`
     <fff-component-props
       .props=${componentProps}
       .tokenElements=${['fff-surface']}
+      .tokenStyles=${['surfaceBaseStyles']}
     ></fff-component-props>
 
     <fff-component-feature-list .features=${componentFeatures}></fff-component-feature-list>
