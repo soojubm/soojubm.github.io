@@ -1,6 +1,6 @@
 # React 시험 (문서 페이지 컴포넌트)
 
-Lit 구현을 React로 다시 쓸 때의 변환 규칙을 `button`과 `icon-button`(icon, tooltip 포함), `checkbox`(group 포함), `form`(form-field·fieldset·textfield·passwordfield·textarea·radio-group 포함), `select`(popover 포함), `menu-item`(group·action·link·checkbox·switch·radio, avatar·list-item 포함)로 시험한 뒤, 같은 방식으로 나머지 문서 페이지 컴포넌트(dot·tag·text·separator·switch·toggle-button·surface·spinner·link·input·textarea·notice·result·step·breadcrumb·content-section·image·bottom-bar·top-bar·table·file-uploader)까지 옮긴 폴더다. 스타일은 vanilla-extract를 쓴다. 도메인 컴포넌트(`domains/`)는 옮기지 않았다.
+Lit 구현을 React로 다시 쓸 때의 변환 규칙을 `button`과 `icon-button`(icon, tooltip 포함), `checkbox`(group 포함), `form`(form-field·fieldset·textfield·passwordfield·textarea·radio-group 포함), `select`(popover 포함), `menu-item`(group·action·link·checkbox·switch·radio, avatar·list-item 포함)로 시험한 뒤, 같은 방식으로 나머지 문서 페이지 컴포넌트(dot·tag·text·separator·switch·toggle-button·surface·spinner·link·input·textarea·notice·result·step·breadcrumb·content-section·image·bottom-bar·top-bar·table·file-uploader)까지 옮긴 폴더다. 스타일은 vanilla-extract를 쓴다. 도메인 컴포넌트(`domains/`)는 `chat`과 `component/`를 빼고 옮겼다.
 
 ```bash
 npm --prefix react install
@@ -43,7 +43,7 @@ npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으�
 
 ## 아직 옮기지 않은 것
 
-- `button`의 `icon`·`iconPosition`: 이제 `Icon`이 있어 옮길 수 있다.
+- `domains/`의 `chat`(채팅)과 `component/`(문서 페이지 틀).
 - `icon-button`의 `aria-haspopup`·`aria-expanded`·`aria-controls`는 `ButtonHTMLAttributes`로 그대로 통과하지만 비교 테스트는 아직 없다.
 - form: `GenderSelector`·`MenuItemSwitch`·`QuantityField`·`Searchfield`·`DatePicker`는 옮기지 않았다. `Textarea`의 leading/trailing 슬롯과 크기 변화 감지도 뺐다. 주 버튼이 비활성이어도 Lit은 입력창 Enter로 제출하지만, React는 네이티브 form이라 제출되지 않는다.
 - select: 좁은 화면의 bottom sheet(`fff-sheet`)는 옮기지 않아 넓은 화면의 popover만 있다. 옵션의 `icon`도 뺐다. 열린 popover가 겹칠 때 ESC를 맨 위 하나만 받게 하는 쌓기도 옮기지 않았다(지금은 열린 popover가 모두 닫힌다).
@@ -75,3 +75,11 @@ npm run e2e:compare             # Lit(9200)과 React(9300)를 같은 기준으�
 - 글꼴은 앱 초기화(`applyFont`)가 정하는 값이라 Lit 페이지의 `--font-family`를 읽어 React에 맞춘다.
 - 나머지 컴포넌트의 시험도 같은 틀이다: 접근성 트리와 픽셀을 견주고, 픽셀로 드러나지 않는 것(아이콘 이름은 `icons: 'box'`에서 빈 상자라서 Lit의 `name`과 React의 mask URL로, 포커스 링·hover는 계산된 값으로)은 따로 견준다. 시험이 실제로 잡는지 소스를 일부러 어긋나게 해 확인했다.
 - 공유 조각: `useSelectionIndicator`(tab-list의 인디케이터와 같은 계산, bottom-bar가 쓴다), `CurrentIndicator`(breadcrumb·bottom-bar의 현재 위치 점), `scrollbarSelectors`(table과 스크롤 영역의 스크롤바 모양).
+
+## 도메인 컴포넌트 비교 (`e2e/compare/*.spec.ts`)
+
+Lit 쪽에 문서 페이지가 없는 도메인 컴포넌트는 그 요소를 등록한 페이지를 `openBoth`의 `litId`로 연 뒤, 화면 위에 `<main>` 호스트를 만들어 같은 구성을 넣고 `react/*.html` 데모와 견준다. 호스트를 `<main>`으로 두어야 접근성 트리에 없는 landmark가 끼지 않고, React 데모의 `main`과 폭·여백을 맞춘다. 배열·객체 prop은 attribute가 아니라 property로 넣고, 사진은 `page.route`로 같은 PNG를 준다.
+
+- `litId`가 `pattern`인 것: media-card, search, commerce, stream-card, media-list, chart, portfolio-item. `post`는 `post`, `ui-placeholder`는 `separator`, `comment`는 `pricing`, `terms-agreement`는 `checkbox`다.
+- Lit의 `fff-avatar`가 남기는 보이지 않는 이니셜, `fff-highlight`가 이름에 넣는 공백은 시험에서 맞춰 견준다.
+- 검색 제안의 가로 스크롤 버튼(`fff-scroll`)과 `fff-more-button` 메뉴의 bottom sheet 전환은 옮기지 않았다.

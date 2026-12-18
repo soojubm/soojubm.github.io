@@ -85,8 +85,11 @@ const expectSame = async (lit: Page, react: Page, name: string) => {
   expect(await reactGroup(react, name).ariaSnapshot()).toBe(
     await litGroup(lit, name).ariaSnapshot(),
   )
-  await react.locator('main').evaluate(main => (main.style.visibility = 'hidden'))
-  await reactGroup(react, name).evaluate(element => (element.style.visibility = 'visible'))
+  // 숨기기와 보이기를 나눠 부르면 그 사이에 포커스가 풀릴 수 있어 한 번에 바꾼다.
+  await reactGroup(react, name).evaluate(element => {
+    element.closest('main')!.style.visibility = 'hidden'
+    element.style.visibility = 'visible'
+  })
   await expectSamePixels(
     { page: lit, locator: litGroup(lit, name) },
     { page: react, locator: reactGroup(react, name) },

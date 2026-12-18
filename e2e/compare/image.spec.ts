@@ -28,8 +28,7 @@ const open = async (lit: Page, react: Page) => {
 
 const litImages = (page: Page) => page.locator('fff-component-example fff-image')
 const reactRatios = (page: Page) => page.locator('[data-demo="ratios"] figure')
-const litCaption = (page: Page) =>
-  page.locator('fff-component-section[heading="Caption"] fff-image')
+const litCaption = (page: Page) => page.locator('fff-tab-panel[value="caption"] fff-image')
 const reactCaption = (page: Page) => page.locator('[data-demo="caption"] figure')
 
 // 옮겨 놓은 React 요소가 같은 자리의 다른 요소와 겹쳐 찍히지 않도록 견줄 요소만 보이게 한다.

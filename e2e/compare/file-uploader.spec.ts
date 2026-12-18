@@ -5,11 +5,27 @@ import { expectSamePixels, openBoth } from './support'
 const open = async (lit: Page, react: Page) => {
   await openBoth(lit, react, { id: 'file-uploader', reducedMotion: true, icons: 'box' })
   await Promise.all([lit, react].map(page => page.mouse.move(1, 1)))
+  // 문서 페이지의 예시 상자는 배경이 섞이고 업로더가 없어, 같은 요소를 전용 호스트에 모아 견준다.
+  await lit.evaluate(() => {
+    const host = document.createElement('main')
+    host.id = 'litHost'
+    host.style.cssText =
+      'position:absolute;top:0;left:0;width:896px;padding:32px;box-sizing:content-box;background:var(--background-base-color);z-index:9999;display:flex;flex-direction:column;gap:48px'
+    const uploader = document.createElement('fff-file-uploader')
+    uploader.setAttribute('accept', '.jpg,.png')
+    uploader.setAttribute('max-size', '500kb')
+    uploader.setAttribute('multiple', '')
+    const copy = (tag: string) =>
+      document.querySelector(`fff-component-example ${tag}`)!.cloneNode(true)
+    host.append(uploader, copy('fff-attachment-item-list'), copy('fff-drop-area'))
+    document.body.prepend(host)
+  })
+  await expect(lit.locator('fff-file-uploader input[type="file"]')).toBeAttached()
 }
 
 const litUploader = (page: Page) => page.locator('fff-file-uploader')
-const litItems = (page: Page) => page.locator('fff-attachment-item-list')
-const litDrop = (page: Page) => page.locator('fff-drop-area')
+const litItems = (page: Page) => page.locator('#litHost fff-attachment-item-list')
+const litDrop = (page: Page) => page.locator('#litHost fff-drop-area')
 const demo = (page: Page, name: string) => page.locator(`[data-demo="${name}"] > *`)
 
 const png = (name: string) => ({
