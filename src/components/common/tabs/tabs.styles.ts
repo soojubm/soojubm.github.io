@@ -13,9 +13,9 @@ export const tabsStyles = css`
     overflow-y: hidden;
     scrollbar-width: none;
 
-    --tablist-indicator-background-color: var(--interaction-selected-foreground-color);
     --tablist-border-color: var(--border-base-color);
     --tablist-border-width: var(--border-width);
+    --tablist-indicator-background-color: var(--interaction-selected-foreground-color);
     --tablist-pill-indicator-background-color: var(--interaction-selected-background-color);
     --tablist-pill-indicator-border: var(--border-selected);
   }

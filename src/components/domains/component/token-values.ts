@@ -104,10 +104,20 @@ const elementSheetsOf = (tagName: string) => {
 export function hostTokenNames(tagName: string) {
   const sheets = elementSheetsOf(tagName)
   const names = [...new Set(sheets.flatMap(sheet => hostCustomProperties(sheet?.cssRules)))]
-  return names.sort((a, b) => tokenOrder(a) - tokenOrder(b))
+  const parts = [...new Set(names.map(tokenPart))]
+  return names.sort(
+    (a, b) =>
+      parts.indexOf(tokenPart(a)) - parts.indexOf(tokenPart(b)) || tokenOrder(a) - tokenOrder(b),
+  )
 }
 
-// 스타일 선언 순서(크기, 간격, 테두리, 모서리)를 따르고, 같은 단계 안에서는 선언 순서를 유지한다.
+// 속성 접미사를 뗀 나머지가 부위(breadcrumb-divider, switch-thumb)다. 부위는 처음 선언된 차례로 놓는다.
+const tokenPropertyPattern =
+  /-((min|max)-)?(width|height|size|hit-size|font-size|leading|padding(-block|-inline)?|margin|gap|offset|border(-radius|-width|-color)?|background-color|text-color|icon-color|shadow|filter|focus-outline)$/
+
+const tokenPart = (name: string) => name.replace(tokenPropertyPattern, '')
+
+// 부위 안에서는 스타일 선언 순서(크기, 간격, 테두리, 모서리)를 따르고, 같은 단계는 선언 순서를 유지한다.
 const tokenOrderPatterns = [
   /(width|height)$/,
   /(padding|margin|gap|offset)(-|$)/,
